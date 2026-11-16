@@ -570,6 +570,7 @@ MATERIALIEN_DB_PATH = Path(os.environ.get("SWISS_CASELAW_MATERIALIEN_DB", str(DA
 ANWALTSRECHT_TAGS_DB_PATH = Path(os.environ.get("SWISS_CASELAW_ANWALTSRECHT_DB", str(DATA_DIR / "anwaltsrecht_tags.db")))
 DECISION_STRUCTURE_DB_PATH = Path(os.environ.get("SWISS_CASELAW_STRUCTURE_DB", str(DATA_DIR / "decision_structure.db")))
 PRACTICE_DB_PATH = Path(os.environ.get("SWISS_CASELAW_PRACTICE_DB", str(DATA_DIR / "practice.db")))
+CURIA_VISTA_DB_PATH = Path(os.environ.get("SWISS_CASELAW_CURIA_VISTA_DB", str(DATA_DIR / "curia_vista.db")))
 LEGAL_SCHOLARSHIP_DB_PATH = Path(os.environ.get("SWISS_CASELAW_SCHOLARSHIP_DB", str(DATA_DIR / "legal_scholarship.db")))
 GRAPH_SIGNALS_ENABLED = os.environ.get("SWISS_CASELAW_GRAPH_SIGNALS", "1").lower() not in {
     "0",
@@ -7877,6 +7878,9 @@ def get_materialien(law_code: str, article: str | None = None,
         # answer, so it is fetched whether or not a digest exists.
         botschaft_docs = _linked_botschaft_documents(
             conn, sr, article, doc_type=doc_type)
+        # The Curia Vista Geschäft that carries each Botschaft, with its
+        # Amtliches Bulletin debates per council (none when the DB is absent).
+        debates_attribution = _attach_parliamentary_debates(botschaft_docs)
         # The Vernehmlassungen Fedlex links to the act (2026-10-19): the
         # Erläuternder Bericht, Vorlage and Ergebnisbericht of each procedure.
         vernehmlassungen: list[dict] = []
@@ -7981,6 +7985,13 @@ def get_materialien(law_code: str, article: str | None = None,
             "amendment_refs": amendment_refs,
             "parliamentary_modifications": modifications,
         }
+        if debates_attribution:
+            out["parliamentary_debates_attribution"] = debates_attribution
+            out["parliamentary_debates_note"] = (
+                "`parliamentary_debates` on a Botschaft row lists the Geschäft that "
+                "carries it in Curia Vista and its Amtliches Bulletin debates per "
+                "council (first date, first AB cite where verified). Read the "
+                "debates with get_debate(business=...); quote only from get_debate.")
         if vernehmlassungen_on_act:
             out["vernehmlassungen_on_act"] = vernehmlassungen_on_act
             out["vernehmlassungen_note"] = (
@@ -8187,6 +8198,196 @@ def search_materialien(
         return out
     except sqlite3.Error as e:
         return {"error": f"Materialien search failed: {e}"}
+    finally:
+        conn.close()
+
+
+# ── Amtliches Bulletin (Curia Vista debates) ─────────────────────────
+# The Federal Assembly's verbatim Wortprotokolle from the 1999
+# Wintersession on, in their own DB (output/curia_vista.db, built by
+# search_stack/build_curia_vista_db.py; NOT materialien.db, which step 2f
+# re-copies every build). NOT CC0: the Parlamentsdienste keep all rights
+# and require language-specific attribution with the download date, so
+# every response that reproduces their text carries
+# _curia_vista.attribution(...). Never export this DB (Parquet, HF, packs).
+# Citation strings come only from _curia_vista.ab_citation (R1); they are
+# null for a council whose page derivation did not pass the golden set
+# (meta.page_cites_councils).
+from search_stack import curia_vista as _curia_vista  # noqa: E402
+
+_CURIA_VISTA_NOTE = (
+    "Amtliches Bulletin der Bundesversammlung (Wortprotokolle seit der "
+    "Wintersession 1999), in Aufbau. Not CC0: rights remain with the "
+    "Parlamentsdienste; keep the `attribution` line with any quotation."
+)
+
+
+def _open_curia_vista_db() -> sqlite3.Connection | None:
+    try:
+        return _curia_vista.open_ro(CURIA_VISTA_DB_PATH)
+    except sqlite3.Error as e:
+        logger.warning("Failed to open curia_vista.db: %s", e)
+        return None
+
+
+def _curia_vista_available() -> bool:
+    return CURIA_VISTA_DB_PATH.exists()
+
+
+_BBL_CITE_RE = re.compile(r"BBl\s+(\d{4})\s+(?:([IVX]+)\s+)?(\d{1,5})", re.I)
+
+
+def _resolve_debate_business(conn, business: str | None, bbl: str | None) -> tuple[list[str], str | None]:
+    """Geschäftsnummern for a `business` ('99.018') or a `bbl` cite."""
+    if business:
+        b = business.strip()
+        if not re.fullmatch(r"\d{2}\.\d{3,4}", b):
+            return [], "business must be a Geschäftsnummer like '99.018' or '00.3456'"
+        return [b], None
+    if bbl:
+        m = _BBL_CITE_RE.search(bbl)
+        if not m:
+            return [], "bbl must look like 'BBl 1999 9561'"
+        vol = (m.group(2) or "").upper() or None
+        rows = conn.execute(
+            "SELECT DISTINCT short_number FROM business_publications "
+            "WHERE pub_type = 1 AND year = ? AND page = ? "
+            "AND (? IS NULL OR volume IS NULL OR UPPER(volume) = ?)",
+            (int(m.group(1)), int(m.group(3)), vol, vol)).fetchall()
+        return [r[0] for r in rows if r[0]], None
+    return [], None
+
+
+def search_debates(query: str = "", council: str | None = None,
+                   date_from: str | None = None, date_to: str | None = None,
+                   business: str | None = None, bbl: str | None = None,
+                   speaker: str | None = None, language: str | None = None,
+                   limit: int = 10) -> dict:
+    """Full-text search over the Amtliches Bulletin (one hit per speech)."""
+    conn = _open_curia_vista_db()
+    if conn is None:
+        return {"error": "The Amtliches Bulletin (curia_vista.db) is not available on this server."}
+    try:
+        meta = _curia_vista.read_meta(conn)
+        council = (council or "").upper() or None
+        if council and council not in _curia_vista.COUNCILS:
+            return {"error": "council must be N (Nationalrat), S (Ständerat) or V (Vereinigte Bundesversammlung)"}
+        shorts, err = _resolve_debate_business(conn, business, bbl)
+        if err:
+            return {"error": err}
+        if bbl and not shorts:
+            return {"query": query, "bbl": bbl, "results": [], "total": 0,
+                    "note": "No Geschäft in Curia Vista carries this Bundesblatt page."}
+        limit = max(1, min(int(limit or 10), 50))
+        results: list[dict] = []
+        if (query or "").strip():
+            fts = _sanitize_fts5(query)
+            if not fts:
+                return {"error": "Query is empty after sanitising."}
+            for sn in (shorts or [None]):
+                results += _curia_vista.search(
+                    conn, fts, council=council, date_from=date_from, date_to=date_to,
+                    business=sn, speaker=speaker, language=language, limit=limit)
+            results = results[:limit]
+        elif shorts:
+            # No query: list the Geschäft's debates in print order.
+            out = {"query": query, "business": shorts, "results": [], "geschaefte": []}
+            for sn in shorts:
+                bd = _curia_vista.business_debates(conn, sn, limit=limit)
+                if bd:
+                    out["geschaefte"].append(bd)
+            out["total"] = sum(len(g["debates"]) for g in out["geschaefte"])
+            out["attribution"] = _curia_vista.attribution("de", meta.get("downloaded"))
+            out["note"] = _CURIA_VISTA_NOTE
+            return out
+        else:
+            return {"error": "Provide a query, a business (Geschäftsnummer) or a bbl cite."}
+        langs = {(r.get("language") or "de").lower() for r in results} or {"de"}
+        return {
+            "query": query, "council": council, "business": shorts or None,
+            "results": results, "total": len(results),
+            "page_cites_councils": meta.get("page_cites_councils") or "",
+            "coverage": json.loads(meta.get("stats") or "{}"),
+            "attribution": " / ".join(_curia_vista.attribution(lg, meta.get("downloaded"))
+                                      for lg in sorted(langs)),
+            "note": _CURIA_VISTA_NOTE + (
+                " Snippets are search fragments: quote only from get_debate."),
+        }
+    except sqlite3.OperationalError as e:
+        return {"error": f"Debate search failed: {e}"}
+    finally:
+        conn.close()
+
+
+def get_debate(debate_id: int | str | None = None, passage_id: int | str | None = None,
+               business: str | None = None) -> dict:
+    """One speech with its passages and per-passage AB cites, or a Geschäft's debates."""
+    conn = _open_curia_vista_db()
+    if conn is None:
+        return {"error": "The Amtliches Bulletin (curia_vista.db) is not available on this server."}
+    try:
+        if debate_id is None and passage_id is not None:
+            row = conn.execute("SELECT debate_id FROM passages WHERE passage_id = ?",
+                               (int(passage_id),)).fetchone()
+            if row is None:
+                return {"error": f"Unknown passage_id {passage_id}"}
+            debate_id = row[0]
+        if debate_id is not None:
+            try:
+                did = int(debate_id)
+            except (TypeError, ValueError):
+                return {"error": "debate_id must be an integer (from search_debates)"}
+            out = _curia_vista.get_debate(conn, did, int(passage_id) if passage_id else None)
+            if out is None:
+                return {"error": f"Unknown debate_id {debate_id}", "found": False}
+            out["note"] = _CURIA_VISTA_NOTE
+            return out
+        if business:
+            shorts, err = _resolve_debate_business(conn, business, None)
+            if err:
+                return {"error": err}
+            out = _curia_vista.business_debates(conn, shorts[0])
+            if out is None:
+                return {"error": f"No debates for Geschäft {business}", "found": False}
+            out["note"] = _CURIA_VISTA_NOTE
+            return out
+        return {"error": "Provide debate_id, passage_id or business."}
+    except sqlite3.OperationalError as e:
+        return {"error": f"Debate lookup failed: {e}"}
+    finally:
+        conn.close()
+
+
+def _attach_parliamentary_debates(botschaft_docs: list[dict]) -> str | None:
+    """Add `parliamentary_debates` to each Botschaft row that a Curia Vista
+    Geschäft carries (join on BBl year/page/language). Returns the
+    attribution line when anything was attached."""
+    if not botschaft_docs or not _curia_vista_available():
+        return None
+    conn = _open_curia_vista_db()
+    if conn is None:
+        return None
+    try:
+        def _key(d):
+            m = _BBL_CITE_RE.search(d.get("bbl_citation") or "")
+            if not m:
+                return None
+            return (int(m.group(1)), int(m.group(3)), (d.get("language") or "de").lower(),
+                    (m.group(2) or "").upper() or None)
+        keys = [k for k in map(_key, botschaft_docs) if k]
+        found = _curia_vista.debates_for_bbl(conn, keys)
+        if not found:
+            return None
+        for d in botschaft_docs:
+            k = _key(d)
+            if not k:
+                continue
+            items = found.get(k)
+            if items:
+                d["parliamentary_debates"] = items
+        return _curia_vista.attribution("de", _curia_vista.read_meta(conn).get("downloaded"))
+    except sqlite3.Error:
+        return None
     finally:
         conn.close()
 
@@ -15475,6 +15676,11 @@ server = Server(
         "2,694 Vernehmlassungen since 1993 with 10,296 documents (Erläuternde "
         "Berichte, Vorlagen, Ergebnisberichte, Stellungnahmen), via "
         "search_botschaft and get_materialien — "
+        + ("the Amtliches Bulletin (verbatim debates of the Nationalrat, "
+           "Ständerat and Vereinigte Bundesversammlung since the 1999 "
+           "Wintersession, incl. the debates on statutes; Parlamentsdienste, "
+           "not CC0) via search_debates and get_debate — "
+           if CURIA_VISTA_DB_PATH.exists() else "") +
         "federal administrative practice — Verwaltungspraxis, 13,000+ documents: "
         "BSV Wegleitungen, Kreisschreiben, Rundschreiben and Mitteilungen for "
         "AHV/IV/EL/EO/FamZ/BVG (every retained version, DE/FR/IT), "
@@ -15547,7 +15753,10 @@ server = Server(
         "BPatGer, MKGE, EGMR, cantonal — MUST be copied verbatim from a "
         "`citation_string_de` / `citation_string_fr` / `citation_string_it` "
         "field returned by an earlier tool call. Use the `cite` tool if "
-        "you need a citation without retrieving the full decision. If you "
+        "you need a citation without retrieving the full decision. The same "
+        "holds for Amtliches Bulletin cites (AB/BO/BU): copy them from the "
+        "`citation_string_*` of `search_debates` / `get_debate`; where that "
+        "field is null, name speaker, council and date instead. If you "
         "cannot get a citation_string_* from a tool, do NOT cite — "
         "describe the authority in prose instead.\n\n"
 
@@ -15556,6 +15765,8 @@ server = Server(
         "`get_regeste` (the `regeste` field), `get_law` (the article text), "
         "`get_commentary`, or `get_article_purpose` / `search_botschaft` "
         "(the verbatim Botschaft `text` field, with BBl + eli_uri provenance). "
+        "Parliamentary debates: quote only the passage `text` of `get_debate`, "
+        "with its `attribution` line (Parlamentsdienste, not CC0). "
         "`get_materialien` returns PARAPHRASED digests (legislative_intent, "
         "key_arguments, …) — NEVER quote them verbatim; use them only to locate "
         "the BBl reference, then call `get_article_purpose` for quotable text. "
@@ -33416,6 +33627,66 @@ def _list_tools() -> list[Tool]:
                 "required": ["query"],
             },
         ),
+        *([] if not _curia_vista_available() else [
+            Tool(
+                annotations=_READ_ONLY,
+                name="search_debates",
+                title="Search parliamentary debates (Amtliches Bulletin)",
+                description=(
+                    "Use this tool for what was SAID in the Federal Assembly: full-text "
+                    "search over the verbatim Wortprotokolle of the Amtliches Bulletin "
+                    "(Nationalrat N, Ständerat S, Vereinigte Bundesversammlung V) from "
+                    "the 1999 Wintersession on, including the debates on statutes. One "
+                    "hit per speech, with speaker, date, Geschäft(e) and a snippet; "
+                    "`citation_string_de/fr/it` is the official cite of the matched "
+                    "passage (\"AB 2000 N 123\" / \"BO 2000 CN 123\" / \"BU 2000 CN 123\") "
+                    "and is null where page numbers are not verified — then cite by "
+                    "speaker, council and date. Filter by `business` (Geschäftsnummer, "
+                    "e.g. '99.018'; without a query this lists the Geschäft's debates), "
+                    "`bbl` (a Botschaft's BBl cite), council, dates, speaker. Snippets "
+                    "are fragments: quote only from get_debate. Not CC0: keep the "
+                    "`attribution` line (Parlamentsdienste, download date) with any use."
+                ),
+                inputSchema={
+                    "type": "object",
+                    "properties": {
+                        "query": {"type": "string", "description": "Search terms (FTS5; phrases in quotes)."},
+                        "council": {"type": "string", "enum": ["N", "S", "V"],
+                                    "description": "N Nationalrat, S Ständerat, V Vereinigte Bundesversammlung."},
+                        "business": {"type": "string", "description": "Geschäftsnummer, e.g. '99.018'."},
+                        "bbl": {"type": "string", "description": "Bundesblatt cite of the Botschaft, e.g. 'BBl 1999 9561'."},
+                        "speaker": {"type": "string", "description": "Speaker name (substring)."},
+                        "date_from": {"type": "string", "description": "YYYY-MM-DD"},
+                        "date_to": {"type": "string", "description": "YYYY-MM-DD"},
+                        "language": {"type": "string", "enum": ["de", "fr", "it"],
+                                     "description": "Language the speech was given in (texts are not translated)."},
+                        "limit": {"type": "integer", "default": 10, "description": "1-50"},
+                    },
+                },
+            ),
+            Tool(
+                annotations=_READ_ONLY,
+                name="get_debate",
+                title="Get a parliamentary debate passage (Amtliches Bulletin)",
+                description=(
+                    "Fetch one speech from the Amtliches Bulletin verbatim, split into "
+                    "passages, each with its page and official cite "
+                    "(`citation_string_de/fr/it`, null where pages are not verified). "
+                    "Pass `debate_id` or `passage_id` from search_debates, or `business` "
+                    "(Geschäftsnummer) for every debate block on a Geschäft in print "
+                    "order with the Botschaft's BBl references. The passage `text` is "
+                    "the only quotable wording. Not CC0: keep the `attribution` line."
+                ),
+                inputSchema={
+                    "type": "object",
+                    "properties": {
+                        "debate_id": {"type": "integer", "description": "From search_debates."},
+                        "passage_id": {"type": "integer", "description": "From search_debates; marks that passage."},
+                        "business": {"type": "string", "description": "Geschäftsnummer, e.g. '99.018'."},
+                    },
+                },
+            ),
+        ]),
         *([] if not LEXFIND_ENABLED else [
             Tool(
                 annotations=_READ_ONLY,
@@ -35846,6 +36117,30 @@ async def _handle_call_tool_inner(name: str, arguments: dict) -> list[TextConten
                 law_code=arguments.get("law_code"),
                 limit=int(arguments.get("limit", 10)),
                 doc_type=arguments.get("doc_type") or None,
+            )
+            return _text_and_payload(result, json.dumps(result, ensure_ascii=False, indent=2))
+
+        elif name == "search_debates":
+            result = await asyncio.to_thread(
+                search_debates,
+                query=arguments.get("query", ""),
+                council=arguments.get("council"),
+                date_from=arguments.get("date_from"),
+                date_to=arguments.get("date_to"),
+                business=arguments.get("business"),
+                bbl=arguments.get("bbl"),
+                speaker=arguments.get("speaker"),
+                language=arguments.get("language"),
+                limit=int(arguments.get("limit", 10)),
+            )
+            return _text_and_payload(result, json.dumps(result, ensure_ascii=False, indent=2))
+
+        elif name == "get_debate":
+            result = await asyncio.to_thread(
+                get_debate,
+                debate_id=arguments.get("debate_id"),
+                passage_id=arguments.get("passage_id"),
+                business=arguments.get("business"),
             )
             return _text_and_payload(result, json.dumps(result, ensure_ascii=False, indent=2))
 
@@ -39030,6 +39325,39 @@ setInterval(load, 30000);
                 doc_type=doc_type,
             ),
             "no_match_with_filters" if law_code else "no_fts_match")
+
+    @rest_api.get("/debates", tags=["Materialien"],
+                  summary="Search parliamentary debates (Amtliches Bulletin)",
+                  description="Full-text search over the Federal Assembly's verbatim debate "
+                              "transcripts since the 1999 Wintersession. Not CC0: rights remain "
+                              "with the Parlamentsdienste; keep the `attribution` field.")
+    async def api_search_debates(
+        response: Response,
+        query: str = Query(None, description="Search query"),
+        q: str = Query(None, description="Alias for `query`."),
+        council: str = Query(None, pattern="^[NSV]$", description="N, S or V"),
+        business: str = Query(None, description="Geschäftsnummer, e.g. 99.018"),
+        bbl: str = Query(None, description="Botschaft BBl cite, e.g. 'BBl 1999 9561'"),
+        speaker: str = Query(None),
+        date_from: str = Query(None), date_to: str = Query(None),
+        language: str = Query(None, pattern="^(de|fr|it)$"),
+        limit: int = Query(10, ge=1, le=50),
+    ):
+        query = query or q or ""
+        if not (query or business or bbl):
+            raise HTTPException(status_code=422, detail="Pass `query`, `business` or `bbl`.")
+        return _declare_outcome(response, await asyncio.to_thread(
+            search_debates, query=query, council=council, date_from=date_from,
+            date_to=date_to, business=business, bbl=bbl, speaker=speaker,
+            language=language, limit=limit), "no_fts_match")
+
+    @rest_api.get("/debates/{debate_id}", tags=["Materialien"],
+                  summary="One debate block (speech) with per-passage AB cites")
+    async def api_get_debate(debate_id: int):
+        result = await asyncio.to_thread(get_debate, debate_id=debate_id)
+        if result.get("found") is False:
+            raise HTTPException(status_code=404, detail=result["error"])
+        return result
 
     # ── Legislation endpoints ──────────────────────────────────
 

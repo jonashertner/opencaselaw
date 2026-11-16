@@ -1,0 +1,184 @@
+{
+ "decision": "page cites served for N and S; V withheld",
+ "printed_volume_check": {
+  "N": {
+   "pages": 102,
+   "distinct_pages": 102,
+   "pages_agree": 102,
+   "page_agreement": 1.0,
+   "shingles": 39900,
+   "shingles_on_printed_page": 39875,
+   "shingle_agreement": 0.9994,
+   "years": {
+    "2000": 38,
+    "2002": 7,
+    "2003": 2,
+    "2004": 18,
+    "2005": 19,
+    "1999": 18
+   },
+   "heads_corrected_from_neighbours": 1,
+   "pages_fully_withheld": 2,
+   "shingles_withheld": 923
+  },
+  "S": {
+   "pages": 69,
+   "distinct_pages": 69,
+   "pages_agree": 69,
+   "page_agreement": 1.0,
+   "shingles": 28073,
+   "shingles_on_printed_page": 28047,
+   "shingle_agreement": 0.9991,
+   "years": {
+    "2000": 52,
+    "2003": 5,
+    "2005": 10,
+    "2006": 1,
+    "2002": 1
+   },
+   "heads_corrected_from_neighbours": 0,
+   "pages_fully_withheld": 0,
+   "shingles_withheld": 0
+  },
+  "pages_below_min_shingles": 11
+ },
+ "court_cites_1999_2000": {
+  "summary": {
+   "N": {
+    "matched_cites": 8,
+    "distinct_pages": 6,
+    "agree": 5,
+    "agreement": 0.625,
+    "by_year": {
+     "2000": 8
+    }
+   },
+   "S": {
+    "matched_cites": 5,
+    "distinct_pages": 5,
+    "agree": 5,
+    "agreement": 1.0,
+    "by_year": {
+     "1999": 1,
+     "2000": 4
+    }
+   },
+   "V": {
+    "matched_cites": 0,
+    "distinct_pages": 0,
+    "agree": 0,
+    "agreement": null,
+    "by_year": {}
+   }
+  },
+  "status_counts": {
+   "quote_not_found": 73,
+   "ambiguous": 2,
+   "agree": 10,
+   "disagree": 3
+  }
+ },
+ "court_cites_1999_2005": {
+  "summary": {
+   "N": {
+    "matched_cites": 45,
+    "distinct_pages": 36,
+    "agree": 26,
+    "agreement": 0.5778,
+    "by_year": {
+     "2002": 12,
+     "2004": 9,
+     "2005": 11,
+     "2001": 4,
+     "2000": 8,
+     "2003": 1
+    }
+   },
+   "S": {
+    "matched_cites": 22,
+    "distinct_pages": 21,
+    "agree": 19,
+    "agreement": 0.8636,
+    "by_year": {
+     "2001": 3,
+     "2003": 5,
+     "2005": 6,
+     "1999": 1,
+     "2000": 4,
+     "2004": 3
+    }
+   },
+   "V": {
+    "matched_cites": 0,
+    "distinct_pages": 0,
+    "agree": 0,
+    "agreement": null,
+    "by_year": {}
+   }
+  },
+  "status_counts": {
+   "agree": 45,
+   "quote_not_found": 233,
+   "disagree": 22,
+   "ambiguous": 6
+  }
+ },
+ "court_disagreements_adjudicated_by_printed_volume": [
+  {
+   "decision_id": "bge_143 II 297",
+   "court_cite": "AB 2002 N 1295",
+   "derived": 1293,
+   "printed": 1293
+  },
+  {
+   "decision_id": "bvger_BVGE 2007_43",
+   "court_cite": "AB 2000 N 168",
+   "derived": 169,
+   "printed": 169
+  },
+  {
+   "decision_id": "bvger_C-669_2008",
+   "court_cite": "AB 2000 N 104",
+   "derived": 105,
+   "printed": 105
+  },
+  {
+   "decision_id": "bvger_A-3621_2014",
+   "court_cite": "BO 2000 N 174",
+   "derived": 173,
+   "printed": 173
+  }
+ ],
+ "court_near_misses_undetermined": [
+  {
+   "decision_id": "bger_2C_1120_2013",
+   "court_cite": "BO 2001 E 605",
+   "derived": 604
+  },
+  {
+   "decision_id": "bger_2D_35_2022",
+   "court_cite": "AB 2005 N 892 f.",
+   "derived": 891
+  },
+  {
+   "decision_id": "bger_2C_403_2021",
+   "court_cite": "AB 2001 N 1747",
+   "derived": 1748
+  },
+  {
+   "decision_id": "bvger_BVGE 2011_54",
+   "court_cite": "BO 2003 N 265",
+   "derived": 264
+  },
+  {
+   "decision_id": "bvger_E-3822_2019",
+   "court_cite": "BO 2005 N 1245",
+   "derived": 1246
+  },
+  {
+   "decision_id": "bvger_A-1703_2016_d20160929",
+   "court_cite": "AB 2005 S 78",
+   "derived": 77
+  }
+ ]
+}
