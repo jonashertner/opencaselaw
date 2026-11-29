@@ -2722,7 +2722,7 @@
     "2026-10": 2281,
     "2026-11": 667
   },
-  "generated_at": "2026-11-28T21:53:54.173731+00:00",
+  "generated_at": "2026-11-28T23:13:08.838302+00:00",
   "scraper_health": {
     "run_at": "2026-11-28T03:05:21.135418+00:00",
     "run_duration_s": 7443.1,
@@ -4114,9 +4114,9 @@
       "total": 1055162
     },
     "graph_size": {
-      "decision_edges": 9258447,
+      "decision_edges": 9227434,
       "statute_edges": 12526741,
-      "total": 21785188
+      "total": 21754175
     },
     "echr_switzerland": {
       "total": 1540,
