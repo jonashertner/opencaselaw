@@ -2721,7 +2721,7 @@
     "2026-10": 2281,
     "2026-11": 670
   },
-  "generated_at": "2026-11-29T12:52:10.936105+00:00",
+  "generated_at": "2026-11-29T21:42:32.186249+00:00",
   "scraper_health": {
     "run_at": "2026-11-29T02:07:20.015205+00:00",
     "run_duration_s": 3967.2,
@@ -4038,21 +4038,21 @@
       "ZH": 944
     },
     "commentaries": 1797,
-    "scholarship_publications": 52847,
+    "scholarship_publications": 55566,
     "scholarship_by_source": {
-      "zora_law": 14151,
-      "boris_law": 7648,
+      "zora_law": 14184,
+      "boris_law": 7668,
       "unige_law": 6568,
-      "alexandria_law": 5695,
+      "alexandria_law": 5697,
+      "edoc_unibas_law": 3308,
       "zhaw_digitalcollection": 3152,
       "e_periodica_polsci": 3098,
       "e_periodica_law": 3041,
-      "libra_unine": 2031,
-      "eth_research_collection": 1830,
+      "libra_unine": 2032,
+      "eth_research_collection": 1832,
       "e_periodica_pubadmin": 857,
-      "unifr_law": 794,
-      "edoc_unibas_law": 650,
-      "openlegalcommentary": 599,
+      "unifr_law": 795,
+      "openlegalcommentary": 600,
       "fhnw_irf": 532,
       "onlinekommentar": 399,
       "sui_generis": 297,
@@ -4064,30 +4064,30 @@
       "shk_kommentar": 109,
       "anci_ch": 100,
       "cognitio": 58,
-      "cfs": 51,
+      "cfs": 52,
       "leoh": 47,
       "repositorium_ch": 32,
       "usi_law": 8
     },
     "scholarship_by_type": {
-      "article": 35594,
-      "book": 12859,
-      "dissertation": 2268,
-      "commentary": 1126,
+      "article": 36954,
+      "book": 14215,
+      "dissertation": 2269,
+      "commentary": 1127,
       "report": 675,
-      "working_paper": 200,
+      "working_paper": 201,
       "guidance": 70,
       "reference_article": 40,
       "chapter": 11,
       "bachelor_thesis": 4
     },
-    "citation_edges": 9881184,
-    "statute_edges": 12526741
+    "citation_edges": 9881538,
+    "statute_edges": 12527004
   },
   "interesting_stats": {
     "most_cited_decision": {
       "docket": "125 V 351",
-      "citation_count": 109033,
+      "citation_count": 109044,
       "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
     },
     "most_cited_statute": {
@@ -4105,17 +4105,17 @@
       "de_pct": 45.6,
       "fr_pct": 46.4,
       "it_pct": 8.0,
-      "total": 1048916
+      "total": 1048936
     },
     "regeste_coverage": {
       "pct": 37.3,
-      "with_regeste": 393439,
-      "total": 1055162
+      "with_regeste": 393440,
+      "total": 1055182
     },
     "graph_size": {
-      "decision_edges": 9227434,
-      "statute_edges": 12526741,
-      "total": 21754175
+      "decision_edges": 9258775,
+      "statute_edges": 12527004,
+      "total": 21785779
     },
     "echr_switzerland": {
       "total": 1540,
@@ -4132,25 +4132,25 @@
     "top_5_decisions": [
       {
         "docket": "125 V 351",
-        "citation_count": 109033,
+        "citation_count": 109044,
         "regeste_excerpt": "Regeste\n Art. 4 BV; Art. 108 Abs. 1 lit. b UVG; Art. 40 BZP in Verbindung mit Art. 19 VwVG; Art. 95 Abs. 2 in Verbindung mit Art. 113 und 132 OG: Beweiswürdigun",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
       },
       {
         "docket": "122 V 157",
-        "citation_count": 57045,
+        "citation_count": 57047,
         "regeste_excerpt": "Regeste\n Art. 4 BV, Art. 6 Ziff. 1 EMRK. - Art. 4 BV und Art. 6 Ziff. 1 EMRK umfassen keinen formellen Anspruch auf Beizug versicherungsexterner medizinischer G",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_122 V 157"
       },
       {
         "docket": "134 V 231",
-        "citation_count": 39158,
+        "citation_count": 39165,
         "regeste_excerpt": "Regeste\n Art. 6 Abs. 1 UVG; Beweiswert diagnostischer Methoden; funktionelle Magnetresonanztomographie; Schleudertrauma. Eine medizinisch-diagnostische Methode ",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_134 V 231"
       },
       {
         "docket": "126 V 75",
-        "citation_count": 35362,
+        "citation_count": 35363,
         "regeste_excerpt": "Regeste\n Art. 28 Abs. 2 IVG: Kürzung von Tabellenlöhnen. - Für die Bestimmung des Invalideneinkommens ist primär von der beruflich-erwerblichen Situation auszug",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_126 V 75"
       },
@@ -4180,7 +4180,7 @@
       {
         "law_code": "BGG",
         "article": "42",
-        "ref_count": 97780
+        "ref_count": 97798
       },
       {
         "law_code": "BGG",
@@ -4189,19 +4189,19 @@
       }
     ],
     "materialien_coverage": {
-      "total_documents": 43828,
-      "paragraphs": 5521948,
+      "total_documents": 43858,
+      "paragraphs": 5544719,
       "article_links": 33381,
       "by_language": {
-        "de": 17815,
-        "fr": 17722,
-        "it": 8291
+        "de": 17825,
+        "fr": 17732,
+        "it": 8301
       },
       "by_doc_type": {
         "bericht_bundesrat": 4518,
         "bericht_kommission": 4940,
-        "botschaft": 26250,
-        "erlassentwurf": 1947,
+        "botschaft": 26253,
+        "erlassentwurf": 1974,
         "stellungnahme_bundesrat": 1858,
         "vernehmlassung_eroeffnung": 4315
       },
@@ -4998,7 +4998,10 @@
       "ZH": 17,
       "BS": 1
     },
-    "corpus": {},
+    "corpus": {
+      "citation_edges": 354,
+      "statute_edges": 263
+    },
     "previous_generated_at": "2026-11-28T23:13:08.838302+00:00"
   }
 }
