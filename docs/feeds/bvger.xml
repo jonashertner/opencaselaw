@@ -5,9 +5,25 @@
     <link>https://opencaselaw.ch/feeds/bvger.xml</link>
     <description>Latest published Bundesverwaltungsgericht decisions.</description>
     <language>de-CH</language>
-    <lastBuildDate>Sat, 28 Nov 2026 12:07:46 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 12:59:09 +0000</lastBuildDate>
     <generator>OpenCaseLaw publish.py</generator>
     <atom:link href="https://opencaselaw.ch/feeds/bvger.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Bundesverwaltungsgericht F-8117/2026 vom 2026-11-13</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_F-8117_2026</link>
+      <description>Asile (non-entrée en matière) et renvoi (procédure Dublin - art. 31a al. 1 let. b LAsi)</description>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:F-8117.2026</guid>
+      <category>bvger</category>
+    </item>
+    <item>
+      <title>Bundesverwaltungsgericht B-3771/2026 vom 2026-11-12</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_B-3771_2026</link>
+      <description>Öffentliches Beschaffungswesen</description>
+      <pubDate>Sat, 28 Nov 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:B-3771.2026</guid>
+      <category>bvger</category>
+    </item>
     <item>
       <title>Bundesverwaltungsgericht C-9782/2025 vom 2026-11-19</title>
       <link>https://mcp.opencaselaw.ch/entscheid/bvger_C-9782_2025</link>
@@ -390,22 +406,6 @@
       <description>Asyl (ohne Wegweisungsvollzug)</description>
       <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="false">ECLI:CH:BVGer:2026:D-4549.2022</guid>
-      <category>bvger</category>
-    </item>
-    <item>
-      <title>Bundesverwaltungsgericht E-254/2022 vom 2026-11-13</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bvger_E-254_2022</link>
-      <description>Exécution du renvoi</description>
-      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BVGer:2026:E-254.2022</guid>
-      <category>bvger</category>
-    </item>
-    <item>
-      <title>Bundesverwaltungsgericht E-991/2025 vom 2026-11-13</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bvger_E-991_2025</link>
-      <description>Verweigerung vorübergehender Schutz</description>
-      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BVGer:2026:E-991.2025</guid>
       <category>bvger</category>
     </item>
   </channel>
