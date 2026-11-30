@@ -1,8 +1,8 @@
 {
-  "run_at": "2026-11-30T13:00:07+00:00",
+  "run_at": "2026-11-30T22:49:29+00:00",
   "scope": "critical_only",
   "db_path": "/opt/caselaw/repo/output/decisions.db",
-  "duration_seconds": 1233.08,
+  "duration_seconds": 1745.96,
   "summary": {
     "total": 62,
     "passed": 57,
@@ -12,62 +12,62 @@
     "publish_safe": true
   },
   "check_timings": {
-    "dates.decision_after_scrape": 1232.963,
-    "duplicates.court_docket_collisions": 1215.758,
-    "urls.http_when_https_available": 1152.784,
-    "urls.no_relative_source_urls": 1059.682,
-    "structure.e_number_sortable": 151.481,
-    "structure.sidecar_population": 51.938,
-    "cross_db.no_orphan_structure_rows": 15.864,
-    "cross_db.reference_graph_sanity": 14.934,
-    "dockets.empty_docket_pct": 9.959,
-    "duplicates.decision_id_collisions_across_courts": 4.276,
-    "dockets.excessively_long_docket": 3.376,
-    "text_integrity.control_chars_sample": 3.004,
-    "dates.publication_before_decision": 2.737,
-    "dates.docket_year_plausibility": 2.694,
-    "structure.federal_have_erwaegungen": 2.222,
-    "courts.canton_field_consistency": 1.666,
-    "dockets.internal_newlines_in_docket": 1.364,
-    "exports.pdf_export": 1.286,
-    "urls.decision_id_url_safe": 0.596,
-    "exports.docx_export": 0.537,
-    "mcp_tools.decision_id_variants_helper": 0.492,
-    "schema.decision_id_uniqueness": 0.416,
-    "scholarship.scholarship_bridge_coverage": 0.351,
-    "text_integrity.control_chars_risk_courts": 0.319,
-    "duplicates.egmr_no_dual_attribution": 0.243,
-    "urls.decision_id_has_whitespace": 0.164,
-    "dates.null_dates_floor": 0.113,
+    "dates.decision_after_scrape": 1745.849,
+    "duplicates.court_docket_collisions": 1736.664,
+    "urls.http_when_https_available": 1677.87,
+    "urls.no_relative_source_urls": 1589.493,
+    "structure.e_number_sortable": 142.373,
+    "structure.sidecar_population": 47.702,
+    "cross_db.no_orphan_structure_rows": 6.916,
+    "dockets.empty_docket_pct": 6.106,
+    "dockets.excessively_long_docket": 4.666,
+    "dates.publication_before_decision": 2.842,
+    "dates.docket_year_plausibility": 2.813,
+    "courts.canton_field_consistency": 2.64,
+    "duplicates.decision_id_collisions_across_courts": 2.516,
+    "text_integrity.control_chars_sample": 2.355,
+    "dockets.internal_newlines_in_docket": 2.27,
+    "mcp_tools.decision_id_variants_helper": 1.517,
+    "exports.pdf_export": 1.466,
+    "scholarship.scholarship_bridge_coverage": 1.366,
+    "structure.federal_have_erwaegungen": 1.143,
+    "text_integrity.control_chars_risk_courts": 0.914,
+    "mcp_tools.e_number_sort_key_helper": 0.659,
+    "duplicates.egmr_no_dual_attribution": 0.637,
+    "exports.docx_export": 0.619,
+    "urls.decision_id_url_safe": 0.592,
+    "cross_db.reference_graph_sanity": 0.209,
+    "languages.unexpected_language_values": 0.163,
+    "dates.null_dates_floor": 0.129,
+    "languages.language_distribution_plausible": 0.121,
     "courts.canonical_court_code": 0.105,
-    "dockets.whitespace_in_docket": 0.105,
+    "dockets.whitespace_in_docket": 0.103,
+    "languages.null_language_pct": 0.101,
+    "schema.decision_id_uniqueness": 0.101,
+    "urls.decision_id_has_whitespace": 0.101,
+    "courts.expected_federal_courts_present": 0.1,
     "courts.no_null_or_empty_court": 0.096,
-    "dates.invalid_date_format": 0.082,
-    "languages.unexpected_language_values": 0.082,
-    "courts.expected_federal_courts_present": 0.08,
+    "dates.invalid_date_format": 0.079,
     "scholarship.scholarship_decision_citations_floor": 0.079,
-    "scholarship.scholarship_statute_citations_floor": 0.073,
-    "languages.language_distribution_plausible": 0.069,
-    "languages.null_language_pct": 0.065,
-    "schema.required_columns_not_null": 0.065,
-    "dates.year_0000_dates": 0.055,
-    "exports.bibtex_export": 0.044,
-    "schema.corpus_total_count": 0.02,
-    "mcp_tools.search_fts_returns_hits": 0.016,
-    "mcp_tools.get_decision_by_id": 0.003,
-    "mcp_tools.search_fts_handles_special_chars": 0.003,
-    "duplicates.bge_egmr_count_in_range": 0.002,
+    "exports.bibtex_export": 0.073,
+    "scholarship.scholarship_statute_citations_floor": 0.07,
+    "dates.year_0000_dates": 0.054,
+    "schema.required_columns_not_null": 0.054,
+    "schema.corpus_total_count": 0.025,
+    "mcp_tools.search_fts_returns_hits": 0.018,
+    "mcp_tools.search_fts_handles_special_chars": 0.016,
+    "exports.ris_export": 0.007,
+    "mcp_tools.get_decision_by_id": 0.004,
+    "duplicates.bge_egmr_count_in_range": 0.003,
+    "dates.far_future_dates": 0.001,
     "dates.pre_1700_dates": 0.001,
     "dates.total_null_dates": 0.001,
     "schema.decisions_fts_exists": 0.001,
     "schema.decisions_table_exists": 0.001,
-    "structure.sidecar_exists": 0.001,
     "cross_db.sidecar_dbs_present": 0.0,
-    "dates.far_future_dates": 0.0,
     "dates.future_dates_window": 0.0,
-    "exports.ris_export": 0.0,
-    "mcp_tools.e_number_sort_key_helper": 0.0,
-    "scholarship.scholarship_db_present": 0.0
+    "scholarship.scholarship_db_present": 0.0,
+    "structure.sidecar_exists": 0.0
   },
   "results": [
     {
@@ -81,7 +81,7 @@
       "fix_advice": "scraper must prefix host. See scrapers/entscheidsuche_ingest.py for the GL/BS pattern.",
       "court": null,
       "extra": {},
-      "elapsed_s": 1059.681
+      "elapsed_s": 1589.492
     },
     {
       "name": "text_integrity.control_chars_sample",
@@ -94,7 +94,7 @@
       "fix_advice": "build_fts5._clean_text (d0072b2) must strip these at insert — a hit means the build-side guarantee regressed (check recent build_fts5/_clean_text changes)",
       "court": null,
       "extra": {},
-      "elapsed_s": 3.004
+      "elapsed_s": 2.355
     },
     {
       "name": "text_integrity.control_chars.ti_gerichte",
@@ -107,7 +107,7 @@
       "fix_advice": "raw portal payload leaked past _clean_text — check the insert path for this court",
       "court": "ti_gerichte",
       "extra": {},
-      "elapsed_s": 0.318
+      "elapsed_s": 0.913
     },
     {
       "name": "text_integrity.control_chars.so_gerichte",
@@ -120,7 +120,7 @@
       "fix_advice": "raw portal payload leaked past _clean_text — check the insert path for this court",
       "court": "so_gerichte",
       "extra": {},
-      "elapsed_s": 0.318
+      "elapsed_s": 0.913
     },
     {
       "name": "text_integrity.control_chars.ne_gerichte",
@@ -133,7 +133,7 @@
       "fix_advice": "raw portal payload leaked past _clean_text — check the insert path for this court",
       "court": "ne_gerichte",
       "extra": {},
-      "elapsed_s": 0.318
+      "elapsed_s": 0.913
     },
     {
       "name": "text_integrity.control_chars.ge_gerichte",
@@ -146,7 +146,7 @@
       "fix_advice": "raw portal payload leaked past _clean_text — check the insert path for this court",
       "court": "ge_gerichte",
       "extra": {},
-      "elapsed_s": 0.318
+      "elapsed_s": 0.913
     },
     {
       "name": "structure.sidecar_exists",
@@ -172,7 +172,7 @@
       "fix_advice": "investigate ingestion path; required columns must be set by every scraper",
       "court": null,
       "extra": {},
-      "elapsed_s": 0.065
+      "elapsed_s": 0.053
     },
     {
       "name": "schema.required_not_null.court",
@@ -185,7 +185,7 @@
       "fix_advice": "investigate ingestion path; required columns must be set by every scraper",
       "court": null,
       "extra": {},
-      "elapsed_s": 0.065
+      "elapsed_s": 0.053
     },
     {
       "name": "schema.decisions_table_exists",
@@ -198,7 +198,7 @@
       "fix_advice": "rebuild output/decisions.db via build_fts5.py",
       "court": null,
       "extra": {},
-      "elapsed_s": 0.001
+      "elapsed_s": 0.0
     },
     {
       "name": "schema.decisions_fts_exists",
@@ -211,7 +211,7 @@
       "fix_advice": "rebuild output/decisions.db via build_fts5.py",
       "court": null,
       "extra": {},
-      "elapsed_s": 0.001
+      "elapsed_s": 0.0
     },
     {
       "name": "schema.decision_id_uniqueness",
@@ -224,36 +224,36 @@
       "fix_advice": "check INSERT OR IGNORE / INSERT OR REPLACE in scrapers and build_fts5.merge_shards",
       "court": null,
       "extra": {
-        "total": 1055186,
-        "distinct": 1055186
+        "total": 1055260,
+        "distinct": 1055260
       },
-      "elapsed_s": 0.416
+      "elapsed_s": 0.101
     },
     {
       "name": "schema.corpus_total_count",
       "severity": "critical",
       "passed": true,
-      "metric_value": 1055186,
+      "metric_value": 1055260,
       "threshold": 950000,
-      "message": "corpus total: 1,055,186",
+      "message": "corpus total: 1,055,260",
       "sample_rows": [],
       "fix_advice": "check publish.py Step 2 build_fts5 logs; verify .tmp swap completed atomically",
       "court": null,
       "extra": {},
-      "elapsed_s": 0.02
+      "elapsed_s": 0.025
     },
     {
       "name": "mcp_tools.search_fts_returns_hits",
       "severity": "critical",
       "passed": true,
-      "metric_value": 394228,
+      "metric_value": 394270,
       "threshold": 100,
-      "message": "FTS5 'Beschwerde' query: 394,228 hits",
+      "message": "FTS5 'Beschwerde' query: 394,270 hits",
       "sample_rows": [],
       "fix_advice": "if 0, FTS5 build never indexed; rerun build_fts5",
       "court": null,
       "extra": {},
-      "elapsed_s": 0.016
+      "elapsed_s": 0.017
     },
     {
       "name": "mcp_tools.get_decision_by_id",
@@ -266,7 +266,7 @@
       "fix_advice": null,
       "court": null,
       "extra": {},
-      "elapsed_s": 0.003
+      "elapsed_s": 0.004
     },
     {
       "name": "mcp_tools.e_number_sort_key_helper",
@@ -279,7 +279,7 @@
       "fix_advice": null,
       "court": null,
       "extra": {},
-      "elapsed_s": 0.0
+      "elapsed_s": 0.659
     },
     {
       "name": "mcp_tools.decision_id_variants_helper",
@@ -292,7 +292,7 @@
       "fix_advice": null,
       "court": null,
       "extra": {},
-      "elapsed_s": 0.492
+      "elapsed_s": 1.517
     },
     {
       "name": "languages.unexpected_values",
@@ -306,30 +306,30 @@
       "court": null,
       "extra": {
         "distribution": {
-          "de": 478321,
+          "de": 478363,
           "en": 6246,
-          "fr": 486952,
-          "it": 83667
+          "fr": 486968,
+          "it": 83683
         }
       },
-      "elapsed_s": 0.082
+      "elapsed_s": 0.143
     },
     {
       "name": "languages.distribution_plausible",
       "severity": "critical",
       "passed": true,
-      "metric_value": 45.600415657711594,
+      "metric_value": 45.60120265315811,
       "threshold": 30.0,
       "message": "DE 45.6% / FR 46.4% / IT 8.0% / RM 0.00%",
       "sample_rows": [],
       "fix_advice": "DE and FR each need ≥30%, IT ≥3%; under-floor means a language-block of scrapers crashed in publish.py Step 1",
       "court": null,
       "extra": {
-        "de": 478321,
-        "fr": 486952,
-        "it": 83667
+        "de": 478363,
+        "fr": 486968,
+        "it": 83683
       },
-      "elapsed_s": 0.069
+      "elapsed_s": 0.121
     },
     {
       "name": "exports.ris_render",
@@ -342,7 +342,7 @@
       "fix_advice": null,
       "court": null,
       "extra": {},
-      "elapsed_s": 0.0
+      "elapsed_s": 0.002
     },
     {
       "name": "exports.bibtex_render",
@@ -355,7 +355,7 @@
       "fix_advice": null,
       "court": null,
       "extra": {},
-      "elapsed_s": 0.044
+      "elapsed_s": 0.073
     },
     {
       "name": "duplicates.egmr_dual_attribution",
@@ -368,7 +368,7 @@
       "fix_advice": "codified by build_fts5._dedup_egmr_in_bge() + scrapers/entscheidsuche_ingest.py override",
       "court": null,
       "extra": {},
-      "elapsed_s": 0.243
+      "elapsed_s": 0.637
     },
     {
       "name": "duplicates.decision_id_cross_court",
@@ -381,7 +381,7 @@
       "fix_advice": null,
       "court": null,
       "extra": {},
-      "elapsed_s": 4.276
+      "elapsed_s": 2.515
     },
     {
       "name": "dockets.whitespace",
@@ -394,7 +394,7 @@
       "fix_advice": "build_fts5._normalize_dockets() auto-trims; verify it ran",
       "court": null,
       "extra": {},
-      "elapsed_s": 0.105
+      "elapsed_s": 0.103
     },
     {
       "name": "dockets.internal_newlines",
@@ -407,7 +407,7 @@
       "fix_advice": "check scraper that wrote these rows; replace newline with space",
       "court": null,
       "extra": {},
-      "elapsed_s": 1.363
+      "elapsed_s": 2.27
     },
     {
       "name": "dates.invalid_format",
@@ -420,7 +420,7 @@
       "fix_advice": null,
       "court": null,
       "extra": {},
-      "elapsed_s": 0.082
+      "elapsed_s": 0.078
     },
     {
       "name": "cross_db.sidecar_present.statutes",
@@ -511,7 +511,7 @@
       "fix_advice": null,
       "court": "weko",
       "extra": {},
-      "elapsed_s": 0.08
+      "elapsed_s": 0.1
     },
     {
       "name": "courts.federal_present.ubi",
@@ -524,7 +524,7 @@
       "fix_advice": null,
       "court": "ubi",
       "extra": {},
-      "elapsed_s": 0.08
+      "elapsed_s": 0.1
     },
     {
       "name": "courts.federal_present.ta_sst",
@@ -537,7 +537,7 @@
       "fix_advice": null,
       "court": "ta_sst",
       "extra": {},
-      "elapsed_s": 0.08
+      "elapsed_s": 0.1
     },
     {
       "name": "courts.federal_present.postcom",
@@ -550,7 +550,7 @@
       "fix_advice": null,
       "court": "postcom",
       "extra": {},
-      "elapsed_s": 0.08
+      "elapsed_s": 0.1
     },
     {
       "name": "courts.federal_present.mkg",
@@ -563,7 +563,7 @@
       "fix_advice": null,
       "court": "mkg",
       "extra": {},
-      "elapsed_s": 0.08
+      "elapsed_s": 0.1
     },
     {
       "name": "courts.federal_present.hudoc_ch",
@@ -576,7 +576,7 @@
       "fix_advice": null,
       "court": "hudoc_ch",
       "extra": {},
-      "elapsed_s": 0.08
+      "elapsed_s": 0.1
     },
     {
       "name": "courts.federal_present.finma_versicherungsrecht",
@@ -589,7 +589,7 @@
       "fix_advice": null,
       "court": "finma_versicherungsrecht",
       "extra": {},
-      "elapsed_s": 0.08
+      "elapsed_s": 0.1
     },
     {
       "name": "courts.federal_present.finma",
@@ -602,7 +602,7 @@
       "fix_advice": null,
       "court": "finma",
       "extra": {},
-      "elapsed_s": 0.08
+      "elapsed_s": 0.1
     },
     {
       "name": "courts.federal_present.emark",
@@ -615,7 +615,7 @@
       "fix_advice": null,
       "court": "emark",
       "extra": {},
-      "elapsed_s": 0.08
+      "elapsed_s": 0.1
     },
     {
       "name": "courts.federal_present.elcom",
@@ -628,7 +628,7 @@
       "fix_advice": null,
       "court": "elcom",
       "extra": {},
-      "elapsed_s": 0.08
+      "elapsed_s": 0.1
     },
     {
       "name": "courts.federal_present.edoeb",
@@ -641,7 +641,7 @@
       "fix_advice": null,
       "court": "edoeb",
       "extra": {},
-      "elapsed_s": 0.08
+      "elapsed_s": 0.1
     },
     {
       "name": "courts.federal_present.comcom",
@@ -654,7 +654,7 @@
       "fix_advice": null,
       "court": "comcom",
       "extra": {},
-      "elapsed_s": 0.08
+      "elapsed_s": 0.1
     },
     {
       "name": "courts.federal_present.ch_vb",
@@ -667,7 +667,7 @@
       "fix_advice": null,
       "court": "ch_vb",
       "extra": {},
-      "elapsed_s": 0.08
+      "elapsed_s": 0.1
     },
     {
       "name": "courts.federal_present.ch_bundesrat",
@@ -680,7 +680,7 @@
       "fix_advice": null,
       "court": "ch_bundesrat",
       "extra": {},
-      "elapsed_s": 0.08
+      "elapsed_s": 0.1
     },
     {
       "name": "courts.federal_present.bvger",
@@ -693,7 +693,7 @@
       "fix_advice": null,
       "court": "bvger",
       "extra": {},
-      "elapsed_s": 0.08
+      "elapsed_s": 0.1
     },
     {
       "name": "courts.federal_present.bstger",
@@ -706,7 +706,7 @@
       "fix_advice": null,
       "court": "bstger",
       "extra": {},
-      "elapsed_s": 0.08
+      "elapsed_s": 0.1
     },
     {
       "name": "courts.federal_present.bpatger",
@@ -719,20 +719,20 @@
       "fix_advice": null,
       "court": "bpatger",
       "extra": {},
-      "elapsed_s": 0.08
+      "elapsed_s": 0.1
     },
     {
       "name": "courts.federal_present.bger",
       "severity": "critical",
       "passed": true,
-      "metric_value": 194879,
+      "metric_value": 194953,
       "threshold": 1,
-      "message": "bger: 194,879 decisions",
+      "message": "bger: 194,953 decisions",
       "sample_rows": [],
       "fix_advice": null,
       "court": "bger",
       "extra": {},
-      "elapsed_s": 0.08
+      "elapsed_s": 0.1
     },
     {
       "name": "courts.federal_present.bge_egmr",
@@ -745,7 +745,7 @@
       "fix_advice": null,
       "court": "bge_egmr",
       "extra": {},
-      "elapsed_s": 0.08
+      "elapsed_s": 0.1
     },
     {
       "name": "courts.federal_present.bge",
@@ -758,7 +758,7 @@
       "fix_advice": null,
       "court": "bge",
       "extra": {},
-      "elapsed_s": 0.08
+      "elapsed_s": 0.1
     },
     {
       "name": "courts.canonical_format",
@@ -786,7 +786,7 @@
       "fix_advice": "build_fts5._normalize_dates() auto-converts to NULL; verify it ran on this build",
       "court": null,
       "extra": {},
-      "elapsed_s": 0.055
+      "elapsed_s": 0.054
     },
     {
       "name": "dates.pre_1700",
@@ -799,7 +799,7 @@
       "fix_advice": null,
       "court": null,
       "extra": {},
-      "elapsed_s": 0.0
+      "elapsed_s": 0.001
     },
     {
       "name": "dates.future_window",
@@ -825,7 +825,7 @@
       "fix_advice": "build_fts5._normalize_dates() auto-NULLs these; check scraper date-parsing for German/French month confusion",
       "court": null,
       "extra": {},
-      "elapsed_s": 0.0
+      "elapsed_s": 0.001
     },
     {
       "name": "urls.http_count",
@@ -833,16 +833,16 @@
       "passed": false,
       "metric_value": 1895,
       "threshold": 50,
-      "message": "1,895 rows use http:// on hosts not known to be http-only (http 144,015, of which 142,120 on http-only hosts / https 911,171)",
+      "message": "1,895 rows use http:// on hosts not known to be http-only (http 144,089, of which 142,194 on http-only hosts / https 911,171)",
       "sample_rows": [],
       "fix_advice": "upgrade scraper to write https://, then run a REPLACE(source_url, 'http://', 'https://') backfill",
       "court": null,
       "extra": {
-        "http": 144015,
+        "http": 144089,
         "https": 911171,
-        "http_only_host": 142120
+        "http_only_host": 142194
       },
-      "elapsed_s": 1152.783
+      "elapsed_s": 1677.869
     },
     {
       "name": "urls.decision_id_whitespace",
@@ -855,20 +855,20 @@
       "fix_advice": "if growing >50k, a new scraper started concatenating dockets with spaces; consider underscore separator at scraper time for cleaner URLs",
       "court": null,
       "extra": {},
-      "elapsed_s": 0.164
+      "elapsed_s": 0.101
     },
     {
       "name": "structure.federal_have_erwaegungen",
       "severity": "warning",
       "passed": false,
-      "metric_value": 86.1,
+      "metric_value": 86.0,
       "threshold": 95.0,
-      "message": "BGer (>5y old): 861/1000 sample have sidecar paragraphs (86.1%)",
+      "message": "BGer (>5y old): 860/1000 sample have sidecar paragraphs (86.0%)",
       "sample_rows": [],
       "fix_advice": null,
       "court": null,
       "extra": {},
-      "elapsed_s": 2.222
+      "elapsed_s": 1.143
     },
     {
       "name": "dockets.excessively_long",
@@ -900,7 +900,7 @@
       "fix_advice": null,
       "court": null,
       "extra": {},
-      "elapsed_s": 3.375
+      "elapsed_s": 4.666
     },
     {
       "name": "dates.decision_after_scrape",
@@ -944,7 +944,7 @@
       "fix_advice": "read the date off the ruling (filing date, scrape date and docket year bound it), repair the shard row with a date_restore stamp and a backup",
       "court": null,
       "extra": {},
-      "elapsed_s": 1232.963
+      "elapsed_s": 1745.849
     }
   ]
 }
