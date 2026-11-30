@@ -548,6 +548,14 @@ class PracticeScraper(ABC):
                 continue
 
             doc = self._normalize(stub, body)
+            if self.REVISION_FIELD and self.REVISION_FIELD not in doc:
+                # The next run reads the stored revision back from this
+                # record. A stub-only key ("rev", "revision") that never
+                # reached the file read back as "", so every document looked
+                # re-issued and was appended again each week
+                # (stiftungsaufsicht, grundbuch_kantone until 2026-11-30).
+                doc[self.REVISION_FIELD] = str(
+                    stub.get(self.REVISION_FIELD, "") or "")
             if self.DEDUP_CONTENT and doc_id not in self._seen_ids:
                 owner = self._hash_owner.get(doc["content_hash"])
                 if owner and owner != doc_id:

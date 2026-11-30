@@ -211,21 +211,31 @@ class StiftungsaufsichtScraper(TextDedupMixin, PracticeScraper):
     def _faq(self, page: Page, html: str) -> Iterator[dict]:
         rows = parse_faq(html)
         logger.info("[%s] %s: %d FAQ entries", self.SOURCE_KEY, page.url, len(rows))
+        # A few questions are asked twice on the page (under two sections,
+        # with different answers). Keyed by the question alone, both rows
+        # got one id: each run re-appended both, the later one overwriting
+        # the earlier in the index. The first keeps the plain id, a repeat
+        # gets "_2", "_3" (2026-11-30).
+        occurrences: dict[str, int] = {}
         for i, r in enumerate(rows, 1):
             body = f"{r['question']}\n\n{r['answer']}"
+            qh = sha256_hex(r["question"])
+            occurrences[qh] = occurrences.get(qh, 0) + 1
+            nth = occurrences[qh]
+            suffix = "" if nth == 1 else f"_{nth}"
             yield {
                 "pdf_url": "",
                 "url": page.url,
                 "title": f"{r['question']} ({r['section']})" if r["section"] else r["question"],
                 # one number per question; the language versions are separate
                 # pages with their own wording, so the number is per language
-                "doc_number": f"ESA FAQ {page.lang.upper()} {sha256_hex(r['question'])[:8]}",
+                "doc_number": f"ESA FAQ {page.lang.upper()} {qh[:8]}{suffix}",
                 "date": "",
                 "language": page.lang,
                 "doc_type": "faq",
                 "topics": ["ESA", "FAQ", r["section"]] if r["section"] else ["ESA", "FAQ"],
                 "authority": "ESA",
                 "body_text": body,
-                "sa_id": f"esa_faq_{page.lang}_{sha256_hex(r['question'])[:12]}",
+                "sa_id": f"esa_faq_{page.lang}_{qh[:12]}{suffix}",
                 "rev": sha256_hex(body)[:16],
             }

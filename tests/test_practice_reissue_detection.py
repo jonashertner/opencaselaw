@@ -92,3 +92,56 @@ def test_shipped_scrapers_keep_default(tmp_path):
     # tests/test_sem_weisungen_relaunch.py covers it.
     for cls in (EstvKreisschreibenScraper, BafuVollzugshilfenScraper):
         assert getattr(cls, "REVISION_FIELD", None) is None, cls.__name__
+
+
+# ── Stub-only revision keys (2026-11-30) ─────────────────────────────
+# stiftungsaufsicht (REVISION_FIELD="rev") and grundbuch_kantone
+# ("revision") carry the revision in the stub only. The record written to
+# the JSONL lacked the key, so the next run read the stored revision as ""
+# and treated every document as re-issued: +389 / +177 "new" and 0 skipped
+# every week, the same documents appended again each time.
+
+def _rev_stub(rev, num="FAQ 1"):
+    return {"pdf_url": "https://x/faq", "title": "FAQ", "doc_number": num,
+            "date": "", "language": "de", "rev": rev}
+
+
+def test_stub_only_revision_is_written_to_the_record(tmp_path):
+    s1 = _Stub(tmp_path, [_rev_stub("abc123")], revision_field="rev")
+    assert s1.run()["new"] == 1
+    rec = json.loads((tmp_path / "unit_test_src.jsonl").read_text().splitlines()[0])
+    assert rec["rev"] == "abc123"
+
+
+def test_stub_only_revision_unchanged_is_skipped(tmp_path):
+    s1 = _Stub(tmp_path, [_rev_stub("abc123")], revision_field="rev")
+    assert s1.run()["new"] == 1
+    s2 = _Stub(tmp_path, [_rev_stub("abc123")], revision_field="rev")
+    r = s2.run()
+    assert r["new"] == 0 and r["skipped"] == 1, "unchanged document re-appended"
+    assert s2.fetched == []
+    lines = (tmp_path / "unit_test_src.jsonl").read_text().splitlines()
+    assert len(lines) == 1
+
+
+def test_stub_only_revision_changed_is_refetched(tmp_path):
+    s1 = _Stub(tmp_path, [_rev_stub("abc123")], revision_field="rev")
+    assert s1.run()["new"] == 1
+    s2 = _Stub(tmp_path, [_rev_stub("def456")], revision_field="rev")
+    r = s2.run()
+    assert r["new"] == 1 and r["skipped"] == 0
+    s3 = _Stub(tmp_path, [_rev_stub("def456")], revision_field="rev")
+    assert s3.run()["skipped"] == 1
+
+
+def test_normalize_that_sets_the_field_is_not_overridden(tmp_path):
+    """sem_weisungen / schkg_kantone write `revision` themselves: kept as is."""
+    class _Own(_Stub):
+        def _normalize(self, stub, body_text):
+            doc = super()._normalize(stub, body_text)
+            doc["rev"] = "set-by-subclass"
+            return doc
+    s = _Own(tmp_path, [_rev_stub("abc123")], revision_field="rev")
+    s.run()
+    rec = json.loads((tmp_path / "unit_test_src.jsonl").read_text().splitlines()[0])
+    assert rec["rev"] == "set-by-subclass"

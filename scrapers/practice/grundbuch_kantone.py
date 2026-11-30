@@ -516,6 +516,11 @@ class GrundbuchKantoneScraper(TextDedupMixin, PracticeScraper):
             if stub:
                 yield stub
 
+    # with_body() hands back a known, unchanged document as its stub alone
+    # (no body_text, nothing downloaded) and run() skips it; the date
+    # fallbacks below only apply to a fetched one. Before 2026-11-30 no
+    # document was ever recognised as known, so this path never ran.
+
     def _discover_zh_downloads(self) -> Iterator[dict]:
         try:
             r = self.get(f"{_ZH}/de/downloads/grundbuch")
@@ -535,7 +540,7 @@ class GrundbuchKantoneScraper(TextDedupMixin, PracticeScraper):
             }
             out = self.with_body(stub, stub["gbk_id"])
             if out:
-                if not out.get("date"):
+                if not out.get("date") and "body_text" in out:
                     out["date"] = first_date_iso(out["body_text"][:1000])
                 yield out
 
@@ -558,7 +563,7 @@ class GrundbuchKantoneScraper(TextDedupMixin, PracticeScraper):
             }
             out = self.with_body(stub, stub["gbk_id"])
             if out:
-                if not out.get("date"):
+                if not out.get("date") and "body_text" in out:
                     out["date"] = first_date_iso(out["body_text"][:1500])
                 yield out
 
@@ -677,7 +682,7 @@ class GrundbuchKantoneScraper(TextDedupMixin, PracticeScraper):
             }
             out = self.with_body(stub, stub["gbk_id"])
             if out:
-                if not out.get("date"):
+                if not out.get("date") and "body_text" in out:
                     out["date"] = first_date_iso(out["body_text"][:2000])
                 yield out
 
@@ -719,7 +724,7 @@ class GrundbuchKantoneScraper(TextDedupMixin, PracticeScraper):
             stub.update({"pdf_url": pdf_url, "revision": pdf_url})
             out = self.with_body(stub, stub["gbk_id"])
             if out:
-                if not out.get("date"):
+                if not out.get("date") and "body_text" in out:
                     out["date"] = first_date_iso(out["body_text"][:2000])
                 yield out
 
@@ -770,7 +775,7 @@ class GrundbuchKantoneScraper(TextDedupMixin, PracticeScraper):
             }
             out = self.with_body(stub, stub["gbk_id"])
             if out:
-                if not out.get("date"):
+                if not out.get("date") and "body_text" in out:
                     out["date"] = first_date_iso(out["body_text"][:2000])
                 yield out
 
