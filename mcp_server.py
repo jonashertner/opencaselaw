@@ -78,6 +78,7 @@ import itertools
 import jsonschema
 import copy
 import hashlib
+import hmac
 import secrets
 import json
 import logging
@@ -2452,6 +2453,40 @@ _ctx_no_retention = contextvars.ContextVar("no_retention", default=False)
 def _is_no_retention_path(path: str) -> bool:
     return (path or "").rstrip("/") in _NO_RETENTION_PATHS
 
+
+# ── Admin / dev token checks ─────────────────────────────────
+# Constant-time comparison everywhere a shared secret is checked, and the
+# token preferably in a header or cookie: a ?token= query string lands in
+# browser history, proxy/error logs and Referer headers.
+_DEV_TOKEN_HEADER = "X-Dev-Token"
+_DEV_TOKEN_COOKIE = "ocl_dev"
+
+
+def _token_matches(provided, expected) -> bool:
+    """True iff both are non-empty and equal (constant time)."""
+    if not provided or not expected:
+        return False
+    return hmac.compare_digest(str(provided).encode("utf-8"),
+                               str(expected).encode("utf-8"))
+
+
+def _dev_request_authorized(request, expected: str, *,
+                            allow_query: bool = True) -> bool:
+    """Dev token from X-Dev-Token, Authorization: Bearer, the ocl_dev
+    cookie, or (legacy, for existing scripts) ?token=."""
+    if not expected:
+        return False
+    headers = request.headers
+    auth = headers.get("authorization", "")
+    candidates = [
+        headers.get(_DEV_TOKEN_HEADER.lower(), ""),
+        auth[7:] if auth.lower().startswith("bearer ") else "",
+        request.cookies.get(_DEV_TOKEN_COOKIE, ""),
+    ]
+    if allow_query:
+        candidates.append(request.query_params.get("token", ""))
+    return any(_token_matches(c, expected) for c in candidates)
+
 # One opaque id per live MCP connection, minted on first use.
 #
 # The ASGI layer can read a session id off the wire (`session_id=` in the
@@ -2935,13 +2970,13 @@ def _capture_args(arguments: dict) -> dict:
 
 
 def _record_query(query: str):
-    """No-op (privacy contract: query content is never logged).
+    """No-op: no query strings in metrics.db or on public /metrics.
 
     Previously appended the query string to an in-memory buffer that was
     then persisted to metrics.db.daily_queries and emitted via the live
-    metrics endpoint's ``top_queries`` field. That contradicted the
-    /datenschutz/ promise that "Search query content is never logged at
-    any tier." Aggregate search totals still flow through
+    metrics endpoint's ``top_queries`` field, i.e. published. (Query text
+    is now captured only by _capture_event, as /datenschutz/ discloses,
+    and never published.) Aggregate search totals still flow through
     daily_summary.search_total without retaining the strings.
 
     Kept as a signature-compatible stub so existing call sites work
@@ -34419,12 +34454,15 @@ async def _handle_call_tool_inner(name: str, arguments: dict) -> list[TextConten
         if _call_sid:
             _ctx_session_id.set(_call_sid)
     _is_commercial = bool(_call_ua) and not _KNOWN_FREE_CLIENTS.search(_call_ua)
-    # Privacy contract (public at /datenschutz/): "Search query content is
-    # never logged at any tier." Free-text, user-intent-revealing fields
-    # (query, case, topic, facts, reference) are therefore EXCLUDED from the
-    # tool-call log; only structural facets + public identifiers are kept
-    # (court/date/language filters, statute refs, decision ids). Do not add
-    # any free-text argument here. lexfind_id / systematic_number are the
+    # This is the systemd-journal tool-call line and the in-memory session
+    # map, NOT the research capture. Query text IS captured, separately, by
+    # _capture_event below (full capture, disclosed at /datenschutz/ and in
+    # SECURITY.md; skipped on /mcp-edu). The journal is not one of the
+    # disclosed log tiers, so free-text, user-intent-revealing fields
+    # (query, case, topic, facts, reference) stay EXCLUDED here; only
+    # structural facets + public identifiers are kept (court/date/language
+    # filters, statute refs, decision ids). Do not add any free-text
+    # argument here. lexfind_id / systematic_number are the
     # legislation tools' public law identifiers (same class as sr_number);
     # without them the 2026-09 get_legislation 404s were logged as
     # {"canton": "FR"} and misread as "no identifier sent" when the client
@@ -36251,9 +36289,8 @@ setInterval(load, 30000);
 
     async def handle_sessions(request):
         """Dump session→client tracking data (dev-only, auth-protected)."""
-        token = request.query_params.get("token", "")
         dev_token = os.environ.get("DEV_DASHBOARD_TOKEN", "")
-        if not dev_token or token != dev_token:
+        if not _dev_request_authorized(request, dev_token):
             return Response("Unauthorized", status_code=401)
         # Aggregate from all workers
         import httpx
@@ -36261,7 +36298,9 @@ setInterval(load, 30000);
         async with httpx.AsyncClient(timeout=3) as client:
             for port in WORKER_PORTS:
                 try:
-                    resp = await client.get(f"http://127.0.0.1:{port}/metrics/sessions?token={dev_token}")
+                    resp = await client.get(
+                        f"http://127.0.0.1:{port}/metrics/sessions",
+                        headers={_DEV_TOKEN_HEADER: dev_token})
                     if resp.status_code == 200:
                         for sid, data in resp.json().items():
                             all_sessions[sid] = data
@@ -36294,9 +36333,8 @@ setInterval(load, 30000);
 
     async def handle_sessions_local(request):
         """Return local worker session data."""
-        token = request.query_params.get("token", "")
         dev_token = os.environ.get("DEV_DASHBOARD_TOKEN", "")
-        if not dev_token or token != dev_token:
+        if not _dev_request_authorized(request, dev_token):
             return Response("Unauthorized", status_code=401)
         filtered = {sid: info for sid, info in _session_clients.items() if info.get("tools")}
         return JSONResponse(filtered)
@@ -36305,10 +36343,23 @@ setInterval(load, 30000);
     DEV_TOKEN = os.environ.get("DEV_DASHBOARD_TOKEN", "")
 
     async def handle_dev_dashboard(request):
-        """Developer dashboard — protected by token query param."""
-        token = request.query_params.get("token", "")
-        if not DEV_TOKEN or token != DEV_TOKEN:
-            return Response("Unauthorized. Use /dev?token=YOUR_TOKEN", status_code=401)
+        """Developer dashboard — token via header, cookie, or a one-time ?token=.
+
+        A valid ?token= is exchanged for an HttpOnly cookie and redirected
+        to the bare /dev, so the token does not stay in the address bar,
+        later history entries or Referer headers.
+        """
+        if not DEV_TOKEN:
+            return Response("Unauthorized", status_code=401)
+        if _token_matches(request.query_params.get("token", ""), DEV_TOKEN):
+            from starlette.responses import RedirectResponse
+            resp = RedirectResponse("/dev", status_code=303)
+            resp.set_cookie(_DEV_TOKEN_COOKIE, DEV_TOKEN, max_age=12 * 3600,
+                            httponly=True, secure=True, samesite="strict",
+                            path="/")
+            return resp
+        if not _dev_request_authorized(request, DEV_TOKEN, allow_query=False):
+            return Response("Unauthorized", status_code=401)
         return Response(_DEV_DASHBOARD_HTML, media_type="text/html")
 
     # ── REST API (FastAPI sub-app at /api) ─────────────────────
@@ -39095,10 +39146,10 @@ setInterval(load, 30000);
         days: int = Query(7, ge=1, le=90, description="Days to summarize"),
     ):
         admin_token = os.environ.get("OCL_ADMIN_TOKEN")
-        if not admin_token:
-            raise HTTPException(503, "Admin endpoint disabled (OCL_ADMIN_TOKEN unset)")
         provided = request.headers.get("x-admin-token", "")
-        if provided != admin_token:
+        # Same answer whether the token is unset or wrong: the response
+        # must not disclose server configuration.
+        if not _token_matches(provided, admin_token):
             raise HTTPException(403, "Invalid admin token")
         if not _quota_available:
             return {"error": "quota module not loaded"}
@@ -39461,10 +39512,11 @@ setInterval(load, 30000);
     @rest_api.get("/billing/admin", tags=["Billing"],
                   summary="Pro subscriber admin stats (requires dev token)")
     async def api_billing_admin(
-        token: str = Query(..., description="Dev dashboard token"),
+        request: Request,
+        token: str = Query("", description="Deprecated: send the X-Dev-Token header instead"),
     ):
         dev_token = os.environ.get("DEV_DASHBOARD_TOKEN", "")
-        if not token or token != dev_token:
+        if not _dev_request_authorized(request, dev_token):
             return JSONResponse({"error": "Unauthorized"}, status_code=401)
 
         def _stats():
@@ -39650,7 +39702,7 @@ setInterval(load, 30000);
                     if path != "/health" and not path.startswith("/api"):
                         headers = dict(scope.get("headers", []))
                         auth = headers.get(b"authorization", b"").decode()
-                        if auth != f"Bearer {AUTH_TOKEN}":
+                        if not _token_matches(auth, f"Bearer {AUTH_TOKEN}"):
                             resp = Response(
                                 "Unauthorized", status_code=401,
                                 headers={"WWW-Authenticate": "Bearer"},

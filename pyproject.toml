@@ -146,6 +146,20 @@ testpaths = [
     "test_reference_extraction.py",
     "test_schema.py",
     "test_publish_order.py",
+    # Re-attached 2026-11-30 (an external evaluation found them orphaned; 7
+    # had rotted and were fixed the same day). Offline, stdlib + repo deps.
+    "test_chunker.py",
+    "test_coverage_report.py",
+    "test_llm_expansion.py",
+    "test_mcp_search_nl.py",
+    "test_mock_decision_tool.py",
+    "test_parsing.py",
+    "test_reference_graph_resolution.py",
+    "test_run_scraper_cli.py",
+    "test_run_scraper_coverage_snapshot.py",
+    "test_search_benchmark_resolution.py",
+    "test_search_rerank_signals.py",
+    "test_sparse_search.py",
 ]
 norecursedirs = ["scripts", "web_ui", "artifacts", "benchmarks", ".claude", ".superpowers"]
 markers = [

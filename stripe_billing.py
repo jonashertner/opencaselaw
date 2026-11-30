@@ -366,9 +366,18 @@ def _verify_stripe_signature(payload: bytes, sig_header: str) -> bool:
     if not STRIPE_WEBHOOK_SECRET:
         return False
     try:
-        parts = dict(pair.split("=", 1) for pair in sig_header.split(","))
-        timestamp = parts.get("t", "")
-        expected_sig = parts.get("v1", "")
+        # Stripe sends one v1= per active signing secret (several during a
+        # secret rotation), so collect them all; a dict kept only the last.
+        timestamp = ""
+        v1_sigs = []
+        for pair in sig_header.split(","):
+            key, _, value = pair.strip().partition("=")
+            if key == "t":
+                timestamp = value
+            elif key == "v1" and value:
+                v1_sigs.append(value)
+        if not v1_sigs:
+            return False
         # Check timestamp is within 5 minutes
         try:
             if abs(time.time() - int(timestamp)) > 300:
@@ -379,7 +388,12 @@ def _verify_stripe_signature(payload: bytes, sig_header: str) -> bool:
         computed = hmac.new(
             STRIPE_WEBHOOK_SECRET.encode(), signed_payload, hashlib.sha256
         ).hexdigest()
-        return hmac.compare_digest(computed, expected_sig)
+        # Check every candidate (no early exit) so timing does not reveal
+        # which position matched.
+        matched = False
+        for sig in v1_sigs:
+            matched |= hmac.compare_digest(computed, sig)
+        return matched
     except Exception:
         return False
 

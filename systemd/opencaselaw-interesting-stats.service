@@ -8,6 +8,8 @@ WorkingDirectory=/opt/caselaw/repo
 EnvironmentFile=/opt/caselaw/repo/.env.publish
 # Avoid running while a full publish is mid-flight (would race on stats.json + git push)
 ExecStartPre=/bin/bash -c "for i in $(seq 1 60); do systemctl is-active --quiet opencaselaw-publish.service || exit 0; echo \"Waiting for publish to finish ($i/60)...\"; sleep 60; done; echo \"WARNING: publish still running after 1h, skipping interesting_stats\"; exit 1"
+# %% is a literal percent: systemd expands %Y, %m, %d itself (unit dir, machine
+# id, credentials dir), which put an internal path into commit 152225f.
 ExecStart=/bin/bash -c '\
   set -e; \
   /usr/bin/python3 generate_stats.py \
@@ -23,7 +25,7 @@ ExecStart=/bin/bash -c '\
   git pull --rebase origin main; \
   git stash pop || true; \
   git add docs/stats.json; \
-  git commit -m "Update interesting_stats ($(date -u +%Y-%m-%d))"; \
+  git commit -m "Update interesting_stats ($(date -u +%%Y-%%m-%%d))"; \
   git push origin main\
 '
 TimeoutStartSec=5400

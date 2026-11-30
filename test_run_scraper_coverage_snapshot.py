@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 from datetime import date
 from pathlib import Path
@@ -109,8 +110,10 @@ def test_run_scraper_auto_writes_snapshots(tmp_path: Path, monkeypatch):
     )
     assert errors == 0
 
-    db_path = tmp_path / "output" / "decisions.db"
-    conn = sqlite3.connect(str(db_path))
+    # Coverage tables live in their own DB (state/coverage.db, or the
+    # SWISS_CASELAW_COVERAGE_DB override that conftest.py points at tmp_path),
+    # not in decisions.db since the coverage-DB split.
+    conn = sqlite3.connect(os.environ["SWISS_CASELAW_COVERAGE_DB"])
     rows = conn.execute(
         """
         SELECT snapshot_year, expected_count
@@ -152,7 +155,10 @@ def test_run_scraper_snapshot_backfills_from_existing_jsonl(tmp_path: Path, monk
     )
     assert errors == 0
 
-    conn = sqlite3.connect(str(tmp_path / "output" / "decisions.db"))
+    # Coverage tables live in their own DB (state/coverage.db, or the
+    # SWISS_CASELAW_COVERAGE_DB override that conftest.py points at tmp_path),
+    # not in decisions.db since the coverage-DB split.
+    conn = sqlite3.connect(os.environ["SWISS_CASELAW_COVERAGE_DB"])
     row = conn.execute(
         """
         SELECT expected_count
@@ -180,7 +186,10 @@ def test_run_scraper_writes_discovery_fetch_events_and_gap_queue(tmp_path: Path,
     )
     assert errors == 0
 
-    conn = sqlite3.connect(str(tmp_path / "output" / "decisions.db"))
+    # Coverage tables live in their own DB (state/coverage.db, or the
+    # SWISS_CASELAW_COVERAGE_DB override that conftest.py points at tmp_path),
+    # not in decisions.db since the coverage-DB split.
+    conn = sqlite3.connect(os.environ["SWISS_CASELAW_COVERAGE_DB"])
     discoveries = conn.execute(
         "SELECT COUNT(*) FROM source_discoveries WHERE source_key = 'dummy_cov'"
     ).fetchone()[0]

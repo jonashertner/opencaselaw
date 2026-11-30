@@ -12,7 +12,23 @@ from mcp_server import (
     _expand_query_with_llm,
     _build_query_strategies,
     _LLM_EXPANSION_CACHE,
+    _BoundedTTLCache,
+    _llm_input_excerpt,
 )
+
+
+def _cache_key(query: str) -> str:
+    # Same key the function computes: excerpt first, then sha256 of the
+    # lowercased text (the cache never holds raw query text as a key).
+    return _BoundedTTLCache.key_for(_llm_input_excerpt(query))
+
+
+def _seed(query: str, terms: list[str]) -> None:
+    _LLM_EXPANSION_CACHE.set(_cache_key(query), terms)
+
+
+def _evict(query: str) -> None:
+    _LLM_EXPANSION_CACHE._data.pop(_cache_key(query), None)
 
 
 # ---------------------------------------------------------------------------
@@ -49,7 +65,7 @@ class TestExpandQueryCache:
     """Cache behavior."""
 
     def test_cache_hit(self):
-        _LLM_EXPANSION_CACHE["cached query"] = ["term1", "term2"]
+        _seed("cached query", ["term1", "term2"])
         try:
             orig_enabled = mcp_server.LLM_EXPANSION_ENABLED
             orig_key = mcp_server.ANTHROPIC_API_KEY
@@ -60,7 +76,7 @@ class TestExpandQueryCache:
         finally:
             mcp_server.LLM_EXPANSION_ENABLED = orig_enabled
             mcp_server.ANTHROPIC_API_KEY = orig_key
-            _LLM_EXPANSION_CACHE.pop("cached query", None)
+            _evict("cached query")
 
 
 class TestExpandQueryTimeout:
@@ -72,16 +88,17 @@ class TestExpandQueryTimeout:
         try:
             mcp_server.LLM_EXPANSION_ENABLED = True
             mcp_server.ANTHROPIC_API_KEY = "test-key"
-            # Use a very short timeout and unreachable host
-            orig_timeout = mcp_server.LLM_EXPANSION_TIMEOUT
-            mcp_server.LLM_EXPANSION_TIMEOUT = 0.01
-            result = _expand_query_with_llm("timeout test query xyz")
+            # Offline: the client raises a timeout instead of calling out.
+            import httpx
+
+            with patch.object(httpx.Client, "post",
+                              side_effect=httpx.TimeoutException("mocked")):
+                result = _expand_query_with_llm("timeout test query xyz")
             assert result == []
         finally:
             mcp_server.LLM_EXPANSION_ENABLED = orig_enabled
             mcp_server.ANTHROPIC_API_KEY = orig_key
-            mcp_server.LLM_EXPANSION_TIMEOUT = orig_timeout
-            _LLM_EXPANSION_CACHE.pop("timeout test query xyz", None)
+            _evict("timeout test query xyz")
 
     def test_httpx_not_installed(self):
         orig_enabled = mcp_server.LLM_EXPANSION_ENABLED
@@ -103,7 +120,7 @@ class TestExpandQueryTimeout:
         finally:
             mcp_server.LLM_EXPANSION_ENABLED = orig_enabled
             mcp_server.ANTHROPIC_API_KEY = orig_key
-            _LLM_EXPANSION_CACHE.pop("no httpx test xyz", None)
+            _evict("no httpx test xyz")
 
 
 class TestBuildQueryStrategiesIntegration:
@@ -120,9 +137,7 @@ class TestBuildQueryStrategiesIntegration:
 
     def test_llm_expanded_strategy_with_cached_terms(self):
         """When LLM cache has terms, llm_expanded strategy should appear."""
-        _LLM_EXPANSION_CACHE["mietrecht kundigung"] = [
-            "bail", "locazione", "contrat de bail"
-        ]
+        _seed("mietrecht kundigung", ["bail", "locazione", "contrat de bail"])
         orig_enabled = mcp_server.LLM_EXPANSION_ENABLED
         orig_key = mcp_server.ANTHROPIC_API_KEY
         try:
@@ -140,7 +155,7 @@ class TestBuildQueryStrategiesIntegration:
         finally:
             mcp_server.LLM_EXPANSION_ENABLED = orig_enabled
             mcp_server.ANTHROPIC_API_KEY = orig_key
-            _LLM_EXPANSION_CACHE.pop("mietrecht kundigung", None)
+            _evict("mietrecht kundigung")
 
     def test_no_llm_strategy_when_disabled(self):
         """When LLM expansion is disabled, no llm_expanded strategy."""
@@ -170,7 +185,7 @@ def test_llm_expansion_returns_terms():
     try:
         mcp_server.ANTHROPIC_API_KEY = os.environ["ANTHROPIC_API_KEY"]
         mcp_server.LLM_EXPANSION_ENABLED = True
-        _LLM_EXPANSION_CACHE.pop("hundebiss", None)
+        _evict("hundebiss")
         terms = _expand_query_with_llm("Hundebiss")
         assert len(terms) >= 2
         all_terms = " ".join(terms).lower()

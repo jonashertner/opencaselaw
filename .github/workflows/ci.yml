@@ -83,6 +83,16 @@ jobs:
           PY
 
   client:
+    # Automated data commits (stats.json, feeds, integrity roots, several a
+    # day) change only generated files under docs/; the client matrix,
+    # frontend build and paper compile cannot be affected, so skip them.
+    # The `test` job still runs: it checks the new stats.json against
+    # docs/sources/registry.json.
+    if: >-
+      ${{ !(github.event_name == 'push' && (
+        startsWith(github.event.head_commit.message, 'Update stats.json') ||
+        startsWith(github.event.head_commit.message, 'chore: stats.json refresh') ||
+        startsWith(github.event.head_commit.message, 'Update interesting_stats'))) }}
     name: ocl client (${{ matrix.os }}, py${{ matrix.python }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
@@ -109,6 +119,16 @@ jobs:
           ocl completion fish
 
   frontend:
+    # Automated data commits (stats.json, feeds, integrity roots, several a
+    # day) change only generated files under docs/; the client matrix,
+    # frontend build and paper compile cannot be affected, so skip them.
+    # The `test` job still runs: it checks the new stats.json against
+    # docs/sources/registry.json.
+    if: >-
+      ${{ !(github.event_name == 'push' && (
+        startsWith(github.event.head_commit.message, 'Update stats.json') ||
+        startsWith(github.event.head_commit.message, 'chore: stats.json refresh') ||
+        startsWith(github.event.head_commit.message, 'Update interesting_stats'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -133,6 +153,16 @@ jobs:
           npm run build
 
   paper:
+    # Automated data commits (stats.json, feeds, integrity roots, several a
+    # day) change only generated files under docs/; the client matrix,
+    # frontend build and paper compile cannot be affected, so skip them.
+    # The `test` job still runs: it checks the new stats.json against
+    # docs/sources/registry.json.
+    if: >-
+      ${{ !(github.event_name == 'push' && (
+        startsWith(github.event.head_commit.message, 'Update stats.json') ||
+        startsWith(github.event.head_commit.message, 'chore: stats.json refresh') ||
+        startsWith(github.event.head_commit.message, 'Update interesting_stats'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
