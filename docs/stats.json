@@ -1,9 +1,9 @@
 {
-  "total": 1055186,
-  "source_representations": 1055186,
+  "total": 1055260,
+  "source_representations": 1055260,
   "representation_method_version": "2026-07-23.1",
-  "unique_decisions": 925493,
-  "unique_decisions_lower_bound": 925441,
+  "unique_decisions": 925567,
+  "unique_decisions_lower_bound": 925515,
   "duplicate_representations": 129693,
   "unique_decisions_status": "current",
   "duplicates_by_court": {
@@ -19,10 +19,10 @@
     {
       "court": "bger",
       "canton": "CH",
-      "count": 194879,
+      "count": 194953,
       "earliest": "1996-01-19",
       "latest": "2026-11-23",
-      "last_scraped": "2026-11-27T11:01:50.548182+00:00",
+      "last_scraped": "2026-11-30T11:01:25.430596+00:00",
       "languages": [
         "de",
         "fr",
@@ -1798,8 +1798,8 @@
   ],
   "federal_seats": {
     "bger": {
-      "LU": 36972,
-      "VD": 157907
+      "LU": 36978,
+      "VD": 157975
     },
     "bge": {
       "LU": 3306,
@@ -2153,9 +2153,9 @@
     }
   ],
   "by_language": {
-    "fr": 486952,
-    "de": 478321,
-    "it": 83667,
+    "fr": 486968,
+    "de": 478363,
+    "it": 83683,
     "en": 6246
   },
   "by_year": {
@@ -2308,25 +2308,25 @@
     "2021": 50066,
     "2022": 49569,
     "2023": 48841,
-    "2024": 49552,
-    "2025": 49646,
-    "2026": 33219
+    "2024": 49560,
+    "2025": 49672,
+    "2026": 33259
   },
   "recent_daily": {
-    "2026-11-02": 80,
+    "2026-11-02": 81,
     "2026-11-03": 92,
-    "2026-11-04": 63,
+    "2026-11-04": 65,
     "2026-11-05": 100,
     "2026-11-06": 37,
     "2026-11-09": 49,
-    "2026-11-10": 53,
+    "2026-11-10": 56,
     "2026-11-11": 42,
-    "2026-11-12": 36,
+    "2026-11-12": 37,
     "2026-11-13": 25,
     "2026-11-16": 26,
-    "2026-11-17": 27,
-    "2026-11-18": 11,
-    "2026-11-19": 9,
+    "2026-11-17": 29,
+    "2026-11-18": 15,
+    "2026-11-19": 10,
     "2026-11-20": 2,
     "2026-11-23": 6,
     "2026-11-24": 7,
@@ -2342,7 +2342,7 @@
     {
       "court": "bger",
       "canton": "CH",
-      "count": 194879
+      "count": 194953
     },
     {
       "court": "ge_gerichte",
@@ -2541,10 +2541,10 @@
     "2023": -1.5,
     "2024": 1.5,
     "2025": 0.2,
-    "2026": -33.1
+    "2026": -33.0
   },
   "federal_vs_cantonal": {
-    "federal": 373157,
+    "federal": 373231,
     "cantonal": 682029
   },
   "language_by_year": {
@@ -2663,22 +2663,22 @@
       "it": 2207
     },
     "2024": {
-      "de": 20882,
+      "de": 20884,
       "en": 367,
-      "fr": 26251,
-      "it": 2052
+      "fr": 26254,
+      "it": 2055
     },
     "2025": {
-      "de": 22138,
+      "de": 22148,
       "en": 379,
-      "fr": 25332,
-      "it": 1797
+      "fr": 25338,
+      "it": 1807
     },
     "2026": {
-      "de": 16758,
+      "de": 16788,
       "en": 279,
-      "fr": 15044,
-      "it": 1138
+      "fr": 15051,
+      "it": 1141
     }
   },
   "by_month": {
@@ -2692,35 +2692,35 @@
     "2024-06": 4541,
     "2024-07": 3812,
     "2024-08": 3744,
-    "2024-09": 3981,
-    "2024-10": 4306,
+    "2024-09": 3982,
+    "2024-10": 4311,
     "2024-11": 4358,
-    "2024-12": 4094,
-    "2025-01": 4026,
+    "2024-12": 4096,
+    "2025-01": 4030,
     "2025-02": 3961,
-    "2025-03": 4457,
-    "2025-04": 3925,
-    "2025-05": 4153,
-    "2025-06": 4604,
+    "2025-03": 4459,
+    "2025-04": 3930,
+    "2025-05": 4156,
+    "2025-06": 4605,
     "2025-07": 3782,
     "2025-08": 3791,
-    "2025-09": 4419,
-    "2025-10": 4440,
-    "2025-11": 4140,
-    "2025-12": 3948,
-    "2026-01": 3245,
-    "2026-02": 3408,
+    "2025-09": 4420,
+    "2025-10": 4443,
+    "2025-11": 4141,
+    "2025-12": 3954,
+    "2026-01": 3252,
+    "2026-02": 3409,
     "2026-03": 4086,
     "2026-04": 3372,
     "2026-05": 3224,
     "2026-06": 3745,
     "2026-07": 3003,
     "2026-08": 3018,
-    "2026-09": 3167,
-    "2026-10": 2281,
-    "2026-11": 670
+    "2026-09": 3168,
+    "2026-10": 2298,
+    "2026-11": 684
   },
-  "generated_at": "2026-11-30T12:33:19.169480+00:00",
+  "generated_at": "2026-11-30T20:07:15.096118+00:00",
   "scraper_health": {
     "run_at": "2026-11-30T02:09:48.332053+00:00",
     "run_duration_s": 4127.4,
@@ -3318,7 +3318,7 @@
         "note": null,
         "state_count": 100770,
         "jsonl_size_mb": 1525.1,
-        "jsonl_mtime": "2026-11-30T12:01:02.514792+00:00"
+        "jsonl_mtime": "2026-11-30T13:01:16.547712+00:00"
       },
       "postcom": {
         "success": true,
@@ -4036,7 +4036,7 @@
       "ZG": 610,
       "ZH": 944
     },
-    "commentaries": 1797,
+    "commentaries": 1796,
     "scholarship_publications": 55566,
     "scholarship_by_source": {
       "zora_law": 14184,
@@ -4080,19 +4080,19 @@
       "chapter": 11,
       "bachelor_thesis": 4
     },
-    "citation_edges": 9881538,
-    "statute_edges": 12527004
+    "citation_edges": 9882824,
+    "statute_edges": 12527823
   },
   "interesting_stats": {
     "most_cited_decision": {
       "docket": "125 V 351",
-      "citation_count": 109044,
+      "citation_count": 109046,
       "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
     },
     "most_cited_statute": {
       "law_code": "LTF",
       "article": "100",
-      "ref_count": 196802
+      "ref_count": 196807
     },
     "oldest_decision": {
       "docket": "1_I_3",
@@ -4104,17 +4104,17 @@
       "de_pct": 45.6,
       "fr_pct": 46.4,
       "it_pct": 8.0,
-      "total": 1048936
+      "total": 1049014
     },
     "regeste_coverage": {
       "pct": 37.3,
       "with_regeste": 393440,
-      "total": 1055182
+      "total": 1055260
     },
     "graph_size": {
-      "decision_edges": 9258775,
-      "statute_edges": 12527004,
-      "total": 21785779
+      "decision_edges": 9260221,
+      "statute_edges": 12527823,
+      "total": 21788044
     },
     "echr_switzerland": {
       "total": 1540,
@@ -4131,19 +4131,19 @@
     "top_5_decisions": [
       {
         "docket": "125 V 351",
-        "citation_count": 109044,
+        "citation_count": 109046,
         "regeste_excerpt": "Regeste\n Art. 4 BV; Art. 108 Abs. 1 lit. b UVG; Art. 40 BZP in Verbindung mit Art. 19 VwVG; Art. 95 Abs. 2 in Verbindung mit Art. 113 und 132 OG: Beweiswürdigun",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
       },
       {
         "docket": "122 V 157",
-        "citation_count": 57047,
+        "citation_count": 57048,
         "regeste_excerpt": "Regeste\n Art. 4 BV, Art. 6 Ziff. 1 EMRK. - Art. 4 BV und Art. 6 Ziff. 1 EMRK umfassen keinen formellen Anspruch auf Beizug versicherungsexterner medizinischer G",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_122 V 157"
       },
       {
         "docket": "134 V 231",
-        "citation_count": 39165,
+        "citation_count": 39166,
         "regeste_excerpt": "Regeste\n Art. 6 Abs. 1 UVG; Beweiswert diagnostischer Methoden; funktionelle Magnetresonanztomographie; Schleudertrauma. Eine medizinisch-diagnostische Methode ",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_134 V 231"
       },
@@ -4164,7 +4164,7 @@
       {
         "law_code": "LTF",
         "article": "100",
-        "ref_count": 196802
+        "ref_count": 196807
       },
       {
         "law_code": "LTF",
@@ -4174,17 +4174,17 @@
       {
         "law_code": "LTF",
         "article": "42",
-        "ref_count": 108851
+        "ref_count": 108863
       },
       {
         "law_code": "BGG",
         "article": "42",
-        "ref_count": 97798
+        "ref_count": 97821
       },
       {
         "law_code": "BGG",
         "article": "66",
-        "ref_count": 61356
+        "ref_count": 61392
       }
     ],
     "materialien_coverage": {
@@ -4229,10 +4229,10 @@
       }
     },
     "practice_coverage": {
-      "total_documents": 19373,
+      "total_documents": 19510,
       "sources": 35,
       "by_source": {
-        "bsv_weisungen": 6215,
+        "bsv_weisungen": 6223,
         "un_uhri": 3354,
         "bankingombudsman": 1542,
         "finma_rs": 1137,
@@ -4244,13 +4244,14 @@
         "strafverfolgung": 417,
         "stiftungsaufsicht": 385,
         "un_gc": 357,
-        "bafu_vollzug": 303,
+        "bafu_vollzug": 304,
         "estv_ks": 291,
         "oak_bv": 265,
         "nkvf": 259,
         "rab_rs": 210,
         "grundbuch_kantone": 196,
         "schkg_kantone": 185,
+        "sem_weisungen": 183,
         "ehra": 156,
         "estv_mwst": 153,
         "bj_rechtshilfe": 131,
@@ -4258,7 +4259,6 @@
         "sem_handbuch_asyl": 92,
         "mros": 61,
         "weko_bekanntmachungen": 58,
-        "sem_weisungen": 55,
         "seco_alv": 54,
         "bag_kvg": 38,
         "egba": 38,
@@ -4269,7 +4269,7 @@
         "un_ch_translations": 12
       },
       "by_authority": {
-        "BSV": 6215,
+        "BSV": 6223,
         "FINMA": 1695,
         "Bankenombudsman": 1542,
         "UN-UPR": 1449,
@@ -4280,8 +4280,9 @@
         "UN-CRC": 359,
         "UN-CEDAW": 343,
         "ESA": 327,
-        "BAFU": 303,
+        "BAFU": 304,
         "CLDJP": 289,
+        "SEM": 275,
         "OAK BV": 265,
         "UN-SPT": 263,
         "NKVF": 259,
@@ -4294,7 +4295,6 @@
         "BE": 169,
         "EHRA": 156,
         "UN-CRPD": 155,
-        "SEM": 147,
         "ZH": 141,
         "NWI-OSK": 135,
         "UEK": 114,
@@ -4334,10 +4334,10 @@
         "ZG": 1
       },
       "by_language": {
-        "fr": 7289,
-        "de": 6404,
-        "it": 2868,
-        "en": 2797,
+        "fr": 7291,
+        "de": 6534,
+        "it": 2872,
+        "en": 2798,
         "es": 6,
         "uk": 2,
         "sr": 1,
@@ -4715,6 +4715,46 @@
         "summary": "prononcé de la faillite,"
       },
       {
+        "decision_id": "bger_5A_1167_2026",
+        "docket": "5A_1167/2026",
+        "date": "2026-11-19",
+        "court": "bger",
+        "language": "de",
+        "summary": "Aufschiebende Wirkung (Kontosperre, Verlustscheine),"
+      },
+      {
+        "decision_id": "bger_6B_568_2026",
+        "docket": "6B_568/2026",
+        "date": "2026-11-18",
+        "court": "bger",
+        "language": "de",
+        "summary": "Mehrfacher Betrug,"
+      },
+      {
+        "decision_id": "bger_4D_217_2026",
+        "docket": "4D_217/2026",
+        "date": "2026-11-18",
+        "court": "bger",
+        "language": "de",
+        "summary": "Rechtsöffnung,"
+      },
+      {
+        "decision_id": "bger_4D_209_2026",
+        "docket": "4D_209/2026",
+        "date": "2026-11-18",
+        "court": "bger",
+        "language": "de",
+        "summary": "Rechtsöffnung,"
+      },
+      {
+        "decision_id": "bger_4D_207_2026",
+        "docket": "4D_207/2026",
+        "date": "2026-11-18",
+        "court": "bger",
+        "language": "de",
+        "summary": "Rechtsöffnung,"
+      },
+      {
         "decision_id": "bger_1C_628_2026",
         "docket": "1C_628/2026",
         "date": "2026-11-18",
@@ -4723,52 +4763,12 @@
         "summary": "Eidgenössische Volksabstimmung vom 29. November 2026 über die Volksinitiative \"Ja zu fairen Bundessteuern auch für Ehepaare - Diskriminierung der Ehe endlich abschaffen!\","
       },
       {
-        "decision_id": "bger_5A_759_2026",
-        "docket": "5A_759/2026",
+        "decision_id": "bger_9C_746_2026",
+        "docket": "9C_746/2026",
         "date": "2026-11-17",
         "court": "bger",
         "language": "de",
-        "summary": "Genehmigung des Schlussberichts,"
-      },
-      {
-        "decision_id": "bger_5A_1162_2026",
-        "docket": "5A_1162/2026",
-        "date": "2026-11-17",
-        "court": "bger",
-        "language": "de",
-        "summary": "Existenzminimumsberechnung,"
-      },
-      {
-        "decision_id": "bger_5A_1160_2026",
-        "docket": "5A_1160/2026",
-        "date": "2026-11-17",
-        "court": "bger",
-        "language": "de",
-        "summary": "Erhebung des Rechtsvorschlags, Wiederherstellung der Rechtsvorschlagsfrist,"
-      },
-      {
-        "decision_id": "bger_5A_1157_2026",
-        "docket": "5A_1157/2026",
-        "date": "2026-11-17",
-        "court": "bger",
-        "language": "de",
-        "summary": "Vorsorgliche Massnahmen (Besuchsrecht),"
-      },
-      {
-        "decision_id": "bger_5A_1153_2026",
-        "docket": "5A_1153/2026",
-        "date": "2026-11-17",
-        "court": "bger",
-        "language": "de",
-        "summary": "Ehescheidung,"
-      },
-      {
-        "decision_id": "bger_2C_711_2026",
-        "docket": "2C_711/2026",
-        "date": "2026-11-17",
-        "court": "bger",
-        "language": "de",
-        "summary": "Aufenthaltsbewilligung,"
+        "summary": "Krankenversicherung,"
       }
     ],
     "cantonal": [
@@ -4938,6 +4938,14 @@
       "url": "https://www.fedlex.admin.ch/eli/cc/2012/85"
     },
     {
+      "sr_number": "812.212.22",
+      "in_force_date": "2026-12-21",
+      "title_de": "Verordnung des Schweizerischen Heilmittelinstituts vom 9. November 2001 über die Anforderungen an die Zulassung von Arzneimitteln (Arzneimittel-Zulassungsverordnung, AMZV) ",
+      "title_fr": "Ordonnance de l'Institut suisse des produits thérapeutiques du 9 novembre 2001 sur les exigences relatives à l'autorisation de mise sur le marché des médicaments (Ordonnance sur les exigences relatives aux médicaments, OEMéd) ",
+      "title_it": "Ordinanza dell'Istituto svizzero per gli agenti terapeutici del 9 novembre 2001 concernente i requisiti per l'omologazione di medicamenti (Ordinanza per l'omologazione di medicamenti, OOMed) ",
+      "url": "https://www.fedlex.admin.ch/eli/cc/2001/517"
+    },
+    {
       "sr_number": "741.21",
       "in_force_date": "2027-01-01",
       "title_de": "Signalisationsverordnung vom 5. September 1979 (SSV)",
@@ -4976,25 +4984,22 @@
       "title_fr": "Loi fédérale du 13 décembre 1996 sur le matériel de guerre (LFMG)",
       "title_it": "Legge federale del 13 dicembre 1996 sul materiale bellico (LMB)",
       "url": "https://www.fedlex.admin.ch/eli/cc/1998/794_794_794"
-    },
-    {
-      "sr_number": "142.311",
-      "in_force_date": "2027-01-01",
-      "title_de": "Asylverordnung 1 vom 11. August 1999 über Verfahrensfragen (Asylverordnung 1, AsylV 1)",
-      "title_fr": "Ordonnance 1 du 11 août 1999 sur l'asile relative à la procédure (Ordonnance 1 sur l'asile, OA 1)",
-      "title_it": "Ordinanza 1 dell' 11 agosto 1999 sull'asilo relativa a questioni procedurali (Ordinanza 1 sull'asilo, OAsi 1)",
-      "url": "https://www.fedlex.admin.ch/eli/cc/1999/359"
     }
   ],
   "delta": {
-    "total": 4,
+    "total": 78,
     "by_court": {
+      "bger": 74,
       "zh_sozialversicherungsgericht": 4
     },
     "by_canton": {
       "ZH": 4
     },
-    "corpus": {},
+    "corpus": {
+      "commentaries": -1,
+      "citation_edges": 1286,
+      "statute_edges": 819
+    },
     "previous_generated_at": "2026-11-29T21:42:32.186249+00:00"
   }
 }
