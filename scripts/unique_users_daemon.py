@@ -151,8 +151,11 @@ def classify_ua(ua: str) -> str:
     and was 97% of the first 20 minutes of 'browser' before this class
     existed (observed 2026-08-02)."""
     u = (ua or "").lower()
+    # msh-pdfmin: a PDF-export harvester on a residential proxy pool, one
+    # request per address; on 2026-11-29 it was 164k of 232k daily uniques.
     for tok in ("bot", "crawler", "spider", "slurp", "bytespider",
-                "facebookexternalhit", "meta-externalagent", "headless"):
+                "facebookexternalhit", "meta-externalagent", "headless",
+                "msh-pdfmin"):
         if tok in u:
             return "crawler"
     if "claude-code" in u or "claude code" in u:

@@ -69,6 +69,15 @@ def test_vendor_crawlers_are_crawlers_not_egress():
     ) == "crawler"
 
 
+def test_export_harvester_is_crawler():
+    # one request per residential address: no bot token, but self-named
+    assert uq.classify_ua("msh-pdfmin/1") == "crawler"
+    # a single export from one address would otherwise stay 'unklar'
+    f = _f(n=1, apis=1)
+    f["ua_cls"] = uq.classify_ua("msh-pdfmin/1")
+    assert uq.verdict(f) == "maschine"
+
+
 def test_parse_line_strips_syslog_prefix():
     raw = "<190>Aug  2 18:00:00 host ocluniq: 203.0.113.9|python-requests/2.32"
     assert uq.parse_line(raw) == ("203.0.113.9", "python-requests/2.32", "other")
