@@ -4926,9 +4926,8 @@ def _search_fts5_inner(
         }
         # Pre-fold: computed before _rerank_rows collapses manifest-linked
         # representations (design doc §5/§7 phase 5) and BGE dual-ID twins,
-        # so a folded pair still counts as 2 here even though only 1 hit is
-        # returned on the page. Not fixed by this change (#90) — tracked
-        # separately from total/has_more correctness.
+        # so a folded pair still counts as 2 here. The main path below takes
+        # the folded rows back out of `total` via _rerank_rows' fold_sink.
         total_candidates = len(candidate_meta)
         if inline_docket_results:
             # When merging with docket results, get enough from reranker
@@ -4957,6 +4956,7 @@ def _search_fts5_inner(
             all_ids.update(candidate_meta.keys())
             return merged, len(all_ids)
         _signal_sink: dict = {}
+        _fold_sink: dict = {}
         reranked = _rerank_rows(
             rows_for_rerank,
             fts_query,
@@ -4970,8 +4970,14 @@ def _search_fts5_inner(
             deadline=_deadline,
             signal_sink=_signal_sink,
             publication_dates=_rerank_pub_dates,
+            fold_sink=_fold_sink,
         )
         reranked = _dedupe_results_by_decision_id(reranked)
+        # Candidates the fold served inside another hit (BGE dual ids, the
+        # representation manifest, canonical-key twins). Every count below is
+        # taken before that fold, so they come off it here.
+        _folded = max(0, int(_fold_sink.get("pool", 0)) - int(_fold_sink.get("kept", 0)))
+        _kept = int(_fold_sink.get("kept", total_candidates))
         # Per-signal contributions for what actually surfaced. Only the
         # top 10 — the full pool is hundreds of rows and the tuning
         # question is about the head, not the tail.
@@ -5087,11 +5093,15 @@ def _search_fts5_inner(
         if _exact_info is None:
             # Count failed → we report the candidate-pool size, which is not an
             # exact match count; flag it as a lower bound (#53).
-            total_out = total_candidates
+            total_out = _kept
             _lower_bound = True
         else:
             _exact_total, _exact_capped = _exact_info
-            total_out = max(_exact_total, total_candidates)
+            # Folded candidates are taken off both counts: a pair the fold
+            # serves as one hit is one result. When the pool holds every
+            # match (phrase path, uncapped) this is exactly what the pages
+            # serve; otherwise `total` stays a lower bound, marked below.
+            total_out = max(_exact_total - _folded, _kept)
             # When the pool wins the max(), `total` is a candidate-pool size —
             # and _target_candidate_pool scales with offset+limit, so rendering
             # it unmarked made `total` a function of the caller's page size
@@ -10280,6 +10290,7 @@ def _rerank_rows(
     deadline: float | None = None,
     signal_sink: dict | None = None,
     publication_dates: dict[str, str | None] | None = None,
+    fold_sink: dict | None = None,
 ) -> list[dict]:
     """
     Re-rank lexical FTS candidates with lightweight query-intent signals.
@@ -10292,8 +10303,17 @@ def _rerank_rows(
     per-row signals were collapsed to one scalar and discarded, so the
     hand-set SCORING_CONFIG weights could not be tuned against evidence —
     there was no record of which signal fired on which query.
+
+    `fold_sink`, when given, receives {"pool": rows scored, "kept": rows left
+    after the duplicate/representation fold below}. The fold runs over the
+    whole pool before pagination, so pool - kept is the number of candidates
+    that are served inside another hit, never as one of their own; the
+    caller's `total` must not count them (Mnemosyne 2026-11-28: '"art. 902"'
+    reported total 50, served 43, has_more false).
     """
     if not rows:
+        if fold_sink is not None:
+            fold_sink.update(pool=0, kept=0)
         return []
 
     fusion_scores = fusion_scores or {}
@@ -10600,6 +10620,8 @@ def _rerank_rows(
             _docket_at.setdefault(_dkey, len(_deduped))
         _repr_at.setdefault(_canon, len(_deduped))
         _deduped.append(_entry)
+    if fold_sink is not None:
+        fold_sink.update(pool=len(scored), kept=len(_deduped))
     scored = _deduped
     result_slice = scored[offset:offset + limit]
     result_ids = [row["decision_id"] for _, _, _, row in result_slice]

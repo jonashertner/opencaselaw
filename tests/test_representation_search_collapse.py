@@ -662,9 +662,38 @@ def test_harvest_missing_regeste_date_match_column_missing_logs_once(tmp_path, m
     assert len(calls) == 1
 
 
-# ── total_count is computed pre-fold (not in scope, documented only) ───────
+# ── total counts a folded pair once (Mnemosyne 2026-11-28) ─────────────────
+# '"art. 902"' reported total 50 and served 43 with has_more false: total was
+# counted before the fold. It now subtracts what the fold served inside
+# another hit, on the main (reranked) path.
 
-def test_total_count_comment_marks_it_pre_fold():
-    import inspect
-    src = inspect.getsource(m._search_fts5_inner)
-    assert "pre-fold" in src.lower()
+def test_total_counts_a_manifest_folded_pair_once(corpus, manifest):
+    rows, total = m.search_fts5(query="curatelle", limit=10)
+    assert _ids(rows) == [VD_CANON]
+    assert total == len(rows) == 1
+
+
+def test_total_counts_a_bge_dual_id_pair_once(corpus, manifest):
+    rows, total = m.search_fts5(query="Putativnotwehr", limit=10)
+    assert len(rows) == 1
+    assert total == 1
+
+
+def test_total_unfolded_without_the_manifest(corpus):
+    rows, total = m.search_fts5(query="curatelle", limit=10)
+    assert sorted(_ids(rows)) == sorted([VD_CANON, VD_MEMBER])
+    assert total == 2
+
+
+def test_total_matches_what_the_pages_serve(corpus, manifest):
+    # Page 1 of size 1 serves the survivor; page 2 is empty, and total says so.
+    rows1, total1 = m.search_fts5(query="curatelle", limit=1, offset=0)
+    rows2, total2 = m.search_fts5(query="curatelle", limit=1, offset=1)
+    assert _ids(rows1) == [VD_CANON] and rows2 == []
+    assert total1 == total2 == 1
+
+
+def test_rerank_fold_sink_reports_pool_and_kept():
+    sink: dict = {}
+    assert m._rerank_rows([], "x", 10, fold_sink=sink) == []
+    assert sink == {"pool": 0, "kept": 0}
