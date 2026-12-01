@@ -1,14 +1,14 @@
 {
-  "total": 1055376,
-  "source_representations": 1055376,
+  "total": 1055454,
+  "source_representations": 1055454,
   "representation_method_version": "2026-07-23.1",
-  "unique_decisions": 925683,
-  "unique_decisions_lower_bound": 925631,
-  "duplicate_representations": 129693,
+  "unique_decisions": 925760,
+  "unique_decisions_lower_bound": 925708,
+  "duplicate_representations": 129694,
   "unique_decisions_status": "current",
   "duplicates_by_court": {
     "ch_vb": 2315,
-    "edoeb": 555,
+    "edoeb": 556,
     "ge_gerichte": 76637,
     "nw_gerichte": 485,
     "sh_obergericht": 80,
@@ -19,10 +19,10 @@
     {
       "court": "bger",
       "canton": "CH",
-      "count": 194911,
+      "count": 194987,
       "earliest": "1996-01-19",
       "latest": "2026-11-23",
-      "last_scraped": "2026-11-30T11:01:25.430596+00:00",
+      "last_scraped": "2026-12-01T11:01:31.802666+00:00",
       "languages": [
         "de",
         "fr",
@@ -272,10 +272,10 @@
     {
       "court": "ecthr_chamber",
       "canton": "CE",
-      "count": 7653,
+      "count": 7655,
       "earliest": "1960-11-14",
-      "latest": "2026-11-26",
-      "last_scraped": "2026-11-26T14:09:02.038753+00:00",
+      "latest": "2026-12-01",
+      "last_scraped": "2026-12-01T14:05:01.619362+00:00",
       "languages": [
         "fr",
         "en"
@@ -1798,8 +1798,8 @@
   ],
   "federal_seats": {
     "bger": {
-      "LU": 36974,
-      "VD": 157937
+      "LU": 36983,
+      "VD": 158004
     },
     "bge": {
       "LU": 3306,
@@ -1967,10 +1967,10 @@
     {
       "canton": "CE",
       "name": "CE",
-      "count": 8151,
+      "count": 8153,
       "court_count": 2,
       "earliest": "1960-11-14",
-      "latest": "2026-11-26",
+      "latest": "2026-12-01",
       "languages": [
         "fr",
         "en"
@@ -2153,10 +2153,10 @@
     }
   ],
   "by_language": {
-    "fr": 487041,
-    "de": 478415,
-    "it": 83674,
-    "en": 6246
+    "fr": 487067,
+    "de": 478451,
+    "it": 83688,
+    "en": 6248
   },
   "by_year": {
     "1875": 153,
@@ -2308,41 +2308,42 @@
     "2021": 50066,
     "2022": 49569,
     "2023": 48841,
-    "2024": 49552,
-    "2025": 49654,
-    "2026": 33401
+    "2024": 49560,
+    "2025": 49680,
+    "2026": 33445
   },
   "recent_daily": {
     "2026-11-02": 83,
-    "2026-11-03": 98,
-    "2026-11-04": 68,
-    "2026-11-05": 114,
+    "2026-11-03": 99,
+    "2026-11-04": 70,
+    "2026-11-05": 115,
     "2026-11-06": 43,
     "2026-11-09": 51,
-    "2026-11-10": 64,
-    "2026-11-11": 46,
-    "2026-11-12": 40,
-    "2026-11-13": 27,
+    "2026-11-10": 67,
+    "2026-11-11": 50,
+    "2026-11-12": 42,
+    "2026-11-13": 28,
     "2026-11-16": 30,
-    "2026-11-17": 36,
-    "2026-11-18": 17,
-    "2026-11-19": 14,
-    "2026-11-20": 6,
+    "2026-11-17": 38,
+    "2026-11-18": 18,
+    "2026-11-19": 16,
+    "2026-11-20": 10,
     "2026-11-23": 6,
     "2026-11-24": 8,
     "2026-11-26": 3,
-    "2026-11-27": 2
+    "2026-11-27": 2,
+    "2026-12-01": 2
   },
   "date_range": {
     "earliest": "1875-01-01",
-    "latest": "2026-11-27"
+    "latest": "2026-12-01"
   },
   "court_count": 137,
   "top_courts": [
     {
       "court": "bger",
       "canton": "CH",
-      "count": 194911
+      "count": 194987
     },
     {
       "court": "ge_gerichte",
@@ -2544,8 +2545,8 @@
     "2026": -32.7
   },
   "federal_vs_cantonal": {
-    "federal": 373210,
-    "cantonal": 682166
+    "federal": 373286,
+    "cantonal": 682168
   },
   "language_by_year": {
     "2005": {
@@ -2663,22 +2664,22 @@
       "it": 2207
     },
     "2024": {
-      "de": 20882,
+      "de": 20884,
       "en": 367,
-      "fr": 26251,
-      "it": 2052
+      "fr": 26254,
+      "it": 2055
     },
     "2025": {
-      "de": 22142,
+      "de": 22152,
       "en": 379,
-      "fr": 25336,
-      "it": 1797
+      "fr": 25342,
+      "it": 1807
     },
     "2026": {
-      "de": 16848,
-      "en": 279,
-      "fr": 15129,
-      "it": 1145
+      "de": 16872,
+      "en": 281,
+      "fr": 15146,
+      "it": 1146
     }
   },
   "by_month": {
@@ -2691,24 +2692,24 @@
     "2024-06": 4541,
     "2024-07": 3812,
     "2024-08": 3744,
-    "2024-09": 3981,
-    "2024-10": 4306,
+    "2024-09": 3982,
+    "2024-10": 4311,
     "2024-11": 4358,
-    "2024-12": 4094,
-    "2025-01": 4026,
+    "2024-12": 4096,
+    "2025-01": 4030,
     "2025-02": 3961,
-    "2025-03": 4457,
-    "2025-04": 3925,
-    "2025-05": 4154,
-    "2025-06": 4606,
+    "2025-03": 4459,
+    "2025-04": 3930,
+    "2025-05": 4157,
+    "2025-06": 4607,
     "2025-07": 3782,
     "2025-08": 3791,
-    "2025-09": 4419,
-    "2025-10": 4442,
-    "2025-11": 4141,
-    "2025-12": 3950,
-    "2026-01": 3247,
-    "2026-02": 3409,
+    "2025-09": 4420,
+    "2025-10": 4445,
+    "2025-11": 4142,
+    "2025-12": 3956,
+    "2026-01": 3254,
+    "2026-02": 3410,
     "2026-03": 4086,
     "2026-04": 3374,
     "2026-05": 3232,
@@ -2716,10 +2717,11 @@
     "2026-07": 3005,
     "2026-08": 3022,
     "2026-09": 3188,
-    "2026-10": 2326,
-    "2026-11": 756
+    "2026-10": 2337,
+    "2026-11": 779,
+    "2026-12": 2
   },
-  "generated_at": "2026-12-01T12:36:04.160321+00:00",
+  "generated_at": "2026-12-01T23:46:13.263470+00:00",
   "scraper_health": {
     "run_at": "2026-12-01T02:14:07.801025+00:00",
     "run_duration_s": 4385.4,
@@ -3317,7 +3319,7 @@
         "note": null,
         "state_count": 100804,
         "jsonl_size_mb": 1525.7,
-        "jsonl_mtime": "2026-12-01T12:01:00.733295+00:00"
+        "jsonl_mtime": "2026-12-01T13:01:17.738678+00:00"
       },
       "postcom": {
         "success": true,
@@ -4079,19 +4081,19 @@
       "chapter": 11,
       "bachelor_thesis": 4
     },
-    "citation_edges": 9882824,
-    "statute_edges": 12527823
+    "citation_edges": 9885791,
+    "statute_edges": 12530515
   },
   "interesting_stats": {
     "most_cited_decision": {
       "docket": "125 V 351",
-      "citation_count": 109046,
+      "citation_count": 109061,
       "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
     },
     "most_cited_statute": {
       "law_code": "LTF",
       "article": "100",
-      "ref_count": 196807
+      "ref_count": 196852
     },
     "oldest_decision": {
       "docket": "1_I_3",
@@ -4103,23 +4105,23 @@
       "de_pct": 45.6,
       "fr_pct": 46.4,
       "it_pct": 8.0,
-      "total": 1049014
+      "total": 1049206
     },
     "regeste_coverage": {
       "pct": 37.3,
-      "with_regeste": 393440,
-      "total": 1055260
+      "with_regeste": 393453,
+      "total": 1055454
     },
     "graph_size": {
-      "decision_edges": 9229204,
-      "statute_edges": 12527823,
-      "total": 21757027
+      "decision_edges": 9263041,
+      "statute_edges": 12530515,
+      "total": 21793556
     },
     "echr_switzerland": {
       "total": 1540,
       "grand_chamber": 19,
       "in_2026": 42,
-      "ecthr_corpus_total": 9691,
+      "ecthr_corpus_total": 9693,
       "most_recent": {
         "decision_date": "2026-11-12",
         "docket": "20261112_45008_22",
@@ -4130,25 +4132,25 @@
     "top_5_decisions": [
       {
         "docket": "125 V 351",
-        "citation_count": 109046,
+        "citation_count": 109061,
         "regeste_excerpt": "Regeste\n Art. 4 BV; Art. 108 Abs. 1 lit. b UVG; Art. 40 BZP in Verbindung mit Art. 19 VwVG; Art. 95 Abs. 2 in Verbindung mit Art. 113 und 132 OG: Beweiswürdigun",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
       },
       {
         "docket": "122 V 157",
-        "citation_count": 57048,
+        "citation_count": 57052,
         "regeste_excerpt": "Regeste\n Art. 4 BV, Art. 6 Ziff. 1 EMRK. - Art. 4 BV und Art. 6 Ziff. 1 EMRK umfassen keinen formellen Anspruch auf Beizug versicherungsexterner medizinischer G",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_122 V 157"
       },
       {
         "docket": "134 V 231",
-        "citation_count": 39166,
+        "citation_count": 39175,
         "regeste_excerpt": "Regeste\n Art. 6 Abs. 1 UVG; Beweiswert diagnostischer Methoden; funktionelle Magnetresonanztomographie; Schleudertrauma. Eine medizinisch-diagnostische Methode ",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_134 V 231"
       },
       {
         "docket": "126 V 75",
-        "citation_count": 35363,
+        "citation_count": 35364,
         "regeste_excerpt": "Regeste\n Art. 28 Abs. 2 IVG: Kürzung von Tabellenlöhnen. - Für die Bestimmung des Invalideneinkommens ist primär von der beruflich-erwerblichen Situation auszug",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_126 V 75"
       },
@@ -4163,37 +4165,37 @@
       {
         "law_code": "LTF",
         "article": "100",
-        "ref_count": 196807
+        "ref_count": 196852
       },
       {
         "law_code": "LTF",
         "article": "113",
-        "ref_count": 120398
+        "ref_count": 120421
       },
       {
         "law_code": "LTF",
         "article": "42",
-        "ref_count": 108863
+        "ref_count": 108872
       },
       {
         "law_code": "BGG",
         "article": "42",
-        "ref_count": 97821
+        "ref_count": 97844
       },
       {
         "law_code": "BGG",
         "article": "66",
-        "ref_count": 61392
+        "ref_count": 61411
       }
     ],
     "materialien_coverage": {
-      "total_documents": 43858,
-      "paragraphs": 5544719,
+      "total_documents": 43861,
+      "paragraphs": 5544736,
       "article_links": 33381,
       "by_language": {
-        "de": 17825,
-        "fr": 17732,
-        "it": 8301
+        "de": 17826,
+        "fr": 17733,
+        "it": 8302
       },
       "by_doc_type": {
         "bericht_bundesrat": 4518,
@@ -4201,7 +4203,7 @@
         "botschaft": 26253,
         "erlassentwurf": 1974,
         "stellungnahme_bundesrat": 1858,
-        "vernehmlassung_eroeffnung": 4315
+        "vernehmlassung_eroeffnung": 4318
       },
       "year_range": {
         "from": 1850,
@@ -4212,16 +4214,16 @@
       "by_doc_type": {
         "ergebnisbericht": 2026,
         "erlaeuternder_bericht": 2651,
-        "stellungnahmen": 1375,
+        "stellungnahmen": 1376,
         "synoptische_tabelle": 255,
         "vernehmlassung_diverses": 938,
         "vernehmlassungsvorlage": 3364
       },
-      "counted_at": "2026-11-27T22:47:56+00:00",
-      "documents": 10609,
-      "paragraphs": 12045044,
-      "procedures": 2701,
-      "procedures_fedlex": 2589,
+      "counted_at": "2026-11-30T22:51:44+00:00",
+      "documents": 10610,
+      "paragraphs": 12048705,
+      "procedures": 2702,
+      "procedures_fedlex": 2590,
       "year_range": {
         "from": 1993,
         "to": 2026
@@ -4380,9 +4382,9 @@
       {
         "court": "ge_gerichte",
         "earliest": "1908-11-08",
-        "latest": "2026-11-11",
+        "latest": "2026-11-16",
         "span_years": 118,
-        "decision_count": 172072
+        "decision_count": 172122
       },
       {
         "court": "mkg",
@@ -4698,12 +4700,52 @@
         "summary": "Eidgenössische Volksabstimmung vom 8. März 2026,"
       },
       {
+        "decision_id": "bger_5A_1046_2026",
+        "docket": "5A_1046/2026",
+        "date": "2026-11-20",
+        "court": "bger",
+        "language": "fr",
+        "summary": "mesures provisionnelles de protection immédiate d'un enfant mineur (procédure de retour),"
+      },
+      {
+        "decision_id": "bger_5A_1045_2026",
+        "docket": "5A_1045/2026",
+        "date": "2026-11-20",
+        "court": "bger",
+        "language": "fr",
+        "summary": "mesures provisionnelles de protection immédiate d'un enfant mineur (procédure de retour d'enfant),"
+      },
+      {
+        "decision_id": "bger_1C_632_2026",
+        "docket": "1C_632/2026",
+        "date": "2026-11-20",
+        "court": "bger",
+        "language": "de",
+        "summary": "Führerausweisentzug,"
+      },
+      {
+        "decision_id": "bger_1C_630_2026",
+        "docket": "1C_630/2026",
+        "date": "2026-11-20",
+        "court": "bger",
+        "language": "de",
+        "summary": "Baubewilligung,"
+      },
+      {
         "decision_id": "bger_12T_2_2026",
         "docket": "12T_2/2026",
         "date": "2026-11-20",
         "court": "bger",
         "language": "de",
         "summary": ""
+      },
+      {
+        "decision_id": "bger_8C_253_2026",
+        "docket": "8C_253/2026",
+        "date": "2026-11-19",
+        "court": "bger",
+        "language": "de",
+        "summary": "Invalidenversicherung (Invalidenrente; Revision),"
       },
       {
         "decision_id": "bger_5A_1168_2026",
@@ -4722,55 +4764,33 @@
         "summary": "Aufschiebende Wirkung (Kontosperre, Verlustscheine),"
       },
       {
-        "decision_id": "bger_6B_568_2026",
-        "docket": "6B_568/2026",
-        "date": "2026-11-18",
+        "decision_id": "bger_5A_1127_2026",
+        "docket": "5A_1127/2026",
+        "date": "2026-11-19",
         "court": "bger",
-        "language": "de",
-        "summary": "Mehrfacher Betrug,"
-      },
-      {
-        "decision_id": "bger_4D_217_2026",
-        "docket": "4D_217/2026",
-        "date": "2026-11-18",
-        "court": "bger",
-        "language": "de",
-        "summary": "Rechtsöffnung,"
-      },
-      {
-        "decision_id": "bger_4D_209_2026",
-        "docket": "4D_209/2026",
-        "date": "2026-11-18",
-        "court": "bger",
-        "language": "de",
-        "summary": "Rechtsöffnung,"
-      },
-      {
-        "decision_id": "bger_4D_207_2026",
-        "docket": "4D_207/2026",
-        "date": "2026-11-18",
-        "court": "bger",
-        "language": "de",
-        "summary": "Rechtsöffnung,"
-      },
-      {
-        "decision_id": "bger_1C_628_2026",
-        "docket": "1C_628/2026",
-        "date": "2026-11-18",
-        "court": "bger",
-        "language": "de",
-        "summary": "Eidgenössische Volksabstimmung vom 29. November 2026 über die Volksinitiative \"Ja zu fairen Bundessteuern auch für Ehepaare - Diskriminierung der Ehe endlich abschaffen!\","
-      },
-      {
-        "decision_id": "bger_9C_746_2026",
-        "docket": "9C_746/2026",
-        "date": "2026-11-17",
-        "court": "bger",
-        "language": "de",
-        "summary": "Krankenversicherung,"
+        "language": "fr",
+        "summary": "placement à des fins d'assistance,"
       }
     ],
     "cantonal": [
+      {
+        "decision_id": "ecthr_chamber_9932_21_20261201",
+        "docket": "9932/21_20261201",
+        "date": "2026-12-01",
+        "court": "ecthr_chamber",
+        "language": "en",
+        "summary": "Preliminary objection dismissed (Art. 37) Striking out applications-{general};(Art. 37-1) Striking out applications;Violation of Article 6 - Right to a fair trial (Article 6 - Administrative proceedings;Article 6-1 - Fa…",
+        "canton": "CE"
+      },
+      {
+        "decision_id": "ecthr_chamber_6719_23_20261201",
+        "docket": "6719/23_20261201",
+        "date": "2026-12-01",
+        "court": "ecthr_chamber",
+        "language": "en",
+        "summary": "Violation of Article 5 - Right to liberty and security (Article 5-1 - Deprivation of liberty);Violation of Article 8 - Right to respect for private and family life (Article 8-1 - Respect for private life);Violation of A…",
+        "canton": "CE"
+      },
       {
         "decision_id": "ecthr_chamber_48589_21_20261126",
         "docket": "48589/21_20261126",
@@ -4841,24 +4861,6 @@
         "court": "ecthr_chamber",
         "language": "en",
         "summary": "No violation of Article 14+2 - Prohibition of discrimination (Article 14 - Discrimination) (Article 2 - Right to life;Positive obligations;Article 2-1 - Life);No violation of Article 14+2-1 - Prohibition of discriminati…",
-        "canton": "CE"
-      },
-      {
-        "decision_id": "ecthr_chamber_48589_21_20261124",
-        "docket": "48589/21_20261124",
-        "date": "2026-11-24",
-        "court": "ecthr_chamber",
-        "language": "fr",
-        "summary": "Non-violation de l'article 10 - Liberté d'expression - {général} (Article 10-1 - Liberté d'expression); No violation: 10;10-1; [EGMR / CourEDH / CorteEDU; Art. 10 EMRK / CEDH / CEDU]",
-        "canton": "CE"
-      },
-      {
-        "decision_id": "ecthr_chamber_45940_17_46171_17_20261124",
-        "docket": "45940/17_46171/17_20261124",
-        "date": "2026-11-24",
-        "court": "ecthr_chamber",
-        "language": "en",
-        "summary": "Preliminary objection dismissed (Art. 35) Admissibility criteria;(Art. 35-2-b) Matter already submitted to another international procedure;Remainder inadmissible (Art. 35) Admissibility criteria;(Art. 35-3-a) Manifestly…",
         "canton": "CE"
       }
     ]
@@ -4986,8 +4988,9 @@
     }
   ],
   "delta": {
-    "total": 116,
+    "total": 194,
     "by_court": {
+      "bger": 34,
       "ge_gerichte": 50,
       "bvger": 16,
       "vd_gerichte": 23,
@@ -4998,6 +5001,7 @@
       "be_verwaltungsgericht": 8,
       "bstger": 4,
       "ne_gerichte": 10,
+      "ecthr_chamber": 2,
       "sz_verwaltungsgericht": 11,
       "ag_strafgericht": 2,
       "ag_versicherungsgericht": 2,
@@ -5015,9 +5019,13 @@
       "GR": 5,
       "AG": 17,
       "NE": 10,
+      "CE": 2,
       "SZ": 11
     },
-    "corpus": {},
+    "corpus": {
+      "citation_edges": 2967,
+      "statute_edges": 2692
+    },
     "previous_generated_at": "2026-11-30T22:12:31.035488+00:00"
   }
 }
