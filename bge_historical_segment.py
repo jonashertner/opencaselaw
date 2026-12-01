@@ -49,7 +49,7 @@ from datetime import date
 # covers the 19th-century "Urtheil" and the accent-less "Arret".
 _RULING = (
     r"(?:Auszug\s+aus\s+(?:dem|der|den)\s+|Ausz[üu]ge\s+aus\s+(?:dem|den)\s+"
-    r"|Extraits?\s+(?:de\s+l['’]\s*|de\s+la\s+|du\s+|des\s+)"
+    r"|Extraits?\s+(?:d[ea]\s+l['’]\s*|de\s+la\s+|du\s+|des\s+)"
     r"|Estratt[oi]\s+(?:della\s+|dalla\s+|del\s+|dello\s+|dell['’]\s*))?"
     r"(?:Urt(?:h)?eils?|Entscheid(?:ung)?|Beschlu(?:ss|ß)|Bescheid|Verf[üu]gung"
     r"|Arr[êe]ts?|Jugement|D[ée]cision|Sentenza|Decisione|Giudizio|Decreto"
@@ -61,7 +61,11 @@ _RULING = (
     # 40-64: a stray mark or a misread first letter ("'Urteil", "T1rteilvom
     # 12. März 1914", BGE 40 I 116; never a lower-case one, so "Vorteil" is
     # not a ruling), "Arrit" for "Arrêt" (41 I 384)
-    r"|(?-i:[^\sa-zäöü]{0,2})rt(?:h)?eil(?:vom)?|Arr[iä]t)\b"
+    r"|(?-i:[^\sa-zäöü]{0,2})rt(?:h)?eil(?:vom)?|Arr[iä]t"
+    # and, report 2026-11-28/30: "74. tJ'rteil der I. Zivilabteilung" (BGE
+    # 52 II 434 ran into No 74), "46. Extrait de l'arrllt" (78 II 265),
+    # "72. Extrait da l'arret" (52 II 428)
+    r"|(?-i:[a-z][^\sa-zäöü]{1,2})rteil|Arr(?-i:[a-zäöü]{2})t)\b"
 )
 _SERIAL = r"(?m)^[ \t]*(?P<serial>\d{1,3})[ \t]*[.,][ \t]*"
 
@@ -90,7 +94,7 @@ WEAK_HEADER_RE = re.compile(
 # Richoz contra Bavaud", BGE 62 II 193; "cattse", "canse", "eause").
 _PARTIES = (r"\bi\s*\.?\s*S\s*\.|\bin\s+Sachen\b"
             r"|\bdans\s+la\s*,?\s*(?:cause|causa|cattse|canse|eause)\b"
-            r"|\ben\s+la\s+cause\b|\bnella\s+ca\w{2,4}\b|\bin\s+causa\b")
+            r"|\ben\s+la\s+cause\b|\bne\S{1,2}a\s+ca\w{2,4}\b|\bin\s+causa\b")
 _HEADER_CONFIRM_RE = re.compile(
     _PARTIES + r"|\bgegen\b|\bcontre\b|\bcontro\b|\b(?:vom|du|del|dell['’])\s*\d{1,2}",
     re.IGNORECASE,

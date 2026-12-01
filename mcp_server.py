@@ -6080,6 +6080,22 @@ def _get_manifest_conn() -> sqlite3.Connection | None:
         return None
 
 
+def _manifest_date_match_clause(conn) -> str:
+    """" AND date_match = 1" when the manifest records date agreement, else "".
+
+    A link whose two rows disagree on decision_date may join two rulings of one
+    procedure (VD: the findinfo page of a 24 April 2015 judgment was labelled a
+    copy of the 10 March 2016 appeal ruling CO06.037601 on the same procedure
+    number; report 2026-11-30). Such a link is no evidence that the rows are one
+    decision, so it names no canonical id. A manifest built before the column
+    existed keeps the old behaviour."""
+    try:
+        cols = {r[1] for r in conn.execute("PRAGMA table_info(decision_representations)")}
+    except sqlite3.Error:
+        return ""
+    return " AND date_match = 1" if "date_match" in cols else ""
+
+
 def _representation_info(decision_id: str | None) -> dict | None:
     """Representation links for one decision_id, or None when unlinked.
 
@@ -6096,10 +6112,11 @@ def _representation_info(decision_id: str | None) -> dict | None:
         return None
     try:
         canonical = decision_id
+        dm = _manifest_date_match_clause(conn)
         row = conn.execute(
             "SELECT canonical_decision_id FROM decision_representations "
             "WHERE member_decision_id = ? "
-            "AND canonical_decision_id != member_decision_id",
+            "AND canonical_decision_id != member_decision_id" + dm,
             (decision_id,),
         ).fetchone()
         if row:
@@ -6114,7 +6131,7 @@ def _representation_info(decision_id: str | None) -> dict | None:
                 "confidence FROM decision_representations "
                 "WHERE canonical_decision_id = ? "
                 "AND member_decision_id != canonical_decision_id "
-                "AND member_decision_id != ?",
+                "AND member_decision_id != ?" + dm,
                 (canonical, decision_id),
             )
         ]
@@ -6142,12 +6159,13 @@ def _canonical_links_for(decision_ids) -> dict[str, str] | None:
         return None
     links: dict[str, str] = {}
     try:
+        dm = _manifest_date_match_clause(conn)
         for i in range(0, len(ids), 500):
             chunk = ids[i:i + 500]
             for r in conn.execute(
                 "SELECT member_decision_id, canonical_decision_id "
                 f"FROM decision_representations "
-                f"WHERE member_decision_id IN ({','.join('?' * len(chunk))})",
+                f"WHERE member_decision_id IN ({','.join('?' * len(chunk))})" + dm,
                 chunk,
             ):
                 if r[1]:
@@ -16144,6 +16162,11 @@ def _e_number_sort_key(e_number: str) -> tuple:
     out = []
     for level in re.split(r"[./]", str(e_number or "")):
         m = _E_NUMBER_LEVEL_RE.match(level)
+        roman = re.fullmatch(r"([IVX]{1,6})([a-z]{0,2})", level or "")
+        if roman and _roman_value(roman.group(1)):
+            # Roman top numbers (Vaud "En droit: I. ... VI.a)") sort by value.
+            out.append((_roman_value(roman.group(1)), roman.group(2)))
+            continue
         if level and m:
             out.append((int(m.group(1)) if m.group(1) else 0, m.group(2).lower()))
         else:
@@ -16349,7 +16372,7 @@ def _format_date_localized(iso_date: str | None, lang: str) -> str:
 # (issue #47). Longest alternatives first so "erw" doesn't pre-empt "erwägung".
 _ERW_PREFIX_RE = re.compile(
     r"^(?:erwägung|erwaegung|considérant|considerant|considerando|consid|cons|erw|e)"
-    r"\.?\s*(?=\d)",
+    r"(?:\.?\s*(?=\d)|(?:\.\s*|\s+)(?=(?-i:[IVX]{1,6}[a-z]{0,2})(?:/|$)))",
     re.IGNORECASE,
 )
 
@@ -17377,6 +17400,12 @@ def _handle_get_decision_structure(*, decision_id: str, paragraph_excerpt_chars:
     }
 
 
+# A month name after a line-leading number makes the line a date, not a heading.
+_MONTH_WORD = (
+    r"(?:janvier|f[ée]vrier|mars|avril|mai|juin|juillet|ao[uû]t|septembre|octobre|novembre|d[ée]cembre|"
+    r"Januar|Februar|März|April|Juni|Juli|August|September|Oktober|November|Dezember|"
+    r"gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|dicembre)\b")
+
 _DISPOSITIVE_RE = re.compile(
     r"^\s*(Demnach erkennt|Demnach beschliesst|Par ces motifs|Per questi motivi|Dispositiv)\b",
     re.IGNORECASE | re.MULTILINE)
@@ -17426,7 +17455,9 @@ def _is_page_of_pages(line: str) -> bool:
     m = _PAGE_OF_PAGES_LINE.match(line)
     return bool(m) and 0 < int(m.group(1)) <= int(m.group(2))
 # "10.–" alone on its line is an amount in francs, not "10." with a dash heading.
-_AMOUNT_LINE = re.compile(r"^[ \t]*\d+(?:\.\d+)*\.?[ \t]*[-\u2013\u2014\x96]+[ \t]*$")
+# The dash of an amount follows the figure directly; "3. -" and "2 -", with a
+# space, are the headings of the printed BGE (report 2026-11-30).
+_AMOUNT_LINE = re.compile(r"^[ \t]*\d+(?:\.\d+)*\.?[-\u2013\u2014\x96]+[ \t]*$")
 
 
 def _previous_text_line(text: str, pos: int) -> tuple[str, bool]:
@@ -17543,8 +17574,19 @@ def _erwaegung_from_text(full_text: str | None, e_number: str,
     number = re.escape(e_number)
     depth = e_number.count(".")
     # "2.3", "2.3.", "E. 2.3", "Erw. 2.3", "consid. 2.3", "2.3 -", "2.3:" at a line start
+    # A top number without its dot is a heading only when a dash, a colon or
+    # the line end follows: "2 mars 1999, J.G. ..." (a date), "15 novembre
+    # 2010" and "7 Über den Wert haben sich ..." (a footnote) were served as
+    # E. 2, E. 15 and E. 7 (report 2026-11-30). Sub-numbers keep the BGE
+    # form "2.3 Dass ...". No number followed by a month is a heading.
+    after = r"(?=[ \t]*(?:[-–—:]|[A-Za-zÀ-ÿ(«\"']|$))"
+    if depth == 0:
+        after = r"(?:\.(?=[ \t]*(?:[-–—:]|[A-Za-zÀ-ÿ(«\"'\x92]|$))|(?=[ \t]*(?:[-–—:]|$)))"
+    else:
+        after = r"\.?" + after
     heading = re.compile(
-        r"^[ \t]*(?:(?:E|Erw|Erwägung|consid|cons|c)\.?[ \t]*)?" + number + r"\.?(?=[ \t]*(?:[-–—:]|[A-Za-zÀ-ÿ(«\"']|$))",
+        r"^[ \t]*(?:(?:E|Erw|Erwägung|consid|cons|c)\.?[ \t]*)?" + number + after
+        + r"(?![ \t]*" + _MONTH_WORD + r")",
         re.MULTILINE)
     after_regeste = 0
     reg = (regeste or "").replace("\r\n", "\n").strip()
@@ -17594,6 +17636,24 @@ def _erwaegung_from_text(full_text: str | None, e_number: str,
             "text": block[:60000]}
 
 
+def _roman_value(s: str) -> int | None:
+    """The value of a roman numeral written canonically ("VI" -> 6), else None."""
+    if not s or not re.fullmatch(r"[IVX]{1,6}", s):
+        return None
+    vals = {"I": 1, "V": 5, "X": 10}
+    total, prev = 0, 0
+    for ch in reversed(s):
+        v = vals[ch]
+        total += -v if v < prev else v
+        prev = max(prev, v)
+    out, n = "", total
+    for v, r in ((10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")):
+        while n >= v:
+            out += r
+            n -= v
+    return total if out == s else None
+
+
 def _text_heading_fits_structure(e_number: str, paragraphs: list[dict] | None) -> bool:
     """A heading found in the text for a number the structure index lacks is
     taken only when its top level lies within the index's own numbering. An
@@ -17606,6 +17666,11 @@ def _text_heading_fits_structure(e_number: str, paragraphs: list[dict] | None) -
         if m and m.group() != "0":
             tops.add(int(m.group()))
     m = re.match(r"\d+", e_number or "")
+    if not tops and m and any(_roman_value(re.sub(r"[a-z/]+$", "", p.get("e_number") or ""))
+                              for p in paragraphs or []):
+        # The index numbers its Erwägungen I., II., ...: an arabic "42." in
+        # the text is a numbered fact (Vaud 25/2015/PHC, report 2026-11-30).
+        return False
     if not tops or not m:
         return True
     return min(tops) <= int(m.group()) <= max(tops) + 1

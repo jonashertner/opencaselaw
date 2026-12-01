@@ -65,15 +65,34 @@ DISPOSITIV_PATTERNS = {
         (r"Demnach\s+wird\s+(?:erkannt|verfügt|beschlossen)\s*:?", "ranked_de_passive"),
         (r"Aus\s+diesen\s+(?:Gründen|Erwägungen)\s+(?:erkennt|beschliesst|verfügt|ergibt|ist|kann)\b", "fallback_de_aus_gruenden"),
         (r"Demgemäss\s+(?:erkennt|beschliesst|verfügt)\b", "fallback_de_demgemaess"),
+        # Cantonal courts head the Dispositiv with a line of its own: "Es wird
+        # erkannt:" (Obergericht ZH LF200041), "Das Gericht erkennt:"
+        # (Bezirksgericht Zürich CP030032-L). Without it the Erwägungen ran
+        # into the Dispositiv and its orders were served as "E. 5", "E. 6"
+        # (report 2026-11-30). Taken at its last occurrence: a lower court's
+        # Dispositiv quoted in the facts comes earlier.
+        (r"^[ \t]*(?:[IVX]+\.[ \t]*)?(?:Es\s+wird\s+(?:erkannt|beschlossen|verfügt)|"
+         r"(?:Das|Die)\s+(?:\S+\s+){0,2}?(?:Gericht|Obergericht|Kantonsgericht|Bezirksgericht|"
+         r"Einzelgericht|Einzelrichter(?:in)?|Handelsgericht|Verwaltungsgericht|Versicherungsgericht|"
+         r"Kassationsgericht|Gerichtspräsidium|Präsidium|Kammer|Rekurskommission|Abteilung)"
+         r"\s+(?:erkennt|beschliesst|verfügt|entscheidet))\s*:[ \t]*$", "last_de_line_erkennt"),
     ],
     "fr": [
         (r"Par\s+ces\s+motifs,?\s+le\s+Tribunal\s+(?:fédéral|militaire\s+de\s+cassation|administratif\s+fédéral|pénal\s+fédéral)\s+(?:prononce|ordonne|arrête)\s*:?", "ranked_fr_TF"),
         # MKG FR bare opener — often the only Dispositiv marker in MKG FR.
         (r"Le\s+Tribunal\s+militaire\s+de\s+cassation\s+prononce\s*:?", "ranked_fr_MKG"),
         (r"Par\s+ces\s+motifs,?\s+(?:la\s+Cour|le\s+Président|la\s+Présidente|le\s+Juge\s+instructeur|le\s+Vice-président)[^:\n]*(?:prononce|ordonne|arrête)\s*:?", "ranked_fr_judge"),
-        (r"Par\s+ces\s+motifs,?\s+(?:la\s+Cour|le\s+Tribunal|le\s+Président|la\s+Présidente)\b", "fallback_fr_par_ces_motifs"),
-        (r"Par\s+ces\s+motifs\s*:?\s*$", "fallback_fr_bare"),
+        # Also "Par ces motifs,\n\nLA IIe COUR CIVILE" and, glued by the
+        # export, "Par\r\nces motifs,LA Ie COUR CIVILE" (Neuchâtel; report
+        # 2026-11-30: its orders "1. Rejette la demande." were served as E. 1).
+        (r"Par\s+ces\s+motifs\s*,?\s*(?:la|le)\s+(?:[IVX]+(?:e|ème|re)?\s+)?(?:Cour|Tribunal|Président|Présidente|Chambre|Juge)\b",
+         "fallback_fr_par_ces_motifs"),
+        (r"Par\s+ces\s+motifs\s*[,:]?\s*$", "fallback_fr_bare"),
         (r"par\s+ces\s+motifs,?\s+prononce\s*:?", "fallback_fr_lc_prononce"),
+        # The printed BGE of the first volumes: "Le Tribunal fédéral prononce:"
+        # on a line of its own, often OCR-damaged ("Le Tribunal fMeral
+        # prononce:", "Le Tribunal lederal prononce:", BGE 45 II 527).
+        (r"^[ \t]*Le\s+Tribunal(?:\s+\S+){1,2}\s+prononce\s*:?[ \t]*$", "last_fr_line_prononce"),
     ],
     "it": [
         (r"Per\s+questi\s+motivi,?\s+il\s+Tribunale\s+(?:federale|militare\s+di\s+cassazione|amministrativo\s+federale|penale\s+federale)\s+pronuncia\s*:?", "ranked_it_TF"),
@@ -85,8 +104,20 @@ DISPOSITIV_PATTERNS = {
         # TI Pretura penale short-form decisions close with a bare
         # "decreta:" as the operative marker.
         (r"\bdecreta\s*:", "ranked_it_decreta"),
+        # The printed BGE: "Il Tribunale federale pronuncia :" on its own line,
+        # "Il" often read as "11" (BGE 44 II 348 served it as "E. 11").
+        (r"^[ \t]*(?:Il|I1|1l|11)\s+Tribunale(?:\s+\S+){1,2}\s+pronuncia\s*:?[ \t]*$", "last_it_line_pronuncia"),
+        # Ticino courts close the recitals with "dichiara e pronuncia:" (or
+        # "pronuncia:", "decide:") on a line of their own; the orders that
+        # follow were indexed as Erwägungen (ti_gerichte_52.1998.30).
+        (r"^[ \t]*(?:dichiara\s+e\s+pronuncia|pronuncia|decide|dichiara)\s*:[ \t]*$", "last_it_line_dichiara"),
     ],
 }
+
+# Dispositiv headings taken at their last occurrence in the text (see the
+# patterns above).
+_LAST_MATCH_LABELS = {"last_de_line_erkennt", "last_fr_line_prononce", "last_it_line_pronuncia",
+                      "last_it_line_dichiara"}
 
 ERWAEGUNGEN_PATTERNS = {
     "de": [
@@ -109,6 +140,10 @@ ERWAEGUNGEN_PATTERNS = {
         (r"in\s*Erwägung\s*:", "ranked_de_inerwaegung_colon"),
         (r"^\s*Erwägungen\s*:?\s*$", "ranked_de_header"),
         (r"^\s*Erwägung\s*:?\s*$", "ranked_de_singular"),
+        # A numbered section heading: "II. Erwägungen" (Kantonsgericht GR ZK1
+        # 2015 59, report 2026-11-30: the Rechtsbegehren in the facts were
+        # served as E. 3).
+        (r"^[ \t]*(?:[IVX]{1,4}|[A-H])\.[ \t]*Erwägungen[ \t]*:?[ \t]*$", "ranked_de_header_numbered"),
     ],
     "fr": [
         # BGE-FR canonical opener — covers 99% of BGE-FR decisions
@@ -116,7 +151,7 @@ ERWAEGUNGEN_PATTERNS = {
         # NE direct texts letter-space the heading ("C O N S I D E R A N T
         # en droit"). Require real spaces between letters so ordinary
         # "considérant" prose can never match.
-        (r"C\s+O\s+N\s+S\s+I\s+D\s+E\s+R\s+A\s+N\s+T(?:\s+en\s+droit)?",
+        (r"C\s+O\s+N\s+S\s+I\s+D\s+[EÉ]\s+R\s+A\s+N\s+T(?:\s+en\s+droit)?",
          "ranked_fr_ne_spaced"),
         # Court-specific "considère"
         (r"Le\s+Tribunal\s+(?:fédéral|administratif\s+fédéral|pénal\s+fédéral)\s+considère\s+en\s+(?:droit|fait)\s*:?", "ranked_fr_considere_TF"),
@@ -131,6 +166,12 @@ ERWAEGUNGEN_PATTERNS = {
         (r"^\s*Considérant\s*:\s*$", "ranked_fr_bare_header"),
         (r"^\s*Considérants?\s*:?\s*$", "ranked_fr_header"),
         (r"^\s*EN\s+DROIT\s*:?\s*$", "ranked_fr_uppercase"),
+        # The printed BGE without accents or OCR-damaged ("Considerant en
+        # droit:", "Considerant tn droit:", "Gonsidirant en droit:", BGE 50 II 46,
+        # 45 II 527, 78 II 265), and a
+        # split "En d roit :" (Vaud CO06.006184). Lines of their own only.
+        (r"^[ \t]*[CGO0]onsid\S{1,2}rant\s+[eti]n\s+droit\s*[:;]?[ \t]*$", "ranked_fr_considerant_ocr"),
+        (r"^[ \t]*En\s+d\s?roit\s*:?[ \t]*$", "ranked_fr_en_droit_line"),
     ],
     "it": [
         # BGE-IT
@@ -154,6 +195,10 @@ ERWAEGUNGEN_PATTERNS = {
         # Standalone "Diritto:" header (BStGer 247x, BVGer 26x)
         (r"^\s*Diritto\s*:\s*$", "ranked_it_diritto_header"),
         (r"^\s*IN\s+DIRITTO\s*:?\s*$", "ranked_it_uppercase"),
+        # OCR of the printed BGE: "Oonsiderando in diritto :", "Considerando
+        # in diritio :", "Consideralldo in diritto ;" (BGE 56 I 480, 44 II 348,
+        # 52 II 434).
+        (r"^[ \t]*[CGO0]onsidera\w{2,4}o\s+in\s+diri\w{2,3}\s*[:;]?[ \t]*$", "ranked_it_considerando_ocr"),
     ],
 }
 
@@ -237,10 +282,59 @@ ERW_PARA_RE_INLINE = re.compile(
 # "4 février 2013" / "3 et 4" at a line start are dates and enumerations in the
 # facts, not Erwägung markers (a Geneva ruling was segmented on such a date).
 _NOT_A_MARKER_AFTER = re.compile(
-    r"(?:janvier|f[ée]vrier|mars|avril|mai|juin|juillet|ao[uû]t|septembre|octobre|novembre|d[ée]cembre|"
+    r"(?:(?:janvier|f[ée]vrier|mars|avril|mai|juin|juillet|ao[uû]t|septembre|octobre|novembre|d[ée]cembre|"
     r"Januar|Februar|März|April|Juni|Juli|August|September|Oktober|November|Dezember|"
     r"gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|dicembre|"
-    r"et|und|e|ed|oder|ou|o)\b", re.IGNORECASE)
+    r"et|und|e|ed|oder|ou|o)\b"
+    # Nor the edition of a cited book broken over a line: "5. Auflage, Bern
+    # 2002, § 6 N 87" (Bezirksgericht Zürich CP030032-L served it as E. 5).
+    r"|(?:Auflage|Aufl\.|[ée]dition|[ée]d\.|edizione|ediz\.))", re.IGNORECASE)
+# A bare number (no dot) followed by another figure: "44 11 p. 352" is the
+# citation "RO 44 II p. 352" broken over a line (BGE 45 II 527 served it as its
+# only Erwägung, "E. 44"; report 2026-11-30). "1. 1.1 Ob die ..." (a heading
+# and its first sub-number on one line, BVGer) keeps its dot and stays.
+_FIGURE_AFTER_BARE = re.compile(r"\d")
+
+# A top number glued to its first word or to its first letter marker, as some
+# exports write it: "1.Selon la jurisprudence", "10.En fonction de" (Neuchâtel),
+# "6.a) In Ziffer 3" (Obergericht ZH LF200041), "1.a)\nNach Art. 557"
+# (Kantonsgericht GR), "2.a. La poursuite se continue ..." (Geneva; only "a.",
+# so "2.b." does not repeat the number). Report 2026-11-30: the real E. 6, 10 and 3h were called
+# invalid. The marker ends after the dot; a date ("5.Juli") is excluded.
+ERW_PARA_RE_GLUED = re.compile(
+    r"(?m)^[ \t]*(\d{1,2})\.(?=[a-z]\)|a\.(?:[ \t]+|[ \t]*\n[ \t]*)(?!Es\s+sei\b)[A-ZÀ-ÖØ-Þ]|[A-ZÀ-ÖØ-Þ][a-zà-öø-ÿ’'\x92])")
+
+# Roman top numbers ("I. Le demandeur ...", "III.a) La cause ..."), read only
+# when a block has no arabic numbering (Vaud: CO06.006184, 25/2015/PHC).
+_ROMAN_TOP_RE = re.compile(
+    r"(?m)^[ \t]*([IVX]{1,6})\.(?=[ \t]*(?:\n|$)|[ \t]+\S|[a-z]\))")
+_ROMAN_VALUES = {"I": 1, "V": 5, "X": 10}
+
+
+def _roman_to_int(s: str) -> int | None:
+    total, prev = 0, 0
+    for ch in reversed(s):
+        v = _ROMAN_VALUES.get(ch)
+        if v is None:
+            return None
+        total += -v if v < prev else v
+        prev = max(prev, v)
+    return total if _int_to_roman(total) == s else None
+
+
+def _int_to_roman(n: int) -> str:
+    out = ""
+    for v, r in ((10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")):
+        while n >= v:
+            out += r
+            n -= v
+    return out
+
+
+# The OCR of the printed BGE reads the ordinals "1°", "2°" as "10", "20"
+# (BGE 44 II 348: "10 La questione", "20 A proposito"; its Erwägungen were
+# lost and "Il Tribunale federale" became "E. 11"). Historical volumes only.
+_OCR_ORDINAL_RE = re.compile(r"(?m)^[ \t]*([1-9])[0°º][ \t]+(?=[A-ZÄÖÜÉÈÀ«\"(])")
 # Nor, where no-break spaces are read as heading spaces, a range of days
 # ("8.\u00a0bis\u00a016.\u00a0Januar\u00a02019: 9 Tage", St. Gallen).
 _RANGE_AFTER = re.compile(r"(?:bis|au|al)\s+\d", re.IGNORECASE)
@@ -290,9 +384,15 @@ def _erw_candidates(text: str, plain_spaces: bool = False) -> list[tuple[int, in
     seen = {}
     if plain_spaces:
         text = _plain_heading_spaces(text)
-    for pat in (ERW_PARA_RE, ERW_PARA_RE_INLINE):
+    for pat in (ERW_PARA_RE, ERW_PARA_RE_INLINE, ERW_PARA_RE_GLUED):
         for m in pat.finditer(text):
-            if pat is ERW_PARA_RE_INLINE and "." not in m.group(1) and _NOT_A_MARKER_AFTER.match(text[m.end():m.end() + 12]):
+            if pat is not ERW_PARA_RE and "." not in m.group(1) and _NOT_A_MARKER_AFTER.match(text[m.end():m.end() + 12]):
+                continue
+            if (pat is ERW_PARA_RE_GLUED and text.startswith("a.", m.end())
+                    and _ABBREV_BEFORE.search(text[:m.start()].rstrip("\n").rsplit("\n", 1)[-1])):
+                continue   # "consid.\n2.a. du 15 janvier 2004": a citation broken over a line
+            if (pat is ERW_PARA_RE_INLINE and "." not in m.group(1)
+                    and "." not in text[m.start():m.end()] and _FIGURE_AFTER_BARE.match(text, m.end())):
                 continue
             if plain_spaces and pat is ERW_PARA_RE_INLINE and _RANGE_AFTER.match(text, m.end()):
                 continue
@@ -396,7 +496,7 @@ def _validate_erw_sequence(markers: list[tuple[int, int, str]]) -> list[tuple[in
 # line ends or a sentence starts. Admitted only where the sequence already
 # found expects it (see _admit_ocr_tops).
 _OCR_TOP_RE = re.compile(
-    r"(?m)^[ \t]*(\d{1,2})[ \t]*([.,:;'`´\-–—_·•][ \t.,:;'`´\-–—_·•]*?)"
+    r"(?m)^[ \t]*(\d{1,2})[ \t]*([.,:;'`´\-–—_·•°º][ \t.,:;'`´\-–—_·•°º]*?)"
     r"[ \t]*(?:$|[ \t](?=[A-ZÄÖÜÉÈÀ«\"(]))")
 
 
@@ -492,6 +592,40 @@ def _admit_ocr_tops(text: str, valid: list[tuple[int, int, str]],
     return out
 
 
+def _sequence_from(found: list[tuple[int, int, int, str]]) -> list[tuple[int, int, str]]:
+    """The run 1, 2, 3, ... (each next value the last + 1) from ``found``
+    = (start, end, value, label) in text order, starting at the first 1.
+    A value out of step is skipped, so a quoted "II." in a conclusion list
+    after "IV." does not cut the run."""
+    out: list[tuple[int, int, str]] = []
+    want = 1
+    for start, end, value, label in found:
+        if value == want:
+            out.append((start, end, label))
+            want += 1
+    return out
+
+
+def _roman_tops(text: str, bounds: list[int]) -> list[tuple[int, int, str]]:
+    """Roman top numbers I., II., ... as a sequence of at least two, before
+    any ruling bound. The e_number is the roman numeral itself ("VI")."""
+    limit = bounds[0] if bounds else len(text)
+    found = []
+    for m in _ROMAN_TOP_RE.finditer(text, 0, limit):
+        value = _roman_to_int(m.group(1))
+        if value:
+            found.append((m.start(), m.end(), value, m.group(1)))
+    run = _sequence_from(found)
+    return run if len(run) >= 2 else []
+
+
+def _ordinal_tops(text: str, bounds: list[int]) -> list[tuple[int, int, str]]:
+    limit = bounds[0] if bounds else len(text)
+    found = [(m.start(), m.end(), int(m.group(1)), m.group(1))
+             for m in _OCR_ORDINAL_RE.finditer(text, 0, limit)]
+    return _sequence_from(found)
+
+
 def parse_erwaegungen_paragraphs(erw_text: str, ruling_bounds: bool = False,
                                  plain_spaces: bool = False) -> list[dict]:
     """Parse Erwägungen into list of {e_number, depth, parent, text}.
@@ -514,6 +648,17 @@ def parse_erwaegungen_paragraphs(erw_text: str, ruling_bounds: bool = False,
             heads = {_line_start(b) for b in bounds}
             candidates = [c for c in candidates if _line_start(c[0]) not in heads]
     valid = _admit_ocr_tops(erw_text, _validate_erw_sequence(candidates), bounds, lenient=ruling_bounds)
+    if ruling_bounds:
+        ordinal = _ordinal_tops(erw_text, bounds)
+        if len(ordinal) >= 2 and len(ordinal) >= len({n.split(".")[0] for _, _, n in valid}):
+            valid = ordinal
+    roman = _roman_tops(erw_text, bounds)
+    arabic_tops = {n.split(".")[0] for _, _, n in valid}
+    # Roman numbering wins where the block has no arabic one, or where the
+    # arabic markers are a stray few against a longer roman run (CO06.006184:
+    # I. to IX. with one quoted "6." inside).
+    if roman and (not arabic_tops or (len(roman) >= 3 and len(roman) > 2 * len(arabic_tops))):
+        valid = roman
     if not valid:
         # Fallback: whole text as single anonymous paragraph
         body = erw_text[:bounds[0]] if bounds else erw_text
@@ -538,7 +683,7 @@ def parse_erwaegungen_paragraphs(erw_text: str, ruling_bounds: bool = False,
 
 # A letter marker at a line start, or a double-letter marker right after a
 # single-letter one on the same line ("c) aa) Erstens ...").
-_LETTER_MARK_RE = re.compile(r"(?m)(?:^[ \t]*|(?<=\) ))([a-z]{1,2})\)[ \t]+(?=\S)")
+_LETTER_MARK_RE = re.compile(r"(?m)(?:^[ \t]*|(?<=\) ))([a-z]{1,2})\)(?:[ \t]+|[ \t]*\n[ \t]*)(?=\S)")
 
 
 def _lettered_units(parent_num: str, parent_depth: int, body: str,
@@ -584,7 +729,12 @@ def _lettered_units(parent_num: str, parent_depth: int, body: str,
 
 def _find(text: str, patterns: dict, lang: str) -> tuple[int | None, int | None, str | None]:
     for pat, label in patterns.get(lang, []):
-        m = re.search(pat, text, flags=re.MULTILINE | re.IGNORECASE)
+        if label in _LAST_MATCH_LABELS:
+            m = None
+            for m in re.finditer(pat, text, flags=re.MULTILINE | re.IGNORECASE):
+                pass
+        else:
+            m = re.search(pat, text, flags=re.MULTILINE | re.IGNORECASE)
         if m:
             return m.start(), m.end(), label
     return None, None, None
@@ -603,6 +753,18 @@ _PROSE_PRONE_OPENERS = {"ranked_de_erwaegung_gezogen", "ranked_de_in_erwaegung"}
 
 def _find_erwaegungen(text: str, lang: str) -> tuple[int | None, int | None, str | None]:
     start, end, label = _find(text, ERWAEGUNGEN_PATTERNS, lang)
+    if label == "ranked_fr_considerant" and text[start:start + 1].islower():
+        # "considérant que le demandeur a comparu ..." in the preamble of a
+        # Vaud judgment is procedure, not the reasoning, which opens later
+        # under "En droit :" (CO06.006184, report 2026-11-30: the facts were
+        # served as E. 1 to 15). A heading line after it opens the reasoning.
+        for pat, head_label in ERWAEGUNGEN_PATTERNS.get(lang, []):
+            if not pat.startswith(("^", r"^[ \t]")):
+                continue
+            m = re.search(pat, text[end:], flags=re.MULTILINE | re.IGNORECASE)
+            if m:
+                return end + m.start(), end + m.end(), head_label
+        return start, end, label
     if label not in _PROSE_PRONE_OPENERS:
         return start, end, label
     for pat, head_label in ERWAEGUNGEN_PATTERNS.get(lang, []):

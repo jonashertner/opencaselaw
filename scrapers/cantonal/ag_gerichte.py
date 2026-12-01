@@ -48,6 +48,7 @@ from __future__ import annotations
 
 import io
 import logging
+import re
 from typing import Iterator
 
 from base_scraper import BaseScraper
@@ -216,6 +217,62 @@ def extract_text_from_pdf(pdf_bytes: bytes) -> str:
 
 
 # ============================================================
+# Collection entries (AGVE and the courts' yearbooks)
+# ============================================================
+
+# A published Leitentscheid comes as the PDF of its yearbook pages, and a page
+# holds the end of the previous entry or the start of the next. Each entry opens
+# with its collection number at a line start ("50 Art. 741 ZGB", "61 Ertrag aus
+# unbeweglichem Vermögen; ...") and names its ruling in a trailer: "Aus dem
+# Entscheid des Obergerichts, 1. Zivilkammer, vom 24. Februar 2015
+# (ZOR.2014.81)." Report 2026-11-30: ZOR.2014.81 carried the head of No 51
+# (ZBE.2013.5), and its statutes field took that entry's norms.
+_ENTRY_HEAD_RE = re.compile(r"(?m)^[ \t]*(\d{1,3})[ \t]+(?=\S)")
+_ENTRY_TRAILER_RE = re.compile(
+    r"Aus\s+(?:dem|der|den)\s+(?:Entscheid(?:en)?|Urteil|Beschluss|Verfügung)[^()]{0,300}?\(([^()]{3,60})\)")
+_TRAILER_REACH = 1500
+
+
+def _docket_key(docket: str | None) -> str:
+    return re.sub(r"[^A-Z0-9]", "", (docket or "").upper())
+
+
+def collection_entries(text: str) -> list[tuple[int, int, str]]:
+    """(offset, number, trailer docket) of the entries of a yearbook text: heads
+    with consecutive numbers, each followed by its trailer within 1,500
+    characters and before the next head of the run."""
+    found = []
+    for m in _ENTRY_HEAD_RE.finditer(text or ""):
+        tr = _ENTRY_TRAILER_RE.search(text, m.end(), m.end() + _TRAILER_REACH)
+        if tr:
+            found.append((m.start(), int(m.group(1)), tr.group(1), tr.start()))
+    chain: list[tuple[int, int, str, int]] = []
+    for e in found:
+        if not chain or (e[1] == chain[-1][1] + 1 and e[0] > chain[-1][3]):
+            chain.append(e)
+    return [(off, num, docket) for off, num, docket, _ in chain]
+
+
+def own_collection_entry(text: str, docket: str | None) -> tuple[int, int] | None:
+    """The (start, end) of the entry whose trailer names ``docket`` when the text
+    holds two or more entries, else None (nothing to cut). An entry named by
+    no trailer or by two is left alone."""
+    entries = collection_entries(text)
+    key = _docket_key(docket)
+    if len(entries) < 2 or not key:
+        return None
+    own = [i for i, (_, _, d) in enumerate(entries) if key in _docket_key(d)]
+    if len(own) != 1:
+        return None
+    i = own[0]
+    start = entries[i][0]
+    end = entries[i + 1][0] if i + 1 < len(entries) else len(text)
+    if (start, end) == (0, len(text)) or end - start < 200:
+        return None
+    return start, end
+
+
+# ============================================================
 # Scraper
 # ============================================================
 
@@ -357,6 +414,10 @@ class AGGerichteScraper(BaseScraper):
 
         # === 2. Extract text from PDF ===
         full_text = extract_text_from_pdf(response.content)
+        # A yearbook page range: keep only this ruling's entry.
+        own = own_collection_entry(full_text, docket)
+        if own:
+            full_text = full_text[own[0]:own[1]].strip()
         if not full_text or len(full_text) < 50:
             logger.warning(
                 f"AG PDF text extraction too short for {docket}: "

@@ -322,11 +322,36 @@ def _e_number_sort_key(e_number: str) -> tuple:
     out = []
     for level in re.split(r"[./]", str(e_number or "")):
         m = _E_NUMBER_LEVEL_RE.match(level)
+        roman = re.fullmatch(r"([IVX]{1,6})([a-z]{0,2})", level or "")
+        value = _roman_value(roman.group(1)) if roman else None
+        if value:
+            # Roman top numbers (Vaud "En droit: I. ... VI.a)") sort by value;
+            # same rule as mcp_server._e_number_sort_key.
+            out.append((value, roman.group(2)))
+            continue
         if level and m:
             out.append((int(m.group(1)) if m.group(1) else 0, m.group(2).lower()))
         else:
             out.append((0, level.lower()))
     return tuple(out)
+
+
+def _roman_value(s: str) -> int | None:
+    """The value of a roman numeral written canonically ("VI" -> 6), else None."""
+    if not s or not re.fullmatch(r"[IVX]{1,6}", s):
+        return None
+    vals = {"I": 1, "V": 5, "X": 10}
+    total, prev = 0, 0
+    for ch in reversed(s):
+        v = vals[ch]
+        total += -v if v < prev else v
+        prev = max(prev, v)
+    out, n = "", total
+    for v, r in ((10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")):
+        while n >= v:
+            out += r
+            n -= v
+    return total if out == s else None
 
 
 def _fetch_structure(decision_id: str) -> dict | None:
