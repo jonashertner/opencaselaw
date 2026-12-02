@@ -195,16 +195,35 @@ Vista delta.
 Rebuild without `--hist` (layer gone, rest unchanged) or the curia-vista
 rollback. `rm -r /mnt/HC_Volume_104655575/ab_historical` frees ~35 GB.
 
-## 9. Open question for Jonas: the AB 1982–1999 rows in `ch_vb`
+## 9. The AB 1982–1999 rows in `ch_vb` — decided: drop once the layer is live
 
-`ch_vb` holds 7,091 Amtliches Bulletin pages (1982–1999, old entscheidsuche
-CH_VB feed, restored 2026-10-30 as the only searchable pre-1999 AB). They
-are the same Bundesarchiv units this layer loads (their footer carries the
-Ref. No), but as fake decisions: every row tagged `de`, unreliable dates,
-no council, no printed page. Options:
+`ch_vb` holds about 7,090 Amtliches Bulletin pages (1982–1999, old
+entscheidsuche CH_VB feed, restored 2026-10-30 as the only searchable
+pre-1999 AB): the same Bundesarchiv units this layer loads, but as fake
+decisions (every row `de`, unreliable dates, no council, no printed page).
+**Jonas, 2026-12-02: drop them once the layer is live.** The Bundesblatt,
+Amtliche Sammlung and VPB rows stay.
 
-- **(a) Drop them from `ch_vb` once this layer is live** (shard edit +
-  swap-gate exemption, as in the 10-27 VPB-only apply). Recommended: one
-  copy, with metadata and cites.
-- (b) Keep them, each row pointing to `get_debate(unit_id=<Ref. No>)`.
-- (c) Keep them as they are.
+`scripts/ch_vb_drop_ab.py` drops a row only if its portal id is a Bulletin
+reference number **and** the live `curia_vista.db` serves that unit
+(`hist_units`, read-only); without a loaded layer it refuses (exit 2).
+Dry run on the HF copy of 11-16 against the Mac build: 22,916 → 15,834 rows,
+7,082 dropped, 6 kept (20026157–20026165, among the 71 units the open-data
+copy holds wrongly; they go once fetched from the portal and loaded).
+
+Steps (hand-over; after §2–3 are live and `get_debate {"unit_id": 20012345}`
+answers; outside 01:00 scrape / 03:30 build / 20:00 incremental):
+
+```bash
+ssh -i ~/.ssh/caselaw root@46.225.212.40 'cd /opt/caselaw/repo && python3 scripts/ch_vb_drop_ab.py --layer output/curia_vista.db'
+```
+
+```bash
+ssh -i ~/.ssh/caselaw root@46.225.212.40 'cd /opt/caselaw/repo && python3 scripts/ch_vb_drop_ab.py --layer output/curia_vista.db --apply && echo "OCL_SWAP_GATE_EXEMPT=ch_vb" >> .env.publish'
+```
+
+The per-court gate would refuse a 31 % shrink, so the next full build
+needs the exemption (as on 10-27); remove that line from `.env.publish`
+after the build logs the `ch_vb … rows, exempt` swap. Backup:
+`output/decisions/es_ch_vb.jsonl.bak-pre-ab-drop` (rollback = copy back +
+exemption). The 10-30 restore script is not needed again.
