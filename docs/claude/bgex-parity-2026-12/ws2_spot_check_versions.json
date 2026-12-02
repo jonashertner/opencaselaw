@@ -1,0 +1,468 @@
+{
+ "seed": 20261202,
+ "fedlex_xml": {
+  "checked": 25,
+  "match": 25,
+  "mismatch": 0,
+  "no_html": 0,
+  "items": [
+   {
+    "sr": "822.115.2",
+    "edition": "https://fedlex.data.admin.ch/eli/cc/2022/41/20230101",
+    "lang": "de",
+    "article": "10",
+    "chars": 615,
+    "html": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2022/41/20230101/de/html/fedlex-data-admin-ch-eli-cc-2022-41-20230101-de-html-5.html",
+    "result": "match"
+   },
+   {
+    "sr": "0.747.305.411",
+    "edition": "https://fedlex.data.admin.ch/eli/cc/1968/728_753_747/20180228",
+    "lang": "de",
+    "article": "9",
+    "chars": 335,
+    "html": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1968/728_753_747/20180228/de/html/fedlex-data-admin-ch-eli-cc-1968-728_753_747-20180228-de-html.html",
+    "result": "match"
+   },
+   {
+    "sr": "412.101.222.24",
+    "edition": "https://fedlex.data.admin.ch/eli/cc/2016/630/20180801",
+    "lang": "it",
+    "article": "8",
+    "chars": 1448,
+    "html": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2016/630/20180801/it/html/fedlex-data-admin-ch-eli-cc-2016-630-20180801-it-html-3.html",
+    "result": "match"
+   },
+   {
+    "sr": "412.101.220.07",
+    "edition": "https://fedlex.data.admin.ch/eli/cc/2023/368/20260101",
+    "lang": "it",
+    "article": "8",
+    "chars": 1153,
+    "html": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2023/368/20260101/it/html/fedlex-data-admin-ch-eli-cc-2023-368-20260101-it-html.html",
+    "result": "match"
+   },
+   {
+    "sr": "0.211.221.432",
+    "edition": "https://fedlex.data.admin.ch/eli/cc/1964/1283_1290_1323/20140206",
+    "lang": "de",
+    "article": "10",
+    "chars": 152,
+    "html": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1964/1283_1290_1323/20140206/de/html/fedlex-data-admin-ch-eli-cc-1964-1283_1290_1323-20140206-de-html-3.html",
+    "result": "match"
+   },
+   {
+    "sr": "0.641.751.411",
+    "edition": "https://fedlex.data.admin.ch/eli/cc/2010/83/20200101",
+    "lang": "it",
+    "article": "12",
+    "chars": 187,
+    "html": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2010/83/20200101/it/html/fedlex-data-admin-ch-eli-cc-2010-83-20200101-it-html-2.html",
+    "result": "match"
+   },
+   {
+    "sr": "431.011",
+    "edition": "https://fedlex.data.admin.ch/eli/cc/1993/2093_2093_2093/20080801",
+    "lang": "de",
+    "article": "6",
+    "chars": 310,
+    "html": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1993/2093_2093_2093/20080801/de/html/fedlex-data-admin-ch-eli-cc-1993-2093_2093_2093-20080801-de-html-3.html",
+    "result": "match"
+   },
+   {
+    "sr": "412.101.221.75",
+    "edition": "https://fedlex.data.admin.ch/eli/cc/2020/331/20260101",
+    "lang": "de",
+    "article": "5",
+    "chars": 1188,
+    "html": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2020/331/20260101/de/html/fedlex-data-admin-ch-eli-cc-2020-331-20260101-de-html.html",
+    "result": "match"
+   },
+   {
+    "sr": "0.748.127.195.16",
+    "edition": "https://fedlex.data.admin.ch/eli/cc/2006/573/20010605",
+    "lang": "de",
+    "article": "18",
+    "chars": 894,
+    "html": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2006/573/20010605/de/html/fedlex-data-admin-ch-eli-cc-2006-573-20010605-de-html-3.html",
+    "result": "match"
+   },
+   {
+    "sr": "0.974.242.31",
+    "edition": "https://fedlex.data.admin.ch/eli/cc/2005/120/20130101",
+    "lang": "de",
+    "article": "XI",
+    "chars": 320,
+    "html": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2005/120/20130101/de/html/fedlex-data-admin-ch-eli-cc-2005-120-20130101-de-html-6.html",
+    "result": "match"
+   },
+   {
+    "sr": "414.207.2",
+    "edition": "https://fedlex.data.admin.ch/eli/cc/2019/337/20190701",
+    "lang": "fr",
+    "article": "5",
+    "chars": 360,
+    "html": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2019/337/20190701/fr/html/fedlex-data-admin-ch-eli-cc-2019-337-20190701-fr-html-7.html",
+    "result": "match"
+   },
+   {
+    "sr": "0.721.191.632",
+    "edition": "https://fedlex.data.admin.ch/eli/cc/41/709_730_725/19251102",
+    "lang": "fr",
+    "article": "16",
+    "chars": 775,
+    "html": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/41/709_730_725/19251102/fr/html/fedlex-data-admin-ch-eli-cc-41-709_730_725-19251102-fr-html-3.html",
+    "result": "match"
+   },
+   {
+    "sr": "431.903",
+    "edition": "https://fedlex.data.admin.ch/eli/cc/1993/2253_2253_2253/20250601",
+    "lang": "it",
+    "article": "6",
+    "chars": 99,
+    "html": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1993/2253_2253_2253/20250601/it/html/fedlex-data-admin-ch-eli-cc-1993-2253_2253_2253-20250601-it-html-1.html",
+    "result": "match"
+   },
+   {
+    "sr": "363",
+    "edition": "https://fedlex.data.admin.ch/eli/cc/2004/811/20230123",
+    "lang": "it",
+    "article": "21",
+    "chars": 89,
+    "html": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2004/811/20230123/it/html/fedlex-data-admin-ch-eli-cc-2004-811-20230123-it-html-4.html",
+    "result": "match"
+   },
+   {
+    "sr": "832.112.51",
+    "edition": "https://fedlex.data.admin.ch/eli/cc/2020/948/20210101",
+    "lang": "it",
+    "article": "2",
+    "chars": 1012,
+    "html": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2020/948/20210101/it/html/fedlex-data-admin-ch-eli-cc-2020-948-20210101-it-html-2.html",
+    "result": "match"
+   },
+   {
+    "sr": "152.11",
+    "edition": "https://fedlex.data.admin.ch/eli/cc/1999/371/20250101",
+    "lang": "it",
+    "article": "4",
+    "chars": 752,
+    "html": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1999/371/20250101/it/html/fedlex-data-admin-ch-eli-cc-1999-371-20250101-it-html-3.html",
+    "result": "match"
+   },
+   {
+    "sr": "0.440.1",
+    "edition": "https://fedlex.data.admin.ch/eli/cc/1962/935_972_973/20130213",
+    "lang": "it",
+    "article": "9",
+    "chars": 1121,
+    "html": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1962/935_972_973/20130213/it/html/fedlex-data-admin-ch-eli-cc-1962-935_972_973-20130213-it-html-3.html",
+    "result": "match"
+   },
+   {
+    "sr": "0.142.112.632.2",
+    "edition": "https://fedlex.data.admin.ch/eli/cc/2017/401/20170630",
+    "lang": "de",
+    "article": "7",
+    "chars": 568,
+    "html": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2017/401/20170630/de/html/fedlex-data-admin-ch-eli-cc-2017-401-20170630-de-html-6.html",
+    "result": "match"
+   },
+   {
+    "sr": "412.101.221.41",
+    "edition": "https://fedlex.data.admin.ch/eli/cc/2010/779/20180101",
+    "lang": "it",
+    "article": "6",
+    "chars": 369,
+    "html": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2010/779/20180101/it/html/fedlex-data-admin-ch-eli-cc-2010-779-20180101-it-html-3.html",
+    "result": "match"
+   },
+   {
+    "sr": "916.443.107",
+    "edition": "https://fedlex.data.admin.ch/eli/cc/2021/474/20220716",
+    "lang": "fr",
+    "article": "4",
+    "chars": 482,
+    "html": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2021/474/20220716/fr/html/fedlex-data-admin-ch-eli-cc-2021-474-20220716-fr-html-2.html",
+    "result": "match"
+   },
+   {
+    "sr": "748.215.3",
+    "edition": "https://fedlex.data.admin.ch/eli/cc/2009/431/20150715",
+    "lang": "fr",
+    "article": "6",
+    "chars": 597,
+    "html": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2009/431/20150715/fr/html/fedlex-data-admin-ch-eli-cc-2009-431-20150715-fr-html-6.html",
+    "result": "match"
+   },
+   {
+    "sr": "0.632.311.231.1",
+    "edition": "https://fedlex.data.admin.ch/eli/cc/2010/686/20170601",
+    "lang": "it",
+    "article": "4",
+    "chars": 146,
+    "html": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2010/686/20170601/it/html/fedlex-data-admin-ch-eli-cc-2010-686-20170601-it-html-2.html",
+    "result": "match"
+   },
+   {
+    "sr": "0.192.110.36",
+    "edition": "https://fedlex.data.admin.ch/eli/cc/2000/248/20150422",
+    "lang": "it",
+    "article": "6",
+    "chars": 324,
+    "html": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2000/248/20150422/it/html/fedlex-data-admin-ch-eli-cc-2000-248-20150422-it-html-2.html",
+    "result": "match"
+   },
+   {
+    "sr": "631.012",
+    "edition": "https://fedlex.data.admin.ch/eli/cc/2007/252/20251201",
+    "lang": "de",
+    "article": "4",
+    "chars": 310,
+    "html": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2007/252/20251201/de/html/fedlex-data-admin-ch-eli-cc-2007-252-20251201-de-html.html",
+    "result": "match"
+   },
+   {
+    "sr": "364",
+    "edition": "https://fedlex.data.admin.ch/eli/cc/2008/759/20180101",
+    "lang": "fr",
+    "article": "18",
+    "chars": 200,
+    "html": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2008/759/20180101/fr/html/fedlex-data-admin-ch-eli-cc-2008-759-20180101-fr-html-2.html",
+    "result": "match"
+   }
+  ]
+ },
+ "bs_1948": {
+  "checked": 25,
+  "ratio_median": 0.848,
+  "ratio_ge_0_9": 12,
+  "items": [
+   {
+    "sr": "220",
+    "bar_file": "BS_1947_06_3.xml",
+    "article": "281",
+    "xml_edition": "2021-01-01",
+    "ratio": 0.215,
+    "bs_text": "1 Wird der Pachtgegenstand nach Abschluss des Pachtvertrages vom Verpächter veräussert oder auf dem Wege des bungs-oder Konkursverfahrens ihm entzogen, so kann der Pächter die Fortsetzung des Pachtvertrages von dem Dritten nur fordern, wenn dieser sie übernommen hat, der Verpächter aber bleibt zur E",
+    "xml_text": "1 Der Pächter muss den Pachtzins und allenfalls die Nebenkosten am Ende eines Pachtjahres, spätestens aber am Ende der Pachtzeit bezahlen, wenn kein anderer Zeitpunkt vereinbart oder ortsüblich ist.\n2 Für die Nebenkosten gilt Artikel 257a."
+   },
+   {
+    "sr": "281.1",
+    "bar_file": "BS_1947_08_1.xml",
+    "article": "95",
+    "xml_edition": "2019-01-01",
+    "ratio": 0.848,
+    "bs_text": "1 In erster Linie wird das bewegliche Vermögen mit Einschluss der Forderungen gepfändet. Dabei fallen zunächst die Gegenstände des täg-lichen Verkehrs in die Pfändung; jedoch werden entbehrlichere Vermögens-stücke vor den weniger entbehrlichen gepfändet. 2 Das unbewegliche Vermögen wird nur gepfände",
+    "xml_text": "1 In erster Linie wird das bewegliche Vermögen mit Einschluss der Forderungen und der beschränkt pfändbaren Ansprüche (Art. 93) gepfändet. Dabei fallen zunächst die Gegenstände des täglichen Verkehrs in die Pfändung; entbehrlichere Vermögensstücke werden jedoch vor den weniger entbehrlichen gepfände"
+   },
+   {
+    "sr": "221.229.1",
+    "bar_file": "BS_1947_06_58.xml",
+    "article": "13",
+    "xml_edition": "2011-01-01",
+    "ratio": 0.769,
+    "bs_text": "1 Wird die Police vermisst, so kann derjenige, dem sie abhanden gekommen ist, beim Richter des Erfüllungsortes die Kraftloserklärung der Urkunde beantragen. 2 Für die Kraftloserklärung von Policen kommen die für die Kraftloserklärung von Inhaberpapieren geltenden Bestimmungen des Bundesgesetzes über",
+    "xml_text": "1 …\n2 Für die Kraftloserklärung von Policen kommen die für die Kraftloserklärung von Inhaberpapieren geltenden Bestimmungen des Bundesgesetzes vom 14. Juni 1881 über das Obligationenrecht sinngemäss zur Anwendung, mit der Abänderung, dass die Anmeldungsfrist höchstens ein Jahr beträgt."
+   },
+   {
+    "sr": "0.721.809.349.2",
+    "bar_file": "BS_1947_42_1.xml",
+    "article": "6",
+    "xml_edition": "1915-06-14",
+    "ratio": 1.0,
+    "bs_text": "Beide Regierungen werden einander von ihren Massnahmen betreffend die Konzessionserteilung Kenntnis geben, welche nur in Kraft tritt, wenn beide Staaten über die aufzustellenden Bedingungen einig sind. Die spätere Beschränkung, oder die Aufhebung der Konzession, kann nur infolge eines beiderseitigen",
+    "xml_text": "Beide Regierungen werden einander von ihren Massnahmen betreffend die Konzessionserteilung Kenntnis geben, welche nur in Kraft tritt, wenn beide Staaten über die aufzustellenden Bedingungen einig sind. Die spätere Beschränkung, oder die Aufhebung der Konzession, kann nur infolge eines beiderseitigen"
+   },
+   {
+    "sr": "281.1",
+    "bar_file": "BS_1947_08_1.xml",
+    "article": "278",
+    "xml_edition": "2019-01-01",
+    "ratio": 0.076,
+    "bs_text": "1 Hatte der Gläubiger nicht schon vor der Bewilligung des Arrestes Betreibung oder Klage angehoben, so ist er gehalten, binnen zehn Tagen nach Zustellung der Arresturkunde die Betreibung anzuheben. 2 Erhebt der Schuldner Rechtsvorschlag, so ist der Gläubiger gehalten, binnen zehn Tagen seit dessen M",
+    "xml_text": "1 Wer durch einen Arrest in seinen Rechten betroffen ist, kann innert zehn Tagen, nachdem er von dessen Anordnung Kenntnis erhalten hat, beim Gericht Einsprache erheben.\n2 Das Gericht gibt den Beteiligten Gelegenheit zur Stellungnahme und entscheidet ohne Verzug.\n3 Der Einspracheentscheid kann mit B"
+   },
+   {
+    "sr": "941.311",
+    "bar_file": "BS_1947_27_12.xml",
+    "article": "64",
+    "xml_edition": "2020-01-01",
+    "ratio": 0.236,
+    "bs_text": "Bei der Anmeldung von Kollektivmarken hat das Gesuch zu enthalten: a) Namen, Firma, persönlichen Wohnsitz und Sitz der Firma sämt-licher an der Kollektivmarke Beteiligter; b) Art des Geschäftsbetriebes der sämtlichen Gesuchsteller; c) Unterschrift der sämtlichen Gesuchsteller, bzw. der für ihre Firm",
+    "xml_text": "Als Verantwortlichkeitsmarken können nicht eingetragen werden: a. Zeichen, welche die im Gesetz oder in der Verordnung festgesetzten Erfordernisse nicht erfüllen; b. Zeichen, die sich von bereits eingetragenen Zeichen ungenügend unterscheiden; c. Zeichen, die Gemeingut sind; d. Zeichen, die gegen di"
+   },
+   {
+    "sr": "220",
+    "bar_file": "BS_1947_06_3.xml",
+    "article": "623",
+    "xml_edition": "2021-01-01",
+    "ratio": 0.981,
+    "bs_text": "1 Die Generalversammlung ist befugt, durch Statutenänderung bei unverändert bleibendem Grundkapital die Aktien in solche von kleinerem Nennwert zu zerlegen oder zu solchen von grösserem Nennwert zusammenzulegen. 2 Die Zusammenlegung von Aktien bedarf der Zustimmung des Aktionärs.",
+    "xml_text": "1 Die Generalversammlung ist befugt, durch Statutenänderung bei unverändert bleibendem Aktienkapital die Aktien in solche von kleinerem Nennwert zu zerlegen oder zu solchen von grösserem Nennwert zusammenzulegen.\n2 Die Zusammenlegung von Aktien bedarf der Zustimmung des Aktionärs."
+   },
+   {
+    "sr": "0.515.125",
+    "bar_file": "BS_1947_33_13.xml",
+    "article": "2",
+    "xml_edition": "2015-10-29",
+    "ratio": 0.996,
+    "bs_text": "In diesem Verbote sind jedoch nicht einbegriffen militärische Werke, Militär-oder Marineanlagen, Niederlagen von Waffen oder von Kriegsmaterial, Werkstätten und Einrichtungen, die für die Bedürfnisse der feindlichen Flotte oder des feindlichen Heeres nutzbar gemacht werden können sowie im Hafen befi",
+    "xml_text": "In diesem Verbote sind jedoch nicht einbegriffen militärische Werke, Militär‑ oder Marineanlagen, Niederlagen von Waffen oder von Kriegsmaterial, Werkstätten und Einrichtungen, die für die Bedürfnisse der feindlichen Flotte oder des feindlichen Heeres nutzbar gemacht werden können sowie im Hafen bef"
+   },
+   {
+    "sr": "0.631.256.934.95",
+    "bar_file": "BS_1947_31_26.xml",
+    "article": "2",
+    "xml_edition": "1928-03-21",
+    "ratio": 0.985,
+    "bs_text": "Falls ein Abkommen von den Parteien in der festgesetzten Frist nicht abgeschlossen und ratifiziert werden kann, steht es dem Gerichtshofe zu, durch ein und denselben Spruch, der gemäss Art. 58 des Statuts des Gerichtshofes erlassen wird, seinen Entscheid über die in Art. 1 hiervor umschriebene Frage",
+    "xml_text": "Falls ein Abkommen von den Parteien in der festgesetzten Frist nicht abgeschlossen und ratifiziert werden kann, steht es dem Gerichtshofe zu, durch ein und denselben Spruch, der gemäss Artikel 58 des Status des Gerichtshofes erlassen wird, seinen Entscheid über die in Artikel 1 hiervor umschriebene "
+   },
+   {
+    "sr": "0.353.915.4",
+    "bar_file": "BS_1947_38_11.xml",
+    "article": "X",
+    "xml_edition": "2013-02-16",
+    "ratio": 1.0,
+    "bs_text": "Wurde das Verbrechen oder Vergehen, auf welches sich das Auslieferungsbegehren gründet, im Gebiete eines dritten Staates begangen, der die Auslieferung des Angeschuldigten nicht verlangt, so wird die Auslieferung nur dann zugestanden, wenn die Gesetzgebung des ersuchten Staates die gerichtliche Verf",
+    "xml_text": "Wurde das Verbrechen oder Vergehen, auf welches sich das Auslieferungsbegehren gründet, im Gebiete eines dritten Staates begangen, der die Auslieferung des Angeschuldigten nicht verlangt so wird die Auslieferung nur dann zugestanden, wenn die Gesetzgebung des ersuchten Staates die gerichtliche Verfo"
+   },
+   {
+    "sr": "220",
+    "bar_file": "BS_1947_06_3.xml",
+    "article": "278",
+    "xml_edition": "2021-01-01",
+    "ratio": 0.191,
+    "bs_text": "Hauptreparaturen an dem Pachtgegenstande, die während der Pachtzeit notwendig werden, hat der Verpächter sofort, nachdem ihm der Pächter von deren Notwendigkeit Kenntnis gegeben hat, auf seine Kosten auszuführen.",
+    "xml_text": "1 Der Verpächter ist verpflichtet, die Sache zum vereinbarten Zeitpunkt in einem zur vorausgesetzten Benutzung und Bewirtschaftung tauglichen Zustand zu übergeben.\n2 Ist bei Beendigung des vorangegangenen Pachtverhältnisses ein Rückgabeprotokoll erstellt worden, so muss der Verpächter es dem neuen P"
+   },
+   {
+    "sr": "0.631.112.514",
+    "bar_file": "BS_1947_31_34.xml",
+    "article": "36",
+    "xml_edition": "2020-10-06",
+    "ratio": 0.343,
+    "bs_text": "Die Festsetzung des in dem Art. 35 bemessenen liechtensteinischen Anteiles ist von neuem vorzunehmen, sofern von einem der beiden vertrag-schliessenden Teile mindestens ein Jahr vor Ablauf einer vom Inkrafttreten dieses Vertrages an zu berechnenden dreijährigen Periode ein dahingehendes Begehren ges",
+    "xml_text": "Die in Artikel 35 Absatz 1 vorgesehene Berechnungsweise des liechtensteinischen Anteils an den Einnahmen aus den Zöllen und Gebühren und des Beitrages an die Kosten der Zollverwaltung kann, sofern eine wesentliche Änderung der massgebenden Tatsachenverhältnisse es erfordert, durch Vereinbarung zwisc"
+   },
+   {
+    "sr": "0.353.934.9",
+    "bar_file": "BS_1947_38_20.xml",
+    "article": "2",
+    "xml_edition": "1989-08-10",
+    "ratio": 0.999,
+    "bs_text": "Die politischen Verbrechen und Vergehen sind von dem gegenwärtigen Vertrage ausgeschlossen. Es ist ausdrücklich festgesetzt, dass ein Individuum, dessen Auslieferung gewährt worden ist, in keinem Falle wegen eines vor seiner Auslieferung begangenen politischen Vergehens noch wegen irgendeiner mit ei",
+    "xml_text": "Die politischen Verbrechen und Vergehen sind von dem gegenwärtigen Vertrage ausgeschlossen. Es ist ausdrücklich festgesetzt dass ein Individiuum, dessen Auslieferung gewährt worden ist, in keinem Falle wegen eines vor seiner Auslieferung begangenen politischen Vergehens noch wegen irgendeiner mit ei"
+   },
+   {
+    "sr": "220",
+    "bar_file": "BS_1947_06_3.xml",
+    "article": "820",
+    "xml_edition": "2021-01-01",
+    "ratio": 0.274,
+    "bs_text": "Die Gesellschaft mit beschränkter Haftung wird aufgelöst: 1. nach Massgabe der Statuten, 2. durch einen öffentlich beurkundeten Gesellschaftsbeschluss, bei dem die Mehrheit, wenn es in den Statuten nicht anders bestimmt ist, drei Vierteile sämtlicher Mitglieder betragen muss, die mindestens drei Vie",
+    "xml_text": "1 Für die Anzeigepflichten bei Kapitalverlust und Überschuldung der Gesellschaft sowie für die Eröffnung und den Aufschub des Konkurses sind die Vorschriften des Aktienrechts entsprechend anwendbar.\n2 Das Gericht kann den Konkurs auf Antrag der Geschäftsführer oder eines Gläubigers aufschieben, name"
+   },
+   {
+    "sr": "0.923.412",
+    "bar_file": "BS_1947_50_17.xml",
+    "article": "7",
+    "xml_edition": "1887-10-19",
+    "ratio": 1.0,
+    "bs_text": "Im Bodensee darf ausserdem in der Zeit vom 15. April bis Ende Mai die Netzfischerei nur an den tiefen Stellen des Sees mit schwebenden Netzen und unter sorgfältiger Vermeidung jeder Berührung der Halden (abfallenden Seeufer), der Reiser und der gesamten Wasserflora (Kräbs) ausgeübt werden.",
+    "xml_text": "Im Bodensee darf ausserdem in der Zeit vom 15. April bis Ende Mai die Netzfischerei nur an den tiefen Stellen des Sees mit schwebenden Netzen und unter sorgfältiger Vermeidung jeder Berührung der Halden (abfallenden Seeufer), der Reiser und der gesamten Wasserflora (Kräbs) ausgeübt werden."
+   },
+   {
+    "sr": "281.32",
+    "bar_file": "BS_1947_08_13.xml",
+    "article": "53",
+    "xml_edition": "1997-01-01",
+    "ratio": 1.0,
+    "bs_text": "Werden Gegenstände vindiziert und daran zugleich von einem Konkursgläubiger Pfand-oder Retentionsrechte geltend gemacht, so ist folgendermassen zu verfahren: Wird der Eigentumsanspruch im Konkurs anerkannt, so ist ein allfälliger Streit zwischen dem Vindikanten und dem Pfand-ansprecher nicht im Konk",
+    "xml_text": "Werden Gegenstände vindiziert und daran zugleich von einem Konkursgläubiger Pfand- oder Retentionsrechte geltend gemacht, so ist folgendermassen zu verfahren: – Wird der Eigentumsanspruch im Konkurs anerkannt, so ist ein allfälliger Streit zwischen dem Vindikanten und dem Pfandansprecher nicht im Ko"
+   },
+   {
+    "sr": "321.0",
+    "bar_file": "BS_1947_09_9.xml",
+    "article": "202",
+    "xml_edition": "2020-07-01",
+    "ratio": 0.259,
+    "bs_text": "Der Offizier, der ein höheres Kommando führt, als ihm nach seinem Grade zukommt, hat die ordentlicherweise mit dem Kommando verbundenen Strafbefugnisse.",
+    "xml_text": "1 Wer bei einem Disziplinarfehler ertappt wird, kann von jedem Vorgesetzten, jedem Ranghöheren und jedem militärischen Polizei- oder Kontrollorgan zur Feststellung der Personalien und des Sachverhalts angehalten werden.\n2 Die Anhaltung und die vorläufige Festnahme nach den Artikeln 54‑55a des Militä"
+   },
+   {
+    "sr": "220",
+    "bar_file": "BS_1947_06_3.xml",
+    "article": "804",
+    "xml_edition": "2021-01-01",
+    "ratio": 0.178,
+    "bs_text": "1 Die Gesellschafter haben im Verhältnis der auf ihre Anteile einbezahlten Beträge Anspruch auf den nach der Jahresbilanz sich ergebenden Reingewinn, unter Vorbehalt anderer statutarischer Anordnungen. 2 Zinse dürfen für das Stammkapital nicht bezahlt werden; dagegen dürfen nach den für die Aktienge",
+    "xml_text": "1 Oberstes Organ der Gesellschaft ist die Gesellschafterversammlung.\n2 Der Gesellschafterversammlung stehen folgende unübertragbare Befugnisse zu: 1. die Änderung der Statuten; 2. die Bestellung und die Abberufung von Geschäftsführern; 3. die Bestellung und die Abberufung der Mitglieder der Revision"
+   },
+   {
+    "sr": "220",
+    "bar_file": "BS_1947_06_3.xml",
+    "article": "65",
+    "xml_edition": "2021-01-01",
+    "ratio": 1.0,
+    "bs_text": "1 Der Empfänger hat Anspruch auf Ersatz der notwendigen und nützlichen Verwendungen, für letztere jedoch, wenn er beim Empfange nicht in gutem Glauben war, nur bis zum Betrage des zur Zeit der Rückerstattung noch vorhandenen Mehrwertes. 2 Für andere Verwendungen kann er keinen Ersatz verlangen, darf",
+    "xml_text": "1 Der Empfänger hat Anspruch auf Ersatz der notwendigen und nützlichen Verwendungen, für letztere jedoch, wenn er beim Empfange nicht in gutem Glauben war, nur bis zum Betrage des zur Zeit der Rückerstattung noch vorhandenen Mehrwertes.\n2 Für andere Verwendungen kann er keinen Ersatz verlangen, darf"
+   },
+   {
+    "sr": "941.311",
+    "bar_file": "BS_1947_27_12.xml",
+    "article": "165",
+    "xml_edition": "2020-01-01",
+    "ratio": 0.285,
+    "bs_text": "1 Die Schmelzbewilligung kann durch Einzelpersonen sowie durch die im schweizerischen Obligationenrecht vorgesehenen Handelsgesellschaften und Genossenschaften erworben werden. 2 Die persönlichen Voraussetzungen des Erwerbes sind die näm-lichen wie für den Erwerb einer Handelsbewilligung (Art. 146).",
+    "xml_text": "Die Schmelzbewilligung ist schriftlich beim Zentralamt zu beantragen."
+   },
+   {
+    "sr": "321.0",
+    "bar_file": "BS_1947_09_9.xml",
+    "article": "116",
+    "xml_edition": "2020-07-01",
+    "ratio": 0.438,
+    "bs_text": "1 Hat der Täter unter Umständen oder mit einer Überlegung getötet, die seine besonders verwerfliche Gesinnung oder seine Ge-fährlichkeit offenbaren, so wird er mit lebenslänglichem Zuchthaus bestraft. 2 In Kriegszeiten kann auf Todesstrafe erkannt werden.",
+    "xml_text": "1 Handelt der Täter besonders skrupellos, sind namentlich sein Beweggrund, der Zweck der Tat oder die Art der Ausführung besonders verwerflich, so ist die Strafe lebenslängliche Freiheitsstrafe oder Freiheitsstrafe nicht unter zehn Jahren.\n2 …"
+   },
+   {
+    "sr": "210",
+    "bar_file": "BS_1947_06_1.xml",
+    "article": "592",
+    "xml_edition": "2011-01-01",
+    "ratio": 1.0,
+    "bs_text": "Fällt eine Erbschaft an das Gemeinwesen, so wird von Amtes wegen ein Rechnungsruf vorgenommen, und es haftet das Gemeinwesen für die Schulden der Erbschaft nur im Umfange der Vermögens-werte, die es aus der Erbschaft erworben hat.",
+    "xml_text": "Fällt eine Erbschaft an das Gemeinwesen, so wird von Amtes wegen ein Rechnungsruf vorgenommen, und es haftet das Gemeinwesen für die Schulden der Erbschaft nur im Umfange der Vermögenswerte, die es aus der Erbschaft erworben hat."
+   },
+   {
+    "sr": "220",
+    "bar_file": "BS_1947_06_3.xml",
+    "article": "449",
+    "xml_edition": "2021-01-01",
+    "ratio": 1.0,
+    "bs_text": "Der Frachtführer haftet für alle Unfälle und Fehler, die auf dem übernommenen Transporte vorkommen, gleichviel, ob er den Transport bis zu Ende selbst besorgt oder durch einen anderen Frachtführer ausführen lässt, unter Vorbehalt des Rückgriffes gegen den Fracht-führer, dem er das Gut übergeben hat.",
+    "xml_text": "Der Frachtführer haftet für alle Unfälle und Fehler, die auf dem übernommenen Transporte vorkommen, gleichviel, ob er den Transport bis zu Ende selbst besorgt oder durch einen anderen Frachtführer ausführen lässt, unter Vorbehalt des Rückgriffes gegen den Frachtführer, dem er das Gut übergeben hat."
+   },
+   {
+    "sr": "0.142.113.141",
+    "bar_file": "BS_1947_35_14.xml",
+    "article": "XI",
+    "xml_edition": "1991-08-28",
+    "ratio": 0.487,
+    "bs_text": "Die Ratifikationen gegenwärtigen Vertrags sind binnen sechs Monaten, oder wenn tunlich früher, in Paris auszuwechseln. Zu Urkund dessen haben die beiderseitigen Bevollmächtigten denselben in doppeltem Original unterzeichnet und ihn mit ihrem Siegel versehen, zu Paris, den zehnten Februar eintausenda",
+    "xml_text": "Die Ratifikationen gegenwärtigen Vertrags sind binnen sechs Monaten, oder wenn tunlich früher, in Paris auszuwechseln."
+   },
+   {
+    "sr": "0.193.411.36",
+    "bar_file": "BS_1947_32_11.xml",
+    "article": "19",
+    "xml_edition": "1922-05-26",
+    "ratio": 1.0,
+    "bs_text": "Unter Vorbehalt entgegenstehender Bestimmungen des gegenwärtigen Vertrages oder der Schiedsordnung ist für das Schiedsgerichts-und Vergleichsverfahren das Haager Abkommen zur friedlichen Erledigung internationaler Streitfälle vom 18. Oktober 1907 massgebend. Soweit der gegenwärtige Vertrag auf die B",
+    "xml_text": "Unter Vorbehalt entgegenstehender Bestimmungen des gegenwärtigen Vertrages oder der Schiedsordnung ist für das Schiedsgerichts‑ und Vergleichsverfahren das Haager Abkommen zur friedlichen Erledigung internationaler Streitfälle vom 18. Oktober 1907 massgebend. Soweit der gegenwärtige Vertrag auf die "
+   }
+  ]
+ }
+}

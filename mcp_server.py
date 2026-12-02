@@ -531,6 +531,10 @@ try:
 except Exception:  # pragma: no cover
     _dft = None
 STATUTES_DB_PATH = Path(os.environ.get("SWISS_CASELAW_STATUTES_DB", str(DATA_DIR / "statutes.db")))
+# Dated texts of federal acts (Fedlex XML editions + the 1948 Bereinigte
+# Sammlung, OCR), built by search_stack/build_statute_versions_db.py. Optional.
+STATUTE_VERSIONS_DB_PATH = Path(os.environ.get(
+    "SWISS_CASELAW_STATUTE_VERSIONS_DB", str(DATA_DIR / "statute_versions.db")))
 CANTONAL_LAWS_DB_PATH = Path(os.environ.get("SWISS_CASELAW_CANTONAL_DB", str(DATA_DIR / "cantonal_laws.db")))
 OK_COMMENTARIES_DB_PATH = Path(os.environ.get("SWISS_CASELAW_OK_DB", str(DATA_DIR / "ok_commentaries.db")))
 # Recent-publication overlay: BGer rulings the poller captured (with a
@@ -19620,6 +19624,27 @@ def _handle_get_article_history(
     except Exception as e:
         logger.debug("get_article_history statute lookup failed: %s", e)
 
+    # 1b. Every dated text of the article (statute_versions.db): Fedlex XML
+    # editions (verbatim) and the 1948 Bereinigte Sammlung (OCR).
+    versions: list[dict] = []
+    try:
+        versions = _statute_article_versions(sr_number, article, language)
+        for work in versions:
+            for p in work["periods"]:
+                timeline.append({
+                    "kind": "statute_version",
+                    "date": p["first_seen_in_edition"],
+                    "changed_after": p["changed_after"],
+                    "work_uri": work["work_uri"],
+                    "tier": p["tier"],
+                    "verbatim_quotation": p["verbatim_quotation"],
+                    **({"source_change": True} if p.get("source_change") else {}),
+                    **({"source_url": p["source_url"]} if p.get("source_url") else {}),
+                    **({"bs_source": p["bs_source"], "ocr": True} if p.get("bs_source") else {}),
+                })
+    except Exception as e:
+        logger.debug("get_article_history versions lookup failed: %s", e)
+
     # 2. Linked Botschaften from materialien.db.
     materialien_db = os.environ.get(
         "SWISS_CASELAW_MATERIALIEN_DB",
@@ -19750,8 +19775,10 @@ def _handle_get_article_history(
         "article":   article,
         "language":  language,
         "statute":   statute_text,
+        "versions":  versions,
         "timeline":  timeline,
         "summary": {
+            "text_versions_count": sum(len(w["periods"]) for w in versions),
             "botschaft_count":     sum(1 for b in botschaften
                                        if b["doc_type"] == "botschaft"),
             "bundesblatt_document_count": len(botschaften),
@@ -19760,8 +19787,14 @@ def _handle_get_article_history(
         },
         "_hint": (
             "Timeline is ordered chronologically. Each entry has a `kind` "
-            "field (botschaft | court_decision | commentary) and a stable "
-            "URI. Use get_article_purpose for verbatim Botschaft text, "
+            "field (statute_version | botschaft | court_decision | "
+            "commentary) and a stable URI. `versions` holds each text the "
+            "article had, per Fedlex work: a change is dated to the interval "
+            "(changed_after, first_seen_in_edition], because Fedlex editions "
+            "without a file may lie between; `source_change` marks a step from the OCR "
+            "Bereinigte Sammlung (1948) to a verbatim Fedlex edition, which is "
+            "not an amendment. Quote only periods whose verbatim_quotation is "
+            "'verbatim'. Use get_article_purpose for verbatim Botschaft text, "
             "find_citations for the full citation network of a court "
             "decision in the timeline."
         ),
@@ -26984,6 +27017,241 @@ def _label_statute_stubs(articles: list[dict]) -> None:
                 "force; check `footnote` before treating the text as current law.")
 
 
+# ── statute_versions.db sidecar (WS2) ───────────────────────────────────────
+
+_BS_SOURCE_LABEL = {
+    "de": "Bereinigte Sammlung der Bundesgesetze und Verordnungen 1848–1947 (Stand 1. Januar 1948)",
+    "fr": "Recueil systématique des lois et ordonnances 1848–1947 (état au 1er janvier 1948)",
+    "it": "Collezione sistematica delle leggi e ordinanze 1848–1947 (stato al 1° gennaio 1948)",
+}
+_BS_OCR_NOTE = (
+    "OCR text: the Federal Archives (BAR) generated this text from scans of the "
+    "Bereinigte Sammlung and state it is not error-free. It shows the act as it "
+    "stood on 1 January 1948; do not quote it as verbatim statute text without "
+    "checking the printed volume.")
+
+
+def _statute_versions_conn():
+    """Read-only handle on statute_versions.db, or None when it is absent."""
+    if not STATUTE_VERSIONS_DB_PATH.exists():
+        return None
+    try:
+        conn = sqlite3.connect(f"file:{STATUTE_VERSIONS_DB_PATH}?mode=ro&immutable=1",
+                               uri=True, timeout=0.5)
+        conn.row_factory = sqlite3.Row
+        return conn
+    except sqlite3.Error:
+        return None
+
+
+def _bs_edition_articles(conn, edition_id: int) -> list[dict]:
+    rows = conn.execute(
+        "SELECT a.article_num, a.section, a.heading, t.body AS text, f.body AS footnote "
+        "FROM edition_articles a JOIN texts t ON t.text_id = a.text_id "
+        "LEFT JOIN texts f ON f.text_id = a.footnote_id "
+        "WHERE a.edition_id = ? ORDER BY a.ord", (edition_id,)).fetchall()
+    return [{"article_num": r["article_num"], "heading": r["heading"], "text": r["text"],
+             "footnote": r["footnote"], "section": r["section"] or ""} for r in rows]
+
+
+def _statute_versions_bs_payload(work_uri: str, snapshot_date: str, language: str,
+                                 sr_number: str, article: str | None) -> dict | None:
+    """Result keys for the 1948 Bereinigte Sammlung text of ``work_uri``.
+
+    Used only when Fedlex's consolidation that applied on the requested
+    date has no file. The BS edition is tied to that consolidation at build
+    time (it realises the Fedlex consolidation in force on 1 January 1948),
+    so it is served only for that consolidation's own date, never for a
+    later or earlier one. Returns None when the sidecar has no such text.
+    """
+    conn = _statute_versions_conn()
+    if conn is None:
+        return None
+    try:
+        row = conn.execute(
+            "SELECT * FROM editions WHERE tier = 'bs_1948' AND work_uri = ? AND lang = ? "
+            "AND date_applicability = ? ORDER BY edition_id LIMIT 1",
+            (work_uri, language, snapshot_date)).fetchone()
+        if row is None:
+            return None
+        arts = _bs_edition_articles(conn, row["edition_id"])
+        body = None
+        if not arts and row["body_text_id"]:
+            b = conn.execute("SELECT body FROM texts WHERE text_id = ?",
+                             (row["body_text_id"],)).fetchone()
+            body = b["body"] if b else None
+    except sqlite3.Error as e:
+        logger.debug("statute_versions BS lookup failed: %s", e)
+        return None
+    finally:
+        conn.close()
+    if not arts and not body:
+        return None
+    out = {
+        "text_source": "bar_bs_1948_ocr",
+        "verbatim_quotation": "not_guaranteed",
+        "ocr": True,
+        "ocr_note": _BS_OCR_NOTE,
+        "bs_stand_date": row["stand_date"],
+        "source_label": _BS_SOURCE_LABEL.get(language, _BS_SOURCE_LABEL["de"]),
+        # Source fields as the BAR file gives them; no citation string is
+        # assembled from them.
+        "bs_source": {
+            "publisher": "Schweizerisches Bundesarchiv (BAR), open data",
+            "dataset": "official-compilation-of-federal-legislation-bs-as-1947-2018",
+            "file": row["bar_file"],
+            "volume": row["bar_volume"],
+            "first_page": row["first_page"],
+            "last_page": row["last_page"],
+            "title_in_source": row["source_title"],
+        },
+    }
+    if arts:
+        out["structure"] = "articles"
+        if article:
+            matched, extra = _select_historical_articles(arts, sr_number, article)
+            out["articles"] = matched
+            out.update(extra)
+            if len([m for m in matched if not m.get("section")]) > 1:
+                out["note"] = (
+                    f"OCR numbering is ambiguous: {len(matched)} provisions of this "
+                    f"Bereinigte Sammlung text read as Art. {article}. All are shown; "
+                    f"check the printed volume before relying on either.")
+        else:
+            out["articles"] = arts
+    else:
+        out["structure"] = "none"
+        out["articles"] = []
+        if article:
+            out["note"] = ("This act has no article structure in the Bereinigte Sammlung "
+                           "file; the whole text is in `edition_text`.")
+        out["edition_text"] = body
+    return out
+
+
+def _statute_article_versions(sr_number: str, article: str, language: str,
+                              max_periods: int = 40) -> list[dict]:
+    """Every text an article had, per Fedlex work, from statute_versions.db.
+
+    One entry per work carrying ``sr_number`` (an SR number can pass from a
+    repealed act to its successor: BV 1874 and BV 1999 are both SR 101).
+    Within a work the editions that hold the article are walked in date
+    order; a period starts where the text differs from the previous edition
+    that had text. Editions between two with text may exist on Fedlex
+    without a file, so a change is dated only to the interval
+    (``changed_after``, ``first_seen_in_edition``]. A step from the OCR tier to a
+    verbatim tier is marked ``source_change`` and is not read as an
+    amendment. Main-body articles only.
+    """
+    conn = _statute_versions_conn()
+    if conn is None:
+        return []
+    try:
+        rows = conn.execute(
+            "SELECT e.edition_id, e.work_uri, e.tier, e.verbatim, e.date_applicability, "
+            "e.stand_date, e.source_url, e.bar_file, e.bar_volume, e.first_page, e.last_page, "
+            "a.heading, a.text_id, t.body, a.ord "
+            "FROM editions e "
+            "JOIN edition_articles a ON a.edition_id = e.edition_id "
+            "JOIN texts t ON t.text_id = a.text_id "
+            "WHERE e.work_uri IN (SELECT work_uri FROM work_srs WHERE sr = ?) "
+            "AND e.lang = ? AND a.article_num = ? AND a.section = '' "
+            "ORDER BY e.work_uri, e.date_applicability, e.tier = 'fedlex_xml', a.ord",
+            (sr_number, language, article)).fetchall()
+        works = {}
+        for w in {r["work_uri"] for r in rows}:
+            meta = conn.execute("SELECT * FROM works WHERE work_uri = ?", (w,)).fetchone()
+            t = conn.execute("SELECT title, abbr FROM work_titles WHERE work_uri = ? AND lang = ?",
+                             (w, language)).fetchone()
+            n_dates = conn.execute(
+                "SELECT COUNT(*) FROM consolidation_dates WHERE work_uri = ?", (w,)).fetchone()[0]
+            works[w] = {"meta": meta, "title": t, "n_dates": n_dates}
+        all_dates = {w: [d[0] for d in conn.execute(
+            "SELECT date_applicability FROM consolidation_dates WHERE work_uri = ? "
+            "ORDER BY date_applicability", (w,))] for w in works}
+    except sqlite3.Error as e:
+        logger.debug("statute_versions article lookup failed: %s", e)
+        return []
+    finally:
+        conn.close()
+
+    def norm(s: str) -> str:
+        return re.sub(r"\s+", " ", s or "").strip()
+
+    out: list[dict] = []
+    per_edition: dict[int, int] = {}
+    for r in rows:
+        per_edition[r["edition_id"]] = per_edition.get(r["edition_id"], 0) + 1
+    seen_editions: set[int] = set()
+    by_work: dict[str, list] = {}
+    withheld: dict[str, int] = {}
+    for r in rows:
+        if r["edition_id"] in seen_editions:
+            continue   # a second row with the same number in one edition
+        seen_editions.add(r["edition_id"])
+        if r["tier"] == "bs_1948" and per_edition[r["edition_id"]] > 1:
+            # OCR edition where two provisions read as this number: which
+            # one is the article cannot be told, so neither is used.
+            withheld[r["work_uri"]] = withheld.get(r["work_uri"], 0) + 1
+            continue
+        by_work.setdefault(r["work_uri"], []).append(r)
+    for w, wrows in by_work.items():
+        periods: list[dict] = []
+        prev = None
+        for r in wrows:
+            same = (prev is not None and norm(r["body"]) == norm(prev["body"])
+                    and r["tier"] == prev["tier"])
+            if same:
+                periods[-1]["last_seen_in_edition"] = r["date_applicability"]
+                periods[-1]["editions_with_this_text"] += 1
+                prev = r
+                continue
+            p = {
+                "first_seen_in_edition": r["date_applicability"],
+                "changed_after": prev["date_applicability"] if prev is not None else None,
+                "last_seen_in_edition": r["date_applicability"],
+                "editions_with_this_text": 1,
+                "tier": r["tier"],
+                "verbatim_quotation": "verbatim" if r["verbatim"] == "verbatim" else "not_guaranteed",
+                "heading": r["heading"],
+                "text": r["body"],
+            }
+            if prev is not None and r["tier"] != prev["tier"]:
+                p["source_change"] = True
+            if r["tier"] == "bs_1948":
+                p["ocr"] = True
+                p["bs_stand_date"] = r["stand_date"]
+                p["bs_source"] = {"file": r["bar_file"], "volume": r["bar_volume"],
+                                  "first_page": r["first_page"], "last_page": r["last_page"]}
+            else:
+                p["source_url"] = r["source_url"]
+            if not re.search(r"\w", r["body"] or ""):
+                p["empty_body"] = True
+            periods.append(p)
+            prev = r
+        dates = all_dates.get(w, [])
+        for p in periods:
+            nxt = [d for d in dates if d > p["last_seen_in_edition"]]
+            p["applies_until_before"] = nxt[0] if nxt else None
+        info = works.get(w) or {}
+        meta, title = info.get("meta"), info.get("title")
+        out.append({
+            "work_uri": w,
+            "title": title["title"] if title else None,
+            "abbreviation": title["abbr"] if title else None,
+            "entry_into_force": meta["eif"] if meta else None,
+            "no_longer_in_force": meta["nlif"] if meta else None,
+            "fedlex_dated_editions": info.get("n_dates"),
+            "editions_with_text": len(wrows),
+            **({"withheld_ocr_ambiguous_number": withheld[w]} if withheld.get(w) else {}),
+            "periods": periods[-max_periods:],
+            **({"periods_truncated": len(periods) - max_periods}
+               if len(periods) > max_periods else {}),
+        })
+    out.sort(key=lambda x: (x["entry_into_force"] or ""))
+    return out
+
+
 def _fetch_historical_law_version(
     sr_number: str, article: str | None, language: str, as_of: str,
 ) -> dict | None:
@@ -27205,6 +27473,15 @@ def _fetch_historical_law_version(
                 result["note"] = (f"PDF edition without article structure ({edition['chars']:,} "
                                   f"characters). Request a specific article to receive a windowed "
                                   f"excerpt, or open the edition on Fedlex.")
+        elif (bs := _statute_versions_bs_payload(work_uri, snapshot_date, language,
+                                                  sr_number, article)) is not None:
+            # Fedlex lists this consolidation but holds no file for it (the
+            # rule before 2000). Its text on 1 January 1948 is in the
+            # Bereinigte Sammlung, which the sidecar ties to exactly this
+            # consolidation. OCR, flagged as such.
+            result.update(bs)
+            result["source_label"] = (f"{bs['source_label']}; Fedlex consolidation of "
+                                      f"{snapshot_date} (no Fedlex file)")
         else:
             present = ", ".join(sorted(formats)) or "none"
             return {"error": (
@@ -29295,6 +29572,13 @@ def _format_get_law_response(result: dict) -> str:
                      "verbatim quotation NOT guaranteed.\n"
                      "WARNING: do not quote this text. Cite the edition (Quelle below) and "
                      "paraphrase; marginal notes and page headers may be interleaved.\n")
+        elif result.get("text_source") == "bar_bs_1948_ocr":
+            bs = result.get("bs_source") or {}
+            text += (f"Text source: {result.get('source_label')} — Federal Archives (BAR) "
+                     f"open data, file {bs.get('file')}, volume {bs.get('volume')}, "
+                     f"pp. {bs.get('first_page')}–{bs.get('last_page')} as the file gives "
+                     f"them. OCR TEXT: verbatim quotation NOT guaranteed.\n"
+                     f"WARNING: {result.get('ocr_note')}\n")
         elif result.get("text_source"):
             text += f"Text source: {result['text_source']}\n"
     if result.get("category"):
@@ -29363,6 +29647,10 @@ def _format_get_law_response(result: dict) -> str:
         if result.get("edition_preview"):
             text += "Edition preview (unstructured PDF text, first 1500 characters):\n\n"
             text += result["edition_preview"].strip() + "\n"
+            return text
+        if result.get("edition_text"):
+            text += "Whole text (OCR, no article structure in the source):\n\n"
+            text += result["edition_text"].strip() + "\n"
             return text
         text += "No articles found.\n"
         return text
@@ -32241,7 +32529,9 @@ def _list_tools() -> list[Tool]:
             title="Article history",
             description=(
                 "Chronological story of a single statute article: current "
-                "text + every linked Botschaft (enacted + amendments) + "
+                "text + each earlier text of the article (Fedlex editions "
+                "with XML, and the 1948 Bereinigte Sammlung as OCR) + "
+                "every linked Botschaft (enacted + amendments) + "
                 "leading court interpretations + doctrinal commentary, all "
                 "ordered by date. Combines statutes.db, materialien.db, "
                 "reference_graph.db, and ok_commentaries.db into one "
@@ -37100,6 +37390,21 @@ setInterval(load, 30000);
                                             "more than one provision in the edition, or when the "
                                             "excerpt is not from the main body."},
                 "formats_available":       {"type": "array", "nullable": True, "items": {"type": "string"}},
+                # text_source 'bar_bs_1948_ocr': a Fedlex consolidation with no
+                # file, served from the 1948 Bereinigte Sammlung (BAR open data).
+                "ocr":                     {"type": "boolean", "nullable": True, "description":
+                                            "true when the text is OCR (Bereinigte Sammlung "
+                                            "1948): not verbatim, see ocr_note."},
+                "ocr_note":                {"type": "string", "nullable": True},
+                "bs_stand_date":           {"type": "string", "nullable": True},
+                "bs_source": {
+                    "type": "object", "nullable": True, "additionalProperties": True,
+                    "description": "BAR open-data file the OCR text comes from: file, volume, "
+                                   "first_page, last_page as the file gives them.",
+                },
+                "edition_text":            {"type": "string", "nullable": True, "description":
+                                            "Whole OCR text of an act that has no article "
+                                            "structure in the Bereinigte Sammlung file."},
                 "pending_changes": {
                     "type": "array", "nullable": True,
                     "items": {"type": "object", "additionalProperties": True,

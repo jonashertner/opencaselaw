@@ -1,0 +1,103 @@
+{
+ "generated_at": "2026-12-02T13:52:42+00:00",
+ "bgex_reference": {
+  "as_publications_since_1948": 45490,
+  "statute_history": "ZGB/OR/SchKG/StGB since 1947, OR since 1881"
+ },
+ "statute_versions": {
+  "built_at": "2026-12-02T13:52:39+00:00",
+  "listing_collected_at": "2026-12-02T13:30:00+00:00",
+  "editions_by_tier_and_language": {
+   "bs_1948": {
+    "de": 2352,
+    "fr": 2353,
+    "it": 2353
+   },
+   "fedlex_xml": {
+    "de": 12307,
+    "fr": 12316,
+    "it": 12304
+   }
+  },
+  "editions_tied_to_a_fedlex_work": {
+   "bs_1948": 5555,
+   "fedlex_xml": 36927
+  },
+  "acts_with_a_dated_text_de": 7939,
+  "dated_texts_per_act_de": {
+   "1": 5784,
+   "10-24": 108,
+   "2-4": 1681,
+   "25+": 14,
+   "5-9": 352
+  },
+  "fedlex_dated_consolidations_listed": 56634,
+  "big_four": {
+   "ZGB": {
+    "sr": "210",
+    "tiers": {
+     "bs_1948": {
+      "earliest": "1948-01-01",
+      "dated_texts": 1
+     },
+     "fedlex_xml": {
+      "earliest": "2011-01-01",
+      "dated_texts": 12
+     }
+    },
+    "earliest_dated_text": "1948-01-01",
+    "earliest_verbatim_text": "2011-01-01",
+    "fedlex_dated_consolidations": 71
+   },
+   "OR": {
+    "sr": "220",
+    "tiers": {
+     "bs_1948": {
+      "earliest": "1948-01-01",
+      "dated_texts": 1
+     },
+     "fedlex_xml": {
+      "earliest": "2021-01-01",
+      "dated_texts": 15
+     }
+    },
+    "earliest_dated_text": "1948-01-01",
+    "earliest_verbatim_text": "2021-01-01",
+    "fedlex_dated_consolidations": 102
+   },
+   "SchKG": {
+    "sr": "281.1",
+    "tiers": {
+     "bs_1948": {
+      "earliest": "1948-01-01",
+      "dated_texts": 1
+     },
+     "fedlex_xml": {
+      "earliest": "2019-01-01",
+      "dated_texts": 7
+     }
+    },
+    "earliest_dated_text": "1948-01-01",
+    "earliest_verbatim_text": "2019-01-01",
+    "fedlex_dated_consolidations": 76
+   },
+   "StGB": {
+    "sr": "311.0",
+    "tiers": {
+     "bs_1948": {
+      "earliest": "1948-01-01",
+      "dated_texts": 1
+     },
+     "fedlex_xml": {
+      "earliest": "2020-02-01",
+      "dated_texts": 20
+     }
+    },
+    "earliest_dated_text": "1948-01-01",
+    "earliest_verbatim_text": "2020-02-01",
+    "fedlex_dated_consolidations": 121
+   }
+  },
+  "counting_rule": "An edition is one dated text of one act in one language: a Fedlex consolidation with an XML file (verbatim), or the act's text in the Bereinigte Sammlung as of 1 January 1948 (OCR). Fedlex consolidations with no file are listed but not counted as texts."
+ }
+}
