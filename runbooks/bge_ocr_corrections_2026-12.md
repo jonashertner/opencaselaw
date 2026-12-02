@@ -113,3 +113,13 @@ cd /opt/caselaw/repo && python3 scripts/apply_bge_ocr_corrections.py output/deci
 Use the undo file's actual date. The restore puts back the old texts and drops the stamps;
 rehearsed to give back the original file byte for byte. Keep the undo file until the next
 build has been checked, then it can be deleted.
+
+## Applied 2 Dec 2026, 22:30 UTC
+
+Window: publish, publish-incremental and scrape inactive, no writer (22:30
+UTC, after the incremental ended). Start: SHA-256 `852d92c0…` and 14,966
+lines, exactly the rehearsal copy. Dry run `fixed 126`, `ids_not_in_shard`
+0; apply `fixed 126`; re-run `126 already`; 14,966 lines, 126
+`ocr_correction` stamps, `-rw------- root root` kept, undo file
+`bge_historical.jsonl.ocrfix-20261202.undo` (2.35 MB), no `.tmp`. Step 6
+(spot checks) after the 3 Dec build.

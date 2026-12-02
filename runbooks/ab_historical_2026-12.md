@@ -238,5 +238,15 @@ healthy); `opencaselaw-curia-vista.timer` enabled (first run Sun 6 Dec
 01:00 UTC). Checked live: `search_debates` Kartellrenten (2002 debate +
 1995 scan page "AB 1995 N 1210"), `get_business` 91.1039,
 `get_debate(unit_id=20030004)` ("Sten.Bull. NR 1926 S. 1–9").
-§9 (`ch_vb` AB drop + swap-gate exemption) NOT run yet: it needs the next
-build watched to remove the exemption line.
+§9 applied 22:31 UTC the same night (publish, incremental and scrape
+inactive): 22,925 → 15,840 rows, 7,085 Bulletin rows dropped, 6 kept
+(20026157, 20026161–20026165: units the layer lacks); backup
+`es_ch_vb.jsonl.bak-pre-ab-drop`; `OCL_SWAP_GATE_EXEMPT=ch_vb` appended to
+`.env.publish`. The exemption removes itself: transient unit
+`ocl-chvb-exempt-cleanup` (script `/root/ocl-chvb-exempt-cleanup.sh`, log
+`logs/chvb_exempt_cleanup.log`) waits for the next `opencaselaw-publish`
+run to finish; on success with the `ch_vb … rows, exempt` line in that
+run's log it deletes the exact line, a failed run keeps it for the next
+one, anything else (or 4 days without a finished run) keeps it and fires
+`ntfy-alert@`. Check after the 3 Dec build: the log, and
+`grep -c '^OCL_SWAP_GATE_EXEMPT' .env.publish` = 0.
