@@ -42,8 +42,15 @@ peak. Root (18 GB free) gets nothing but the symlink. Details:
 1. BAR open data, BS part only (88 MB of 7z, three files):
    `FedLex_de_BS_1848-1947.7z`, `FedLex_fr_RS_1848-1947.7z`,
    `FedLex_it_CS_1848-1947.7z` from the opendata.swiss dataset
-   `official-compilation-of-federal-legislation-bs-as-1947-2018`. Check them
-   against the dataset's SHA256SUMS. Extract into
+   `official-compilation-of-federal-legislation-bs-as-1947-2018`
+   (`https://sfa-laboratory.ch/bar-ogd/bar-08/FedLex_{de_BS,fr_RS,it_CS}_1848-1947.7z`).
+   BAR publishes no SHA256SUMS (that URL is 404); the hashes of the files
+   used on 2 Dec 2026 are:
+   `d155a4fa5594cf70720a1533fdb5644519b7e9761181467b05d5ad8196445f77` de_BS,
+   `ccafc5865777809c6787c677341f78bdeb0632061657ff6db33a8bdd429c7fea` fr_RS,
+   `3fbe173bf4ef11c1a66b60c52bf2e62cb266fd92735628f11b08b521ffdeecba` it_CS.
+   The VPS has no 7z; on 2 Dec the three extracted directories were copied
+   from the Mac instead (the archives sit in `ws2/bar_ogd_raw/`). Extract into
    `/mnt/HC_Volume_104655575/ws2/bar_ogd/` (the builder finds files by name,
    any depth).
 2. XML cache: `/mnt/HC_Volume_104655575/ws2/statute_versions_cache/`
