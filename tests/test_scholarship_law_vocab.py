@@ -58,6 +58,8 @@ def test_early_print_positives(text):
     "Trois livres des apparitions des esprits ... Loys Lavater",
     "Etudes critiques sur les mollusques fossiles du Jura",
     "über den Tod des rechtschaffenen Bürgers",
+    "Die französische Conjugation : nebst einem Versuche über die Bildungsgesetze der französischen Sprache",
+    "Von den Naturgesetzen",
 ])
 def test_early_print_negatives(text):
     assert not EARLY.search(text), text
@@ -123,3 +125,20 @@ def test_harvest_applies_strong_anywhere_broad_in_titles(monkeypatch, tmp_path):
     rows = [json.loads(l) for l in (tmp_path / "erara_law.jsonl").read_text().splitlines()]
     assert [r["title"] for r in rows] == ["[Liber sextus Decretalium]", "Theses"]
     assert rows[0]["doi"] == "10.3931/e-rara-1"
+
+
+def test_broad_tier_reads_main_titles_only():
+    """Subtitles of funeral sermons name the deceased's court office; a map
+    series names the statute it was drawn under (e-rara, 2026-12-02)."""
+    strong = re.compile(law_vocab.EARLY_PRINT_LAW_STRONG)
+    broad = re.compile(law_vocab.EARLY_PRINT_LAW)
+    sermon = {"title": "Gläubiger Christen Versicherte Beylage : Bey ... Leichbegängniß "
+                       "Des ... Danjel Mitz, Beysitzers E. E. Stadt-Gerichts"}
+    atlas = {"title": "Topographischer Atlas der Schweiz : im Massstab der Originalaufnahmen "
+                      "nach dem Bundesgesetze vom 18. Dezember 1868"}
+    code = {"title": "Prozess-Ordnung in bürgerlichen Rechtsstreitigkeiten für den Kanton Aargau"}
+    alt = {"title": "[Liber sextus]", "title_alt": ["Decretales : cum glossa"]}
+    assert not oai_pmh._record_passes_regexes(sermon, strong, broad)
+    assert not oai_pmh._record_passes_regexes(atlas, strong, broad)
+    assert oai_pmh._record_passes_regexes(code, strong, broad)
+    assert oai_pmh._record_passes_regexes(alt, strong, broad)

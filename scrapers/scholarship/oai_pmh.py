@@ -297,7 +297,10 @@ def _record_passes_regexes(record_dict: dict, match_re, title_re) -> bool:
     if match_re is not None and _record_matches_regex(record_dict, match_re):
         return True
     if title_re is not None:
-        titles = " | ".join([record_dict.get("title") or ""]
+        # main titles only: a subtitle names the deceased's court office in a
+        # funeral sermon or the statute a map series was drawn under
+        titles = " | ".join(t.split(" : ")[0] for t in
+                            [record_dict.get("title") or ""]
                             + list(record_dict.get("title_alt") or []))
         return title_re.search(titles) is not None
     return False

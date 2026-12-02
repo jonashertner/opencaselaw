@@ -20,7 +20,8 @@ _DE = (
     r"|(?<![a-zäöü])\w{2,}(?<!ge)(?<!auf)(?<!senk)(?<!wag)(?<!lot)(?<!b)(?<!un)recht(?:e|en|es|s)?\b"
     r"|(?<![a-zäöü])rechts(?!chaff)\w{3,}"
     # "gesetzt"/"vorgesetzt" are participles of setzen, not Gesetz
-    r"|(?<![a-zäöü])\w*gesetz(?:e|en|es|buch\w*|gebung\w*|geb\w*|lich\w*|s\w+)?\b(?<!gesetzt)"
+    # not the laws of nature or of a language (Naturgesetze, Bildungsgesetze)
+    r"|(?<![a-zäöü])(?!(?:natur|bildungs|sprach|laut|denk|sitten)gesetz)\w*gesetz(?:e|en|es|buch\w*|gebung\w*|geb\w*|lich\w*|s\w+)?\b(?<!gesetzt)"
     r"|(?<!jüngsten )(?<!jüngste )(?<!jungsten )(?<!jüngstē )\bgericht(?:e|en|es|s|lich\w*|s\w+)?\b"
     r"|\w{3,}gericht(?:e|en|es|s)?\b(?!\s+gott)"
     r"|\bverordnung\w*|\bsatzung\w*|\bstatut\w*"
