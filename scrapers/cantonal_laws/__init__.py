@@ -33,10 +33,13 @@ CANTONAL_LAW_SCRAPERS: dict[str, tuple[str, str]] = {
     "UR": ("scrapers.cantonal_laws.lexwork", "LexWorkScraper"),
     "VS": ("scrapers.cantonal_laws.lexwork", "LexWorkScraper"),
     "ZG": ("scrapers.cantonal_laws.lexwork", "LexWorkScraper"),
+    # VD — Base législative vaudoise, the canton's JSON API (2026-12-02):
+    # every act in force, the 896 "actes majeurs" LexFind carried and the
+    # 1,859 "actes mineurs" it did not.
+    "VD": ("scrapers.cantonal_laws.vd", "VDScraper"),
     # ──────────────────────────────────────────────────────────
     # Still on lexfind_pdf fallback (lossy text extraction):
     #   JU 1,164 laws — rsju.jura.ch (custom IceCube CMS)
-    #   VD 1,305 laws — Base législative vaudoise (BLV) under www.vd.ch
     #   SZ   587 laws — www.sz.ch/kanton/gesetze/systematische-gesetzsammlung
     # Each needs a custom scraper (no shared LexWork API). See
     # docs/cantonal_laws_missing.md for portal URLs and structural notes.

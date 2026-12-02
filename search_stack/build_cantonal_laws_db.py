@@ -202,8 +202,18 @@ def _build_law_names(conn: sqlite3.Connection, output_dir: Path) -> int:
     name a practitioner would actually type.
     """
     n = 0
+    # A minor act filed under the number of the law it serves (VD: a
+    # commencement order under 170.50) is not named: its title would
+    # resolve to that number, and the number answers with the law.
     for row in conn.execute(
-            "SELECT canton, language, sr_number, title FROM laws").fetchall():
+            """SELECT canton, language, sr_number, title FROM laws l
+               WHERE NOT (COALESCE(l.category, '') LIKE '%acte mineur%'
+                          AND EXISTS (SELECT 1 FROM laws m
+                                      WHERE m.canton = l.canton
+                                        AND m.sr_number = l.sr_number
+                                        AND COALESCE(m.category, '')
+                                            NOT LIKE '%acte mineur%'))"""
+    ).fetchall():
         n += _add_name(conn, row[0], row[1], row[2], row[3],
                        "title", "corpus_title")
     log.info("Named %d laws from their titles", n)
@@ -350,10 +360,16 @@ def build(direct_dir: Path, lexfind_dir: Path, output_db: Path) -> None:
                     sr = row.get("sr_number")
                     if not sr:
                         continue
+                    # A portal whose numbers are not unique (VD: hundreds of
+                    # commencement orders share their law's cote) gives each
+                    # act its own id as `source_key`; the law's id is minted
+                    # from that instead of from the number alone.
+                    source_key = row.get("source_key")
+                    id_key = f"{sr}#{source_key}" if source_key else sr
                     lexfind_id = _synthetic_id(
-                        row.get("canton") or canton, sr
+                        row.get("canton") or canton, id_key
                     )
-                    key = f"{row.get('canton') or canton}_{sr}"
+                    key = f"{row.get('canton') or canton}_{id_key}"
                     prior = synthetic_keys.setdefault(lexfind_id, key)
                     if prior != key:
                         raise SystemExit(

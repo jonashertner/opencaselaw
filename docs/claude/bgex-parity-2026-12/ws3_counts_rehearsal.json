@@ -1,0 +1,290 @@
+{
+ "generated_at": "2026-12-02T14:18:14Z",
+ "rule": "acts in force, each counted once across its languages",
+ "bgex_as_of": "2026-12-02",
+ "federal": {
+  "ours": 5548,
+  "bgex": 5343,
+  "delta": 205
+ },
+ "cantonal": {
+  "ours": 18330,
+  "ours_without_minor": 16471,
+  "minor": 1859,
+  "bgex": 18303,
+  "delta": 27
+ },
+ "total": {
+  "ours": 23878,
+  "ours_without_minor": 22019,
+  "bgex": 23646,
+  "delta": 232
+ },
+ "cantons_behind": [],
+ "by_canton": [
+  {
+   "canton": "AG",
+   "ours": 463,
+   "ours_without_minor": 463,
+   "minor": 0,
+   "bgex": 463,
+   "delta": 0
+  },
+  {
+   "canton": "AI",
+   "ours": 421,
+   "ours_without_minor": 421,
+   "minor": 0,
+   "bgex": 421,
+   "delta": 0
+  },
+  {
+   "canton": "AR",
+   "ours": 332,
+   "ours_without_minor": 332,
+   "minor": 0,
+   "bgex": 332,
+   "delta": 0
+  },
+  {
+   "canton": "BE",
+   "ours": 712,
+   "ours_without_minor": 712,
+   "minor": 0,
+   "bgex": 712,
+   "delta": 0
+  },
+  {
+   "canton": "BL",
+   "ours": 860,
+   "ours_without_minor": 860,
+   "minor": 0,
+   "bgex": 860,
+   "delta": 0
+  },
+  {
+   "canton": "BS",
+   "ours": 1057,
+   "ours_without_minor": 1057,
+   "minor": 0,
+   "bgex": 1039,
+   "delta": 18
+  },
+  {
+   "canton": "FR",
+   "ours": 811,
+   "ours_without_minor": 811,
+   "minor": 0,
+   "bgex": 811,
+   "delta": 0
+  },
+  {
+   "canton": "GE",
+   "ours": 862,
+   "ours_without_minor": 862,
+   "minor": 0,
+   "bgex": 862,
+   "delta": 0
+  },
+  {
+   "canton": "GL",
+   "ours": 489,
+   "ours_without_minor": 489,
+   "minor": 0,
+   "bgex": 489,
+   "delta": 0
+  },
+  {
+   "canton": "GR",
+   "ours": 419,
+   "ours_without_minor": 419,
+   "minor": 0,
+   "bgex": 419,
+   "delta": 0
+  },
+  {
+   "canton": "JU",
+   "ours": 855,
+   "ours_without_minor": 855,
+   "minor": 0,
+   "bgex": 854,
+   "delta": 1
+  },
+  {
+   "canton": "LU",
+   "ours": 630,
+   "ours_without_minor": 630,
+   "minor": 0,
+   "bgex": 630,
+   "delta": 0
+  },
+  {
+   "canton": "NE",
+   "ours": 823,
+   "ours_without_minor": 823,
+   "minor": 0,
+   "bgex": 823,
+   "delta": 0
+  },
+  {
+   "canton": "NW",
+   "ours": 401,
+   "ours_without_minor": 401,
+   "minor": 0,
+   "bgex": 401,
+   "delta": 0
+  },
+  {
+   "canton": "OW",
+   "ours": 516,
+   "ours_without_minor": 516,
+   "minor": 0,
+   "bgex": 516,
+   "delta": 0
+  },
+  {
+   "canton": "SG",
+   "ours": 731,
+   "ours_without_minor": 731,
+   "minor": 0,
+   "bgex": 731,
+   "delta": 0
+  },
+  {
+   "canton": "SH",
+   "ours": 432,
+   "ours_without_minor": 432,
+   "minor": 0,
+   "bgex": 432,
+   "delta": 0
+  },
+  {
+   "canton": "SO",
+   "ours": 540,
+   "ours_without_minor": 540,
+   "minor": 0,
+   "bgex": 540,
+   "delta": 0
+  },
+  {
+   "canton": "SZ",
+   "ours": 430,
+   "ours_without_minor": 430,
+   "minor": 0,
+   "bgex": 426,
+   "delta": 4
+  },
+  {
+   "canton": "TG",
+   "ours": 461,
+   "ours_without_minor": 461,
+   "minor": 0,
+   "bgex": 461,
+   "delta": 0
+  },
+  {
+   "canton": "TI",
+   "ours": 623,
+   "ours_without_minor": 623,
+   "minor": 0,
+   "bgex": 622,
+   "delta": 1
+  },
+  {
+   "canton": "UR",
+   "ours": 379,
+   "ours_without_minor": 379,
+   "minor": 0,
+   "bgex": 379,
+   "delta": 0
+  },
+  {
+   "canton": "VD",
+   "ours": 2755,
+   "ours_without_minor": 896,
+   "minor": 1859,
+   "bgex": 2754,
+   "delta": 1
+  },
+  {
+   "canton": "VS",
+   "ours": 693,
+   "ours_without_minor": 693,
+   "minor": 0,
+   "bgex": 693,
+   "delta": 0
+  },
+  {
+   "canton": "ZG",
+   "ours": 690,
+   "ours_without_minor": 690,
+   "minor": 0,
+   "bgex": 690,
+   "delta": 0
+  },
+  {
+   "canton": "ZH",
+   "ours": 945,
+   "ours_without_minor": 945,
+   "minor": 0,
+   "bgex": 943,
+   "delta": 2
+  }
+ ],
+ "language_versions": {
+  "ours": {
+   "de": 17266,
+   "fr": 12371,
+   "it": 5896,
+   "rm": 419
+  },
+  "bgex": {
+   "de": 16212,
+   "fr": 12155,
+   "it": 5965
+  }
+ },
+ "cantonal_text_sources": {
+  "AG:lexwork": 403,
+  "AG:lexwork_pdf": 60,
+  "AI:lexwork": 414,
+  "AI:lexwork_pdf": 7,
+  "AR:lexwork": 266,
+  "AR:lexwork_pdf": 66,
+  "BE:lexwork": 1424,
+  "BL:lexwork": 860,
+  "BS:lexwork": 1056,
+  "BS:lexwork_pdf": 1,
+  "FR:lexwork": 1434,
+  "FR:lexwork_pdf": 188,
+  "GE:sil": 862,
+  "GL:lexwork": 482,
+  "GL:lexwork_pdf": 7,
+  "GR:lexwork": 1107,
+  "GR:lexwork_pdf": 150,
+  "JU:lexfind_pdf": 855,
+  "LU:lexwork": 590,
+  "LU:lexwork_pdf": 40,
+  "NE:sil": 823,
+  "NW:lexwork": 399,
+  "NW:lexwork_pdf": 2,
+  "OW:lexwork": 395,
+  "OW:lexwork_pdf": 121,
+  "SG:lexwork": 721,
+  "SG:lexwork_pdf": 10,
+  "SH:lexwork": 432,
+  "SO:lexwork": 389,
+  "SO:lexwork_pdf": 151,
+  "SZ:lexfind_pdf": 430,
+  "TG:lexwork": 460,
+  "TG:lexwork_pdf": 1,
+  "TI:ti_rl": 623,
+  "UR:lexwork": 379,
+  "VD:blv": 2755,
+  "VS:lexwork": 1386,
+  "ZG:lexwork": 630,
+  "ZG:lexwork_pdf": 60,
+  "ZH:lexfind_pdf": 810,
+  "ZH:zhlex_pdf": 135
+ }
+}

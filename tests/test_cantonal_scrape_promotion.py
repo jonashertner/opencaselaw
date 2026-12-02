@@ -114,6 +114,53 @@ def test_failure_with_no_previous_shard_leaves_no_shard(tmp_path, stub, monkeypa
     assert (tmp_path / "XX.jsonl.failed").exists()
 
 
+def test_a_scraper_may_return_one_row_per_language(tmp_path, stub, monkeypatch):
+    """LexWork returns every language version of an act (BE de + fr); each
+    becomes its own line of the shard."""
+    def fetch_law(self, s):
+        return [{"canton": "XX", "sr_number": s["sr_number"], "language": lang,
+                 "title": f"{s['title']} {lang}", "full_text": "Art. 1", "articles": []}
+                for lang in ("de", "fr")]
+
+    monkeypatch.setattr(stub, "fetch_law", fetch_law)
+    r = scl.scrape_canton("XX", tmp_path)
+    assert r["ok"] and r["fetched"] == 20
+    rows = [json.loads(line) for line in
+            (tmp_path / "XX.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert {(x["sr_number"], x["language"]) for x in rows} == {
+        (str(i), lang) for i in range(10) for lang in ("de", "fr")}
+
+
+def test_an_act_without_structured_document_is_no_longer_skipped(tmp_path, stub, monkeypatch):
+    """The runner used to drop LexWork stubs whose structured_document_id was
+    empty before the scraper could read the PDF."""
+    def enumerate_laws(self):
+        for sr in self.laws:
+            yield {"sr_number": sr, "title": f"Gesetz {sr}", "structured_document_id": None}
+
+    monkeypatch.setattr(stub, "enumerate_laws", enumerate_laws)
+    r = scl.scrape_canton("XX", tmp_path)
+    assert r["fetched"] == 10 and r["skipped"] == 0
+
+
+def test_a_scraper_floor_outranks_a_faster_delay(tmp_path, stub, monkeypatch):
+    """--delay 0.5 paces every portal, but VD's BLV keeps its 1 s floor."""
+    seen = []
+
+    def fetch_law(self, s):
+        seen.append(self.REQUEST_DELAY)
+        return {"canton": "XX", "sr_number": s["sr_number"], "title": "t",
+                "full_text": "Art. 1", "articles": []}
+
+    monkeypatch.setattr(stub, "fetch_law", fetch_law)
+    scl.scrape_canton("XX", tmp_path, delay=0.5)
+    assert set(seen) == {0.5}
+    seen.clear()
+    monkeypatch.setattr(stub, "MIN_REQUEST_DELAY", 1.0, raising=False)
+    scl.scrape_canton("XX", tmp_path, delay=0.5)
+    assert set(seen) == {1.0}
+
+
 def test_pilot_runs_never_touch_the_shard(tmp_path, stub):
     _shard(tmp_path / "XX.jsonl", 10)
     r = scl.scrape_canton("XX", tmp_path, max_laws=2)

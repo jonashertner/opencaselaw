@@ -18,12 +18,48 @@ import logging
 import re
 import time
 from typing import Iterator
+from urllib.parse import urlparse
 
 import requests
 
 from scrapers.cantonal_laws import CANTON_LANG, LEXWORK_HOSTS, mount_retries
 
 logger = logging.getLogger(__name__)
+
+# French / Italian / Romansh title words -> the German category label.
+# Checked in this order, like the German words: an "Ordonnance d'exécution
+# de la loi ..." is an ordinance, not a law.
+_ROMANCE_CATEGORIES = [
+    ("Verordnung", re.compile(r"\b(ordonnance|ordinanza|ordinaziun)\b")),
+    ("Gesetz", re.compile(r"\b(loi|legge|lescha)\b")),
+    ("Dekret", re.compile(r"\b(décret|decreto|decret)\b")),
+    ("Konkordat", re.compile(r"\b(concordat|concordato|convention|convenzione|accord|accordo|cunvegna)\b")),
+    ("Reglement", re.compile(r"\b(règlement|regolamento|reglament)\b")),
+    ("Verfassung", re.compile(r"\b(constitution|costituzione|constituziun)\b")),
+]
+
+# A LexWork version PDF, whatever domain the canton links it under.
+_LEXWORK_PDF_PATH = re.compile(r"^/api/[a-z]{2}/versions/\d+/pdf_file$")
+
+
+def pdf_to_text_and_articles(pdf_bytes: bytes) -> tuple[str, list[dict]]:
+    """Text of a PDF act and its articles, split as the LexFind PDFs are."""
+    try:
+        import fitz  # PyMuPDF
+    except ImportError:
+        logger.error("PyMuPDF (fitz) not installed, cannot read PDF acts")
+        return "", []
+    from scrapers.lexfind_cantonal import _segment_articles
+
+    try:
+        doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+        full_text = "\n".join(page.get_text() for page in doc)
+        doc.close()
+    except Exception as e:  # a damaged PDF is one act lost, not the run
+        logger.warning(f"PDF parse failed: {e}")
+        return "", []
+    return full_text.strip(), _segment_articles(full_text)
+
 
 USER_AGENT = (
     "SwissCaselawBot/1.0 (https://github.com/jonashertner/caselaw-repo; "
@@ -51,14 +87,18 @@ class LexWorkScraper:
         })
         self._last_request: float = 0
         self.portal_count: int | None = None
+        # The language of the document being parsed; _walk_tree and
+        # _extract_paragraph read it (fetch_law sets it per language).
+        self._cur_lang = self.lang
 
-    def _get(self, path: str) -> requests.Response:
+    def _get(self, path: str, accept: str | None = None) -> requests.Response:
         """Rate-limited GET request."""
         elapsed = time.time() - self._last_request
         if elapsed < self.REQUEST_DELAY:
             time.sleep(self.REQUEST_DELAY - elapsed)
         url = f"{self.base_url}{path}"
-        r = self.session.get(url, timeout=30)
+        headers = {"Accept": accept} if accept else None
+        r = self.session.get(url, timeout=60 if accept else 30, headers=headers)
         self._last_request = time.time()
         r.raise_for_status()
         return r
@@ -88,50 +128,128 @@ class LexWorkScraper:
         stubs.sort(key=lambda s: s["sr_number"])
         yield from stubs
 
-    def fetch_law(self, stub: dict) -> dict | None:
-        """Fetch full law text + articles from show_as_json endpoint."""
+    def fetch_law(self, stub: dict) -> list[dict] | None:
+        """Every language version the portal publishes of one law.
+
+        The canton's main language comes first. A bilingual or trilingual
+        canton (BE de/fr, FR fr/de, VS de/fr, GR de/rm/it) publishes the
+        same act in each of its languages; each one is its own row, as the
+        DB keys laws by (id, language). Before 2026-12-02 only the main
+        language was fetched, so the French text of a Bernese act and the
+        German text of a Fribourg act were missing.
+        """
+        primary = self._fetch_language(stub, self.lang)
+        if primary is None:
+            return None
+        others = primary.pop("_other_languages", [])
+        rows = [primary]
+        for lang in others:
+            try:
+                row = self._fetch_language(stub, lang)
+            except requests.HTTPError as e:
+                logger.warning(f"{self.canton} {stub['sr_number']} [{lang}]: {e}")
+                continue
+            if row is not None:
+                row.pop("_other_languages", None)
+                rows.append(row)
+        return rows
+
+    def _fetch_language(self, stub: dict, lang: str) -> dict | None:
+        """One language version: structured text, or the portal's PDF.
+
+        Acts the portal holds without a structured document (intercantonal
+        agreements, treaties, annexes, older resolutions) still carry the
+        official PDF (`pdf_link_tol`). Those were skipped until 2026-12-02,
+        which left several hundred acts in force out of the mirror; they
+        are now read from that PDF and marked `text_source: lexwork_pdf`.
+        """
         sr = stub["sr_number"]
         try:
-            r = self._get(f"/api/{self.lang}/texts_of_law/{sr}/show_as_json")
+            r = self._get(f"/api/{lang}/texts_of_law/{sr}/show_as_json")
         except requests.HTTPError as e:
             if e.response is not None and e.response.status_code == 404:
-                logger.warning(f"{self.canton} {sr}: 404 (no structured content)")
+                logger.warning(f"{self.canton} {sr} [{lang}]: 404")
                 return None
             raise
 
         data = r.json()
         tol = data["text_of_law"]
-        sv = tol.get("selected_version") or tol.get("current_version", {})
+        sv = tol.get("selected_version") or tol.get("current_version") or {}
 
-        jc = sv.get("json_content")
-        if not jc:
-            logger.debug(f"{self.canton} {sr}: no json_content, skipping")
-            return None
+        self._cur_lang = lang
+        try:
+            jc = sv.get("json_content")
+            if jc:
+                content_node = jc["document"].get("content", {})
+                articles: list[dict] = []
+                full_text_parts: list[str] = []
+                self._walk_tree(content_node, articles, full_text_parts)
+                full_text = "\n\n".join(full_text_parts)
+                text_source = "lexwork"
+                if not full_text.strip():
+                    # Acts without articles (BS: 194 Grossrats- and
+                    # Regierungsratsbeschlüsse, notices, old concordats) keep
+                    # their whole text in the header's ingress; the content
+                    # tree is empty. Until 2026-12-02 they came out blank and
+                    # were dropped.
+                    full_text = self._header_text(jc["document"], lang)
+            if not jc or not full_text.strip():
+                pdf_url = sv.get("pdf_link_tol") or tol.get("pdf_link")
+                if not pdf_url:
+                    logger.debug(f"{self.canton} {sr} [{lang}]: no text and no PDF")
+                    return None
+                full_text, articles = self._pdf_text(pdf_url, sr)
+                if not full_text:
+                    return None
+                text_source = "lexwork_pdf"
+        finally:
+            self._cur_lang = self.lang
 
-        # Extract articles from the structured document tree
-        doc = jc["document"]
-        content_node = doc.get("content", {})
-        articles = []
-        full_text_parts = []
-        self._walk_tree(content_node, articles, full_text_parts)
-
-        full_text = "\n\n".join(full_text_parts)
+        others = []
+        for entry in sv.get("available_languages") or []:
+            code = ((entry or {}).get("language") or {}).get("iso639_1_code")
+            if code and code != lang and code not in others:
+                others.append(code)
 
         return {
             "canton": self.canton,
             "sr_number": tol["systematic_number"],
             "title": tol["title"],
             "abbreviation": tol.get("abbreviation") or "",
-            "language": self.lang,
+            "language": lang,
             "is_active": not tol.get("abrogated", False),
             "category": self._infer_category(tol),
-            "original_url": f"{self.base_url}/app/{self.lang}/texts_of_law/{sr}",
+            "original_url": f"{self.base_url}/app/{lang}/texts_of_law/{sr}",
             "version_active_since": sv.get("publication_enactment") or tol.get("publication_enactment") or "",
             "date_of_decision": tol.get("date_of_decision") or "",
-            "text_source": "lexwork",
+            "text_source": text_source,
             "full_text": full_text,
             "articles": articles,
+            "_other_languages": others,
         }
+
+    def _pdf_text(self, url: str, sr: str) -> tuple[str, list[dict]]:
+        """Text and articles of the portal's PDF of an act.
+
+        Some cantons link the PDF under their own domain (bdlf.fr.ch,
+        gdb.ow.ch, gesetze.gl.ch, gesetze.nw.ch), which serves the same
+        LexWork instance; the clex.ch host answers the same path with a
+        redirect there. Such a link is fetched by its path on our own host.
+        Any other off-host link is refused.
+        """
+        parsed = urlparse(url)
+        if parsed.netloc == self.host:
+            path = parsed.path
+        elif _LEXWORK_PDF_PATH.match(parsed.path or ""):
+            path = parsed.path
+        else:
+            logger.warning(f"{self.canton} {sr}: PDF off-host, not fetched: {url}")
+            return "", []
+        r = self._get(path, accept="application/pdf, */*")
+        if not r.content.startswith(b"%PDF"):
+            logger.warning(f"{self.canton} {sr}: PDF link did not return a PDF")
+            return "", []
+        return pdf_to_text_and_articles(r.content)
 
     def _walk_tree(
         self,
@@ -144,14 +262,14 @@ class LexWorkScraper:
         """Recursively walk the LexWork document tree, extracting articles."""
         node_type = node.get("type", "")
         text_dict = node.get("text", {})
-        title_text = text_dict.get(self.lang, "")
-        html_content = node.get("html_content", {}).get(self.lang, "")
+        title_text = text_dict.get(self._cur_lang, "")
+        html_content = node.get("html_content", {}).get(self._cur_lang, "")
 
         if node_type == "title":
             # Section heading — remember for subsequent articles
             heading = title_text or self._html_to_text(html_content)
             if heading:
-                number = node.get("number", {}).get(self.lang, "")
+                number = node.get("number", {}).get(self._cur_lang, "")
                 if number:
                     heading = f"{number} {heading}"
                 full_text_parts.append(heading)
@@ -159,7 +277,7 @@ class LexWorkScraper:
 
         elif node_type == "article":
             # Extract article number
-            number_raw = node.get("number", {}).get(self.lang, "")
+            number_raw = node.get("number", {}).get(self._cur_lang, "")
             art_num = self._clean_article_number(number_raw)
 
             # Article title/heading
@@ -198,7 +316,7 @@ class LexWorkScraper:
     def _extract_paragraph(self, node: dict) -> str:
         """Extract text from a paragraph or enumeration node."""
         node_type = node.get("type", "")
-        html_content = node.get("html_content", {}).get(self.lang, "")
+        html_content = node.get("html_content", {}).get(self._cur_lang, "")
 
         if node_type == "paragraph":
             text = self._html_to_text(html_content)
@@ -229,6 +347,24 @@ class LexWorkScraper:
         else:
             # Generic: extract text from html_content
             return self._html_to_text(html_content)
+
+    def _header_text(self, document: dict, lang: str) -> str:
+        """Text of an act held only in its header (title, date, ingress).
+
+        The navigation line (`header_text`, e.g. "Gemeindeaufsicht:
+        Verordnung | Gemeinden") and the repeated SR number are dropped;
+        footnote markers ("[1]") are dropped as `_extract_paragraph` drops
+        them in article text.
+        """
+        head = document.get("header") or {}
+        raw = head.get(lang) if isinstance(head, dict) else head
+        if not raw:
+            return ""
+        raw = re.sub(r"<h2 class=['\"]header_text['\"]>.*?</h2>", "", raw, flags=re.S)
+        raw = re.sub(r"<h1 class=['\"]systematic_number['\"]>.*?</h1>", "", raw, flags=re.S)
+        raw = re.sub(r"<a class=['\"]footnote['\"][^>]*>.*?</a>", "", raw, flags=re.S)
+        lines = [ln for ln in self._html_to_text(raw).split("\n") if ln.strip() != "\xa0"]
+        return "\n".join(lines).strip()
 
     def _html_to_text(self, html_str: str) -> str:
         """Convert LexWork HTML snippets to clean text preserving structure."""
@@ -269,18 +405,28 @@ class LexWorkScraper:
         return text
 
     def _infer_category(self, tol: dict) -> str:
-        """Infer law category from title patterns."""
-        title = tol.get("title", "")
-        if "verordnung" in title.lower():
+        """Infer law category from title patterns.
+
+        German titles match on substrings (Steuergesetz, Vollziehungs-
+        verordnung). French, Italian and Romansh titles (FR, BE fr, VS fr,
+        GR it/rm) match on whole words and get the same German label, so a
+        category filter finds an act in each of its languages. Before
+        2026-12-02 every non-German row had no category.
+        """
+        title = (tol.get("title") or "").lower()
+        if "verordnung" in title:
             return "Verordnung"
-        if "gesetz" in title.lower():
+        if "gesetz" in title:
             return "Gesetz"
-        if "dekret" in title.lower():
+        if "dekret" in title:
             return "Dekret"
-        if "konkordat" in title.lower() or "vereinbarung" in title.lower():
+        if "konkordat" in title or "vereinbarung" in title:
             return "Konkordat"
-        if "reglement" in title.lower():
+        if "reglement" in title:
             return "Reglement"
-        if "verfassung" in title.lower():
+        if "verfassung" in title:
             return "Verfassung"
+        for label, pattern in _ROMANCE_CATEGORIES:
+            if pattern.search(title):
+                return label
         return ""

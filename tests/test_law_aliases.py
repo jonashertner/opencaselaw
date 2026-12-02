@@ -430,11 +430,12 @@ def _cantonal_mirror():
     con = sqlite3.connect(":memory:")
     con.row_factory = sqlite3.Row
     con.executescript("""
-        CREATE TABLE laws (canton TEXT, sr_number TEXT, language TEXT, title TEXT);
+        CREATE TABLE laws (canton TEXT, sr_number TEXT, language TEXT, title TEXT,
+                           category TEXT);
         CREATE TABLE law_names (canton TEXT, language TEXT, name_folded TEXT,
                                 name_type TEXT, source TEXT, sr_number TEXT);
-        INSERT INTO laws VALUES ('ZH', '211.1', 'de', 'Gesetz über die Gerichts- und Behördenorganisation im Zivil- und Strafprozess (GOG)');
-        INSERT INTO laws VALUES ('GL', 'III B/1/1', 'de', 'Gerichtsorganisationsgesetz (GOG)');
+        INSERT INTO laws VALUES ('ZH', '211.1', 'de', 'Gesetz über die Gerichts- und Behördenorganisation im Zivil- und Strafprozess (GOG)', 'Gesetz');
+        INSERT INTO laws VALUES ('GL', 'III B/1/1', 'de', 'Gerichtsorganisationsgesetz (GOG)', NULL);
         INSERT INTO law_names VALUES ('ZH', 'de', 'gog', 'abbreviation', 'lexwork_api', '211.1');
         INSERT INTO law_names VALUES ('GL', 'de', 'gog', 'abbreviation', 'lexwork_api', 'III B/1/1');
     """)

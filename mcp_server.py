@@ -27416,8 +27416,12 @@ def _cantonal_acts_named(name: str | None, number: str | None,
     try:
         if number:
             rows = conn.execute(
+                # VD's minor acts share their law's number; the law first.
                 """SELECT canton, sr_number, language, title FROM laws
-                   WHERE sr_number = ? ORDER BY canton, language LIMIT ?""",
+                   WHERE sr_number = ?
+                   ORDER BY canton, language,
+                            (COALESCE(category, '') LIKE '%acte mineur%')
+                   LIMIT ?""",
                 (number, limit * 3),
             ).fetchall()
         else:
@@ -27429,7 +27433,8 @@ def _cantonal_acts_named(name: str | None, number: str | None,
                    WHERE n.name_folded = ?
                    ORDER BY CASE n.name_type WHEN 'abbreviation' THEN 0
                                              WHEN 'short_title' THEN 1 ELSE 2 END,
-                            n.canton
+                            n.canton,
+                            (COALESCE(l.category, '') LIKE '%acte mineur%')
                    LIMIT ?""",
                 ((name or "").strip().casefold(), limit * 3),
             ).fetchall()
@@ -29999,10 +30004,14 @@ def _get_cantonal_local(
         elif systematic_number and canton:
             row = conn.execute(
                 # One number can hold a repealed act and its successor; the
-                # one in force answers.
+                # one in force answers. VD files its minor acts (commencement
+                # orders, credit decrees) under the number of the law they
+                # serve, so the law itself, not one of those, answers.
                 """SELECT * FROM laws
                 WHERE sr_number = ? AND canton = ? AND language = ?
-                ORDER BY is_active DESC, lexfind_id DESC""",
+                ORDER BY is_active DESC,
+                         (COALESCE(category, '') LIKE '%acte mineur%') ASC,
+                         lexfind_id DESC""",
                 (systematic_number.strip(), canton.upper(), language),
             ).fetchone()
         else:

@@ -1,0 +1,75 @@
+{
+ "text_of_law": {
+  "systematic_number": "170.110",
+  "title": "Verordnung über die Gemeindeaufsicht",
+  "abbreviation": "",
+  "abrogated": false,
+  "date_of_decision": "1997-06-10",
+  "publication_enactment": "2009-01-01",
+  "pdf_link": "https://www.gesetzessammlung.bs.ch/api/de/versions/2859/pdf_file_with_annexes",
+  "selected_version": {
+   "id": 2859,
+   "title": "Verordnung über die Gemeindeaufsicht",
+   "pdf_link_tol": "https://www.gesetzessammlung.bs.ch/api/de/versions/2859/pdf_file",
+   "available_languages": [
+    {
+     "language": {
+      "id": 2,
+      "iso639_1_code": "de",
+      "iso639_2_code": "deu",
+      "name_native": "Deutsch",
+      "priority": 0,
+      "position": 1,
+      "name": "Deutsch"
+     }
+    }
+   ],
+   "json_content": {
+    "document": {
+     "header": {
+      "de": "<h2 class='header_text'>\n  Gemeindeaufsicht: Verordnung | Gemeinden\n</h2>\n<h1 class='systematic_number'>\n  170.110\n</h1>\n<h1 class='title'>\n  Verordnung &uuml;ber die Gemeindeaufsicht\n</h1>\n<h2 class='abbreviation'></h2>\n<div class='enactment'>\n  Vom 10. Juni 1997 (Stand 1. Januar 2009)\n</div>\n<div class='ingress_author'>\n  Der Regierungsrat des Kantons Basel-Stadt,\n</div>\n<div class='ingress_foundation'>\n  <p>\n    gest&uuml;tzt auf &sect;&sect; 23ff. des Gemeindegesetzes vom 17. Oktober 1984<a class=\"footnote\" name=\"structured_documentingress_foundation_fn_5082_2_1\" href=\"#structured_documentingress_foundation_fn_5082_2_1_c\" id=\"structured_documentingress_foundation_fn_5082_2_1\">[1]</a>, beschliesst:\n  </p>\n  <p>\n    &nbsp;\n  </p>\n  <p>\n    Das Pr&auml;sidialdepartement nimmt zuhanden des Regierungsrats die Aufsicht &uuml;ber die Gemeinden wahr.<a class=\"footnote\" name=\"structured_documentingress_foundation_fn_5082_2_2\" href=\"#structured_documentingress_foundation_fn_5082_2_2_c\" id=\"structured_documentingress_foundation_fn_5082_2_2\">[2]</a>\n  </p>\n  <p>\n    &nbsp;\n  </p>\n  <p>\n    Diese Verordnung ist zu publizieren; sie wird am 1. September 1997 wirksam.\n  </p>\n</div>\n<div class='ingress_action'></div>"
+     },
+     "content": {
+      "uid": "t-0",
+      "type": "title",
+      "number": {},
+      "html_content": {
+       "de": ""
+      },
+      "text": {},
+      "children": []
+     },
+     "footer": {
+      "de": "<div class='egress_sign_off_date'></div>\n<div class='egress_sign_off_signature'></div>\n<div class='egress_sign_off_remarks'></div>\n<div class='egress_ags_source'>\n  KB 14.06.1997\n</div>"
+     },
+     "annex_documents": {}
+    },
+    "footnotes": {
+     "de": "<div class='footnotes' id=''>\n  <div class='footnotes-hr'></div>\n  <ol>\n    <li>\n      <a class='footnote' href='#structured_documentingress_foundation_fn_5082_2_1' name='structured_documentingress_foundation_fn_5082_2_1_c' id=\"structured_documentingress_foundation_fn_5082_2_1_c\">[1]</a> <span class='footnote_text'>SG <a class=\"law_link\" href=\"https://www.gesetzessammlung.bs.ch/data/170.100/de\" target=\"_blank\">170.100</a>.</span>\n    </li>\n    <li>\n      <a class='footnote' href='#structured_documentingress_foundation_fn_5082_2_2' name='structured_documentingress_foundation_fn_5082_2_2_c' id=\"structured_documentingress_foundation_fn_5082_2_2_c\">[2]</a> <span class='footnote_text'>Satz ge&auml;ndert durch &sect; 3 Ziff. 14 der Zust&auml;ndigkeitsverordnung vom 9. 12. 2008 (wirksam seit 1. 1. 2009, publiziert am 18. 3. 2009, SG 153.110).</span>\n    </li>\n  </ol>\n</div>"
+    },
+    "modification_table": [
+     {
+      "uid": "mt-0",
+      "type": "date",
+      "text": {
+       "de": "Änderungstabelle - Nach Beschluss"
+      },
+      "html_content": {
+       "de": "<h1>\n  &Auml;nderungstabelle - Nach Beschluss\n</h1>\n<table>\n  <tr>\n    <th>\n      Beschluss\n    </th>\n    <th>\n      Inkrafttreten\n    </th>\n    <th>\n      Element\n    </th>\n    <th>\n      &Auml;nderung\n    </th>\n    <th>\n      Fundstelle\n    </th>\n  </tr>\n  <tr class='history_info_0'>\n    <td>\n      10.06.1997\n    </td>\n    <td>\n      01.09.1997\n    </td>\n    <td>\n      Erlass\n    </td>\n    <td>\n      Erstfassung\n    </td>\n    <td class='ags_source_publication'>\n      KB 14.06.1997\n    </td>\n  </tr>\n</table>"
+      }
+     },
+     {
+      "uid": "mt-1",
+      "type": "element",
+      "text": {
+       "de": "Änderungstabelle - Nach Artikel"
+      },
+      "html_content": {
+       "de": "<h1>\n  &Auml;nderungstabelle - Nach Artikel\n</h1>\n<table>\n  <tr>\n    <th>\n      Element\n    </th>\n    <th>\n      Beschluss\n    </th>\n    <th>\n      Inkrafttreten\n    </th>\n    <th>\n      &Auml;nderung\n    </th>\n    <th>\n      Fundstelle\n    </th>\n  </tr>\n  <tr class='history_info_0'>\n    <td>\n      Erlass\n    </td>\n    <td>\n      10.06.1997\n    </td>\n    <td>\n      01.09.1997\n    </td>\n    <td>\n      Erstfassung\n    </td>\n    <td class='ags_source_publication'>\n      KB 14.06.1997\n    </td>\n  </tr>\n</table>"
+      }
+     }
+    ]
+   }
+  }
+ }
+}

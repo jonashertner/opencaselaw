@@ -76,7 +76,9 @@ def scrape_canton(
 
     # Instantiate scraper (LexWork takes canton as param)
     scraper = scraper_class(canton=canton)
-    scraper.REQUEST_DELAY = delay
+    # --delay sets the pace for every scraper, except that a scraper may
+    # declare a floor of its own (VD's BLV: 1 s, since 2026-12-02).
+    scraper.REQUEST_DELAY = max(delay, getattr(scraper, "MIN_REQUEST_DELAY", 0.0))
 
     output_dir.mkdir(parents=True, exist_ok=True)
     final_path = output_dir / f"{canton}.jsonl"
@@ -98,23 +100,26 @@ def scrape_canton(
                 skipped += 1
                 continue
 
-            # LexWork: skip laws without structured content (concordats etc.)
-            if "structured_document_id" in stub and not stub["structured_document_id"]:
-                skipped += 1
-                continue
+            # LexWork laws without a structured document (concordats,
+            # treaties, annexes) used to be skipped here; since 2026-12-02 the
+            # scraper reads them from the portal's PDF instead.
 
             try:
-                law = scraper.fetch_law(stub)
-                if law and law.get("full_text"):
-                    law["fetched_at"] = datetime.now(timezone.utc).isoformat()
-                    f.write(json.dumps(law, ensure_ascii=False, default=str) + "\n")
-                    fetched += 1
-                    if fetched % 50 == 0:
-                        elapsed = time.time() - start
-                        logger.info(
-                            f"{canton}: {fetched} laws fetched, "
-                            f"{elapsed:.0f}s, {fetched / elapsed * 3600:.0f}/hour"
-                        )
+                result = scraper.fetch_law(stub)
+                # One row per language version (a scraper may return a list).
+                laws = result if isinstance(result, list) else [result]
+                laws = [law for law in laws if law and law.get("full_text")]
+                if laws:
+                    for law in laws:
+                        law["fetched_at"] = datetime.now(timezone.utc).isoformat()
+                        f.write(json.dumps(law, ensure_ascii=False, default=str) + "\n")
+                        fetched += 1
+                        if fetched % 50 == 0:
+                            elapsed = time.time() - start
+                            logger.info(
+                                f"{canton}: {fetched} laws fetched, "
+                                f"{elapsed:.0f}s, {fetched / elapsed * 3600:.0f}/hour"
+                            )
                 else:
                     skipped += 1
             except Exception as e:
