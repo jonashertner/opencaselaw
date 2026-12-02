@@ -31,7 +31,7 @@ rests on the Helveticat and swisscovery records, which are therefore served
 | `scrapers/scholarship/oai_pmh.py` | regex filters (`match_regex` anywhere, `title_regex` in titles); link choice: SONAR landing page instead of the dead n2t.net ARK, DOI link when a record has no URL | material scraper change; also fixes 8 served USI links |
 | `scrapers/scholarship/{incremental,harvest_all}.py` | pass the regexes through; give custom adapters a wall-clock deadline (`OCL_SCHOLARSHIP_CHILD_DEADLINE`) so the SRU adapter stops a minute before the kill | — |
 | `search_stack/build_legal_scholarship.py` | writes `isbn` (the column existed, nothing filled it); serves catalogue-only shards while `SERVE_CATALOGUE_SOURCES` is on (**on**, per your decision of 2 Dec) | build behaviour, no schema change |
-| `mcp_server.py` | catalogue records labelled "Catalogue record only … no text held here" in `search_scholarship` / `get_scholarship`; the `list_scholarship_sources` notice no longer says "all open-access" once catalogue sources are served | serving text and the tool descriptions (also `docs/openai-tools.json`) |
+| `mcp_server.py` | catalogue records ranked after records with text or an online copy, and labelled "Catalogue record only … no text held here" in `search_scholarship` / `get_scholarship`; the `list_scholarship_sources` notice no longer says "all open-access" once catalogue sources are served | serving text and the tool descriptions (also `docs/openai-tools.json`) |
 | `scripts/scholarship_ws4_counts.py`, `scripts/scholarship_ws4_spotcheck.py` (new) | the like-for-like count; the live spot check | — |
 
 **`publish.py` is not changed.** Step 2h already runs every active source
@@ -41,18 +41,19 @@ step-2h change and comes to you first.
 
 ## Decisions for you
 
-1. **Serve the catalogue records — decided 2 Dec: serve, labelled.** The
-   switch is on. After the first Sunday build with the backfilled shards,
-   `search_scholarship` returns catalogue records next to the open-access
-   texts, each marked "Catalogue record only … no text held here" with its
-   library link. Measured on a local build from production's shards plus the
-   new ones (201,052 rows): the DB grows by ~0.4 GB (262 → 676 MB without
-   the full-text cache), and **catalogue records take the top of the
-   ranking**. For "Mietrecht Kündigung" and "Verantwortlichkeit
-   Verwaltungsrat" all of the first 7–8 hits were catalogue records: a short
-   book title that matches the query outscores an article on BM25. Ranking
-   catalogue records after records with an online copy or text is a small
-   change in `search_scholarship` (offered as the next step).
+1. **Serve the catalogue records — decided 2 Dec: serve, labelled, ranked
+   after records with text.** The switch is on. After the first Sunday
+   build with the backfilled shards, `search_scholarship` returns catalogue
+   records after every record with text or an online copy (relevance order,
+   year order and author browse alike; a `source=` filter on a catalogue
+   returns its records as before), each marked "Catalogue record only … no
+   text held here" with its library link. Measured on a local build from
+   production's shards plus the new ones (201,052 rows): the DB grows by
+   ~0.4 GB (262 → 676 MB without the full-text cache). Without the demotion
+   the first 7–8 hits for "Mietrecht Kündigung" were all catalogue records;
+   with it, the ZHAW/BORIS articles come first and the catalogue books
+   follow. Cost (warm): "Recht" 34 ms instead of 17 ms, an author-only
+   browse 76 ms instead of 1 ms.
 2. **swisscovery licence.** SLSP publishes no licence for its catalogue
    metadata. Helveticat's is clear (NB open-data policy). Bibliographic facts
    are not protected by Swiss copyright and Switzerland has no database

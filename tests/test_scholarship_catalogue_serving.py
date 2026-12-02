@@ -76,3 +76,33 @@ def test_search_formatter_labels_catalogue_records():
     first, second = text.split("**2.**")
     assert "Catalogue record only" in first
     assert "Catalogue record only" not in second
+
+
+def test_catalogue_records_rank_after_records_with_text(tmp_path, monkeypatch):
+    """A short catalogue title beats an article on BM25; it must still come
+    second (Jonas, 2026-12-02), in relevance order, year order and browse."""
+    import mcp_server
+    monkeypatch.setattr(bls, "SERVE_CATALOGUE_SOURCES", True)
+    monkeypatch.setattr(bls, "backfill_fulltext_from_cache", lambda conn: 0)
+    monkeypatch.setattr(bls, "REPO_ROOT", tmp_path)
+    jd = tmp_path / "shards"
+    jd.mkdir()
+    (jd / "zora_law.jsonl").write_text(json.dumps({
+        "source": "zora_law", "source_record_id": "oai:z:1", "year": 2015,
+        "title": "Zur Frage der Kündigung bei Zahlungsverzug des Mieters im schweizerischen Mietrecht",
+        "authors": ["Muster, Anna"], "license": "info:eu-repo/semantics/openAccess"}) + "\n")
+    (jd / "swisscovery_law.jsonl").write_text(json.dumps({
+        "source": "swisscovery_law", "source_record_id": "swisscovery_law:9", "year": 2020,
+        "title": "Mietrecht Kündigung", "authors": ["Muster, Anna"],
+        "access": "catalogue_only"}) + "\n")
+    db = tmp_path / "ls.db"
+    bls.build(db_path=db, jsonl_dir=jd, ok_db_path=tmp_path / "no_ok.db")
+    monkeypatch.setattr(mcp_server, "LEGAL_SCHOLARSHIP_DB_PATH", db)
+
+    def order(**kw):
+        return [r["source"] for r in mcp_server.search_scholarship(**kw)["results"]]
+
+    assert order(query="Mietrecht Kündigung") == ["zora_law", "swisscovery_law"]
+    assert order(query="Mietrecht Kündigung", sort="year") == ["zora_law", "swisscovery_law"]
+    assert order(author="Muster") == ["zora_law", "swisscovery_law"]
+    assert order(query="Mietrecht", source="swisscovery_law") == ["swisscovery_law"]

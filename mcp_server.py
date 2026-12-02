@@ -25058,32 +25058,43 @@ def search_scholarship(
 
         cols = ("p.pub_id, p.source, p.pub_type, p.title, p.authors, "
                 "p.language, p.year, p.journal, p.doi, p.url, p.pdf_url, p.license")
+        # Library-catalogue records (no text) come after every record with
+        # text or an online copy, in any order (Jonas, 2026-12-02): on BM25 a
+        # short book title matching the query outranks an article, and on a
+        # 201k-row build the first 7-8 hits of a common topic query were all
+        # catalogue entries.
+        cat_keys = sorted(_scholarship_catalogue_sources())
+        if cat_keys:
+            demote = f"(p.source IN ({', '.join('?' * len(cat_keys))})), "
+            demote_params = list(cat_keys)
+        else:
+            demote, demote_params = "", []
         if safe_query:
             # Topical full-text search, optionally narrowed by the filters above.
             # Over-fetch: the zero-substantive-match gate below may drop rows,
             # and the page should refill from the next-ranked real matches.
             fetch_limit = min(limit * 2, 60)
             where = " AND ".join(["f.publications_fts MATCH ?"] + filt)
-            params = [safe_query] + filt_params + [fetch_limit]
+            params = [safe_query] + filt_params + demote_params + [fetch_limit]
             rows = conn.execute(
                 f"""SELECT {cols},
                            snippet(publications_fts, 2, '>>>', '<<<', '...', 30) AS snippet
                     FROM publications_fts f
                     JOIN publications p ON p.id = f.rowid
                     WHERE {where}
-                    ORDER BY {order_by or 'f.rank'}
+                    ORDER BY {demote}{order_by or 'f.rank'}
                     LIMIT ?""",
                 params,
             ).fetchall()
         elif filt:
             # Bibliographic browse — no topic query, just filters (e.g. all works by
             # an author / from a source / in a year range), newest-first by default.
-            params = filt_params + [limit]
+            params = filt_params + demote_params + [limit]
             rows = conn.execute(
                 f"""SELECT {cols}, '' AS snippet
                     FROM publications p
                     WHERE {" AND ".join(filt)}
-                    ORDER BY {order_by or 'p.year DESC, p.id DESC'}
+                    ORDER BY {demote}{order_by or 'p.year DESC, p.id DESC'}
                     LIMIT ?""",
                 params,
             ).fetchall()
