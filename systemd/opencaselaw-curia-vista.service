@@ -1,0 +1,51 @@
+[Unit]
+Description=OpenCaseLaw weekly Amtliches Bulletin delta (curia_vista.db)
+After=network.target
+OnFailure=ntfy-alert@%n.service
+# Nothing to do until the first snapshot has been deployed
+# (runbooks/curia_vista_2026-11.md step 2).
+ConditionPathExists=/mnt/HC_Volume_104655575/curia_vista/current
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/caselaw/repo
+Environment=PYTHONPATH=/opt/caselaw/repo
+# Not a publish.py step: it reads no serving DB and writes only its own
+# sidecar. Everything lives on the data volume, like the other large DBs:
+# snapshots under $CV, the DB at $CV_DB, with
+# /opt/caselaw/repo/output/curia_vista.db a symlink to it. The builder's
+# .tmp and .stage files land next to $CV_DB, so os.replace() swaps the real
+# file on the volume and the symlink stays.
+#
+# 1. curia_vista_snapshot.py --delta-from fetches the rows Modified since
+#    the previous snapshot (parlament.ch mass-retouches Modified; the merge
+#    compares content hashes) and reconciles upstream deletions, at 1 req/s.
+# 2. build_curia_vista_db writes curia_vista.db.tmp, quick_checks it and
+#    os.replace()s it. Workers pick the new inode up on their next
+#    connection; no restart.
+# 3. current -> the new snapshot; keep the three newest, never current.
+# Shell variables are written $$ so systemd passes them through to bash.
+# A rerun on the same day after a success does nothing; a rerun after a
+# failure resumes the partial snapshot from its .state.json checkpoints.
+# Page cites: councils listed in $CV/page_cites_councils (N,S at deploy;
+# write an empty file to serve none).
+Environment=CV=/mnt/HC_Volume_104655575/curia_vista
+Environment=CV_DB=/mnt/HC_Volume_104655575/output/curia_vista.db
+ExecStart=/bin/bash -c '\
+    set -euo pipefail; \
+    prev=$$(readlink -f "$$CV/current"); \
+    next="$$CV/snapshot-$$(date -u +%%Y-%%m-%%d)"; \
+    if [ "$$next" = "$$prev" ]; then echo "snapshot $$next is already current"; exit 0; fi; \
+    /usr/bin/python3 scripts/curia_vista_snapshot.py --delta-from "$$prev" --out "$$next"; \
+    /usr/bin/python3 -m search_stack.build_curia_vista_db --snapshot "$$next" \
+        --output "$$CV_DB" --page-cites "$$(cat "$$CV/page_cites_councils")" \
+        --golden "$$CV/golden.json"; \
+    ln -sfn "$$next" "$$CV/current"; \
+    ls -d "$$CV"/snapshot-* | sort | head -n -3 | { grep -vxF "$$next" || true; } | xargs -r rm -rf'
+Nice=10
+IOSchedulingClass=idle
+# The delta is minutes at 1 req/s unless parlament.ch retouches most rows;
+# the rebuild is ~1 min.
+TimeoutStartSec=4h
+StandardOutput=append:/opt/caselaw/repo/logs/curia_vista.log
+StandardError=append:/opt/caselaw/repo/logs/curia_vista.log

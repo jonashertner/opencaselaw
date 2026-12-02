@@ -21,7 +21,7 @@ for the 0.28 % of passages whose text lies between two non-consecutive
 `[PAGE n]` markers (`page_certain = 0`, a missing marker). Evidence:
 `docs/claude/curia-vista-2026-11-16/golden-set.md`. To serve no page cites at
 all, rebuild with `--page-cites ""` (or write an empty
-`/opt/caselaw/curia_vista/page_cites_councils` before the weekly run).
+`/mnt/HC_Volume_104655575/curia_vista/page_cites_councils` before the weekly run).
 
 ## What is NOT behind the pipeline gate (this branch)
 
@@ -34,56 +34,26 @@ all, rebuild with `--page-cites ""` (or write an empty
 | `mcp_server.py` | `CURIA_VISTA_DB_PATH` (`SWISS_CASELAW_CURIA_VISTA_DB`), tools listed only when the file exists, R1/R2 lines, REST routes, `get_materialien` link. |
 | `tests/test_curia_vista.py` | Offline fixture tests. |
 
-Nothing here touches `publish.py`, `decisions.db`, `materialien.db`, `state/`
-or a systemd unit. With no `curia_vista.db` on the host the server behaves
+Nothing here touches `publish.py`, `decisions.db`, `materialien.db` or
+`state/`; the weekly unit below runs on its own, outside the build. With no `curia_vista.db` on the host the server behaves
 exactly as before (tools not listed, `get_materialien` unchanged).
 
-## Gated: needs Jonas's explicit OK before it is written
+## Weekly unit (approved by Jonas 2026-11-16)
 
-A oneshot unit + weekly timer for the delta. Proposed text (NOT in `systemd/`
-yet):
-
-```ini
-# systemd/opencaselaw-curia-vista.service
-[Unit]
-Description=OpenCaseLaw Amtliches Bulletin delta (curia_vista.db)
-After=network.target
-
-[Service]
-Type=oneshot
-WorkingDirectory=/opt/caselaw/repo
-Environment=PYTHONPATH=/opt/caselaw/repo
-# Not a publish.py step: reads no serving DB, writes only its own sidecar.
-# Snapshot dirs live under CV=/opt/caselaw/curia_vista (root disk; see
-# "Disk" below). The delta fetches rows Modified since the previous
-# snapshot (Modified is mass-retouched; the merge hash-checks), then the
-# builder writes curia_vista.db.tmp and os.replace()s it.
-ExecStart=/bin/bash -c '\
-  set -euo pipefail; CV=/opt/caselaw/curia_vista; \
-  prev=$(readlink -f $CV/current); next=$CV/snapshot-$(date -u +%%Y-%%m-%%d); \
-  /usr/bin/python3 scripts/curia_vista_snapshot.py --delta-from "$prev" --out "$next"; \
-  /usr/bin/python3 -m search_stack.build_curia_vista_db --snapshot "$next" \
-      --output /opt/caselaw/repo/output/curia_vista.db \
-      --page-cites "$(cat $CV/page_cites_councils)" --golden $CV/golden.json; \
-  ln -sfn "$next" $CV/current; \
-  ls -dt $CV/snapshot-* | tail -n +4 | xargs -r rm -rf'
-Nice=10
-IOSchedulingClass=idle
-TimeoutStartSec=4h
-
-# systemd/opencaselaw-curia-vista.timer
-[Unit]
-Description=Weekly Amtliches Bulletin delta
-[Timer]
-# Sunday 01:00 UTC: outside the 03:30 build start, after the Saturday
-# incremental. Meetings reach PublicationStatus=final 5-7 weeks after the
-# sitting, so weekly loses nothing.
-OnCalendar=Sun *-*-* 01:00:00 UTC
-Persistent=true
-RandomizedDelaySec=900
-[Install]
-WantedBy=timers.target
-```
+`systemd/opencaselaw-curia-vista.service` + `.timer`: a oneshot every Sunday
+01:00 UTC (± 15 min), clear of the 03:30 build. It fetches the delta since
+the snapshot `current` points to, rebuilds `curia_vista.db`, moves
+`current`, and keeps the three newest snapshots (never the one just made).
+Everything is on the data volume: snapshots in
+`/mnt/HC_Volume_104655575/curia_vista/`, the DB at
+`/mnt/HC_Volume_104655575/output/curia_vista.db` with
+`/opt/caselaw/repo/output/curia_vista.db` a symlink to it, like the other
+large DBs; the builder's `.tmp` and `.stage` sit next to the real file, so
+`os.replace()` swaps it on the volume and the symlink stays. The unit does
+nothing until `current` exists (`ConditionPathExists`), and failures alert
+through `ntfy-alert@`. The shell body was tested in a Debian container with
+stubbed Python (new snapshot + prune, fewer than four snapshots, failed fetch
+leaves `current` alone, empty cites file, same-day rerun is a no-op).
 
 The builder rereads the whole snapshot each week (55 s and 0.7 GB RSS on
 the Mac for 350,775 transcripts); a full rebuild is simpler than an incremental FTS update
@@ -102,8 +72,7 @@ volume to 550 GB in the Hetzner console the same afternoon, and
 partition, online) took it to **550 GB, 104 GB free (82 %)**, with the build
 still running. `curia_vista.db` stays on the volume as planned (DB 1.16 GB;
 the weekly build needs ~2 × DB for `.tmp` + `.stage`; snapshots ~0.5 GB
-each, three kept). Note the volume is not the snapshot dir's disk:
-`/opt/caselaw/curia_vista` is on root, ~1.5 GB.
+each, three kept, also on the volume).
 
 ## Deploy steps (hand-over; each its own call)
 
@@ -113,15 +82,19 @@ each, three kept). Note the volume is not the snapshot dir's disk:
 1. Merge the branch to `main`, push, VPS `git fetch && git merge --ff-only origin/main`.
    Serving is unchanged until a DB exists (tools hidden).
 2. Copy the snapshot, the golden-set result and the built DB from the Mac
-   (built and checked locally, so the VPS does no build on first deploy):
+   (built and checked locally, so the VPS does no build on first deploy),
+   all onto the data volume:
    ```bash
-   rsync -a --info=progress2 -e "ssh -i ~/.ssh/caselaw" /Users/jonashertner/caselaw-repo-1/output/curia_vista/snapshot-2026-11-16 /Users/jonashertner/caselaw-repo-1/output/curia_vista/golden.json root@46.225.212.40:/opt/caselaw/curia_vista/
+   ssh -i ~/.ssh/caselaw root@46.225.212.40 'mkdir -p /mnt/HC_Volume_104655575/curia_vista'
    ```
    ```bash
-   rsync -a -e "ssh -i ~/.ssh/caselaw" /Users/jonashertner/caselaw-repo-1/output/curia_vista/curia_vista.db root@46.225.212.40:/opt/caselaw/repo/output/curia_vista.db.tmp
+   rsync -a --info=progress2 -e "ssh -i ~/.ssh/caselaw" /Users/jonashertner/caselaw-repo-1/output/curia_vista/snapshot-2026-11-16 /Users/jonashertner/caselaw-repo-1/output/curia_vista/golden.json root@46.225.212.40:/mnt/HC_Volume_104655575/curia_vista/
    ```
    ```bash
-   ssh -i ~/.ssh/caselaw root@46.225.212.40 'cd /opt/caselaw/curia_vista && ln -sfn snapshot-2026-11-16 current && echo "N,S" > page_cites_councils && python3 -c "import sqlite3,sys; c=sqlite3.connect(\"/opt/caselaw/repo/output/curia_vista.db.tmp\"); r=c.execute(\"PRAGMA quick_check\").fetchone()[0]; print(r); sys.exit(r!=\"ok\")" && mv /opt/caselaw/repo/output/curia_vista.db.tmp /opt/caselaw/repo/output/curia_vista.db'
+   rsync -a -e "ssh -i ~/.ssh/caselaw" /Users/jonashertner/caselaw-repo-1/output/curia_vista/curia_vista.db root@46.225.212.40:/mnt/HC_Volume_104655575/output/curia_vista.db.tmp
+   ```
+   ```bash
+   ssh -i ~/.ssh/caselaw root@46.225.212.40 'set -e; V=/mnt/HC_Volume_104655575; cd $V/curia_vista && ln -sfn $V/curia_vista/snapshot-2026-11-16 current && echo "N,S" > page_cites_councils && python3 -c "import sqlite3,sys; c=sqlite3.connect(\"file:$V/output/curia_vista.db.tmp?mode=ro\", uri=True); r=c.execute(\"PRAGMA quick_check\").fetchone()[0]; print(r); sys.exit(r!=\"ok\")" && mv $V/output/curia_vista.db.tmp $V/output/curia_vista.db && ln -sfn $V/output/curia_vista.db /opt/caselaw/repo/output/curia_vista.db && ls -la /opt/caselaw/repo/output/curia_vista.db'
    ```
 3. Rolling restart (the tool list is computed per request, but the
    instructions' coverage line and the R1/R2 additions load at worker start):
@@ -137,13 +110,17 @@ each, three kept). Note the volume is not the snapshot dir's disk:
    - `get_materialien(law_code="BGG")`: the Botschaft row BBl 2001 4202 carries
      `parliamentary_debates` → 01.023.
    - `make smoke`; `scripts/tool_surface_check.py` (tool count +2: 44 public + 2 local-only).
-5. After Jonas's OK on the unit: install unit + timer, `systemctl daemon-reload`,
-   `systemctl enable --now opencaselaw-curia-vista.timer` (hand-over; the
-   classifier blocks unit installs without a per-action sentence).
+5. Install unit + timer (approved 2026-11-16; hand-over, the classifier
+   blocks unit installs without a per-action sentence):
+   ```bash
+   ssh -i ~/.ssh/caselaw root@46.225.212.40 'cd /opt/caselaw/repo && systemd-analyze verify systemd/opencaselaw-curia-vista.service systemd/opencaselaw-curia-vista.timer && cp systemd/opencaselaw-curia-vista.service systemd/opencaselaw-curia-vista.timer /etc/systemd/system/ && systemctl daemon-reload && systemctl enable --now opencaselaw-curia-vista.timer && systemctl list-timers opencaselaw-curia-vista.timer'
+   ```
+   First run: the next Sunday. Check `logs/curia_vista.log`, that
+   `current` moved, and the `downloaded` date in `attribution`.
 
 ## Rollback
 
-`rm /opt/caselaw/repo/output/curia_vista.db` → tools disappear from the list
+`systemctl disable --now opencaselaw-curia-vista.timer`, then `rm /opt/caselaw/repo/output/curia_vista.db /mnt/HC_Volume_104655575/output/curia_vista.db` → tools disappear from the list
 on the next request, `get_materialien` drops the link. Code can stay.
 
 ## Not done here / follow-ups

@@ -1,0 +1,13 @@
+[Unit]
+Description=Weekly OpenCaseLaw Amtliches Bulletin delta
+
+[Timer]
+# Sunday 01:00 UTC: clear of the 03:30 UTC build start. Meetings reach
+# PublicationStatus=final 5-7 weeks after the sitting, so weekly loses
+# nothing.
+OnCalendar=Sun *-*-* 01:00:00 UTC
+Persistent=true
+RandomizedDelaySec=900
+
+[Install]
+WantedBy=timers.target
