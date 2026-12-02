@@ -257,7 +257,7 @@ def load_historical(conn: sqlite3.Connection, paths) -> dict:
             or (lst.get("page_from") == 0 and lst.get("page_to") == 0)
         year = m.get("year") or lst.get("year")
         council = m.get("council") or {"NR": "N", "SR": "S", "VB": "V", "BV": "V"}.get(lst.get("council") or "")
-        date = m.get("date_iso")
+        date = m.get("date_iso") or lst.get("date")
         ps = rec.get("pages") or []
         if ps and (lst.get("series") or "AB") == "AB":
             sv = masthead_series(ps[0].get("text") or "")

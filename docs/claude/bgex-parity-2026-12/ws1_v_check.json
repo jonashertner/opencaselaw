@@ -1,0 +1,1161 @@
+{
+ "summary": {
+  "pages": 113,
+  "pages_agree": 113,
+  "sittings": 53,
+  "years": {
+   "2013": 8,
+   "2014": 9,
+   "2015": 11,
+   "2016": 6,
+   "2018": 10,
+   "2019": 13,
+   "2020": 7,
+   "2021": 11,
+   "2022": 7,
+   "2023": 18,
+   "2024": 5,
+   "2025": 5,
+   "2026": 3
+  },
+  "shingles": 40977,
+  "shingles_on_printed_page": 40957,
+  "skipped": {
+   "no page number in head": 340,
+   "not a dated V page": 6,
+   "below min shingles": 13
+  }
+ },
+ "pages": [
+  {
+   "pdf": "VB_4907_1303.pdf",
+   "pdf_page": 2,
+   "date": "2013-03-20",
+   "printed": 547,
+   "derived_majority": 547,
+   "shingles": 196,
+   "on_printed": 196,
+   "agree": true
+  },
+  {
+   "pdf": "VB_4909_1306.pdf",
+   "pdf_page": 2,
+   "date": "2013-06-19",
+   "printed": 1221,
+   "derived_majority": 1221,
+   "shingles": 487,
+   "on_printed": 487,
+   "agree": true
+  },
+  {
+   "pdf": "VB_4909_1306.pdf",
+   "pdf_page": 3,
+   "date": "2013-06-19",
+   "printed": 1222,
+   "derived_majority": 1222,
+   "shingles": 280,
+   "on_printed": 280,
+   "agree": true
+  },
+  {
+   "pdf": "VB_4910_1309.pdf",
+   "pdf_page": 3,
+   "date": "2013-09-25",
+   "printed": 1783,
+   "derived_majority": 1783,
+   "shingles": 564,
+   "on_printed": 564,
+   "agree": true
+  },
+  {
+   "pdf": "VB_4910_1309.pdf",
+   "pdf_page": 5,
+   "date": "2013-09-25",
+   "printed": 1785,
+   "derived_majority": 1785,
+   "shingles": 229,
+   "on_printed": 229,
+   "agree": true
+  },
+  {
+   "pdf": "VB_4911_1312.pdf",
+   "pdf_page": 3,
+   "date": "2013-12-04",
+   "printed": 2243,
+   "derived_majority": 2243,
+   "shingles": 137,
+   "on_printed": 137,
+   "agree": true
+  },
+  {
+   "pdf": "VB_4911_1312.pdf",
+   "pdf_page": 4,
+   "date": "2013-12-11",
+   "printed": 2244,
+   "derived_majority": 2244,
+   "shingles": 562,
+   "on_printed": 562,
+   "agree": true
+  },
+  {
+   "pdf": "VB_4911_1312.pdf",
+   "pdf_page": 5,
+   "date": "2013-12-11",
+   "printed": 2245,
+   "derived_majority": 2245,
+   "shingles": 29,
+   "on_printed": 29,
+   "agree": true
+  },
+  {
+   "pdf": "VB_4912_1403.pdf",
+   "pdf_page": 3,
+   "date": "2014-03-19",
+   "printed": 581,
+   "derived_majority": 581,
+   "shingles": 230,
+   "on_printed": 230,
+   "agree": true
+  },
+  {
+   "pdf": "VB_4912_1403.pdf",
+   "pdf_page": 4,
+   "date": "2014-03-19",
+   "printed": 582,
+   "derived_majority": 582,
+   "shingles": 22,
+   "on_printed": 22,
+   "agree": true
+  },
+  {
+   "pdf": "VB_4914_1406.pdf",
+   "pdf_page": 3,
+   "date": "2014-06-18",
+   "printed": 1311,
+   "derived_majority": 1311,
+   "shingles": 253,
+   "on_printed": 253,
+   "agree": true
+  },
+  {
+   "pdf": "VB_4914_1406.pdf",
+   "pdf_page": 4,
+   "date": "2014-06-18",
+   "printed": 1312,
+   "derived_majority": 1312,
+   "shingles": 143,
+   "on_printed": 143,
+   "agree": true
+  },
+  {
+   "pdf": "VB_4915_1409.pdf",
+   "pdf_page": 3,
+   "date": "2014-09-24",
+   "printed": 1879,
+   "derived_majority": 1879,
+   "shingles": 373,
+   "on_printed": 373,
+   "agree": true
+  },
+  {
+   "pdf": "VB_4915_1409.pdf",
+   "pdf_page": 5,
+   "date": "2014-09-24",
+   "printed": 1881,
+   "derived_majority": 1881,
+   "shingles": 103,
+   "on_printed": 103,
+   "agree": true
+  },
+  {
+   "pdf": "VB_4916_1412.pdf",
+   "pdf_page": 3,
+   "date": "2014-12-03",
+   "printed": 2397,
+   "derived_majority": 2397,
+   "shingles": 274,
+   "on_printed": 274,
+   "agree": true
+  },
+  {
+   "pdf": "VB_4916_1412.pdf",
+   "pdf_page": 5,
+   "date": "2014-12-10",
+   "printed": 2399,
+   "derived_majority": 2399,
+   "shingles": 706,
+   "on_printed": 706,
+   "agree": true
+  },
+  {
+   "pdf": "VB_4916_1412.pdf",
+   "pdf_page": 7,
+   "date": "2014-12-10",
+   "printed": 2401,
+   "derived_majority": 2401,
+   "shingles": 22,
+   "on_printed": 22,
+   "agree": true
+  },
+  {
+   "pdf": "VB_4919_1506.pdf",
+   "pdf_page": 3,
+   "date": "2015-06-17",
+   "printed": 1315,
+   "derived_majority": 1315,
+   "shingles": 476,
+   "on_printed": 476,
+   "agree": true
+  },
+  {
+   "pdf": "VB_4919_1506.pdf",
+   "pdf_page": 5,
+   "date": "2015-06-17",
+   "printed": 1317,
+   "derived_majority": 1317,
+   "shingles": 165,
+   "on_printed": 165,
+   "agree": true
+  },
+  {
+   "pdf": "VB_4920_1509.pdf",
+   "pdf_page": 3,
+   "date": "2015-09-23",
+   "printed": 1921,
+   "derived_majority": 1921,
+   "shingles": 240,
+   "on_printed": 240,
+   "agree": true
+  },
+  {
+   "pdf": "VB_4920_1509.pdf",
+   "pdf_page": 4,
+   "date": "2015-09-23",
+   "printed": 1922,
+   "derived_majority": 1922,
+   "shingles": 119,
+   "on_printed": 118,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5001_1512.pdf",
+   "pdf_page": 5,
+   "date": "2015-12-09",
+   "printed": 2325,
+   "derived_majority": 2325,
+   "shingles": 719,
+   "on_printed": 718,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5001_1512.pdf",
+   "pdf_page": 7,
+   "date": "2015-12-09",
+   "printed": 2327,
+   "derived_majority": 2327,
+   "shingles": 276,
+   "on_printed": 276,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5001_1512.pdf",
+   "pdf_page": 8,
+   "date": "2015-12-09",
+   "printed": 2328,
+   "derived_majority": 2328,
+   "shingles": 117,
+   "on_printed": 117,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5001_1512.pdf",
+   "pdf_page": 9,
+   "date": "2015-12-09",
+   "printed": 2329,
+   "derived_majority": 2329,
+   "shingles": 773,
+   "on_printed": 773,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5001_1512.pdf",
+   "pdf_page": 11,
+   "date": "2015-12-09",
+   "printed": 2331,
+   "derived_majority": 2331,
+   "shingles": 417,
+   "on_printed": 417,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5001_1512.pdf",
+   "pdf_page": 13,
+   "date": "2015-12-09",
+   "printed": 2333,
+   "derived_majority": 2333,
+   "shingles": 201,
+   "on_printed": 201,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5001_1512.pdf",
+   "pdf_page": 15,
+   "date": "2015-12-16",
+   "printed": 2335,
+   "derived_majority": 2335,
+   "shingles": 353,
+   "on_printed": 353,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5002_1603.pdf",
+   "pdf_page": 3,
+   "date": "2016-03-16",
+   "printed": 577,
+   "derived_majority": 577,
+   "shingles": 286,
+   "on_printed": 286,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5004_1606.pdf",
+   "pdf_page": 3,
+   "date": "2016-06-15",
+   "printed": 1227,
+   "derived_majority": 1227,
+   "shingles": 196,
+   "on_printed": 196,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5004_1606.pdf",
+   "pdf_page": 4,
+   "date": "2016-06-15",
+   "printed": 1228,
+   "derived_majority": 1228,
+   "shingles": 45,
+   "on_printed": 45,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5005_1609.pdf",
+   "pdf_page": 3,
+   "date": "2016-09-28",
+   "printed": 1847,
+   "derived_majority": 1847,
+   "shingles": 239,
+   "on_printed": 239,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5006_1612.pdf",
+   "pdf_page": 5,
+   "date": "2016-12-14",
+   "printed": 2329,
+   "derived_majority": 2329,
+   "shingles": 544,
+   "on_printed": 543,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5006_1612.pdf",
+   "pdf_page": 7,
+   "date": "2016-12-14",
+   "printed": 2331,
+   "derived_majority": 2331,
+   "shingles": 35,
+   "on_printed": 35,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5012_1803.pdf",
+   "pdf_page": 5,
+   "date": "2018-03-14",
+   "printed": 579,
+   "derived_majority": 579,
+   "shingles": 85,
+   "on_printed": 84,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5013_1806.pdf",
+   "pdf_page": 5,
+   "date": "2018-06-13",
+   "printed": 1201,
+   "derived_majority": 1201,
+   "shingles": 59,
+   "on_printed": 58,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5014_1809.pdf",
+   "pdf_page": 4,
+   "date": "2018-09-26",
+   "printed": 1782,
+   "derived_majority": 1782,
+   "shingles": 292,
+   "on_printed": 291,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5014_1809.pdf",
+   "pdf_page": 5,
+   "date": "2018-09-26",
+   "printed": 1783,
+   "derived_majority": 1783,
+   "shingles": 66,
+   "on_printed": 65,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5015_1812.pdf",
+   "pdf_page": 5,
+   "date": "2018-12-05",
+   "printed": 2265,
+   "derived_majority": 2265,
+   "shingles": 796,
+   "on_printed": 796,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5015_1812.pdf",
+   "pdf_page": 7,
+   "date": "2018-12-05",
+   "printed": 2267,
+   "derived_majority": 2267,
+   "shingles": 703,
+   "on_printed": 703,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5015_1812.pdf",
+   "pdf_page": 9,
+   "date": "2018-12-05",
+   "printed": 2269,
+   "derived_majority": 2269,
+   "shingles": 624,
+   "on_printed": 624,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5015_1812.pdf",
+   "pdf_page": 11,
+   "date": "2018-12-05",
+   "printed": 2271,
+   "derived_majority": 2271,
+   "shingles": 385,
+   "on_printed": 385,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5015_1812.pdf",
+   "pdf_page": 12,
+   "date": "2018-12-12",
+   "printed": 2272,
+   "derived_majority": 2272,
+   "shingles": 235,
+   "on_printed": 235,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5015_1812.pdf",
+   "pdf_page": 13,
+   "date": "2018-12-12",
+   "printed": 2273,
+   "derived_majority": 2273,
+   "shingles": 97,
+   "on_printed": 97,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5016_1903.pdf",
+   "pdf_page": 5,
+   "date": "2019-03-20",
+   "printed": 635,
+   "derived_majority": 635,
+   "shingles": 145,
+   "on_printed": 145,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5018_1906.pdf",
+   "pdf_page": 5,
+   "date": "2019-06-19",
+   "printed": 1377,
+   "derived_majority": 1377,
+   "shingles": 423,
+   "on_printed": 423,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5018_1906.pdf",
+   "pdf_page": 6,
+   "date": "2019-06-19",
+   "printed": 1378,
+   "derived_majority": 1378,
+   "shingles": 37,
+   "on_printed": 37,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5101_1912.pdf",
+   "pdf_page": 4,
+   "date": "2019-12-11",
+   "printed": 2476,
+   "derived_majority": 2476,
+   "shingles": 507,
+   "on_printed": 507,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5101_1912.pdf",
+   "pdf_page": 5,
+   "date": "2019-12-11",
+   "printed": 2477,
+   "derived_majority": 2477,
+   "shingles": 896,
+   "on_printed": 896,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5101_1912.pdf",
+   "pdf_page": 7,
+   "date": "2019-12-11",
+   "printed": 2479,
+   "derived_majority": 2479,
+   "shingles": 168,
+   "on_printed": 168,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5101_1912.pdf",
+   "pdf_page": 9,
+   "date": "2019-12-11",
+   "printed": 2481,
+   "derived_majority": 2481,
+   "shingles": 198,
+   "on_printed": 198,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5101_1912.pdf",
+   "pdf_page": 10,
+   "date": "2019-12-11",
+   "printed": 2482,
+   "derived_majority": 2482,
+   "shingles": 250,
+   "on_printed": 249,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5101_1912.pdf",
+   "pdf_page": 11,
+   "date": "2019-12-11",
+   "printed": 2483,
+   "derived_majority": 2483,
+   "shingles": 390,
+   "on_printed": 390,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5101_1912.pdf",
+   "pdf_page": 12,
+   "date": "2019-12-18",
+   "printed": 2484,
+   "derived_majority": 2484,
+   "shingles": 913,
+   "on_printed": 913,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5101_1912.pdf",
+   "pdf_page": 13,
+   "date": "2019-12-18",
+   "printed": 2485,
+   "derived_majority": 2485,
+   "shingles": 737,
+   "on_printed": 736,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5101_1912.pdf",
+   "pdf_page": 15,
+   "date": "2019-12-18",
+   "printed": 2487,
+   "derived_majority": 2487,
+   "shingles": 631,
+   "on_printed": 631,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5101_1912.pdf",
+   "pdf_page": 17,
+   "date": "2019-12-18",
+   "printed": 2489,
+   "derived_majority": 2489,
+   "shingles": 151,
+   "on_printed": 150,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5104_2006.pdf",
+   "pdf_page": 5,
+   "date": "2020-06-17",
+   "printed": 1191,
+   "derived_majority": 1191,
+   "shingles": 606,
+   "on_printed": 605,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5105_2009.pdf",
+   "pdf_page": 5,
+   "date": "2020-09-23",
+   "printed": 1973,
+   "derived_majority": 1973,
+   "shingles": 857,
+   "on_printed": 857,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5105_2009.pdf",
+   "pdf_page": 7,
+   "date": "2020-09-23",
+   "printed": 1975,
+   "derived_majority": 1975,
+   "shingles": 783,
+   "on_printed": 783,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5105_2009.pdf",
+   "pdf_page": 9,
+   "date": "2020-09-23",
+   "printed": 1977,
+   "derived_majority": 1977,
+   "shingles": 273,
+   "on_printed": 273,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5105_2009.pdf",
+   "pdf_page": 11,
+   "date": "2020-09-23",
+   "printed": 1979,
+   "derived_majority": 1979,
+   "shingles": 216,
+   "on_printed": 216,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5107_2012.pdf",
+   "pdf_page": 5,
+   "date": "2020-12-16",
+   "printed": 2743,
+   "derived_majority": 2743,
+   "shingles": 589,
+   "on_printed": 589,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5107_2012.pdf",
+   "pdf_page": 7,
+   "date": "2020-12-16",
+   "printed": 2745,
+   "derived_majority": 2745,
+   "shingles": 580,
+   "on_printed": 580,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5108_2103.pdf",
+   "pdf_page": 4,
+   "date": "2021-03-17",
+   "printed": 726,
+   "derived_majority": 726,
+   "shingles": 145,
+   "on_printed": 145,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5110_2106.pdf",
+   "pdf_page": 5,
+   "date": "2021-06-16",
+   "printed": 1535,
+   "derived_majority": 1535,
+   "shingles": 804,
+   "on_printed": 804,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5110_2106.pdf",
+   "pdf_page": 7,
+   "date": "2021-06-16",
+   "printed": 1537,
+   "derived_majority": 1537,
+   "shingles": 867,
+   "on_printed": 867,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5110_2106.pdf",
+   "pdf_page": 9,
+   "date": "2021-06-16",
+   "printed": 1539,
+   "derived_majority": 1539,
+   "shingles": 665,
+   "on_printed": 665,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5110_2106.pdf",
+   "pdf_page": 10,
+   "date": "2021-06-16",
+   "printed": 1540,
+   "derived_majority": 1540,
+   "shingles": 87,
+   "on_printed": 87,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5111_2109.pdf",
+   "pdf_page": 5,
+   "date": "2021-09-29",
+   "printed": 2155,
+   "derived_majority": 2155,
+   "shingles": 41,
+   "on_printed": 41,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5112_2112.pdf",
+   "pdf_page": 5,
+   "date": "2021-12-08",
+   "printed": 2769,
+   "derived_majority": 2769,
+   "shingles": 24,
+   "on_printed": 24,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5112_2112.pdf",
+   "pdf_page": 6,
+   "date": "2021-12-15",
+   "printed": 2770,
+   "derived_majority": 2770,
+   "shingles": 686,
+   "on_printed": 686,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5112_2112.pdf",
+   "pdf_page": 7,
+   "date": "2021-12-15",
+   "printed": 2771,
+   "derived_majority": 2771,
+   "shingles": 329,
+   "on_printed": 329,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5112_2112.pdf",
+   "pdf_page": 9,
+   "date": "2021-12-15",
+   "printed": 2773,
+   "derived_majority": 2773,
+   "shingles": 558,
+   "on_printed": 558,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5112_2112.pdf",
+   "pdf_page": 11,
+   "date": "2021-12-15",
+   "printed": 2775,
+   "derived_majority": 2775,
+   "shingles": 313,
+   "on_printed": 313,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5113_2203.pdf",
+   "pdf_page": 4,
+   "date": "2022-03-16",
+   "printed": 634,
+   "derived_majority": 634,
+   "shingles": 52,
+   "on_printed": 52,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5117_2212.pdf",
+   "pdf_page": 5,
+   "date": "2022-12-07",
+   "printed": 2475,
+   "derived_majority": 2475,
+   "shingles": 798,
+   "on_printed": 798,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5117_2212.pdf",
+   "pdf_page": 7,
+   "date": "2022-12-07",
+   "printed": 2477,
+   "derived_majority": 2477,
+   "shingles": 676,
+   "on_printed": 676,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5117_2212.pdf",
+   "pdf_page": 9,
+   "date": "2022-12-07",
+   "printed": 2479,
+   "derived_majority": 2479,
+   "shingles": 400,
+   "on_printed": 399,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5117_2212.pdf",
+   "pdf_page": 11,
+   "date": "2022-12-07",
+   "printed": 2481,
+   "derived_majority": 2481,
+   "shingles": 580,
+   "on_printed": 578,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5117_2212.pdf",
+   "pdf_page": 13,
+   "date": "2022-12-14",
+   "printed": 2483,
+   "derived_majority": 2483,
+   "shingles": 623,
+   "on_printed": 623,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5117_2212.pdf",
+   "pdf_page": 15,
+   "date": "2022-12-14",
+   "printed": 2485,
+   "derived_majority": 2485,
+   "shingles": 59,
+   "on_printed": 59,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5121_2306.pdf",
+   "pdf_page": 5,
+   "date": "2023-06-06",
+   "printed": 1473,
+   "derived_majority": 1473,
+   "shingles": 375,
+   "on_printed": 375,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5121_2306.pdf",
+   "pdf_page": 7,
+   "date": "2023-06-14",
+   "printed": 1475,
+   "derived_majority": 1475,
+   "shingles": 96,
+   "on_printed": 96,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5122_2309.pdf",
+   "pdf_page": 5,
+   "date": "2023-09-12",
+   "printed": 2167,
+   "derived_majority": 2167,
+   "shingles": 752,
+   "on_printed": 752,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5122_2309.pdf",
+   "pdf_page": 7,
+   "date": "2023-09-12",
+   "printed": 2169,
+   "derived_majority": 2169,
+   "shingles": 801,
+   "on_printed": 801,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5122_2309.pdf",
+   "pdf_page": 8,
+   "date": "2023-09-12",
+   "printed": 2170,
+   "derived_majority": 2170,
+   "shingles": 157,
+   "on_printed": 157,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5122_2309.pdf",
+   "pdf_page": 9,
+   "date": "2023-09-27",
+   "printed": 2171,
+   "derived_majority": 2171,
+   "shingles": 238,
+   "on_printed": 238,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5122_2309.pdf",
+   "pdf_page": 11,
+   "date": "2023-09-27",
+   "printed": 2173,
+   "derived_majority": 2173,
+   "shingles": 22,
+   "on_printed": 22,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5201_2312.pdf",
+   "pdf_page": 5,
+   "date": "2023-12-13",
+   "printed": 2627,
+   "derived_majority": 2627,
+   "shingles": 799,
+   "on_printed": 798,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5201_2312.pdf",
+   "pdf_page": 7,
+   "date": "2023-12-13",
+   "printed": 2629,
+   "derived_majority": 2629,
+   "shingles": 444,
+   "on_printed": 444,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5201_2312.pdf",
+   "pdf_page": 9,
+   "date": "2023-12-13",
+   "printed": 2631,
+   "derived_majority": 2631,
+   "shingles": 876,
+   "on_printed": 876,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5201_2312.pdf",
+   "pdf_page": 11,
+   "date": "2023-12-13",
+   "printed": 2633,
+   "derived_majority": 2633,
+   "shingles": 182,
+   "on_printed": 182,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5201_2312.pdf",
+   "pdf_page": 13,
+   "date": "2023-12-13",
+   "printed": 2635,
+   "derived_majority": 2635,
+   "shingles": 530,
+   "on_printed": 530,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5201_2312.pdf",
+   "pdf_page": 15,
+   "date": "2023-12-13",
+   "printed": 2637,
+   "derived_majority": 2637,
+   "shingles": 363,
+   "on_printed": 363,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5201_2312.pdf",
+   "pdf_page": 16,
+   "date": "2023-12-13",
+   "printed": 2638,
+   "derived_majority": 2638,
+   "shingles": 262,
+   "on_printed": 262,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5201_2312.pdf",
+   "pdf_page": 17,
+   "date": "2023-12-13",
+   "printed": 2639,
+   "derived_majority": 2639,
+   "shingles": 416,
+   "on_printed": 416,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5201_2312.pdf",
+   "pdf_page": 18,
+   "date": "2023-12-20",
+   "printed": 2640,
+   "derived_majority": 2640,
+   "shingles": 679,
+   "on_printed": 679,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5201_2312.pdf",
+   "pdf_page": 19,
+   "date": "2023-12-20",
+   "printed": 2641,
+   "derived_majority": 2641,
+   "shingles": 246,
+   "on_printed": 246,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5201_2312.pdf",
+   "pdf_page": 21,
+   "date": "2023-12-20",
+   "printed": 2643,
+   "derived_majority": 2643,
+   "shingles": 584,
+   "on_printed": 584,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5202_2403.pdf",
+   "pdf_page": 4,
+   "date": "2024-03-13",
+   "printed": 622,
+   "derived_majority": 622,
+   "shingles": 65,
+   "on_printed": 65,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5206_2412.pdf",
+   "pdf_page": 5,
+   "date": "2024-12-11",
+   "printed": 2603,
+   "derived_majority": 2603,
+   "shingles": 66,
+   "on_printed": 66,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5206_2412.pdf",
+   "pdf_page": 6,
+   "date": "2024-12-18",
+   "printed": 2604,
+   "derived_majority": 2604,
+   "shingles": 609,
+   "on_printed": 608,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5206_2412.pdf",
+   "pdf_page": 7,
+   "date": "2024-12-18",
+   "printed": 2605,
+   "derived_majority": 2605,
+   "shingles": 549,
+   "on_printed": 549,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5206_2412.pdf",
+   "pdf_page": 9,
+   "date": "2024-12-18",
+   "printed": 2607,
+   "derived_majority": 2607,
+   "shingles": 28,
+   "on_printed": 28,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5207_2503.pdf",
+   "pdf_page": 5,
+   "date": "2025-03-12",
+   "printed": 563,
+   "derived_majority": 563,
+   "shingles": 580,
+   "on_printed": 578,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5207_2503.pdf",
+   "pdf_page": 7,
+   "date": "2025-03-12",
+   "printed": 565,
+   "derived_majority": 565,
+   "shingles": 55,
+   "on_printed": 55,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5211_2512.pdf",
+   "pdf_page": 5,
+   "date": "2025-12-10",
+   "printed": 2539,
+   "derived_majority": 2539,
+   "shingles": 27,
+   "on_printed": 27,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5211_2512.pdf",
+   "pdf_page": 6,
+   "date": "2025-12-17",
+   "printed": 2540,
+   "derived_majority": 2540,
+   "shingles": 459,
+   "on_printed": 459,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5211_2512.pdf",
+   "pdf_page": 7,
+   "date": "2025-12-17",
+   "printed": 2541,
+   "derived_majority": 2541,
+   "shingles": 139,
+   "on_printed": 139,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5212_2603.pdf",
+   "pdf_page": 4,
+   "date": "2026-03-18",
+   "printed": 654,
+   "derived_majority": 654,
+   "shingles": 98,
+   "on_printed": 97,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5214_2606.pdf",
+   "pdf_page": 5,
+   "date": "2026-06-17",
+   "printed": 1479,
+   "derived_majority": 1479,
+   "shingles": 56,
+   "on_printed": 56,
+   "agree": true
+  },
+  {
+   "pdf": "VB_5215_2609.pdf",
+   "pdf_page": 4,
+   "date": "2026-09-30",
+   "printed": 2150,
+   "derived_majority": 2150,
+   "shingles": 214,
+   "on_printed": 213,
+   "agree": true
+  }
+ ]
+}

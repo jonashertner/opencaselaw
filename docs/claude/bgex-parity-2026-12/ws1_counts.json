@@ -1,0 +1,180 @@
+{
+ "generated_at": "2026-12-02T13:18:29+00:00",
+ "matex": {
+  "entries": 221431,
+  "as_of": "2026-12-02",
+  "source": "https://bgex.ch/info/quellen",
+  "scope": "Bundesblatt, Amtliches Bulletin, Bundesarchiv, Curia Vista, Vernehmlassungen",
+  "floors": {
+   "botschaften": 1850,
+   "debates": 1891,
+   "vernehmlassungen": 1995
+  }
+ },
+ "counting_rule": "One entry per document / procedure / Geschäft / debate unit; speeches, Vorstoss texts and Federal Council answers are features of an entry, never entries; covers, title pages, contents and speakers' lists are excluded. 'like_for_like' counts the Bundesblatt once per work (all languages together), Vernehmlassungen per procedure and debates per Geschäft per council per sitting in both eras (the Bundesarchiv's own text unit); 'strictest' counts Curia Vista debates per agenda item instead; 'documents' counts every language version and every consultation document. Only what is loaded with full text counts.",
+ "date_floors": {
+  "bundesblatt": 1850,
+  "vernehmlassungen": 1993,
+  "debates": "1891-06-04",
+  "geschaefte_spine": "1978-06-05"
+ },
+ "lines": {
+  "bundesblatt": {
+   "unit": "Bundesblatt document (Botschaft, Bericht, Erlassentwurf, …)",
+   "entries_conservative": 28404,
+   "conservative_rule": "distinct works (Fedlex ELI) over all languages",
+   "entries_documents": 43861,
+   "by_language": {
+    "de": 17826,
+    "fr": 17733,
+    "it": 8302
+   },
+   "by_doc_type": {
+    "bericht_bundesrat": 4518,
+    "bericht_kommission": 4940,
+    "botschaft": 26253,
+    "erlassentwurf": 1974,
+    "stellungnahme_bundesrat": 1858,
+    "vernehmlassung_eroeffnung": 4318
+   },
+   "first_year": 1850,
+   "source": "stats.json interesting_stats.materialien_coverage"
+  },
+  "vernehmlassungen": {
+   "unit": "procedure (conservative) / document",
+   "entries_conservative": 2702,
+   "entries_documents": 10610,
+   "first_year": 1993,
+   "counted_at": "2026-11-30T22:51:44+00:00",
+   "source": "stats.json interesting_stats.consultation_coverage"
+  },
+  "curia_vista_geschaefte": {
+   "unit": "Geschäft (Curia Vista Business, all types)",
+   "entries": 68854,
+   "first_submission": "1978-06-05",
+   "by_type": {
+    "Interpellation": 17570,
+    "Fragestunde. Frage": 17503,
+    "Motion": 13772,
+    "Postulat": 6337,
+    "Parlamentarische Initiative": 3095,
+    "Geschäft des Bundesrates": 2771,
+    "Anfrage": 2518,
+    "Einfache Anfrage": 1254,
+    "Geschäft des Parlaments": 1225,
+    "Petition": 1186,
+    "Standesinitiative": 700,
+    "Dringliche Interpellation": 459,
+    "Dringliche Einfache Anfrage": 202,
+    "Empfehlung": 139,
+    "Dringliche Anfrage": 123
+   },
+   "with_texts_not_counted_separately": {
+    "submitted_text": 63460,
+    "reason": 25913,
+    "federal_council_response": 51179,
+    "federal_council_proposal": 19710
+   }
+  },
+  "debates_1999_curia_vista": {
+   "unit": "agenda item per sitting with transcript (Curia Vista Subject)",
+   "entries": 71140,
+   "geschaeft_item_pairs": 74817,
+   "speeches_not_counted": 350775,
+   "first_date": "1999-12-06",
+   "last_date": "2026-10-02"
+  },
+  "debates_1891_1999_bundesarchiv": {
+   "unit": "text unit (one Geschäft in one council at one sitting) with full text in curia_vista.db, front matter excluded",
+   "entries": 42753,
+   "first_date": "1891-06-04",
+   "last_date": "1999-10-08",
+   "by_council": {
+    "?": 6,
+    "N": 29606,
+    "S": 12724,
+    "V": 417
+   },
+   "by_decade": {
+    "1890": 444,
+    "1900": 731,
+    "1910": 730,
+    "1920": 1443,
+    "1930": 1811,
+    "1940": 1307,
+    "1950": 1829,
+    "1960": 1918,
+    "1970": 8106,
+    "1980": 9522,
+    "1990": 14912
+   },
+   "by_series": {
+    "amtl": 33860,
+    "sten": 8893
+   },
+   "pages": 238454,
+   "pages_with_certain_printed_page": 235013,
+   "pages_tesseract": 160
+  },
+  "debates_1891_1999_listed_by_the_archive": {
+   "unit": "text unit (one Geschäft in one council at one sitting), front matter excluded",
+   "entries": 43284,
+   "first_year": 1891,
+   "last_year": 1999,
+   "years_listed": 109,
+   "front_matter_excluded": 3632,
+   "overlap_with_curia_vista_excluded": 0,
+   "by_decade": {
+    "1890s": 448,
+    "1900s": 747,
+    "1910s": 756,
+    "1920s": 1477,
+    "1930s": 1853,
+    "1940s": 1348,
+    "1950s": 1883,
+    "1960s": 1958,
+    "1970s": 8196,
+    "1980s": 9562,
+    "1990s": 15056
+   },
+   "by_council": {
+    "unknown": 43222,
+    "NR": 62
+   },
+   "by_category": {
+    "unknown": 43284
+   }
+  },
+  "bundesarchiv_parliamentary_series": {
+   "unit": "Protokolle der Bundesversammlung: one sitting; Übersicht der Verhandlungen: one session volume; Repertorium: one volume (title pages and contents excluded)",
+   "entries": 6692,
+   "by_series": {
+    "protokolle": {
+     "entries": 6266,
+     "first_date": "1921-01-17",
+     "last_date": "1971-06-09",
+     "pages": 151655
+    },
+    "uebersicht": {
+     "entries": 426,
+     "first_date": "1891-06-01",
+     "last_date": "1995-09-18",
+     "pages": 16094
+    }
+   }
+  }
+ },
+ "totals": {
+  "like_for_like": 224222,
+  "strictest": 220545,
+  "documents": 247587,
+  "matex": 221431,
+  "ahead_like_for_like": 2791,
+  "ahead_strictest": -886,
+  "ahead_documents": 26156
+ },
+ "inputs": {
+  "curia_vista_snapshot": "snapshot-2026-11-16",
+  "curia_vista_downloaded": "2026-11-16T09:09:36+00:00"
+ }
+}

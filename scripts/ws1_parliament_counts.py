@@ -5,24 +5,23 @@ Amtliches Bulletin, Bundesarchiv, Curia Vista, Vernehmlassungen —
 221'431 Einträge; Botschaften ab 1850, Debatten ab 1891, Vernehmlassungen
 ab 1995").
 
-MatEx publishes one number and no breakdown, so every line here names its
-unit, and the headline uses the coarsest unit a source has (one entry per
-document, per Geschäft, per debate item), never a finer one:
+MatEx publishes one number and no breakdown, so every line names its unit
+and three totals are reported:
 
-* Bundesblatt: documents (Botschaften, Berichte, Entwürfe, …) 1850-,
-  ``conservative`` = the German versions only (one per work where a
-  German version exists), ``documents`` = every language version.
-* Vernehmlassungen: procedures (conservative) / documents.
-* Curia Vista Geschäfte: one per Geschäft (every type, since the 1995
-  Wintersession). Their Vorstoss texts and Federal Council answers are
-  NOT counted as entries of their own.
-* Debates 1999-12-06 on (Curia Vista): one per agenda item per sitting
-  (``subjects`` with at least one transcript), the unit of a printed AB
-  text unit. Speeches (transcript blocks) are reported, never counted.
-* Debates 1891 to 1999-12-05 (Bundesarchiv scans): one per text unit (a
-  Geschäft in one council at one sitting), front matter (cover, title
-  page, contents, speakers' lists, indexes) excluded; units the portal
-  lists on or after 1999-12-06 are Curia Vista's and excluded.
+* ``like_for_like``: Bundesblatt once per work (Fedlex ELI, all languages
+  together; ``--bbl-distinct-works``), Vernehmlassungen per procedure,
+  Curia Vista Geschäfte per Geschäft, debates per Geschäft per council per
+  sitting in both eras (the Bundesarchiv's own text unit; for Curia Vista
+  the agenda item x Geschäft pairs), the Bundesarchiv's Protokolle and
+  Übersicht per document.
+* ``strictest``: the same, but Curia Vista debates per agenda item.
+* ``documents``: every Bundesblatt language version and every consultation
+  document.
+
+Never counted as entries: speeches (transcript blocks), Vorstoss texts and
+Federal Council answers (features of a Geschäft), covers, title pages,
+contents and speakers' lists, units the archive dates on or after Curia
+Vista's first sitting, and anything not loaded with full text.
 
     python scripts/ws1_parliament_counts.py \\
         --curia-vista output/curia_vista/curia_vista.db \\
@@ -268,6 +267,17 @@ def main(argv=None) -> int:
         lines["bundesarchiv_parliamentary_series"] = other
     other_n = other["entries"] if other else 0
     hist_n = (loaded or ab)["entries"]
+    # Like-for-like: the Bundesarchiv's text unit is one Geschäft in one
+    # council at one sitting — jointly debated Geschäfte are separate units
+    # sharing the same pages (1990s: 3,082 shared page ranges, 8,539 units,
+    # each its own Geschäftsnummer) — so Curia Vista is counted at the same
+    # unit (agenda item x Geschäft). 'strictest' counts Curia Vista per
+    # agenda item instead.
+    like_for_like = (st["bundesblatt"]["entries_conservative"]
+                     + st["vernehmlassungen"]["entries_conservative"]
+                     + cvc["geschaefte"]["entries"]
+                     + cvc["debates_curia_vista"]["geschaeft_item_pairs"]
+                     + hist_n + other_n)
     conservative = (st["bundesblatt"]["entries_conservative"]
                     + st["vernehmlassungen"]["entries_conservative"]
                     + cvc["geschaefte"]["entries"] + cvc["debates_curia_vista"]["entries"]
@@ -279,15 +289,16 @@ def main(argv=None) -> int:
     out = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "matex": MATEX,
-        "counting_rule": ("One entry per document / procedure / Geschäft / debate item; "
+        "counting_rule": ("One entry per document / procedure / Geschäft / debate unit; "
                           "speeches, Vorstoss texts and Federal Council answers are features "
                           "of an entry, never entries; covers, title pages, contents and speakers' "
-                          "lists are excluded. 'conservative' counts the Bundesblatt once per "
+                          "lists are excluded. 'like_for_like' counts the Bundesblatt once per "
                           "work (all languages together), Vernehmlassungen per procedure and "
-                          "Curia Vista debates per agenda item; 'documents' counts every "
-                          "language version, every consultation document and every "
-                          "Geschäft-per-sitting item (the Bundesarchiv's own unit). Only what "
-                          "is loaded with full text counts."),
+                          "debates per Geschäft per council per sitting in both eras (the "
+                          "Bundesarchiv's own text unit); 'strictest' counts Curia Vista "
+                          "debates per agenda item instead; 'documents' counts every language "
+                          "version and every consultation document. Only what is loaded "
+                          "with full text counts."),
         "date_floors": {
             "bundesblatt": st["bundesblatt"]["first_year"],
             "vernehmlassungen": st["vernehmlassungen"]["first_year"],
@@ -295,9 +306,10 @@ def main(argv=None) -> int:
             "geschaefte_spine": cvc["geschaefte"]["first_submission"],
         },
         "lines": lines,
-        "totals": {"conservative": conservative, "documents": documents,
-                   "matex": MATEX["entries"],
-                   "ahead_conservative": conservative - MATEX["entries"],
+        "totals": {"like_for_like": like_for_like, "strictest": conservative,
+                   "documents": documents, "matex": MATEX["entries"],
+                   "ahead_like_for_like": like_for_like - MATEX["entries"],
+                   "ahead_strictest": conservative - MATEX["entries"],
                    "ahead_documents": documents - MATEX["entries"]},
         "inputs": {"curia_vista_snapshot": cvc.get("snapshot"),
                    "curia_vista_downloaded": cvc.get("downloaded")},
