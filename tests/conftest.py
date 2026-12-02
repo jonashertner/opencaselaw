@@ -30,6 +30,25 @@ def _clear_search_result_cache():
 
 
 @pytest.fixture(autouse=True)
+def _no_shared_ram_cache(monkeypatch):
+    """Keep tests off the cross-worker store under /dev/shm.
+
+    On Linux (CI, the VPS) mcp_server would otherwise share LLM answers and
+    page ledgers between tests through one tmpfs file, and every fixture DB
+    reports db_generation 0, so a ledger written by one test would reorder
+    another's results. Tests that exercise the store build their own on
+    tmp_path.
+    """
+    try:
+        import mcp_server
+    except Exception:
+        yield
+        return
+    monkeypatch.setattr(mcp_server, "_SHARED_LLM_STORE", None)
+    yield
+
+
+@pytest.fixture(autouse=True)
 def _no_real_ntfy_posts(monkeypatch):
     """Never post to ntfy.sh from the test suite (CLAUDE.md: tests stay offline).
 

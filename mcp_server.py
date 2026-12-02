@@ -1205,12 +1205,15 @@ class _BoundedTTLCache:
             self._data.move_to_end(key)
             return value
 
-    def set(self, key: str, value) -> None:
+    def set(self, key: str, value):
+        """Store `value`; return the value callers must use (here: `value`;
+        _SharedTTLCache may return another worker's earlier answer)."""
         with self._lock:
             self._data[key] = (time.monotonic(), value)
             self._data.move_to_end(key)
             while len(self._data) > self._maxsize:
                 self._data.popitem(last=False)
+        return value
 
     def clear(self) -> None:
         with self._lock:
@@ -1220,7 +1223,83 @@ class _BoundedTTLCache:
         return len(self._data)
 
 
-_LLM_EXPANSION_CACHE = _BoundedTTLCache()
+# ── Cross-worker LLM answers (Mnemosyne 2026-12-02) ──────────────
+# The same search_decisions call returned 98, 100 and 94 rows seconds apart:
+# the structured parse, the query expansion and the rerank order are Haiku
+# answers, Haiku 5.5 rejects `temperature` ("deprecated for this model"), so
+# every call answers differently, and each of the 8 workers cached its own
+# answer. The search plan (OR strategies, statute-graph refs, vector query)
+# and the head order follow those answers, so the hit list depended on which
+# worker took the request. These caches keep ONE answer per input for all
+# workers: the first one written wins (shared_ram_cache.SharedRamCache).
+#
+# Privacy posture unchanged in kind: RAM only (tmpfs under /dev/shm, dir
+# 0700), keys are sha256 digests, values are model-derived vocabulary or
+# decision ids. Keys carry the corpus generation, so an answer lives for one
+# corpus build; the TTL (first write + OCL_SHARED_LLM_TTL_S, default 36 h)
+# bounds it when a build is skipped. OCL_SHARED_CACHE_DIR="" turns it off and
+# restores the per-worker caches.
+try:
+    import shared_ram_cache as _shared_ram_cache
+except Exception as _src_err:  # pragma: no cover
+    logger.warning("shared_ram_cache import failed: %s", _src_err)
+    _shared_ram_cache = None
+SHARED_CACHE_DIR = os.environ.get(
+    "OCL_SHARED_CACHE_DIR",
+    _shared_ram_cache.DEFAULT_DIR if _shared_ram_cache else "").strip()
+SHARED_LLM_TTL_S = float(os.environ.get("OCL_SHARED_LLM_TTL_S", str(36 * 3600)))
+# One directory per uid: a store created by root (an ad-hoc script) must not
+# lock the `mcp` workers out of theirs, and vice versa.
+_SHARED_LLM_STORE = (
+    _shared_ram_cache.SharedRamCache(
+        os.path.join(f"{SHARED_CACHE_DIR.rstrip('/')}-u{os.getuid()}", "llm_answers.db"),
+        ttl_s=SHARED_LLM_TTL_S)
+    if (_shared_ram_cache and SHARED_CACHE_DIR
+        and os.path.isdir(os.path.dirname(SHARED_CACHE_DIR.rstrip("/")) or "/"))
+    else None)
+
+
+class _SharedTTLCache(_BoundedTTLCache):
+    """_BoundedTTLCache whose misses fall through to the cross-worker store
+    and whose `set` returns the answer every worker uses (first write wins).
+    The in-process layer stays in front, so a hit costs no SQLite read."""
+
+    def __init__(self, namespace: str, maxsize: int = 512, ttl_s: float = 86_400.0):
+        super().__init__(maxsize=maxsize, ttl_s=ttl_s)
+        self._ns = namespace
+
+    def _shared_key(self, key: str) -> str:
+        return f"{self._ns}:{get_db_generation()}:{key}"
+
+    def get(self, key: str):
+        value = super().get(key)
+        if value is not None or _SHARED_LLM_STORE is None:
+            return value
+        value = _SHARED_LLM_STORE.get(self._shared_key(key))
+        if value is not None:
+            super().set(key, value)
+        return value
+
+    def set(self, key: str, value):
+        if _SHARED_LLM_STORE is not None:
+            value = _SHARED_LLM_STORE.put(self._shared_key(key), value)
+        return super().set(key, value)
+
+
+_LLM_EXPANSION_CACHE = _SharedTTLCache("expansion")
+# Rerank order per (query excerpt, candidate list shown to the model).
+_LLM_RERANK_CACHE = _SharedTTLCache("rerank", maxsize=1024)
+# Search calls flag a failed LLM step here (expansion/rerank run in the
+# search thread; the parse reports through _analyze_query's outcome). A
+# search whose plan lost an LLM answer must not write the page ledger.
+_ctx_llm_degraded: contextvars.ContextVar = contextvars.ContextVar(
+    "ocl_llm_degraded", default=None)
+
+
+def _note_llm_degraded(step: str) -> None:
+    sink = _ctx_llm_degraded.get()
+    if sink is not None:
+        sink.append(step)
 
 # ── Structured LLM query parsing ────────────────────────────────
 # Returns deterministic JSON instead of free-text terms.
@@ -1285,7 +1364,7 @@ STRUCTURED_PARSE_PROMPT = (
     '"domain":"civil"}\n'
 )
 
-_STRUCTURED_PARSE_CACHE = _BoundedTTLCache()
+_STRUCTURED_PARSE_CACHE = _SharedTTLCache("parse")
 
 
 def _parse_query_structured(query: str) -> dict:
@@ -1360,7 +1439,8 @@ def _parse_query_structured(query: str) -> dict:
                 "synonyms": list(parsed.get("synonyms") or []),
                 "domain": str(parsed.get("domain") or ""),
             }
-            _STRUCTURED_PARSE_CACHE.set(cache_key, result)
+            # The answer every worker uses: another worker's earlier one wins.
+            result = _STRUCTURED_PARSE_CACHE.set(cache_key, result)
             logger.debug("Structured parse for query(len=%d): %s", len(query or ""), result)
             return result
     except Exception as e:
@@ -2248,11 +2328,12 @@ def _expand_query_with_llm(query: str) -> list[str]:
             text = _messages_text(_resp_json)
             terms = [t.strip() for t in text.strip().split("\n") if t.strip()]
             terms = terms[:6]
-            _LLM_EXPANSION_CACHE.set(cache_key, terms)
+            terms = _LLM_EXPANSION_CACHE.set(cache_key, terms)
             logger.debug("LLM expansion for query(len=%d): %s", len(query or ""), terms)
             return terms
     except Exception as e:
         logger.debug("LLM expansion failed for query(len=%d): %s", len(query or ""), e)
+        _note_llm_degraded("expansion")
         return []
 
 
@@ -2379,6 +2460,7 @@ def _cache_clear():
     # after a rebuild.
     _LLM_EXPANSION_CACHE.clear()
     _STRUCTURED_PARSE_CACHE.clear()
+    _LLM_RERANK_CACHE.clear()
     # Result payloads embed snippets and totals from the pre-swap corpus.
     _SEARCH_RESULT_CACHE.clear()
     logger.info("Query cache cleared")
@@ -4228,6 +4310,9 @@ def _search_fts5_inner(
         meta["total_is_lower_bound"] = False
     _trace_t0 = time.monotonic()
     _deadline = _search_deadline(_trace_t0)
+    # LLM steps that fail in this search append here (_note_llm_degraded).
+    _llm_failed: list = []
+    _ctx_llm_degraded.set(_llm_failed)
     _trace = {
         # Privacy contract (/datenschutz/): search query CONTENT is never
         # persisted. Search traces are kept for latency/strategy analysis, so we
@@ -4585,15 +4670,54 @@ def _search_fts5_inner(
                     })
 
     _trace["strategies_planned"] = len(strategies)
+    # Page ledger (Mnemosyne 2026-12-02): the ranked order already served for
+    # these arguments, shared by all workers. Page 2 runs with a larger pool
+    # than page 1 (_target_candidate_pool scales with offset), which reorders
+    # the head, so pages repeated or skipped hits and a next_offset could land
+    # on an empty page. The ledger also records the deepest page it was built
+    # for; every later call plans its pool for at least that depth, so it
+    # holds every id the ledger lists (a limit-10 call after a limit-100 one
+    # would otherwise miss some). Relevance order only: a date-sorted list
+    # must stay in date order.
+    _page_ledger = None
+    _plan_need = offset + limit
+    if (_SHARED_LLM_STORE is not None and not is_docket_query
+            and sort in (None, "", "relevance")):
+        _ledger_basis = json.dumps(
+            [query, court, canton, language, date_from, date_to, chamber,
+             decision_type, legal_area, marked_for_publication,
+             published_from, published_to],
+            ensure_ascii=False, separators=(",", ":"), default=str)
+        _page_ledger = {
+            "key": "ledger:%d:%s" % (
+                get_db_generation(),
+                hashlib.sha256(_ledger_basis.encode("utf-8", "replace")).hexdigest()),
+            "persist": False,
+        }
+        _stored_ledger = _SHARED_LLM_STORE.get(_page_ledger["key"])
+        if isinstance(_stored_ledger, dict):
+            _page_ledger["stored"] = _stored_ledger
+            # Inherited depth is capped: one deep REST call (limit 2000) must
+            # not make every later page-1 call plan a 2,500-row pool. Up to
+            # the cap a shallow call holds every id the ledger lists; deeper
+            # ledgers can lose a few positions for a shallow caller, never
+            # for a caller paging on with the same page size.
+            _plan_need = max(_plan_need, min(int(_stored_ledger.get("need") or 0),
+                                             PAGE_LEDGER_INHERIT_MAX_NEED))
     target_pool = _target_candidate_pool(
-        limit=limit,
-        offset=offset,
+        limit=_plan_need,
+        offset=0,
         is_docket=is_docket_query,
         has_explicit_syntax=has_explicit_syntax,
     )
     query_has_expandable_terms = _query_has_expandable_terms(fts_query)
 
     _hard_interrupted = False
+    # True when the candidate pool was cut by a size limit: a strategy hit its
+    # LIMIT, or a planned strategy was skipped because the pool was already
+    # large. The ranked list is then not every match of the plan, whatever
+    # `has_more` says about the next page (Mnemosyne 2026-12-02).
+    _pool_capped = False
     for idx, strategy in enumerate(strategies):
         # Soft-deadline: stop launching more FTS strategies once the budget is
         # spent (always run the first, the primary strategy), so a broad query
@@ -4610,9 +4734,10 @@ def _search_fts5_inner(
         strategy_weight = float(strategy.get("weight", 1.0))
         expensive_strategy = strategy_name in {"nl_or", "nl_or_expanded"}
         cross_lingual = strategy_name.startswith("doctrine_fr") or strategy_name.startswith("doctrine_it")
-        effective_need = offset + limit
+        effective_need = _plan_need
         early_enough = max(effective_need * 2, 20)
         if expensive_strategy and not cross_lingual and len(candidate_meta) >= early_enough:
+            _pool_capped = True
             break
         if strategy_name == "nl_or_expanded" and not query_has_expandable_terms:
             continue
@@ -4631,6 +4756,8 @@ def _search_fts5_inner(
                     [match_query] + params + [candidate_limit],
                 ).fetchall()
             had_success = True
+            if len(rows) >= candidate_limit:
+                _pool_capped = True
         except sqlite3.OperationalError as e:
             if _past_deadline(_deadline) and "interrupt" in str(e).lower():
                 # The progress handler aborted an in-flight MATCH — record it;
@@ -4670,8 +4797,12 @@ def _search_fts5_inner(
             current["strategy_hits"] = int(current["strategy_hits"]) + 1
 
         if len(candidate_meta) >= target_pool:
+            if idx < len(strategies) - 1:
+                _pool_capped = True
             break
         if idx == 0 and has_explicit_syntax and len(candidate_meta) >= effective_need:
+            if idx < len(strategies) - 1:
+                _pool_capped = True
             break
 
     # ── Vector search (parallel candidate source) ──
@@ -4962,6 +5093,13 @@ def _search_fts5_inner(
             return merged, len(all_ids)
         _signal_sink: dict = {}
         _fold_sink: dict = {}
+        if _page_ledger is not None:
+            # A plan that lost an LLM answer or ran out of time reads the
+            # ledger but never writes it.
+            _page_ledger["persist"] = (
+                "deadline_hit_strategy" not in _trace
+                and not _hard_interrupted
+                and _parse_outcome in ("ok", "empty", "skipped"))
         reranked = _rerank_rows(
             rows_for_rerank,
             fts_query,
@@ -4976,6 +5114,7 @@ def _search_fts5_inner(
             signal_sink=_signal_sink,
             publication_dates=_rerank_pub_dates,
             fold_sink=_fold_sink,
+            page_ledger=_page_ledger,
         )
         reranked = _dedupe_results_by_decision_id(reranked)
         # Candidates the fold served inside another hit (BGE dual ids, the
@@ -5126,6 +5265,8 @@ def _search_fts5_inner(
                 _exact_capped or total_candidates > _exact_total or _expanded)
         if meta is not None:
             meta["total_is_lower_bound"] = _lower_bound
+            if _pool_capped:
+                meta["pool_capped"] = True
         return reranked, total_out
 
     if had_success:
@@ -10593,6 +10734,55 @@ def _text_matches_any_citation_hint(text: str, citations: set[str]) -> bool:
     return False
 
 
+PAGE_LEDGER_MAX_IDS = MAX_RERANK_CANDIDATES
+PAGE_LEDGER_INHERIT_MAX_NEED = int(os.environ.get("OCL_PAGE_LEDGER_INHERIT_MAX_NEED", "100"))
+
+
+def _stitch_page_ledger(ledger: dict, scored: list, *, need: int, persist: bool) -> list:
+    """Serve the order already handed out for these arguments, then the rest.
+
+    `scored` is the folded, ranked pool of tuples (score, bm25, idx, row).
+    The stored ledger is {"ids": decision ids served so far, in order,
+    "need": the deepest offset+limit it was built for}; it only ever grows.
+    Result: the ledger's ids that this pool holds, in ledger order, then
+    every other pool row in its new order. So page N continues exactly where
+    page N-1 stopped, and a repeat call repeats. The caller plans its pool
+    for at least `need`, so a ledger id is missing only when the corpus
+    changed under the key (it never does: keys carry the generation) or a
+    degraded plan ran; such an id is skipped for this call and kept.
+    """
+    key = ledger["key"]
+    stored = ledger.get("stored")
+    if stored is None and _SHARED_LLM_STORE is not None:
+        stored = _SHARED_LLM_STORE.get(key)
+    if not isinstance(stored, dict):
+        stored = {}
+    prior = [d for d in (stored.get("ids") or []) if isinstance(d, str)]
+    prior_need = int(stored.get("need") or 0)
+    by_id = {entry[3]["decision_id"]: entry for entry in scored}
+    head = [by_id[d] for d in prior if d in by_id]
+    if len(head) < len(prior):
+        _metrics["page_ledger_missing"] = _metrics.get("page_ledger_missing", 0) + (
+            len(prior) - len(head))
+    seen = set(prior)
+    tail = [entry for entry in scored if entry[3]["decision_id"] not in seen]
+    combined = head + tail
+    if persist and _SHARED_LLM_STORE is not None and need > prior_need:
+        grow = max(0, min(need, PAGE_LEDGER_MAX_IDS) - len(prior))
+        value = {"ids": prior + [e[3]["decision_id"] for e in tail[:grow]],
+                 "need": need}
+        if not prior:
+            # First call for these arguments: first writer wins, and a racing
+            # worker serves the winner's order, not its own.
+            won = _SHARED_LLM_STORE.put(key, value)
+            if won != value and isinstance(won, dict):
+                return _stitch_page_ledger({"key": key, "stored": won}, scored,
+                                           need=need, persist=False)
+        else:
+            _SHARED_LLM_STORE.replace(key, value)
+    return combined
+
+
 def _rerank_rows(
     rows: list[sqlite3.Row],
     raw_query: str,
@@ -10608,6 +10798,7 @@ def _rerank_rows(
     signal_sink: dict | None = None,
     publication_dates: dict[str, str | None] | None = None,
     fold_sink: dict | None = None,
+    page_ledger: dict | None = None,
 ) -> list[dict]:
     """
     Re-rank lexical FTS candidates with lightweight query-intent signals.
@@ -10940,6 +11131,12 @@ def _rerank_rows(
     if fold_sink is not None:
         fold_sink.update(pool=len(scored), kept=len(_deduped))
     scored = _deduped
+    if page_ledger:
+        scored = _stitch_page_ledger(
+            page_ledger, scored, need=offset + limit,
+            persist=bool(page_ledger.get("persist"))
+            and not _ctx_llm_degraded.get()
+            and not _past_deadline(deadline))
     result_slice = scored[offset:offset + limit]
     result_ids = [row["decision_id"] for _, _, _, row in result_slice]
     statutes_by_id = _batch_fetch_statutes(result_ids, limit_per=8)
@@ -12132,6 +12329,33 @@ _SCORING_V = hashlib.sha256(
     json.dumps(SCORING_CONFIG, sort_keys=True).encode()).hexdigest()[:8]
 
 
+def _apply_rerank_order(
+    scored: list[tuple[float, float, int, sqlite3.Row]],
+    pre_sorted: list[tuple[float, float, int, sqlite3.Row]],
+    ranked_ids: list,
+    top_n: int,
+) -> list[tuple[float, float, int, sqlite3.Row]]:
+    """Position boost from the model's order: rank 1 gets the full
+    LLM_RERANK_WEIGHT, rank N about nothing. Ids outside the candidates shown
+    to the model are ignored, so a stored order cannot promote a row the
+    model never saw."""
+    shown = {r["decision_id"] for _s, _b, _i, r in pre_sorted[:top_n]}
+    rank_by_id: dict[str, int] = {}
+    for rank, did in enumerate(ranked_ids):
+        if isinstance(did, str) and did in shown and did not in rank_by_id:
+            rank_by_id[did] = rank
+    boosted: list[tuple[float, float, int, sqlite3.Row]] = []
+    for score, bm25, idx, row in scored:
+        rank = rank_by_id.get(row["decision_id"])
+        if rank is not None:
+            # Linear decay: rank 0 → weight, rank N-1 → 0
+            boost = LLM_RERANK_WEIGHT * max(0.0, 1.0 - rank / max(top_n, 1))
+            boosted.append((score + boost, bm25, idx, row))
+        else:
+            boosted.append((score, bm25, idx, row))
+    return boosted
+
+
 def _apply_llm_rerank(
     scored: list[tuple[float, float, int, sqlite3.Row]],
     query: str,
@@ -12147,8 +12371,6 @@ def _apply_llm_rerank(
     - Skip for docket queries (already exact match)
     - Skip if top result dominates (score >= gate * second)
     """
-    if _past_deadline(deadline):
-        return scored
     if not LLM_RERANK_ENABLED or not ANTHROPIC_API_KEY or not scored:
         return scored
     if is_docket_query:
@@ -12185,6 +12407,21 @@ def _apply_llm_rerank(
         f"Query: {_llm_input_excerpt(query)}\n\nCandidates:\n" + "\n".join(candidates_text)
     )
 
+    # One order per (query, candidate list) for every worker (Mnemosyne
+    # 2026-12-02): the model's order differs call to call and moved hits
+    # across the page boundary. Exact digest of the whole prompt, not
+    # key_for(): that one truncates at 1000 chars and lower-cases, and two
+    # candidate lists must never share an entry.
+    _rr_key = hashlib.sha256(user_msg.encode("utf-8", "replace")).hexdigest()
+    _rr_cached = _LLM_RERANK_CACHE.get(_rr_key)
+    if _rr_cached is not None:
+        return _apply_rerank_order(scored, pre_sorted, _rr_cached, top_n)
+    if _past_deadline(deadline):
+        # Past the budget and nobody has asked the model yet: the fast
+        # order, flagged so the page ledger does not keep it.
+        _note_llm_degraded("rerank")
+        return scored
+
     try:
         import httpx
     except ImportError:
@@ -12220,32 +12457,20 @@ def _apply_llm_rerank(
             ranked_ids = _json.loads(text)
             if not isinstance(ranked_ids, list):
                 logger.debug("LLM rerank: unexpected response type %s", type(ranked_ids))
+                _note_llm_degraded("rerank")
                 return scored
 
     except Exception as e:
         logger.debug("LLM rerank failed: %s", e)
+        _note_llm_degraded("rerank")
         return scored
 
-    # Apply position-based boost: rank 1 gets full weight, rank N gets ~0
-    rank_by_id: dict[str, int] = {}
-    for rank, did in enumerate(ranked_ids):
-        if isinstance(did, str) and did not in rank_by_id:
-            rank_by_id[did] = rank
+    ranked_ids = _LLM_RERANK_CACHE.set(
+        _rr_key, [d for d in ranked_ids if isinstance(d, str)])
+    boosted = _apply_rerank_order(scored, pre_sorted, ranked_ids, top_n)
 
     # Record pre-rerank top result for impact tracking
     pre_top = pre_sorted[0][3]["decision_id"] if pre_sorted else None
-
-    boosted: list[tuple[float, float, int, sqlite3.Row]] = []
-    for score, bm25, idx, row in scored:
-        did = row["decision_id"]
-        rank = rank_by_id.get(did)
-        if rank is not None:
-            # Linear decay: rank 0 → weight, rank N-1 → 0
-            boost = LLM_RERANK_WEIGHT * max(0.0, 1.0 - rank / max(top_n, 1))
-            boosted.append((score + boost, bm25, idx, row))
-        else:
-            boosted.append((score, bm25, idx, row))
-
     # Track whether Haiku changed the top result
     post_sorted = sorted(boosted, key=lambda x: (-x[0], x[1], x[2]))
     post_top = post_sorted[0][3]["decision_id"] if post_sorted else None
@@ -35645,6 +35870,15 @@ async def _handle_call_tool_inner(name: str, arguments: dict) -> list[TextConten
                 _struct["degraded"] = True
                 _degraded_note = ("The search exceeded its time budget and returned a degraded ranking; "
                                   "retry later or narrow the query before treating this page as the best matches.")
+            if _search_meta.get("pool_capped"):
+                # Mnemosyne 2026-12-02: has_more false read as "nothing else
+                # matches"; it only means the next page of THIS ranked list
+                # is empty. Say when the list itself was cut.
+                _struct["pool_capped"] = True
+                if not _has_more:
+                    _degraded_note = (_degraded_note + " " if _degraded_note else "") + (
+                        "The ranked list ends here, but its candidate pool was capped, so more decisions "
+                        "match than this list holds; narrow by date, court or language to enumerate them.")
             if _search_meta.get("query_condensed"):
                 _struct["query_condensed"] = True
                 _struct["condensed_terms"] = _search_meta.get("condensed_terms", [])
@@ -38620,6 +38854,12 @@ setInterval(load, 30000);
             note = ((note + " ") if note else "") + (
                 "The search exceeded its time budget and returned a degraded ranking; "
                 "retry later or narrow the query before treating this page as the best matches.")
+        if _search_meta.get("pool_capped"):
+            resp["pool_capped"] = True
+            if not has_more:
+                note = ((note + " ") if note else "") + (
+                    "The ranked list ends here, but its candidate pool was capped, so more decisions "
+                    "match than this list holds; narrow by date, court or language to enumerate them.")
         if _search_meta.get("query_condensed"):
             resp["query_condensed"] = True
             resp["condensed_terms"] = _search_meta.get("condensed_terms", [])
