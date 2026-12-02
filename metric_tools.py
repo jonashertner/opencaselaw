@@ -30,7 +30,7 @@ METRIC_TOOLS = frozenset({
     "find_leading_cases", "find_relevant_erwaegung",
     "find_scholarship_citing_decision", "find_scholarship_citing_statute",
     "generate_exam_question", "get_article_history", "get_article_purpose",
-    "get_case_brief", "get_commentary", "get_decision",
+    "get_business", "get_case_brief", "get_commentary", "get_decision",
     "get_debate", "get_decision_structure", "get_decisions", "get_doctrine",
     "get_erwaegung", "get_law", "get_legislation", "get_materialien",
     "get_practice", "get_regeste", "get_scholarship",
@@ -41,7 +41,7 @@ METRIC_TOOLS = frozenset({
     "search_scholarship", "update_database",
     # REST routes, by first path segment (_classify_rest_metric)
     "amendment-ref", "appeal-chain", "article-history", "article-purpose",
-    "atom", "attest", "billing", "case-brief", "citations", "commentaries",
+    "atom", "attest", "billing", "business", "case-brief", "citations", "commentaries",
     "courts", "debates", "doctrine", "erwaegung", "exam-question", "export_decision",
     "integrity", "laws", "leading-cases", "legislation", "lookup",
     "materialien", "mock-decision", "openapi-v3.json", "openapi.copilot.json",

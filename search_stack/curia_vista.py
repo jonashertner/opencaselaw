@@ -115,6 +115,51 @@ def ab_citations(year, council, page_start, page_end=None) -> dict:
             for lg in ("de", "fr", "it")}
 
 
+# The Stenographisches Bulletin (the series' name until its masthead became
+# "Amtliches Bulletin") in the forms the federal courts use most for it
+# (BGE/BGer full text, 2026-12-02 count): "Sten.Bull. NR 1922 S. 123"
+# (38 + 30 "StenBull NR 1925 S." + …) and "Bull. stén. CN 1950 p. 123"
+# (21 + 10 CE). There was no Italian edition and no Italian form is
+# attested, so none is built. Joint sittings (V) get no cite, as in
+# Curia Vista, until their numbering is verified.
+_STEN_COUNCIL = {
+    "de": {"N": "NR", "S": "SR"},
+    "fr": {"N": "CN", "S": "CE"},
+}
+
+
+def hist_citation(series: str | None, year: int | None, council: str | None,
+                  page_start: int | None, page_end: int | None = None,
+                  lang: str = "de") -> str | None:
+    """Cite of a page (range) of the pre-1999 Bulletin, or None.
+
+    ``series`` 'amtl' (Amtliches Bulletin masthead) uses ``ab_citation``;
+    'sten' (Stenographisches Bulletin) the Sten.Bull. / Bull. stén. form."""
+    lang = (lang or "de").lower()[:2]
+    if series == "amtl":
+        return ab_citation(year, council, page_start, page_end, lang)
+    if series != "sten" or not year or not page_start or lang not in _STEN_COUNCIL:
+        return None
+    c = _STEN_COUNCIL[lang].get(council or "")
+    if not c:
+        return None
+    p = int(page_start)
+    if lang == "de":
+        base = f"Sten.Bull. {c} {int(year)} S. {p}"
+        nxt, rng = " f.", "–"
+    else:
+        base = f"Bull. stén. {c} {int(year)} p. {p}"
+        nxt, rng = " s.", "–"
+    if page_end and int(page_end) > p:
+        return base + (nxt if int(page_end) == p + 1 else f"{rng}{int(page_end)}")
+    return base
+
+
+def hist_citations(series, year, council, page_start, page_end=None) -> dict:
+    return {f"citation_string_{lg}": hist_citation(series, year, council, page_start, page_end, lg)
+            for lg in ("de", "fr", "it")}
+
+
 # --------------------------------------------------------------------------
 # Verbalix text parsing
 # --------------------------------------------------------------------------
@@ -539,3 +584,273 @@ def debates_for_bbl(conn: sqlite3.Connection, keys: list[tuple]) -> dict:
         if items:
             out[key] = items
     return out
+
+
+# --------------------------------------------------------------------------
+# Amtliches Bulletin 1891-1999 (Bundesarchiv scans, ab_historical.py)
+# --------------------------------------------------------------------------
+
+_HIST_ATTRIBUTION = {
+    "de": ("Quelle: Schweizerisches Bundesarchiv, Digitale Amtsdruckschriften "
+           "(Amtliches Bulletin der Bundesversammlung, digitalisiert durch den Dienst "
+           "für das Amtliche Bulletin). Text aus der Texterkennung (OCR) der Scans, "
+           "nicht korrigiert: massgebend ist das PDF. Nicht Teil der CC0-Widmung "
+           "dieses Projekts."),
+    "fr": ("Source : Archives fédérales suisses, Publications officielles numérisées "
+           "(Bulletin officiel de l'Assemblée fédérale, numérisé par le Service du "
+           "Bulletin officiel). Texte issu de la reconnaissance optique (OCR) des "
+           "scans, non corrigé : seul le PDF fait foi. Exclu de la dédicace CC0 de ce "
+           "projet."),
+    "it": ("Fonte: Archivio federale svizzero, Pubblicazioni ufficiali digitali "
+           "(Bollettino ufficiale dell'Assemblea federale, digitalizzato dal Servizio "
+           "del Bollettino ufficiale). Testo da riconoscimento ottico (OCR) delle "
+           "scansioni, non corretto: fa fede il PDF. Escluso dalla dedica CC0 di "
+           "questo progetto."),
+}
+HIST_PDF_URL = "https://www.amtsdruckschriften.bar.admin.ch/viewOrigDoc/{id}.pdf?ID={id}"
+HIST_DETAIL_URL = "https://www.amtsdruckschriften.bar.admin.ch/detailView.do?id={id}"
+
+
+def hist_attribution(lang: str | None = "de") -> str:
+    lang = (lang or "de").lower()[:2]
+    return _HIST_ATTRIBUTION.get(lang, _HIST_ATTRIBUTION["de"])
+
+
+def has_historical(conn: sqlite3.Connection) -> bool:
+    try:
+        return conn.execute("SELECT 1 FROM hist_units LIMIT 1").fetchone() is not None
+    except sqlite3.Error:
+        return False
+
+
+def hist_page_cites_enabled(meta: dict, council: str | None) -> bool:
+    allowed = {c.strip() for c in (meta.get("hist_page_cites_councils") or "").split(",") if c.strip()}
+    return bool(council) and council in allowed
+
+
+def _hist_cite_block(meta: dict, series, year, council, page, page_end=None,
+                     certain: bool = True) -> dict:
+    if certain and page and hist_page_cites_enabled(meta, council):
+        return hist_citations(series, year, council, page, page_end)
+    out = {f"citation_string_{lg}": None for lg in ("de", "fr", "it")}
+    if page and not certain:
+        out["page_status"] = "uncertain"
+    return out
+
+
+def _hist_unit_header(u) -> dict:
+    return {
+        "unit_id": u["unit_id"], "date": u["date"], "year": u["year"], "volume": u["volume"],
+        "session": u["session_de"], "council": u["council"], "sitting": u["sitting"],
+        "business_number": u["business_number"], "title_de": u["title_de"],
+        "title_fr": u["title_fr"], "category": u["category"], "series": u["series"],
+        "page_from": u["page_from"], "page_to": u["page_to"],
+        "source": "bar_scan", "ocr": True,
+        "pdf_url": HIST_PDF_URL.format(id=u["unit_id"]),
+    }
+
+
+def search_hist(conn: sqlite3.Connection, fts_query: str, *, council: str | None = None,
+                date_from: str | None = None, date_to: str | None = None,
+                business: str | None = None, limit: int = 10) -> list[dict]:
+    """FTS5 over the scanned pages 1891-1999; one hit per text unit.
+
+    Units dated on or after Curia Vista's start are skipped (Curia Vista
+    holds those debates). ``fts_query`` must already be sanitised."""
+    meta = read_meta(conn)
+    where = ["hist_pages_fts MATCH ?", "u.front_matter = 0", "u.after_curia_vista = 0"]
+    params: list = [fts_query]
+    if council:
+        where.append("u.council = ?"); params.append(council)
+    if date_from:
+        where.append("u.date >= ?"); params.append(date_from)
+    if date_to:
+        where.append("u.date <= ?"); params.append(date_to)
+    if business:
+        where.append("u.business_number = ?"); params.append(business.strip())
+    sql = f"""
+        SELECT p.hist_page_id, p.unit_id, p.printed_page, p.page_certain, p.ocr_source,
+               snippet(hist_pages_fts, 0, '«', '»', ' … ', 24) AS snip,
+               bm25(hist_pages_fts) AS score, u.*
+          FROM hist_pages_fts
+          JOIN hist_pages p ON p.hist_page_id = hist_pages_fts.rowid
+          JOIN hist_units u ON u.unit_id = p.unit_id
+         WHERE {' AND '.join(where)}
+         ORDER BY score LIMIT ?"""
+    params.append(max(1, min(int(limit), 50)) * 4)
+    seen: dict[int, dict] = {}
+    for r in conn.execute(sql, params):
+        if r["unit_id"] in seen:
+            continue
+        seen[r["unit_id"]] = {
+            **_hist_unit_header(r),
+            "hist_page_id": r["hist_page_id"], "printed_page": r["printed_page"],
+            "ocr_source": r["ocr_source"], "snippet": r["snip"],
+            **_hist_cite_block(meta, r["series"], r["year"], r["council"], r["printed_page"],
+                               None, bool(r["page_certain"])),
+        }
+        if len(seen) >= limit:
+            break
+    return list(seen.values())
+
+
+def get_hist_unit(conn: sqlite3.Connection, unit_id: int, hist_page_id: int | None = None,
+                  max_chars: int = 60000) -> dict | None:
+    """One scanned text unit, page by page, each page with its cite."""
+    meta = read_meta(conn)
+    u = conn.execute("SELECT * FROM hist_units WHERE unit_id = ?", (int(unit_id),)).fetchone()
+    if u is None:
+        return None
+    pages, used, truncated = [], 0, False
+    for p in conn.execute("SELECT * FROM hist_pages WHERE unit_id = ? ORDER BY pdf_page",
+                          (u["unit_id"],)):
+        if used + len(p["text"]) > max_chars and pages:
+            truncated = True
+            break
+        used += len(p["text"])
+        pages.append({
+            "hist_page_id": p["hist_page_id"], "pdf_page": p["pdf_page"],
+            "printed_page": p["printed_page"], "ocr_source": p["ocr_source"],
+            "text": p["text"],
+            **_hist_cite_block(meta, u["series"], u["year"], u["council"], p["printed_page"],
+                               None, bool(p["page_certain"])),
+            **({"requested": True} if hist_page_id and p["hist_page_id"] == int(hist_page_id) else {}),
+        })
+    all_certain = u["n_pages"] and u["n_pages_certain"] == u["n_pages"]
+    return {
+        **_hist_unit_header(u),
+        **_hist_cite_block(meta, u["series"], u["year"], u["council"], u["page_from"],
+                           u["page_to"], bool(all_certain)),
+        "pages": pages, "truncated": truncated,
+        "page_cites": "verified" if hist_page_cites_enabled(meta, u["council"]) else "withheld",
+        "note": ("The first and last scanned page may also carry the end of the previous or "
+                 "the start of the next item. Text is uncorrected OCR (ocr_source): quote "
+                 "it as OCR and check the wording against pdf_url."),
+        "attribution": hist_attribution("de"),
+    }
+
+
+# --------------------------------------------------------------------------
+# Geschäft spine (Curia Vista Business: Vorstoss texts, Federal Council answers)
+# --------------------------------------------------------------------------
+
+TEXT_KIND_LABEL = {
+    "submitted_text": {"de": "Eingereichter Text", "fr": "Texte déposé", "it": "Testo depositato"},
+    "reason": {"de": "Begründung", "fr": "Développement", "it": "Motivazione"},
+    "federal_council_response": {"de": "Antwort / Stellungnahme des Bundesrates",
+                                 "fr": "Réponse / avis du Conseil fédéral",
+                                 "it": "Risposta / parere del Consiglio federale"},
+    "federal_council_proposal": {"de": "Antrag des Bundesrates", "fr": "Proposition du Conseil fédéral",
+                                 "it": "Proposta del Consiglio federale"},
+    "initial_situation": {"de": "Ausgangslage", "fr": "Situation initiale", "it": "Situazione iniziale"},
+    "description": {"de": "Beschreibung", "fr": "Description", "it": "Descrizione"},
+    "draft": {"de": "Entwurf", "fr": "Projet", "it": "Disegno"},
+    "motion": {"de": "Motionstext", "fr": "Texte de la motion", "it": "Testo della mozione"},
+    "documentation": {"de": "Dokumentation", "fr": "Documentation", "it": "Documentazione"},
+}
+
+
+def business_url(short_number: str | None, lang: str = "de") -> str | None:
+    bn = business_number_from_short(short_number)
+    if not bn:
+        return None
+    lang = lang if lang in ("de", "fr", "it") else "de"
+    return (f"https://www.parlament.ch/{lang}/ratsbetrieb/suche-curia-vista/geschaeft"
+            f"?AffairId={bn}")
+
+
+def get_business(conn: sqlite3.Connection, short_number: str, language: str | None = None,
+                 debate_limit: int = 50) -> dict | None:
+    """The Geschäft spine: metadata, submitted text, reasons, the Federal
+    Council's answer/proposal, related Geschäfte, BBl publications and the
+    Amtliches Bulletin debates per council."""
+    meta = read_meta(conn)
+    sn = short_number.strip()
+    d = conn.execute("SELECT * FROM business_details WHERE short_number = ?", (sn,)).fetchone()
+    b = conn.execute("SELECT * FROM businesses WHERE short_number = ?", (sn,)).fetchone()
+    if d is None and b is None:
+        return None
+    langs = [language.lower()] if language and language.lower() in ("de", "fr", "it") else ["de", "fr", "it"]
+    texts: dict[str, dict] = {}
+    q = ",".join("?" * len(langs))
+    for r in conn.execute(
+            f"SELECT language, kind, text FROM business_texts WHERE short_number = ? "
+            f"AND language IN ({q}) ORDER BY text_id", [sn, *langs]):
+        texts.setdefault(r["language"], {})[r["kind"]] = {
+            "label": TEXT_KIND_LABEL.get(r["kind"], {}).get(r["language"], r["kind"]),
+            "text": r["text"]}
+    related = [dict(r) for r in conn.execute(
+        "SELECT related_short_number AS business, related_title AS title, "
+        "related_type_abbr AS type FROM related_businesses WHERE short_number = ?", (sn,))]
+    debates = business_debates(conn, sn, limit=debate_limit) or {}
+    lg = langs[0]
+    return {
+        "business": sn,
+        "title_de": b["title_de"] if b else None, "title_fr": b["title_fr"] if b else None,
+        "title_it": b["title_it"] if b else None,
+        "type": (d[f"type_name_{lg}"] if d else None) or (b["type_abbr_de"] if b else None),
+        "submitted_by": d["submitted_by"] if d else None,
+        "submission_date": b["submission_date"] if b else None,
+        "submission_council": d["submission_council"] if d else None,
+        "first_council": d["first_council"] if d else None,
+        "responsible_department": d[f"department_{lg}"] if d else None,
+        "status": (b[f"status_{lg}"] if b else None), "status_date": d["status_date"] if d else None,
+        "texts": texts,
+        "related": related,
+        "bbl_publications": publications_for_business(conn, sn),
+        "debates": debates.get("debates", []),
+        "debates_truncated": debates.get("debates_truncated", False),
+        "url": business_url(sn, lg),
+        "attribution": attribution(lg, meta.get("downloaded")),
+    }
+
+
+def search_business_texts(conn: sqlite3.Connection, fts_query: str, *, kind: str | None = None,
+                          language: str | None = None, business_type: str | None = None,
+                          date_from: str | None = None, date_to: str | None = None,
+                          limit: int = 10) -> list[dict]:
+    """FTS5 over Vorstoss texts and Federal Council answers; one hit per
+    Geschäft and language. ``fts_query`` must already be sanitised."""
+    where = ["business_texts_fts MATCH ?"]
+    params: list = [fts_query]
+    if kind:
+        where.append("t.kind = ?"); params.append(kind)
+    if language:
+        where.append("t.language = ?"); params.append(language.lower())
+    if business_type:
+        where.append("(b.type_abbr_de = ? OR d.type_name_de = ?)")
+        params += [business_type, business_type]
+    if date_from:
+        where.append("b.submission_date >= ?"); params.append(date_from)
+    if date_to:
+        where.append("b.submission_date <= ?"); params.append(date_to)
+    sql = f"""
+        SELECT t.text_id, t.short_number, t.language, t.kind,
+               snippet(business_texts_fts, 0, '«', '»', ' … ', 24) AS snip,
+               bm25(business_texts_fts) AS score,
+               b.title_de, b.title_fr, b.title_it, b.type_abbr_de, b.submission_date,
+               d.submitted_by
+          FROM business_texts_fts
+          JOIN business_texts t ON t.text_id = business_texts_fts.rowid
+          LEFT JOIN businesses b ON b.business_number = t.business_number
+          LEFT JOIN business_details d ON d.business_number = t.business_number
+         WHERE {' AND '.join(where)}
+         ORDER BY score LIMIT ?"""
+    params.append(max(1, min(int(limit), 50)) * 4)
+    seen: dict[tuple, dict] = {}
+    for r in conn.execute(sql, params):
+        key = (r["short_number"], r["language"])
+        if key in seen:
+            continue
+        lg = r["language"] if r["language"] in ("de", "fr", "it") else "de"
+        seen[key] = {
+            "business": r["short_number"], "language": r["language"],
+            "title": r[f"title_{lg}"], "type": r["type_abbr_de"],
+            "submitted_by": r["submitted_by"], "submission_date": r["submission_date"],
+            "matched_text": TEXT_KIND_LABEL.get(r["kind"], {}).get(lg, r["kind"]),
+            "kind": r["kind"], "snippet": r["snip"],
+            "url": business_url(r["short_number"], lg),
+        }
+        if len(seen) >= limit:
+            break
+    return list(seen.values())

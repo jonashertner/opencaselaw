@@ -72,6 +72,38 @@ CREATE TABLE passages (
     passage_id INTEGER PRIMARY KEY, debate_id INTEGER, seq INTEGER,
     page_start INTEGER, page_end INTEGER, page_certain INTEGER, page_max INTEGER,
     page_breaks TEXT, text TEXT);
+-- The Geschäft spine (every Geschäft since the 1995 Wintersession, with or
+-- without debates): who submitted it, where, which department answers,
+-- and its texts — the submitted Vorstoss text, the reasons, the Federal
+-- Council's answer or proposal. Business.Proceedings (Parlamentsdienste /
+-- Keystone-SDA narrative) is never fetched or stored.
+CREATE TABLE business_details (
+    business_number INTEGER PRIMARY KEY, short_number TEXT,
+    type_id INTEGER, type_name_de TEXT, type_name_fr TEXT, type_name_it TEXT,
+    submitted_by TEXT, submission_council TEXT, submission_session INTEGER,
+    legislative_period INTEGER, first_council TEXT, second_council TEXT,
+    department_de TEXT, department_fr TEXT, department_it TEXT,
+    status_date TEXT, federal_council_proposal TEXT, federal_council_proposal_date TEXT,
+    tags TEXT);
+CREATE TABLE business_texts (
+    text_id INTEGER PRIMARY KEY, business_number INTEGER, short_number TEXT,
+    language TEXT, kind TEXT, text TEXT);
+CREATE TABLE related_businesses (
+    business_number INTEGER, short_number TEXT, related_number INTEGER,
+    related_short_number TEXT, related_title TEXT, related_type_abbr TEXT);
+-- Amtliches Bulletin 1891-1999 from the Bundesarchiv scans
+-- (search_stack/ab_historical.py): one row per text unit (a Geschäft in
+-- one council at one sitting, or a volume's front matter) and one per
+-- scanned page. printed_page is set only where the page is certain.
+CREATE TABLE hist_units (
+    unit_id INTEGER PRIMARY KEY, year INTEGER, volume TEXT, session_de TEXT,
+    council TEXT, sitting TEXT, business_number TEXT, date TEXT,
+    page_from INTEGER, page_to INTEGER, title_de TEXT, title_fr TEXT,
+    category TEXT, series TEXT, front_matter INTEGER, n_pages INTEGER,
+    n_pages_certain INTEGER, after_curia_vista INTEGER);
+CREATE TABLE hist_pages (
+    hist_page_id INTEGER PRIMARY KEY, unit_id INTEGER, pdf_page INTEGER,
+    printed_page INTEGER, page_certain INTEGER, ocr_source TEXT, text TEXT);
 """
 
 INDEXES = """
@@ -85,6 +117,12 @@ CREATE INDEX ix_d_flow ON debates(flow_index);
 CREATE INDEX ix_d_page ON debates(council, ab_year, page_start);
 CREATE INDEX ix_p_debate ON passages(debate_id, seq);
 CREATE INDEX ix_p_page ON passages(page_start);
+CREATE INDEX ix_bt_business ON business_texts(business_number, language, kind);
+CREATE INDEX ix_bd_short ON business_details(short_number);
+CREATE INDEX ix_rb_business ON related_businesses(business_number);
+CREATE INDEX ix_hu_year ON hist_units(year, council, page_from);
+CREATE INDEX ix_hu_business ON hist_units(business_number);
+CREATE INDEX ix_hp_unit ON hist_pages(unit_id, pdf_page);
 """
 
 _COUNCIL = {"NR": "N", "SR": "S", "V": "V", "N": "N", "S": "S"}
@@ -125,7 +163,121 @@ def _lead_int(v):
     return int(m.group(1)) if m else None
 
 
-def build(snapshot: Path, output: Path, page_cites: list[str], golden: Path | None = None) -> dict:
+# Business text fields -> stored kind. Business.Proceedings is not here on
+# purpose (Keystone-SDA copy) and the snapshot never fetches it.
+BUSINESS_TEXT_FIELDS = (
+    ("SubmittedText", "submitted_text"),
+    ("ReasonText", "reason"),
+    ("FederalCouncilResponseText", "federal_council_response"),
+    ("FederalCouncilProposalText", "federal_council_proposal"),
+    ("InitialSituation", "initial_situation"),
+    ("Description", "description"),
+    ("DraftText", "draft"),
+    ("MotionText", "motion"),
+    ("DocumentationText", "documentation"),
+)
+
+
+def _clean_html_text(raw: str | None) -> str | None:
+    """Verbatim text of a Business HTML field: tags removed, one blank
+    line between paragraphs, nothing else changed."""
+    if not raw:
+        return None
+    paras = [p.text.strip() for p in parse_text(raw)]
+    out = "\n\n".join(p for p in paras if p)
+    return out or None
+
+
+def _collect_business(details: dict, texts: list, r: dict, lang: str) -> None:
+    bn = int(r["ID"])
+    d = details.setdefault(bn, {
+        "short": r.get("BusinessShortNumber"), "type": r.get("BusinessType"),
+        "by": (r.get("SubmittedBy") or "").strip() or None,
+        "sub_council": r.get("SubmissionCouncilAbbreviation"),
+        "sub_session": _int(r.get("SubmissionSession")),
+        "lp": r.get("SubmissionLegislativePeriod"),
+        "first": r.get("FirstCouncil1Abbreviation"), "second": r.get("FirstCouncil2Abbreviation"),
+        "status_date": _odata_date(r.get("BusinessStatusDate")),
+        "fc_proposal": r.get("FederalCouncilProposal"),
+        "fc_proposal_date": _odata_date(r.get("FederalCouncilProposalDate")),
+        "tags": r.get("TagNames") if lang == "DE" else None,
+    })
+    d[f"type_{lang}"] = r.get("BusinessTypeName")
+    d[f"dept_{lang}"] = r.get("ResponsibleDepartmentName")
+    seen: set[str] = set()
+    for field, kind in BUSINESS_TEXT_FIELDS:
+        t = _clean_html_text(r.get(field))
+        if t and (kind, t) not in seen:
+            seen.add((kind, t))
+            texts.append((bn, r.get("BusinessShortNumber"), lang.lower(), kind, t))
+
+
+def load_historical(conn: sqlite3.Connection, path: Path) -> dict:
+    """Load the parsed Bundesarchiv scans (ab_historical parse output)."""
+    from search_stack.ab_historical import (CURIA_VISTA_START, is_front_matter,
+                                            iter_parsed, masthead_series)
+    units, pages = [], []
+    series_votes: dict[tuple, dict] = {}
+    pid = 0
+    for rec in iter_parsed(path):
+        m, lst = rec.get("meta") or {}, rec.get("list") or {}
+        titles = m.get("titles") or []
+        title_list = lst.get("title")
+        front = is_front_matter(title_list) or (m.get("page_from") in (None, 0) and m.get("page_to") in (None, 0))
+        year = m.get("year") or lst.get("year")
+        council = m.get("council") or {"NR": "N", "SR": "S", "VB": "V", "BV": "V"}.get(lst.get("council") or "")
+        date = m.get("date_iso")
+        ps = rec.get("pages") or []
+        if ps:
+            sv = masthead_series(ps[0].get("text") or "")
+            if sv:
+                series_votes.setdefault((year, m.get("volume")), {}).setdefault(sv, 0)
+                series_votes[(year, m.get("volume"))][sv] += 1
+        units.append([rec["id"], year, m.get("volume") or lst.get("volume"), m.get("session"),
+                      council, m.get("sitting"), m.get("business_number") or None, date,
+                      m.get("page_from"), m.get("page_to"),
+                      titles[0] if titles else title_list, titles[1] if len(titles) > 1 else None,
+                      lst.get("category"), None, int(bool(front)), len(ps),
+                      sum(1 for p in ps if p.get("page_certain")),
+                      int(bool(date and date >= CURIA_VISTA_START))])
+        for p in ps:
+            if not (p.get("text") or "").strip():
+                continue
+            pid += 1
+            pages.append((pid, rec["id"], p.get("pdf_page"),
+                          p.get("printed_page") if p.get("page_certain") else None,
+                          int(bool(p.get("page_certain"))), p.get("ocr_source"), p["text"]))
+    # Series per volume from the mastheads seen in it; a volume without one
+    # takes the nearest year's.
+    by_year: dict[int, str] = {}
+    for (y, _v), votes in series_votes.items():
+        if y:
+            by_year.setdefault(y, max(votes, key=votes.get))
+    known = sorted(by_year)
+    for u in units:
+        votes = series_votes.get((u[1], u[2]))
+        if votes:
+            u[13] = max(votes, key=votes.get)
+        elif known and u[1]:
+            near = min(known, key=lambda y: abs(y - u[1]))
+            u[13] = by_year[near]
+    conn.executemany(f"INSERT INTO hist_units VALUES ({','.join('?' * 18)})", units)
+    conn.executemany("INSERT INTO hist_pages VALUES (?,?,?,?,?,?,?)", pages)
+    conn.executescript(
+        "CREATE VIRTUAL TABLE hist_pages_fts USING fts5(text, content='hist_pages', "
+        "content_rowid='hist_page_id', tokenize='unicode61 remove_diacritics 2');"
+        "INSERT INTO hist_pages_fts(hist_pages_fts) VALUES('rebuild');")
+    conn.commit()
+    row = conn.execute(
+        "SELECT COUNT(*), SUM(front_matter = 0), MIN(date), MAX(date) FROM hist_units").fetchone()
+    return {"units": row[0], "debate_units": row[1], "first_date": row[2], "last_date": row[3],
+            "pages": len(pages),
+            "pages_certain": sum(1 for p in pages if p[4]),
+            "pages_tesseract": sum(1 for p in pages if p[5] == "tesseract")}
+
+
+def build(snapshot: Path, output: Path, page_cites: list[str], golden: Path | None = None,
+          hist: Path | None = None, hist_page_cites: list[str] | None = None) -> dict:
     t0 = time.time()
     if "dataset" in output.resolve().parts:
         # output/dataset/ is what publish.py uploads to HuggingFace (CC0).
@@ -178,11 +330,14 @@ def build(snapshot: Path, output: Path, page_cites: list[str], golden: Path | No
          r.get("TitleDE") or r.get("Title"), r.get("TitleFR"), r.get("TitleIT"),
          r.get("SortOrder")) for r in _rows(snapshot, "SubjectBusiness", "DE")])
     biz: dict[int, dict] = {}
+    details: dict[int, dict] = {}
+    texts: list[tuple] = []
     for lang in ("DE", "FR", "IT"):
         for r in _rows(snapshot, "Business", lang):
             b = biz.setdefault(int(r["ID"]), {"short": r.get("BusinessShortNumber"),
                                              "sub": _odata_date(r.get("SubmissionDate"))})
             b[lang] = (r.get("BusinessTypeAbbreviation"), r.get("Title"), r.get("BusinessStatusText"))
+            _collect_business(details, texts, r, lang)
     conn.executemany("INSERT INTO businesses VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", [
         (bn, b["short"],
          *(b.get(lg, (None,))[0] for lg in ("DE", "FR", "IT")),
@@ -200,7 +355,21 @@ def build(snapshot: Path, output: Path, page_cites: list[str], golden: Path | No
                          r.get("PublicationType"), r.get("PublicationTypeName"),
                          r.get("Title"), year, page, r.get("Volume")))
     conn.executemany("INSERT INTO business_publications VALUES (?,?,?,?,?,?,?,?,?)", pubs)
+    conn.executemany(f"INSERT INTO business_details VALUES ({','.join('?' * 19)})", [
+        (bn, d["short"], d["type"], d.get("type_DE"), d.get("type_FR"), d.get("type_IT"),
+         d["by"], d["sub_council"], d["sub_session"], d["lp"], d["first"], d["second"],
+         d.get("dept_DE"), d.get("dept_FR"), d.get("dept_IT"), d["status_date"],
+         d["fc_proposal"], d["fc_proposal_date"], d["tags"])
+        for bn, d in details.items()])
+    conn.executemany("INSERT INTO business_texts (business_number, short_number, language, kind, text) "
+                     "VALUES (?,?,?,?,?)", texts)
+    conn.executemany("INSERT INTO related_businesses VALUES (?,?,?,?,?,?)", [
+        (_int(r.get("BusinessNumber")), r.get("BusinessShortNumber"),
+         _int(r.get("RelatedBusinessNumber")), r.get("RelatedBusinessShortNumber"),
+         r.get("RelatedBusinessTitle"), r.get("RelatedBusinessTypeAbbreviation"))
+        for r in _rows(snapshot, "RelatedBusiness", "DE")])
     conn.commit()
+    log.info("Geschäfte: %d, texts: %d", len(details), len(texts))
 
     # ---- transcripts: stage raw text, order by print flow ----------------------
     sconn = sqlite3.connect(stage)
@@ -251,7 +420,13 @@ def build(snapshot: Path, output: Path, page_cites: list[str], golden: Path | No
             orphans += 1
             x["vol"] = None
             continue
-        volumes.setdefault((x["council"], x["year"]), []).append(x)
+        # Joint sittings (V) are printed as a block at the end of the
+        # session's Nationalrat pages and continue the Nationalrat
+        # numbering (2003: N to 1220, V 1255-1256, N again from 1262), so
+        # consecutive V sittings of a year are never consecutive pages:
+        # each sitting is its own flow. N and S paginate per year.
+        key = (x["council"], x["year"]) if x["council"] != "V" else ("V", x["year"], x["meeting"])
+        volumes.setdefault(key, []).append(x)
 
     passage_id = 0
     n_pass = 0
@@ -306,7 +481,11 @@ def build(snapshot: Path, output: Path, page_cites: list[str], golden: Path | No
         "CREATE VIRTUAL TABLE passages_fts USING fts5(text, content='passages', "
         "content_rowid='passage_id', tokenize='unicode61 remove_diacritics 2');"
         "INSERT INTO passages_fts(passages_fts) VALUES('rebuild');"
-        "INSERT INTO passages_fts(passages_fts) VALUES('optimize');")
+        "INSERT INTO passages_fts(passages_fts) VALUES('optimize');"
+        "CREATE VIRTUAL TABLE business_texts_fts USING fts5(text, content='business_texts', "
+        "content_rowid='text_id', tokenize='unicode61 remove_diacritics 2');"
+        "INSERT INTO business_texts_fts(business_texts_fts) VALUES('rebuild');")
+    hist_stats = load_historical(conn, hist) if hist else None
 
     finished = [v.get("finished") for v in manifest.get("files", {}).values() if v.get("finished")]
     years = conn.execute("SELECT MIN(date), MAX(date), COUNT(*) FROM debates").fetchone()
@@ -317,7 +496,11 @@ def build(snapshot: Path, output: Path, page_cites: list[str], golden: Path | No
             "SELECT COUNT(*) FROM passages WHERE page_start IS NOT NULL AND page_certain = 0").fetchone()[0],
         "geschaefte_with_debates": conn.execute(
             "SELECT COUNT(DISTINCT short_number) FROM subject_businesses").fetchone()[0],
+        "geschaefte": conn.execute("SELECT COUNT(*) FROM business_details").fetchone()[0],
+        "business_texts": conn.execute("SELECT COUNT(*) FROM business_texts").fetchone()[0],
     }
+    if hist_stats:
+        stats["historical"] = hist_stats
     meta = {
         "source": manifest.get("source"),
         "licence": manifest.get("licence"),
@@ -325,6 +508,9 @@ def build(snapshot: Path, output: Path, page_cites: list[str], golden: Path | No
         "snapshot": str(snapshot.name),
         "built_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "page_cites_councils": ",".join(page_cites),
+        # Councils whose 1891-1999 scan pages get Sten.Bull./AB cites; set
+        # only after the printed-page spot check (runbook).
+        "hist_page_cites_councils": ",".join(hist_page_cites or []) if hist_stats else "",
         "golden_set": golden.read_text() if golden and golden.exists() else None,
         "stats": json.dumps(stats),
     }
@@ -347,13 +533,25 @@ def main(argv=None) -> int:
     ap.add_argument("--page-cites", default="",
                     help="comma list of councils (N,S,V) whose page cites are served; empty = none")
     ap.add_argument("--golden", type=Path, help="golden-set result JSON to embed in meta")
+    ap.add_argument("--hist", type=Path, default=None,
+                    help="parsed Amtliches Bulletin 1891-1999 (ab_historical parse output, "
+                         "pages.jsonl.gz); absent = no historical layer")
+    ap.add_argument("--hist-page-cites", default="",
+                    help="comma list of councils (N,S) whose 1891-1999 scan pages get cites; "
+                         "empty = none")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     councils = [c.strip().upper() for c in args.page_cites.split(",") if c.strip()]
     bad = [c for c in councils if c not in ("N", "S", "V")]
     if bad:
         ap.error(f"unknown council(s): {bad}")
-    build(args.snapshot, args.output, councils, args.golden)
+    hist = args.hist if args.hist and args.hist.exists() else None
+    if args.hist and hist is None:
+        log.warning("--hist %s does not exist; building without the historical layer", args.hist)
+    hist_councils = [c.strip().upper() for c in args.hist_page_cites.split(",") if c.strip()]
+    if any(c not in ("N", "S") for c in hist_councils):
+        ap.error("--hist-page-cites takes N and/or S (joint-sitting pages are never cited)")
+    build(args.snapshot, args.output, councils, args.golden, hist, hist_councils)
     return 0
 
 

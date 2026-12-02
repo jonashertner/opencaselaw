@@ -8258,16 +8258,52 @@ def _resolve_debate_business(conn, business: str | None, bbl: str | None) -> tup
     return [], None
 
 
+def _search_business_texts(conn, query, language, date_from, date_to, limit) -> dict:
+    fts = _sanitize_fts5(query or "")
+    if not fts:
+        return {"error": "scope='vorstoesse' needs a query."}
+    meta = _curia_vista.read_meta(conn)
+    results = _curia_vista.search_business_texts(
+        conn, fts, language=language, date_from=date_from, date_to=date_to, limit=limit)
+    return {
+        "query": query, "scope": "vorstoesse", "results": results, "total": len(results),
+        "attribution": _curia_vista.attribution((language or "de"), meta.get("downloaded")),
+        "note": ("Hits in the texts of Geschäfte since 1995 (submitted Vorstoss text, "
+                 "Begründung, the Federal Council's answer or proposal). Snippets are "
+                 "fragments: read and quote the full text with get_business."),
+    }
+
+
+def _hist_window(date_from: str | None, date_to: str | None) -> tuple[bool, bool]:
+    """(search Curia Vista 1999-, search the 1891-1999 scans) for a date window."""
+    start = _curia_vista_hist_start()
+    modern = not (date_to and date_to < start)
+    hist = not (date_from and date_from >= start)
+    return modern, hist
+
+
+def _curia_vista_hist_start() -> str:
+    from search_stack.ab_historical import CURIA_VISTA_START
+    return CURIA_VISTA_START
+
+
 def search_debates(query: str = "", council: str | None = None,
                    date_from: str | None = None, date_to: str | None = None,
                    business: str | None = None, bbl: str | None = None,
                    speaker: str | None = None, language: str | None = None,
-                   limit: int = 10) -> dict:
-    """Full-text search over the Amtliches Bulletin (one hit per speech)."""
+                   limit: int = 10, scope: str | None = None) -> dict:
+    """Full-text search over the Amtliches Bulletin (one hit per speech;
+    one per scanned text unit before the 1999 Wintersession), or with
+    scope='vorstoesse' over Vorstoss texts and Federal Council answers."""
     conn = _open_curia_vista_db()
     if conn is None:
         return {"error": "The Amtliches Bulletin (curia_vista.db) is not available on this server."}
     try:
+        if (scope or "debates") == "vorstoesse":
+            return _search_business_texts(conn, query, language, date_from, date_to,
+                                          max(1, min(int(limit or 10), 50)))
+        if (scope or "debates") != "debates":
+            return {"error": "scope must be 'debates' or 'vorstoesse'"}
         meta = _curia_vista.read_meta(conn)
         council = (council or "").upper() or None
         if council and council not in _curia_vista.COUNCILS:
@@ -8284,10 +8320,24 @@ def search_debates(query: str = "", council: str | None = None,
             fts = _sanitize_fts5(query)
             if not fts:
                 return {"error": "Query is empty after sanitising."}
-            for sn in (shorts or [None]):
-                results += _curia_vista.search(
-                    conn, fts, council=council, date_from=date_from, date_to=date_to,
-                    business=sn, speaker=speaker, language=language, limit=limit)
+            want_modern, want_hist = _hist_window(date_from, date_to)
+            modern: list[dict] = []
+            if want_modern:
+                for sn in (shorts or [None]):
+                    modern += _curia_vista.search(
+                        conn, fts, council=council, date_from=date_from, date_to=date_to,
+                        business=sn, speaker=speaker, language=language, limit=limit)
+            hist: list[dict] = []
+            # The scans carry no speaker or language field and Geschäfte
+            # before 1999 have other numbers: those filters keep them out.
+            if (want_hist and not (speaker or language or shorts or bbl)
+                    and _curia_vista.has_historical(conn)):
+                hist = _curia_vista.search_hist(conn, fts, council=council, date_from=date_from,
+                                                date_to=date_to, limit=limit)
+            # Two indexes, two bm25 scales: alternate, best of each first.
+            results = []
+            for i in range(max(len(modern), len(hist))):
+                results += modern[i:i + 1] + hist[i:i + 1]
             results = results[:limit]
         elif shorts:
             # No query: list the Geschäft's debates in print order.
@@ -8302,8 +8352,9 @@ def search_debates(query: str = "", council: str | None = None,
             return out
         else:
             return {"error": "Provide a query, a business (Geschäftsnummer) or a bbl cite."}
-        langs = {(r.get("language") or "de").lower() for r in results} or {"de"}
-        return {
+        langs = {(r.get("language") or "de").lower() for r in results
+                 if r.get("source") != "bar_scan"} or {"de"}
+        out = {
             "query": query, "council": council, "business": shorts or None,
             "results": results, "total": len(results),
             "page_cites_councils": meta.get("page_cites_councils") or "",
@@ -8313,6 +8364,14 @@ def search_debates(query: str = "", council: str | None = None,
             "note": _CURIA_VISTA_NOTE + (
                 " Snippets are search fragments: quote only from get_debate."),
         }
+        if any(r.get("source") == "bar_scan" for r in results):
+            out["historical_attribution"] = _curia_vista.hist_attribution("de")
+            out["historical_note"] = (
+                "Results with source 'bar_scan' are pages of the printed Bulletin "
+                "1891-1999 (Bundesarchiv scans; uncorrected OCR, flagged ocr=true). "
+                "Open them with get_debate(unit_id=...). Their citation_string_* is "
+                "the printed page (Sten.Bull. / AB) and null where the page is not certain.")
+        return out
     except sqlite3.OperationalError as e:
         return {"error": f"Debate search failed: {e}"}
     finally:
@@ -8320,12 +8379,36 @@ def search_debates(query: str = "", council: str | None = None,
 
 
 def get_debate(debate_id: int | str | None = None, passage_id: int | str | None = None,
-               business: str | None = None) -> dict:
-    """One speech with its passages and per-passage AB cites, or a Geschäft's debates."""
+               business: str | None = None, unit_id: int | str | None = None,
+               hist_page_id: int | str | None = None) -> dict:
+    """One speech with its passages and per-passage AB cites, a Geschäft's
+    debates, or one scanned 1891-1999 text unit page by page."""
     conn = _open_curia_vista_db()
     if conn is None:
         return {"error": "The Amtliches Bulletin (curia_vista.db) is not available on this server."}
     try:
+        if unit_id is None and hist_page_id is not None:
+            try:
+                row = conn.execute("SELECT unit_id FROM hist_pages WHERE hist_page_id = ?",
+                                   (int(hist_page_id),)).fetchone()
+            except (sqlite3.OperationalError, TypeError, ValueError):
+                row = None
+            if row is None:
+                return {"error": f"Unknown hist_page_id {hist_page_id}", "found": False}
+            unit_id = row[0]
+        if unit_id is not None:
+            try:
+                uid = int(unit_id)
+            except (TypeError, ValueError):
+                return {"error": "unit_id must be an integer (from search_debates)"}
+            if not _curia_vista.has_historical(conn):
+                return {"error": "The 1891-1999 Bulletin scans are not loaded on this server.",
+                        "found": False}
+            out = _curia_vista.get_hist_unit(
+                conn, uid, int(hist_page_id) if hist_page_id is not None else None)
+            if out is None:
+                return {"error": f"Unknown unit_id {unit_id}", "found": False}
+            return out
         if debate_id is None and passage_id is not None:
             row = conn.execute("SELECT debate_id FROM passages WHERE passage_id = ?",
                                (int(passage_id),)).fetchone()
@@ -8354,6 +8437,31 @@ def get_debate(debate_id: int | str | None = None, passage_id: int | str | None 
         return {"error": "Provide debate_id, passage_id or business."}
     except sqlite3.OperationalError as e:
         return {"error": f"Debate lookup failed: {e}"}
+    finally:
+        conn.close()
+
+
+def get_business(business: str, language: str | None = None) -> dict:
+    """The Curia Vista Geschäft spine for a Geschäftsnummer."""
+    conn = _open_curia_vista_db()
+    if conn is None:
+        return {"error": "Curia Vista (curia_vista.db) is not available on this server."}
+    try:
+        b = (business or "").strip()
+        if not re.fullmatch(r"\d{2}\.\d{3,4}", b):
+            return {"error": "business must be a Geschäftsnummer like '91.1039' or '24.4312'"}
+        if language and language.lower() not in ("de", "fr", "it"):
+            return {"error": "language must be de, fr or it"}
+        out = _curia_vista.get_business(conn, b, language)
+        if out is None:
+            return {"error": f"No Geschäft {b} in Curia Vista (it covers Geschäfte since "
+                             "the 1995 Wintersession).", "found": False}
+        out["note"] = ("Texts are verbatim from Curia Vista (Parlamentsdienste, not CC0): "
+                       "quote them only from `texts` here, with the `attribution` line. "
+                       "Debates: get_debate(debate_id=...).")
+        return out
+    except sqlite3.OperationalError as e:
+        return {"error": f"Geschäft lookup failed: {e}"}
     finally:
         conn.close()
 
@@ -33636,8 +33744,11 @@ def _list_tools() -> list[Tool]:
                     "Use this tool for what was SAID in the Federal Assembly: full-text "
                     "search over the verbatim Wortprotokolle of the Amtliches Bulletin "
                     "(Nationalrat N, Ständerat S, Vereinigte Bundesversammlung V) from "
-                    "the 1999 Wintersession on, including the debates on statutes. One "
-                    "hit per speech, with speaker, date, Geschäft(e) and a snippet; "
+                    "the 1999 Wintersession on, including the debates on statutes, and "
+                    "— where loaded — over the printed Bulletin 1891-1999 (Bundesarchiv "
+                    "scans, OCR, `source: bar_scan`, cites 'Sten.Bull. NR 1925 S. 123' / "
+                    "'AB 1985 N 123' from the printed page). One "
+                    "hit per speech (per scanned item before 1999), with speaker, date, Geschäft(e) and a snippet; "
                     "`citation_string_de/fr/it` is the official cite of the matched "
                     "passage (\"AB 2000 N 123\" / \"BO 2000 CN 123\" / \"BU 2000 CN 123\") "
                     "and is null where page numbers are not verified — then cite by "
@@ -33645,7 +33756,10 @@ def _list_tools() -> list[Tool]:
                     "e.g. '99.018'; without a query this lists the Geschäft's debates), "
                     "`bbl` (a Botschaft's BBl cite), council, dates, speaker. Snippets "
                     "are fragments: quote only from get_debate. Not CC0: keep the "
-                    "`attribution` line (Parlamentsdienste, download date) with any use."
+                    "`attribution` line (Parlamentsdienste, download date) with any use. "
+                    "scope='vorstoesse' searches instead the texts of Geschäfte since 1995: "
+                    "submitted Motion/Postulat/Interpellation/Anfrage texts, their reasons "
+                    "and the Federal Council's answers (read them with get_business)."
                 ),
                 inputSchema={
                     "type": "object",
@@ -33661,6 +33775,8 @@ def _list_tools() -> list[Tool]:
                         "language": {"type": "string", "enum": ["de", "fr", "it"],
                                      "description": "Language the speech was given in (texts are not translated)."},
                         "limit": {"type": "integer", "default": 10, "description": "1-50"},
+                        "scope": {"type": "string", "enum": ["debates", "vorstoesse"],
+                                  "description": "debates (default) or vorstoesse (Vorstoss texts and Federal Council answers)."},
                     },
                 },
             ),
@@ -33675,7 +33791,10 @@ def _list_tools() -> list[Tool]:
                     "Pass `debate_id` or `passage_id` from search_debates, or `business` "
                     "(Geschäftsnummer) for every debate block on a Geschäft in print "
                     "order with the Botschaft's BBl references. The passage `text` is "
-                    "the only quotable wording. Not CC0: keep the `attribution` line."
+                    "the only quotable wording. Not CC0: keep the `attribution` line. "
+                    "For a 1891-1999 hit (source bar_scan) pass `unit_id`: the scanned "
+                    "item page by page, each page with its printed-page cite (null where "
+                    "uncertain); the text is uncorrected OCR — say so when quoting it."
                 ),
                 inputSchema={
                     "type": "object",
@@ -33683,7 +33802,33 @@ def _list_tools() -> list[Tool]:
                         "debate_id": {"type": "integer", "description": "From search_debates."},
                         "passage_id": {"type": "integer", "description": "From search_debates; marks that passage."},
                         "business": {"type": "string", "description": "Geschäftsnummer, e.g. '99.018'."},
+                        "unit_id": {"type": "integer", "description": "1891-1999 scanned item, from search_debates."},
+                        "hist_page_id": {"type": "integer", "description": "1891-1999 scanned page, from search_debates; marks that page."},
                     },
+                },
+            ),
+            Tool(
+                annotations=_READ_ONLY,
+                name="get_business",
+                title="Get a parliamentary Geschäft (Curia Vista)",
+                description=(
+                    "Fetch one Geschäft of the Federal Assembly by its Geschäftsnummer "
+                    "(e.g. '91.1039', '24.4312'; every Geschäft since the 1995 "
+                    "Wintersession): type, author, council, status, the submitted text "
+                    "of a Motion/Postulat/Interpellation/Anfrage, its reasons, the "
+                    "Federal Council's answer or proposal (verbatim, DE/FR/IT), related "
+                    "Geschäfte, the Botschaft's BBl references and the Amtliches "
+                    "Bulletin debates per council with their cites. Not CC0: keep the "
+                    "`attribution` line (Parlamentsdienste, download date)."
+                ),
+                inputSchema={
+                    "type": "object",
+                    "properties": {
+                        "business": {"type": "string", "description": "Geschäftsnummer, e.g. '91.1039'."},
+                        "language": {"type": "string", "enum": ["de", "fr", "it"],
+                                     "description": "Only this language's texts (default: all three)."},
+                    },
+                    "required": ["business"],
                 },
             ),
         ]),
@@ -36132,6 +36277,7 @@ async def _handle_call_tool_inner(name: str, arguments: dict) -> list[TextConten
                 speaker=arguments.get("speaker"),
                 language=arguments.get("language"),
                 limit=int(arguments.get("limit", 10)),
+                scope=arguments.get("scope"),
             )
             return _text_and_payload(result, json.dumps(result, ensure_ascii=False, indent=2))
 
@@ -36141,6 +36287,16 @@ async def _handle_call_tool_inner(name: str, arguments: dict) -> list[TextConten
                 debate_id=arguments.get("debate_id"),
                 passage_id=arguments.get("passage_id"),
                 business=arguments.get("business"),
+                unit_id=arguments.get("unit_id"),
+                hist_page_id=arguments.get("hist_page_id"),
+            )
+            return _text_and_payload(result, json.dumps(result, ensure_ascii=False, indent=2))
+
+        elif name == "get_business":
+            result = await asyncio.to_thread(
+                get_business,
+                business=arguments.get("business", ""),
+                language=arguments.get("language"),
             )
             return _text_and_payload(result, json.dumps(result, ensure_ascii=False, indent=2))
 
@@ -39342,6 +39498,8 @@ setInterval(load, 30000);
         date_from: str = Query(None), date_to: str = Query(None),
         language: str = Query(None, pattern="^(de|fr|it)$"),
         limit: int = Query(10, ge=1, le=50),
+        scope: str = Query(None, pattern="^(debates|vorstoesse)$",
+                           description="debates (default) or vorstoesse"),
     ):
         query = query or q or ""
         if not (query or business or bbl):
@@ -39349,7 +39507,7 @@ setInterval(load, 30000);
         return _declare_outcome(response, await asyncio.to_thread(
             search_debates, query=query, council=council, date_from=date_from,
             date_to=date_to, business=business, bbl=bbl, speaker=speaker,
-            language=language, limit=limit), "no_fts_match")
+            language=language, limit=limit, scope=scope), "no_fts_match")
 
     @rest_api.get("/debates/{debate_id}", tags=["Materialien"],
                   summary="One debate block (speech) with per-passage AB cites")
@@ -39357,6 +39515,25 @@ setInterval(load, 30000);
         result = await asyncio.to_thread(get_debate, debate_id=debate_id)
         if result.get("found") is False:
             raise HTTPException(status_code=404, detail=result["error"])
+        return result
+
+    @rest_api.get("/debates/historical/{unit_id}", tags=["Materialien"],
+                  summary="One scanned Bulletin item 1891-1999, page by page")
+    async def api_get_hist_debate(unit_id: int):
+        result = await asyncio.to_thread(get_debate, unit_id=unit_id)
+        if result.get("found") is False:
+            raise HTTPException(status_code=404, detail=result["error"])
+        return result
+
+    @rest_api.get("/business/{business}", tags=["Materialien"],
+                  summary="One parliamentary Geschäft (Curia Vista) with texts and debates")
+    async def api_get_business(business: str,
+                               language: str = Query(None, pattern="^(de|fr|it)$")):
+        result = await asyncio.to_thread(get_business, business=business, language=language)
+        if result.get("found") is False:
+            raise HTTPException(status_code=404, detail=result["error"])
+        if "error" in result:
+            raise HTTPException(status_code=422, detail=result["error"])
         return result
 
     # ── Legislation endpoints ──────────────────────────────────
