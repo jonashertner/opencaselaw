@@ -5,44 +5,78 @@
     <link>https://opencaselaw.ch/feed.xml</link>
     <description>Latest published decisions across all Swiss courts indexed by OpenCaseLaw.</description>
     <language>de-CH</language>
-    <lastBuildDate>Tue, 01 Dec 2026 12:42:31 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 12:06:30 +0000</lastBuildDate>
     <generator>OpenCaseLaw publish.py</generator>
     <atom:link href="https://opencaselaw.ch/feed.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>Bundesverwaltungsgericht D-8050/2026 vom 2026-11-20</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bvger_D-8050_2026</link>
+      <title>EGMR (Kammer) 6719/23 vom 2026-12-01</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/ecthr_chamber_6719_23_20261201</link>
+      <description>Violation of Article 5 - Right to liberty and security (Article 5-1 - Deprivation of liberty);Violation of Article 8 - Right to respect for private and family life (Article 8-1 - Respect for private life);Violation of Article 38 - Examination of the case - {general} (Article 38 - Obligation to furnish all necessary facilities);Respondent State to take individual measures (Article 46 - Systemic problem;Article 46-2 - Individual measures);Non-pecuniary damage - award (Article 41 - Non-pecuniary damage;Just satisfaction); Violation: 5;5-1;8;8-1;38; [EGMR / CourEDH / CorteEDU; Art. 5, Art. 8, Art. 38, Art. 46, Art. 41, Art. 1, Art. 34, Art. 35, Art. 58 EMRK / CEDH / CEDU]</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ecthr_chamber_6719_23_20261201</guid>
+      <category>ecthr_chamber</category>
+      <category>EMRK / CEDH / CEDU — Menschenrechte</category>
+    </item>
+    <item>
+      <title>EGMR (Kammer) 9932/21 vom 2026-12-01</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/ecthr_chamber_9932_21_20261201</link>
+      <description>Preliminary objection dismissed (Art. 37) Striking out applications-{general};(Art. 37-1) Striking out applications;Violation of Article 6 - Right to a fair trial (Article 6 - Administrative proceedings;Article 6-1 - Fair hearing);Violation of Article 8 - Right to respect for private and family life (Article 8-1 - Respect for private life);Violation of Article 10 - Freedom of expression - {general} (Article 10-1 - Freedom of expression);Respondent State to take measures of a general character (Article 46-2 - General measures);Non-pecuniary damage - award (Article 41 - Non-pecuniary damage;Just satisfaction); Violation: 6;6-1;8;8-1;10;10-1; [EGMR / CourEDH / CorteEDU; Art. 37, Art. 6, Art. 8, Art. 10, Art. 46, Art. 41 EMRK / CEDH / CEDU]</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ecthr_chamber_9932_21_20261201</guid>
+      <category>ecthr_chamber</category>
+      <category>EMRK / CEDH / CEDU — Menschenrechte</category>
+    </item>
+    <item>
+      <title>Bundesverwaltungsgericht B-7069/2026 vom 2026-11-24</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_B-7069_2026</link>
+      <description>Marchés publics</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:B-7069.2026</guid>
+      <category>bvger</category>
+    </item>
+    <item>
+      <title>Bundesverwaltungsgericht D-8562/2026 vom 2026-11-24</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_D-8562_2026</link>
+      <description>Asyl und Wegweisung (Wiedererwägung)</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:D-8562.2026</guid>
+      <category>bvger</category>
+    </item>
+    <item>
+      <title>Bundesverwaltungsgericht E-770/2026 vom 2026-11-23</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_E-770_2026</link>
+      <description>Demande de restitution du délai après décision de non-enrée en matière</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:E-770.2026</guid>
+      <category>bvger</category>
+    </item>
+    <item>
+      <title>Bundesverwaltungsgericht E-7792/2026 vom 2026-11-23</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_E-7792_2026</link>
+      <description>Asile et renvoi (demande multiple)</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:E-7792.2026</guid>
+      <category>bvger</category>
+    </item>
+    <item>
+      <title>Bundesverwaltungsgericht E-8512/2026 vom 2026-11-23</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_E-8512_2026</link>
       <description>Flughafenverfahren (Asyl und Wegweisung)</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BVGer:2026:D-8050.2026</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:E-8512.2026</guid>
       <category>bvger</category>
     </item>
     <item>
-      <title>Bundesverwaltungsgericht E-6917/2026 vom 2026-11-20</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bvger_E-6917_2026</link>
-      <description>Asyl und Wegweisung</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BVGer:2026:E-6917.2026</guid>
+      <title>Bundesverwaltungsgericht F-8470/2026 vom 2026-11-23</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_F-8470_2026</link>
+      <description>Nichteintreten auf Asylgesuch und Wegweisung (Dublin-Verfahren - Art. 31a Abs. 1 Bst. b AsylG)</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:F-8470.2026</guid>
       <category>bvger</category>
     </item>
     <item>
-      <title>Bundesverwaltungsgericht E-6926/2026 vom 2026-11-20</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bvger_E-6926_2026</link>
-      <description>Asyl und Wegweisung</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BVGer:2026:E-6926.2026</guid>
-      <category>bvger</category>
-    </item>
-    <item>
-      <title>Bundesverwaltungsgericht E-9245/2025 vom 2026-11-20</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bvger_E-9245_2025</link>
-      <description>Nichteintreten auf Asylgesuch und Wegweisung (sicherer Drittstaat - Art. 31a Abs. 1 Bst. a AsylG)</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BVGer:2026:E-9245.2025</guid>
-      <category>bvger</category>
-    </item>
-    <item>
-      <title>Bundesgericht 5A_1167/2026 vom 2026-11-19</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bger_5A_1167_2026</link>
+      <title>Bundesgericht 1C_630/2026 vom 2026-11-20</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bger_1C_630_2026</link>
       <description>Bundesgericht
 
 Tribunal fédéral
@@ -51,45 +85,212 @@ Tribunale federale
 
 Tribunal federal
 
-5A_1167/2026
+1C_630/2026
+
+Urteil vom 20. November 2026
+
+I. öffentlich-rechtliche Abteilung
+
+Besetzung
+
+Bundesrichter Müller, Präsident,
+
+Gerichtsschreiber Baur.
+
+Verfahrensbeteiligte
+
+A.______…</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BGer:2026:1C_630.2026</guid>
+      <category>bger</category>
+    </item>
+    <item>
+      <title>Bundesgericht 1C_632/2026 vom 2026-11-20</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bger_1C_632_2026</link>
+      <description>Bundesgericht
+
+Tribunal fédéral
+
+Tribunale federale
+
+Tribunal federal
+
+1C_632/2026
+
+Urteil vom 20. November 2026
+
+I. öffentlich-rechtliche Abteilung
+
+Besetzung
+
+Bundesrichter Müller, Präsident,
+
+Gerichtsschreiber Baur.
+
+Verfahrensbeteiligte
+
+A.______…</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BGer:2026:1C_632.2026</guid>
+      <category>bger</category>
+    </item>
+    <item>
+      <title>Bundesgericht 5A_1045/2026 vom 2026-11-20</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bger_5A_1045_2026</link>
+      <description>Bundesgericht
+
+Tribunal fédéral
+
+Tribunale federale
+
+Tribunal federal
+
+5A_1045/2026
+
+Arrêt du 20 novembre 2026
+
+IIe Cour de droit civil
+
+Composition
+
+MM. et Mme les Juges fédéraux Bovey, Président,
+
+Hartmann et De Rossa.
+
+Greffière : Mme de Poret Bor…</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BGer:2026:5A_1045.2026</guid>
+      <category>bger</category>
+    </item>
+    <item>
+      <title>Bundesgericht 5A_1046/2026 vom 2026-11-20</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bger_5A_1046_2026</link>
+      <description>Bundesgericht
+
+Tribunal fédéral
+
+Tribunale federale
+
+Tribunal federal
+
+5A_1046/2026
+
+Arrêt du 20 novembre 2026
+
+IIe Cour de droit civil
+
+Composition
+
+MM. et Mme les Juges fédéraux Bovey, Président,
+
+Hartmann et De Rossa.
+
+Greffière : Mme de Poret Bor…</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BGer:2026:5A_1046.2026</guid>
+      <category>bger</category>
+    </item>
+    <item>
+      <title>Bundesverwaltungsgericht C-4178/2026 vom 2026-11-20</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_C-4178_2026</link>
+      <description>Diritto alla rendita</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:C-4178.2026</guid>
+      <category>bvger</category>
+    </item>
+    <item>
+      <title>Bundesgericht 5A_1127/2026 vom 2026-11-19</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bger_5A_1127_2026</link>
+      <description>Bundesgericht
+
+Tribunal fédéral
+
+Tribunale federale
+
+Tribunal federal
+
+5A_1127/2026
+
+Arrêt du 19 novembre 2026
+
+IIe Cour de droit civil
+
+Composition
+
+M. le Juge fédéral Bovey, Président.
+
+Greffière : Mme Hildbrand.
+
+Participants à la procédure
+
+A.___…</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BGer:2026:5A_1127.2026</guid>
+      <category>bger</category>
+    </item>
+    <item>
+      <title>Bundesgericht 8C_253/2026 vom 2026-11-19</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bger_8C_253_2026</link>
+      <description>Bundesgericht
+
+Tribunal fédéral
+
+Tribunale federale
+
+Tribunal federal
+
+8C_253/2026
 
 Urteil vom 19. November 2026
 
-II. zivilrechtliche Abteilung
+IV. öffentlich-rechtliche Abteilung
 
 Besetzung
 
-Bundesrichter Bovey, Präsident,
+Bundesrichterin Viscione, Präsidentin,
 
-Gerichtsschreiber Zingg.
+Bundesrichter Maillard, Bundesrichterin Heine,
 
-Verfahrensbeteiligte
-
-A.________,
 …</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BGer:2026:5A_1167.2026</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BGer:2026:8C_253.2026</guid>
       <category>bger</category>
     </item>
     <item>
-      <title>Bundesverwaltungsgericht C-3920/2026 vom 2026-11-19</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bvger_C-3920_2026</link>
-      <description>Assurance-invalidité (divers)</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BVGer:2026:C-3920.2026</guid>
+      <title>Bundesverwaltungsgericht D-7928/2026 vom 2026-11-19</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_D-7928_2026</link>
+      <description>Verweigerung vorübergehender Schutz</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:D-7928.2026</guid>
       <category>bvger</category>
     </item>
     <item>
-      <title>Bundesverwaltungsgericht E-8332/2026 vom 2026-11-19</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bvger_E-8332_2026</link>
-      <description>Nichteintreten auf Asylgesuch und Wegweisung (kein Asylgesuch - Art. 31a Abs. 3 AsylG)</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BVGer:2026:E-8332.2026</guid>
+      <title>Bundesverwaltungsgericht D-8072/2025 vom 2026-11-19</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_D-8072_2025</link>
+      <description>Asile et renvoi (réexamen)</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:D-8072.2025</guid>
       <category>bvger</category>
     </item>
     <item>
-      <title>Bundesgericht 4D_207/2026 vom 2026-11-18</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bger_4D_207_2026</link>
+      <title>Bundesverwaltungsgericht E-4595/2025 vom 2026-11-19</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_E-4595_2025</link>
+      <description>Vollzug der Wegweisung</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:E-4595.2025</guid>
+      <category>bvger</category>
+    </item>
+    <item>
+      <title>Bundesverwaltungsgericht E-4980/2026 vom 2026-11-19</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_E-4980_2026</link>
+      <description>Asyl und Wegweisung</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:E-4980.2026</guid>
+      <category>bvger</category>
+    </item>
+    <item>
+      <title>Bundesgericht 9C_643/2026 vom 2026-11-18</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bger_9C_643_2026</link>
       <description>Bundesgericht
 
 Tribunal fédéral
@@ -98,138 +299,88 @@ Tribunale federale
 
 Tribunal federal
 
-4D_207/2026
+9C_643/2026
 
 Urteil vom 18. November 2026
 
-I. zivilrechtliche Abteilung
+III. öffentlich-rechtliche Abteilung
 
 Besetzung
 
-Bundesrichter Hurni, Präsident,
+Bundesrichterin Bollinger, als Einzelrichterin,
 
-Gerichtsschreiber Dürst.
+Gerichtsschreiber S. Boller.
 
-Verfahrensbeteiligte
-
-A.________,
-
-B…</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BGer:2026:4D_207.2026</guid>
+Verfahre…</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BGer:2026:9C_643.2026</guid>
       <category>bger</category>
     </item>
     <item>
-      <title>Bundesgericht 4D_209/2026 vom 2026-11-18</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bger_4D_209_2026</link>
-      <description>Bundesgericht
+      <title>bs_appellationsgericht BES.2026.68 vom 2026-11-18</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bs_appellationsgericht_AG.2026.725</link>
+      <description>Appellationsgericht
 
-Tribunal fédéral
+des Kantons Basel-Stadt
 
-Tribunale federale
+Einzelgericht
 
-Tribunal federal
+BES.2026.68
 
-4D_209/2026
+ENTSCHEID
 
-Urteil vom 18. November 2026
+vom 18. November 2026
 
-I. zivilrechtliche Abteilung
+Mitwirkende
 
-Besetzung
+lic. iur. Christian Hoenen
 
-Bundesrichter Hurni, Präsident,
+und Gerichtsschreiber
+MLaw Johannes Hahn
 
-Gerichtsschreiber Dürst.
+Beteiligte
 
-Verfahrensbeteiligte
-
-A.________,
-
-B…</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BGer:2026:4D_209.2026</guid>
-      <category>bger</category>
+A____ , geb. [...]                            …</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">bs_appellationsgericht_AG.2026.725</guid>
+      <category>bs_appellationsgericht</category>
     </item>
     <item>
-      <title>Bundesgericht 4D_217/2026 vom 2026-11-18</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bger_4D_217_2026</link>
-      <description>Bundesgericht
-
-Tribunal fédéral
-
-Tribunale federale
-
-Tribunal federal
-
-4D_217/2026
-
-Urteil vom 18. November 2026
-
-I. zivilrechtliche Abteilung
-
-Besetzung
-
-Bundesrichter Hurni, Präsident,
-
-Gerichtsschreiber Dürst.
-
-Verfahrensbeteiligte
-
-A.________,
-
-B…</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BGer:2026:4D_217.2026</guid>
-      <category>bger</category>
-    </item>
-    <item>
-      <title>Bundesgericht 6B_568/2026 vom 2026-11-18</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bger_6B_568_2026</link>
-      <description>Bundesgericht
-
-Tribunal fédéral
-
-Tribunale federale
-
-Tribunal federal
-
-6B_568/2026
-
-Verfügung vom 18. November 2026
-
-I. strafrechtliche Abteilung
-
-Besetzung
-
-Bundesrichter von Felten, als präsidierendes Mitglied,
-
-Gerichtsschreiberin Arquint Hill.
-
-V…</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BGer:2026:6B_568.2026</guid>
-      <category>bger</category>
-    </item>
-    <item>
-      <title>Bundesstrafgericht BE.2026.31 vom 2026-11-18</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bstger_BE.2026.31</link>
-      <description>Entsiegelung (Art. 50 Abs. 3 VStrR)</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BStGer:2026:BE.2026.31</guid>
+      <title>Bundesstrafgericht RH.2026.14 vom 2026-11-18</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bstger_RH.2026.14</link>
+      <description>Auslieferung an Rumänien; Auslieferungshaftbefehl (Art. 48 Abs. 2 IRSG);
+unentgeltliche Rechtspflege (Art. 65 VwVG)</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BStGer:2026:RH.2026.14</guid>
       <category>bstger</category>
     </item>
     <item>
-      <title>Bundesverwaltungsgericht A-3810/2026 vom 2026-11-18</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bvger_A-3810_2026</link>
-      <description>Principe de la transparence</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BVGer:2026:A-3810.2026</guid>
+      <title>Bundesverwaltungsgericht B-2101/2026 vom 2026-11-18</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_B-2101_2026</link>
+      <description>Medizin und Menschenwürde</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:B-2101.2026</guid>
       <category>bvger</category>
     </item>
     <item>
-      <title>Bundesgericht 2D_15/2026 vom 2026-11-17</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bger_2D_15_2026</link>
+      <title>Bundesverwaltungsgericht B-2387/2026 vom 2026-11-18</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_B-2387_2026</link>
+      <description>Formation professionnelle (divers)</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:B-2387.2026</guid>
+      <category>bvger</category>
+    </item>
+    <item>
+      <title>Bundesverwaltungsgericht D-3970/2024 vom 2026-11-18</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_D-3970_2024</link>
+      <description>Asyl und Wegweisung</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:D-3970.2024</guid>
+      <category>bvger</category>
+    </item>
+    <item>
+      <title>Bundesgericht 8C_621/2026 vom 2026-11-17</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bger_8C_621_2026</link>
       <description>Bundesgericht
 
 Tribunal fédéral
@@ -238,24 +389,26 @@ Tribunale federale
 
 Tribunal federal
 
-2D_15/2026
+8C_621/2026
 
 Urteil vom 17. November 2026
 
-II. öffentlich-rechtliche Abteilung
+IV. öffentlich-rechtliche Abteilung
 
 Besetzung
 
-Bundesrichterin Aubry Girardin, Präsidentin,
+Bundesrichterin Viscione, Präsidentin,
 
-Bundesrichterin Hänni, Bundesrichter Kradol…</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BGer:2026:2D_15.2026</guid>
+Gerichtsschreiber Grünvogel.
+
+Verfahrensbeteilig…</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BGer:2026:8C_621.2026</guid>
       <category>bger</category>
     </item>
     <item>
-      <title>Bundesgericht 9C_746/2026 vom 2026-11-17</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bger_9C_746_2026</link>
+      <title>Bundesgericht 9C_392/2026 vom 2026-11-17</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bger_9C_392_2026</link>
       <description>Bundesgericht
 
 Tribunal fédéral
@@ -264,7 +417,7 @@ Tribunale federale
 
 Tribunal federal
 
-9C_746/2026
+9C_392/2026
 
 Urteil vom 17. November 2026
 
@@ -272,175 +425,74 @@ III. öffentlich-rechtliche Abteilung
 
 Besetzung
 
-Bundesrichter Beusch, als Einzelrichter,
+Bundesrichterin Moser-Szeless, Präsidentin,
 
-Gerichtsschreiberin Nünlist.
-
-Verfahrensbetei…</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BGer:2026:9C_746.2026</guid>
+Bundesrichter Beusch, Bundesrichterin Boll…</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BGer:2026:9C_392.2026</guid>
       <category>bger</category>
     </item>
     <item>
-      <title>Bundesstrafgericht BG.2026.70 vom 2026-11-17</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bstger_BG.2026.70</link>
-      <description>Gerichtsstandskonflikt (Art. 40 Abs. 2 StPO)</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BStGer:2026:BG.2026.70</guid>
-      <category>bstger</category>
-    </item>
-    <item>
-      <title>Bundesverwaltungsgericht D-277/2026 vom 2026-11-17</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bvger_D-277_2026</link>
+      <title>Bundesverwaltungsgericht D-3171/2024 vom 2026-11-17</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_D-3171_2024</link>
       <description>Asyl und Wegweisung</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BVGer:2026:D-277.2026</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:D-3171.2024</guid>
       <category>bvger</category>
     </item>
     <item>
-      <title>Bundesverwaltungsgericht D-3131/2024 vom 2026-11-17</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bvger_D-3131_2024</link>
-      <description>Vollzug der Wegweisung</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BVGer:2026:D-3131.2024</guid>
+      <title>Bundesverwaltungsgericht E-5683/2022 vom 2026-11-17</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_E-5683_2022</link>
+      <description>Exécution du renvoi (réexamen)</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:E-5683.2022</guid>
       <category>bvger</category>
     </item>
     <item>
-      <title>Bundesverwaltungsgericht D-3695/2023 vom 2026-11-17</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bvger_D-3695_2023</link>
-      <description>Asyl (ohne Wegweisungsvollzug)</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BVGer:2026:D-3695.2023</guid>
+      <title>Bundesverwaltungsgericht B-3598/2024 vom 2026-11-16</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_B-3598_2024</link>
+      <description>Zulassung Pflanzenschutzmittel</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:B-3598.2024</guid>
       <category>bvger</category>
     </item>
     <item>
-      <title>Bundesverwaltungsgericht D-4960/2025 vom 2026-11-17</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bvger_D-4960_2025</link>
-      <description>Asyl und Wegweisung</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BVGer:2026:D-4960.2025</guid>
+      <title>Bundesverwaltungsgericht F-1970/2025 vom 2026-11-16</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_F-1970_2025</link>
+      <description>Interdiction d'entrée</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:F-1970.2025</guid>
       <category>bvger</category>
     </item>
     <item>
-      <title>Bundesverwaltungsgericht E-2918/2026 vom 2026-11-17</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bvger_E-2918_2026</link>
-      <description>Vollzug der Wegweisung (beschleunigtes Verfahren)</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BVGer:2026:E-2918.2026</guid>
+      <title>Bundesverwaltungsgericht F-9112/2025 vom 2026-11-16</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_F-9112_2025</link>
+      <description>Interdiction d'entrée</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:F-9112.2025</guid>
       <category>bvger</category>
     </item>
     <item>
-      <title>Bundesverwaltungsgericht B-8033/2024 vom 2026-11-13</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bvger_B-8033_2024</link>
-      <description>Anerkennung Abschluss/Ausbildung</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BVGer:2026:B-8033.2024</guid>
-      <category>bvger</category>
-    </item>
-    <item>
-      <title>Bundesverwaltungsgericht E-490/2026 vom 2026-11-13</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bvger_E-490_2026</link>
-      <description>Vollzug der Wegweisung (beschleunigtes Verfahren)</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BVGer:2026:E-490.2026</guid>
-      <category>bvger</category>
-    </item>
-    <item>
-      <title>Bundesgericht 6B_702/2025 vom 2026-11-12</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bger_6B_702_2025</link>
-      <description>Bundesgericht
-
-Tribunal fédéral
-
-Tribunale federale
-
-Tribunal federal
-
-6B_702/2025
-
-Urteil vom 12. November 2026
-
-I. strafrechtliche Abteilung
-
-Besetzung
-
-Bundesrichter Muschietti, Präsident,
-
-Bundesrichter von Felten,
-
-Bundesrichterin Wohlhauser,
-
-B…</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BGer:2026:6B_702.2025</guid>
-      <category>bger</category>
-    </item>
-    <item>
-      <title>Bundesstrafgericht BB.2026.10 vom 2026-11-12</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bstger_BB.2026.10</link>
-      <description>Entscheid über die beschlagnahmten Gegenstände und Vermögenswerte (Art. 267 StPO)</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BStGer:2026:BB.2026.10</guid>
-      <category>bstger</category>
-    </item>
-    <item>
-      <title>vd_gerichte CASSO 2026/983 vom 2026-11-12</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/vd_gerichte_15cbb4eb-ad03-464a-a2e9-6036162c5407</link>
+      <title>vd_gerichte CASSO 2026/1011 vom 2026-11-16</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/vd_gerichte_c5e50dc3-5d46-4411-965d-6b42b3761ae7</link>
       <description>TRIBUNAL CANTONAL ZQ26.***
-983
+1011
 COUR D ES ASSUR ANCES SOCIALES
 _____________________________________________
-Arrêt du 12 novembre 2026
-Composition : Mme PASCHE, présidente
-Mme Berberat et Mme Durussel, juges
-Greffier : M. Varidel
+Arrêt du 16 novembre 2026
+Composition : M. WIEDLER, juge unique
+Greffière : Mme Lopez
 **** *
-Cause pendante…</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">vd_gerichte_15cbb4eb-ad03-464a-a2e9-6036162c5407</guid>
+Cause pendante entre :
+E.________, à B***, recou…</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">vd_gerichte_c5e50dc3-5d46-4411-965d-6b42b3761ae7</guid>
       <category>vd_gerichte</category>
       <category>Assurance chômage</category>
     </item>
     <item>
-      <title>vd_gerichte CACI 2026/839 vom 2026-11-12</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/vd_gerichte_dda33de3-accc-4f8e-957d-3c735d746cf2</link>
-      <description>TRIBUNAL CANTONAL
-TD23.***-***
-839
-COUR D ’A PPEL CIVILE
-_____________________________
-Ordonnance du 12 novembre 2026
-Composition : M. PERROT, juge unique
-Greffière : Mme Bannenberg
-**** *
-Art. 315 al. 2 let. b et al. 4 let. b CPC
-Statuant sur la req…</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">vd_gerichte_dda33de3-accc-4f8e-957d-3c735d746cf2</guid>
-      <category>vd_gerichte</category>
-      <category>Divorce sur demande unilatérale</category>
-    </item>
-    <item>
-      <title>vd_gerichte CASSO 2026/755 vom 2026-11-11</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/vd_gerichte_ad6f5307-ccaf-4b88-870b-18cd54818893</link>
-      <description>TRIBUNAL CANTONAL ZI25.***
-755
-COUR D ES ASSUR ANCES SOCIALES
-_____________________________________________
-Jugement du 11 novembre 2026
-Composition : M. NEU, président
-MM. Berthoud et Chevalley, assesseurs
-Greffier : M. Genilloud
-**** *
-Cause pendan…</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">vd_gerichte_ad6f5307-ccaf-4b88-870b-18cd54818893</guid>
-      <category>vd_gerichte</category>
-      <category>PP</category>
-    </item>
-    <item>
-      <title>Bundesgericht 2F_19/2026 vom 2026-11-10</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bger_2F_19_2026</link>
+      <title>Bundesgericht 7F_69/2026 vom 2026-11-13</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bger_7F_69_2026</link>
       <description>Bundesgericht
 
 Tribunal fédéral
@@ -449,9 +501,141 @@ Tribunale federale
 
 Tribunal federal
 
-2F_19/2026
+7F_69/2026
 
-Urteil vom 10. November 2026
+Arrêt du 13 novembre 2026
+
+IIe Cour de droit pénal
+
+Composition
+
+MM. et Mme les Juges fédéraux Abrecht, Président
+
+van de Graaf et Kölz.
+
+Greffier : M. Fragnière.
+
+Par…</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BGer:2026:7F_69.2026</guid>
+      <category>bger</category>
+    </item>
+    <item>
+      <title>vd_gerichte CREP 2026/937 vom 2026-11-13</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/vd_gerichte_2dbf65c1-effb-40a8-b785-0e68d77d1e8b</link>
+      <description>TRIBUNAL CANTONAL
+AP26.***-***
+937
+CH A MBR E DES RECOURS PENA LE
+__________________________________________
+Arrêt du 13 novembre 2026
+Composition : Mme ELKAIM, présidente
+M. Maillard et Mme Gauron-Carlin, juges
+Greffier : M. Robadey
+**** *
+Art. 86, …</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">vd_gerichte_2dbf65c1-effb-40a8-b785-0e68d77d1e8b</guid>
+      <category>vd_gerichte</category>
+    </item>
+    <item>
+      <title>vd_gerichte CASSO 2026/967 vom 2026-11-13</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/vd_gerichte_7b8c6806-46aa-4a40-90f1-7b977d43af7e</link>
+      <description>TRIBUNAL CANTONAL ZQ26.***
+967
+COUR D ES ASSUR ANCES SOCIALES
+_____________________________________________
+Arrêt du 13 novembre 2026
+Composition : M. PIGUET, président
+Mmes Brélaz Braillard et Berberat, juges
+Greffière : Mme Hentzi
+**** *
+Cause pend…</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">vd_gerichte_7b8c6806-46aa-4a40-90f1-7b977d43af7e</guid>
+      <category>vd_gerichte</category>
+      <category>Assurance chômage</category>
+    </item>
+    <item>
+      <title>Bundesgericht 5A_247/2026 vom 2026-11-12</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bger_5A_247_2026</link>
+      <description>Bundesgericht
+
+Tribunal fédéral
+
+Tribunale federale
+
+Tribunal federal
+
+5A_247/2026
+
+Arrêt du 12 novembre 2026
+
+IIe Cour de droit civil
+
+Composition
+
+MM. les Juges fédéraux Bovey, Président,
+
+Hartmann et Brunner.
+
+Greffière : Mme Gudit-Kappeler.
+
+Part…</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BGer:2026:5A_247.2026</guid>
+      <category>bger</category>
+    </item>
+    <item>
+      <title>Bundesgericht 9C_722/2026 vom 2026-11-12</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bger_9C_722_2026</link>
+      <description>Bundesgericht
+
+Tribunal fédéral
+
+Tribunale federale
+
+Tribunal federal
+
+9C_722/2026
+
+Urteil vom 12. November 2026
+
+III. öffentlich-rechtliche Abteilung
+
+Besetzung
+
+Bundesrichter Beusch, als Einzelrichter,
+
+Gerichtsschreiberin Jeker.
+
+Verfahrensbeteili…</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BGer:2026:9C_722.2026</guid>
+      <category>bger</category>
+    </item>
+    <item>
+      <title>Bundesverwaltungsgericht E-7849/2026 vom 2026-11-12</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_E-7849_2026</link>
+      <description>Asyl und Wegweisung (beschleunigtes Verfahren)</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:E-7849.2026</guid>
+      <category>bvger</category>
+    </item>
+    <item>
+      <title>Bundesgericht 2C_668/2026 vom 2026-11-11</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bger_2C_668_2026</link>
+      <description>Bundesgericht
+
+Tribunal fédéral
+
+Tribunale federale
+
+Tribunal federal
+
+2C_668/2026
+
+Urteil vom 11. November 2026
 
 II. öffentlich-rechtliche Abteilung
 
@@ -459,14 +643,16 @@ Besetzung
 
 Bundesrichterin Hänni, präsidierendes Mitglied,
 
-Bundesrichterin Ryter, Bundesrichter Kra…</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BGer:2026:2F_19.2026</guid>
+Gerichtsschreiberin Ivanov.
+
+Verfahrens…</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BGer:2026:2C_668.2026</guid>
       <category>bger</category>
     </item>
     <item>
-      <title>Bundesgericht 6B_320/2026 vom 2026-11-10</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bger_6B_320_2026</link>
+      <title>Bundesgericht 4A_418/2026 vom 2026-11-11</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bger_4A_418_2026</link>
       <description>Bundesgericht
 
 Tribunal fédéral
@@ -475,26 +661,30 @@ Tribunale federale
 
 Tribunal federal
 
-6B_320/2026
+4A_418/2026
 
-Urteil vom 10. November 2026
+Urteil vom 11. November 2026
 
-I. strafrechtliche Abteilung
+I. zivilrechtliche Abteilung
 
 Besetzung
 
-Bundesrichter Muschietti, Präsident,
+Bundesrichter Hurni, Präsident,
 
-Bundesrichter Guidon,
+Gerichtsschreiber Widmer.
 
-nebenamtliche Bundesrichterin Löts…</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BGer:2026:6B_320.2026</guid>
+Verfahrensbeteiligte
+
+A.________,
+
+…</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BGer:2026:4A_418.2026</guid>
       <category>bger</category>
     </item>
     <item>
-      <title>Bundesgericht 6B_516/2026 vom 2026-11-10</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bger_6B_516_2026</link>
+      <title>Bundesgericht 6B_507/2026 vom 2026-11-11</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bger_6B_507_2026</link>
       <description>Bundesgericht
 
 Tribunal fédéral
@@ -503,242 +693,28 @@ Tribunale federale
 
 Tribunal federal
 
-6B_516/2026
+6B_507/2026
 
-Urteil vom 10. November 2026
+Arrêt du 11 novembre 2026
 
-I. strafrechtliche Abteilung
+Ire Cour de droit pénal
 
-Besetzung
+Composition
 
-Bundesrichter Muschietti, Präsident,
+MM. et Mme les Juges fédéraux
 
-Bundesrichter Glassey,
+von Felten, Juge présidant,
 
-nebenamtliche Bundesrichterin Löt…</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BGer:2026:6B_516.2026</guid>
+Wohlhauser et Glassey.
+
+Greffière : Mme T…</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BGer:2026:6B_507.2026</guid>
       <category>bger</category>
     </item>
     <item>
-      <title>vd_gerichte CASSO 2026/906 vom 2026-11-10</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/vd_gerichte_46da6cfb-0b50-4f98-b274-823db0c2c9fb</link>
-      <description>TRIBUNAL CANTONAL ZA26.***
-906
-COUR D ES ASSUR ANCES SOCIALES
-_____________________________________________
-Arrêt du 10 novembre 2026
-Composition : M. TINGUELY, président
-Mme Berberat, juge, et Mme Manasseh, assesseure
-Greffière : Mme Huser
-**** *
-Ca…</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">vd_gerichte_46da6cfb-0b50-4f98-b274-823db0c2c9fb</guid>
-      <category>vd_gerichte</category>
-      <category>Assurance obligatoire contre les accidents</category>
-    </item>
-    <item>
-      <title>vd_gerichte CASSO 2026/994 vom 2026-11-10</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/vd_gerichte_949c56ad-3f23-4ddf-8c45-24654891d53e</link>
-      <description>TRIBUNAL CANTONAL ZQ26.***
-994
-COUR D ES ASSUR ANCES SOCIALES
-_____________________________________________
-Arrêt du 10 novembre 2026
-Composition : M. DÉPRAZ, juge unique
-Greffière : Mme Matthey
-**** *
-Cause pendante entre :
-B.________, à C***, recou…</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">vd_gerichte_949c56ad-3f23-4ddf-8c45-24654891d53e</guid>
-      <category>vd_gerichte</category>
-      <category>Assurance chômage</category>
-    </item>
-    <item>
-      <title>vd_gerichte CASSO 2026/1002 vom 2026-11-09</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/vd_gerichte_8c1dc13e-e061-4777-83a2-64486389725d</link>
-      <description>TRIBUNAL CANTONAL ZA26.***
-1002
-COUR D ES ASSUR ANCES SOCIALES
-_____________________________________________
-Arrêt du 9 novembre 2026
-Composition : M. PIGUET, président
-Mme Di Ferro Demierre et M. Dépraz, juges
-Greffier : M. Genilloud
-**** *
-Cause pe…</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">vd_gerichte_8c1dc13e-e061-4777-83a2-64486389725d</guid>
-      <category>vd_gerichte</category>
-      <category>Assurance obligatoire contre les accidents</category>
-    </item>
-    <item>
-      <title>vd_gerichte CASSO 2026/1007 vom 2026-11-09</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/vd_gerichte_c7ad4d29-37f5-4531-8542-79335aa3bac5</link>
-      <description>TRIBUNAL CANTONAL ZQ26.***
-1007
-COUR D ES ASSUR ANCES SOCIALES
-_____________________________________________
-Arrêt du 9 novembre 2026
-Composition : Mme LIVET, juge unique
-Greffière : Mme Huser
-**** *
-Cause pendante entre :
-D.________, à B***, recoura…</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">vd_gerichte_c7ad4d29-37f5-4531-8542-79335aa3bac5</guid>
-      <category>vd_gerichte</category>
-      <category>Assurance chômage</category>
-    </item>
-    <item>
-      <title>vd_gerichte CASSO 2026/1006 vom 2026-11-06</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/vd_gerichte_54da6a5b-667e-40b7-881e-148f2e6e1e47</link>
-      <description>TRIBUNAL CANTONAL ZA26.***
-1006
-COUR D ES ASSUR ANCES SOCIALES
-_____________________________________________
-Arrêt du 6 novembre 2026
-Composition : M. WIEDLER, juge unique
-Greffier : M. Germond
-**** *
-Cause pendante entre :
-B.________, C.________, A.…</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">vd_gerichte_54da6a5b-667e-40b7-881e-148f2e6e1e47</guid>
-      <category>vd_gerichte</category>
-      <category>Assurance obligatoire contre les accidents</category>
-    </item>
-    <item>
-      <title>vd_gerichte CASSO 2026/1001 vom 2026-11-06</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/vd_gerichte_9633d39a-d51f-4e95-8080-2635028c941c</link>
-      <description>TRIBUNAL CANTONAL ZA26.***
-1001
-COUR D ES ASSUR ANCES SOCIALES
-_____________________________________________
-Arrêt du 6 novembre 2026
-Composition : M. WIEDLER, juge unique
-Greffier : M. Germond
-**** *
-Cause pendante entre :
-B.________, à C***, recour…</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">vd_gerichte_9633d39a-d51f-4e95-8080-2635028c941c</guid>
-      <category>vd_gerichte</category>
-      <category>Assurance obligatoire contre les accidents</category>
-    </item>
-    <item>
-      <title>vd_gerichte CASSO 2026/1005 vom 2026-11-06</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/vd_gerichte_f8b49878-d0fa-4008-8872-9d6128884bb7</link>
-      <description>TRIBUNAL CANTONAL ZE26.***
-1005
-COUR D ES ASSUR ANCES SOCIALES
-_____________________________________________
-Arrêt du 6 novembre 2026
-Composition : M. NEU, juge unique
-Greffier : M. Frattolillo
-**** *
-Cause pendante entre :
-PHILOS ASSURANCE MALADIE S…</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">vd_gerichte_f8b49878-d0fa-4008-8872-9d6128884bb7</guid>
-      <category>vd_gerichte</category>
-      <category>Assurance maladie</category>
-    </item>
-    <item>
-      <title>vd_gerichte CASSO 2026/979 vom 2026-11-05</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/vd_gerichte_6681321c-908e-4175-91e9-96d8e71613fd</link>
-      <description>TRIBUNAL CANTONAL ZD26.***
-979
-COUR D ES ASSUR ANCES SOCIALES
-_____________________________________________
-Arrêt du 5 novembre 2026
-Composition : Mme DI FERRO DEMIERRE, juge unique
-Greffier : M. Varidel
-**** *
-Cause pendante entre :
-E.________, à B*…</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">vd_gerichte_6681321c-908e-4175-91e9-96d8e71613fd</guid>
-      <category>vd_gerichte</category>
-      <category>Assurance invalidité</category>
-    </item>
-    <item>
-      <title>vd_gerichte CASSO 2026/986 vom 2026-11-05</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/vd_gerichte_6fccfa10-5aab-4291-b632-3f058686f8ac</link>
-      <description>TRIBUNAL CANTONAL ZG26.***
-986
-COUR D ES ASSUR ANCES SOCIALES
-_____________________________________________
-Arrêt du 5 novembre 2026
-Composition : Mme LIVET, juge unique
-Greffière : Mme Matthey
-**** *
-Cause pendante entre :
-A.________, à E***, recour…</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">vd_gerichte_6fccfa10-5aab-4291-b632-3f058686f8ac</guid>
-      <category>vd_gerichte</category>
-      <category>AF</category>
-    </item>
-    <item>
-      <title>vd_gerichte CASSO 2026/951 vom 2026-11-05</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/vd_gerichte_de007519-635d-4c94-b4b0-3b5a0cec270a</link>
-      <description>TRIBUNAL CANTONAL ZD25.***
-951
-COUR D ES ASSUR ANCES SOCIALES
-_____________________________________________
-Arrêt du 5 novembre 2026
-Composition : Mme LIVET, présidente
-Mme Di Ferro Demierre et M. Wiedler, juges
-Greffier : M. Varidel
-**** *
-Cause pen…</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">vd_gerichte_de007519-635d-4c94-b4b0-3b5a0cec270a</guid>
-      <category>vd_gerichte</category>
-      <category>Assurance invalidité</category>
-    </item>
-    <item>
-      <title>vd_gerichte CASSO 2026/957 vom 2026-11-05</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/vd_gerichte_f2ba7636-1b88-496e-a729-8ceb002c571d</link>
-      <description>TRIBUNAL CANTONAL ZL26.***
-957
-COUR D ES ASSUR ANCES SOCIALES
-_____________________________________________
-Arrêt du 5 novembre 2026
-Composition : Mme DURUSSEL, juge unique
-Greffière : Mme Mestre Carvalho
-**** *
-Cause pendante entre :
-B.________, à C…</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">vd_gerichte_f2ba7636-1b88-496e-a729-8ceb002c571d</guid>
-      <category>vd_gerichte</category>
-      <category>LAVAM</category>
-    </item>
-    <item>
-      <title>vd_gerichte CASSO 2026/965 vom 2026-11-05</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/vd_gerichte_fb0954db-2348-4115-871b-a9138db14a11</link>
-      <description>TRIBUNAL CANTONAL ZD26.***
-965
-COUR D ES ASSUR ANCES SOCIALES
-_____________________________________________
-Arrêt du 5 novembre 2026
-Composition : Mme PASCHE, présidente
-Mme Di Ferro Demierre et M. Tinguely, juges
-Greffier : M. Varidel
-**** *
-Cause p…</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">vd_gerichte_fb0954db-2348-4115-871b-a9138db14a11</guid>
-      <category>vd_gerichte</category>
-      <category>Assurance invalidité</category>
-    </item>
-    <item>
-      <title>Bundesgericht 1C_534/2025 vom 2026-11-04</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bger_1C_534_2025</link>
+      <title>Bundesgericht 6B_688/2026 vom 2026-11-11</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bger_6B_688_2026</link>
       <description>Bundesgericht
 
 Tribunal fédéral
@@ -747,107 +723,63 @@ Tribunale federale
 
 Tribunal federal
 
-1C_534/2025
+6B_688/2026
 
-Sentenza del 4 novembre 2026
+Arrêt du 11 novembre 2026
 
-I Corte di diritto pubblico
+Ire Cour de droit pénal
 
-Composizione
+Composition
 
-Giudici federali Müller, Presidente,
+MM. les Juges fédéraux
 
-Kneubühler, Merz,
+Muschietti, Président,
 
-Cancelliere M. Piatti.
+Glassey et Bischoff, Juge suppléant.
 
-Partecipanti…</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BGer:2026:1C_534.2025</guid>
+Greffière : Mme…</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BGer:2026:6B_688.2026</guid>
       <category>bger</category>
     </item>
     <item>
-      <title>Bundesgericht 6B_746/2026 vom 2026-11-04</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bger_6B_746_2026</link>
-      <description>Bundesgericht
-
-Tribunal fédéral
-
-Tribunale federale
-
-Tribunal federal
-
-6B_746/2026
-
-Urteil vom 4. November 2026
-
-I. strafrechtliche Abteilung
-
-Besetzung
-
-Bundesrichter von Felten, als präsidierendes Mitglied,
-
-Gerichtsschreiberin Arquint Hill.
-
-Verfa…</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BGer:2026:6B_746.2026</guid>
-      <category>bger</category>
-    </item>
-    <item>
-      <title>Bundesverwaltungsgericht F-2203/2026 vom 2026-11-04</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bvger_F-2203_2026</link>
-      <description>EU/EFTA</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BVGer:2026:F-2203.2026</guid>
+      <title>Bundesverwaltungsgericht E-5107/2026 vom 2026-11-11</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_E-5107_2026</link>
+      <description>Asyl und Wegweisung</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:E-5107.2026</guid>
       <category>bvger</category>
     </item>
     <item>
-      <title>vd_gerichte CASSO 2026/822 vom 2026-11-04</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/vd_gerichte_aef5af39-de0f-4933-995b-cb16896b3ddf</link>
-      <description>TRIBUNAL CANTONAL ZD25.***
-822
-COUR D ES ASSUR ANCES SOCIALES
-_____________________________________________
-Arrêt du 4 novembre 2026
-Composition : M. WIEDLER, président
-Mme Durussel, juge, et M. Oppikofer, assesseur
-Greffière : Mme Mestre Carvalho
-**…</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">vd_gerichte_aef5af39-de0f-4933-995b-cb16896b3ddf</guid>
+      <title>Bundesverwaltungsgericht E-6096/2024 vom 2026-11-11</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_E-6096_2024</link>
+      <description>Asyl und Wegweisung</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:E-6096.2024</guid>
+      <category>bvger</category>
+    </item>
+    <item>
+      <title>vd_gerichte CPF 2026/391 vom 2026-11-11</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/vd_gerichte_fd3c89f2-a7d3-4c67-8364-ed5addc841eb</link>
+      <description>TRIBUNAL CANTONAL
+FV26.***-***
+391
+COUR D ES POURSUITES ET FA ILLITES
+________________________________________________
+Arrêt du 11 novembre 2026
+Composition : Mme GIROUD WALTHER, présidente
+M. Hack et Mme Byrde, juges
+Greffière : Mme Kobi
+**** *
+Art.…</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">vd_gerichte_fd3c89f2-a7d3-4c67-8364-ed5addc841eb</guid>
       <category>vd_gerichte</category>
-      <category>Assurance invalidité</category>
+      <category>Concordat 293 LP</category>
     </item>
     <item>
-      <title>Bundesstrafgericht RR.2026.78 vom 2026-11-03</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bstger_RR.2026.78</link>
-      <description>Entraide judiciaire internationale en matière pénale à la France
-Durée de la saisie (art. 33a OEIMP); autres mesures provisionnelles (art. 56 PA); assistance judiciaire (art. 65 PA)</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BStGer:2026:RR.2026.78</guid>
-      <category>bstger</category>
-    </item>
-    <item>
-      <title>vd_gerichte CASSO 2026/872 vom 2026-11-03</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/vd_gerichte_65ccf598-24d4-4e49-9fd8-9c21471a2e30</link>
-      <description>TRIBUNAL CANTONAL ZD26.***
-872
-COUR D ES ASSUR ANCES SOCIALES
-_____________________________________________
-Arrêt du 3 novembre 2026
-Composition : M. WIEDLER, président
-Mme Di Ferro Demierre et Mme Pasche, juges
-Greffière : Mme Mestre Carvalho
-**** *…</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">vd_gerichte_65ccf598-24d4-4e49-9fd8-9c21471a2e30</guid>
-      <category>vd_gerichte</category>
-      <category>Assurance invalidité</category>
-    </item>
-    <item>
-      <title>Bundesgericht 7B_537/2024 vom 2026-11-02</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bger_7B_537_2024</link>
+      <title>Bundesgericht 5A_527/2026 vom 2026-11-10</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bger_5A_527_2026</link>
       <description>Bundesgericht
 
 Tribunal fédéral
@@ -856,22 +788,93 @@ Tribunale federale
 
 Tribunal federal
 
-7B_537/2024
+5A_527/2026
 
-Urteil vom 2. November 2026
+Arrêt du 10 novembre 2026
 
-II. strafrechtliche Abteilung
+IIe Cour de droit civil
 
-Besetzung
+Composition
 
-Bundesrichter Abrecht, Präsident,
+MM. les Juges fédéraux Bovey, Président,
 
-Bundesrichterin van de Graaf, Bundesrichter Hofmann,
+Josi et Brunner.
 
-Gerich…</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BGer:2026:7B_537.2024</guid>
+Greffier : M. Möri.
+
+Participants à la pr…</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BGer:2026:5A_527.2026</guid>
       <category>bger</category>
+    </item>
+    <item>
+      <title>Bundesgericht 6B_435/2026 vom 2026-11-10</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bger_6B_435_2026</link>
+      <description>Bundesgericht
+
+Tribunal fédéral
+
+Tribunale federale
+
+Tribunal federal
+
+6B_435/2026
+
+Arrêt du 10 novembre 2026
+
+Ire Cour de droit pénal
+
+Composition
+
+MM. et Mme les Juges fédéraux
+
+Muschietti, Président,
+
+Wohlhauser et Glassey.
+
+Greffière : Mme Herrma…</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BGer:2026:6B_435.2026</guid>
+      <category>bger</category>
+    </item>
+    <item>
+      <title>Bundesgericht 6B_678/2026 vom 2026-11-10</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bger_6B_678_2026</link>
+      <description>Bundesgericht
+
+Tribunal fédéral
+
+Tribunale federale
+
+Tribunal federal
+
+6B_678/2026
+
+Arrêt du 10 novembre 2026
+
+Ire Cour de droit pénal
+
+Composition
+
+MM. les Juges fédéraux
+
+Muschietti, Président,
+
+Glassey et Bischoff, Juge suppléant.
+
+Greffier : M. B…</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BGer:2026:6B_678.2026</guid>
+      <category>bger</category>
+    </item>
+    <item>
+      <title>sg_versicherungsgericht EL 2026/45 vom 2026-11-10</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/sg_publikationen_EL%202026_45</link>
+      <description>Art. 16a ELG, Art. 22 Abs. 4 ELV. Rückforderung von rechtmässig bezogenen Ergänzungsleistungen. Teilweise Gutheissung (Entscheid des Versicherungsgerichts des Kantons St. Gallen vom 10. November 2026, EL 2026/45).</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">sg_publikationen_EL 2026_45</guid>
+      <category>sg_versicherungsgericht</category>
+      <category>EL - Ergänzungsleistungen</category>
     </item>
   </channel>
 </rss>

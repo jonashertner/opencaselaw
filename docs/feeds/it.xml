@@ -5,9 +5,45 @@
     <link>https://opencaselaw.ch/feeds/it.xml</link>
     <description>Latest published Swiss court decisions in Italiano.</description>
     <language>de-CH</language>
-    <lastBuildDate>Tue, 01 Dec 2026 12:42:31 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 12:06:30 +0000</lastBuildDate>
     <generator>OpenCaseLaw publish.py</generator>
     <atom:link href="https://opencaselaw.ch/feeds/it.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Bundesverwaltungsgericht C-4178/2026 vom 2026-11-20</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_C-4178_2026</link>
+      <description>Diritto alla rendita</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:C-4178.2026</guid>
+      <category>bvger</category>
+    </item>
+    <item>
+      <title>ti_gerichte 14.2026.27 vom 2026-10-08</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/ti_gerichte_14.2026.27</link>
+      <description>Incarto n. 14.2026.27
+
+Lugano
+
+8 ottobre 2026
+
+In nome della Repubblica e Cantone Ticino
+
+La Camera di esecuzione e fallimenti
+
+del Tribunale dappello
+
+composta della giudice:
+
+Bellotti, presidente
+
+cancelliera:
+
+Jurissevich
+
+statuendo nella composi…</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ti_gerichte_14.2026.27</guid>
+      <category>ti_gerichte</category>
+    </item>
     <item>
       <title>Bundesgericht 1C_534/2025 vom 2026-11-04</title>
       <link>https://mcp.opencaselaw.ch/entscheid/bger_1C_534_2025</link>
@@ -1094,40 +1130,6 @@ Bernasconi
 sedente per statuire nella causa DM.2024.52 (d…</description>
       <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="false">ti_gerichte_11.2026.53</guid>
-      <category>ti_gerichte</category>
-    </item>
-    <item>
-      <title>Bundesverwaltungsgericht D-1986/2024 vom 2026-05-22</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bvger_D-1986_2024</link>
-      <description>Asilo (senza esecuzione dell'allontanamento)</description>
-      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BVGer:2026:D-1986.2024</guid>
-      <category>bvger</category>
-    </item>
-    <item>
-      <title>ti_gerichte 11.2026.31 vom 2026-05-18</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/ti_gerichte_11.2026.31</link>
-      <description>Incarto n. 11.2026.31
-
-Lugano
-
-18 maggio 2026
-
-In nome della Repubblica e Cantone Ticino
-
-La prima Camera civile del Tribunale d'appello
-
-composta del giudice
-
-Giani, presidente
-
-cancelliera:
-
-Bernasconi
-
-sedente per statuire nella causa SO.2024.1349…</description>
-      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ti_gerichte_11.2026.31</guid>
       <category>ti_gerichte</category>
     </item>
   </channel>
