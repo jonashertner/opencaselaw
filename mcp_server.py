@@ -24949,6 +24949,20 @@ def _scholarship_attribution(source_key: str) -> dict:
     return attribution_for_source(source_key)
 
 
+def _scholarship_catalogue_sources() -> frozenset[str]:
+    """Sources that hold library-catalogue records only (no text)."""
+    try:
+        from scrapers.scholarship.sources import catalogue_source_keys
+    except Exception:
+        return frozenset()
+    return catalogue_source_keys()
+
+
+_CATALOGUE_RECORD_NOTE = (
+    "Catalogue record only: bibliographic data from a library catalogue, "
+    "no text held here. The link opens the library record.")
+
+
 def _scholarship_license_hint(license_code: str | None) -> dict:
     """Defer-import the per-license usage-rights hint."""
     try:
@@ -25515,7 +25529,15 @@ def list_scholarship_sources() -> dict:
             "by_language": by_language,
             "by_license": by_license,
             "notice": (
-                "All publications are open-access. Per-source attribution "
+                ("All publications are open-access. "
+                 if not any(e["source"] in _scholarship_catalogue_sources()
+                            for e in by_source) else
+                 "Open-access publications, plus catalogue records from "
+                 "library catalogues ("
+                 + ", ".join(sorted(e["source"] for e in by_source
+                                    if e["source"] in _scholarship_catalogue_sources()))
+                 + ") that carry bibliographic data only, no text. ")
+                + "Per-source attribution "
                 "and license terms in `by_source[].attribution / .license / "
                 ".license_url`. Re-use must preserve attribution per CC terms; "
                 "CC-BY-SA derivatives must be released under the same license."
@@ -25578,6 +25600,8 @@ def _format_search_scholarship_response(result: dict) -> str:
             text += f"   License: {r['license']}\n"
         if r.get("snippet"):
             text += f"   …{_render_fts_snippet(r['snippet'])}…\n"
+        if r.get("source") in _scholarship_catalogue_sources():
+            text += f"   {_CATALOGUE_RECORD_NOTE}\n"
         if r.get("url"):
             text += f"   {r['url']}\n"
         text += "\n"
@@ -25610,6 +25634,8 @@ def _format_get_scholarship_response(result: dict) -> str:
     if result.get("authors"):
         text += f"**Authors:** {result['authors']}\n"
     text += f"**Source:** {result['source']} | **Type:** {result['pub_type']}\n"
+    if result.get("source") in _scholarship_catalogue_sources():
+        text += f"*{_CATALOGUE_RECORD_NOTE}*\n"
     if result.get("year"):
         text += f"**Year:** {result['year']}\n"
     if result.get("journal"):

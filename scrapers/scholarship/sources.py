@@ -12,6 +12,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Optional
 
+from .law_vocab import EARLY_PRINT_LAW, EARLY_PRINT_LAW_STRONG
+
 
 @dataclass(frozen=True)
 class ScholarshipSource:
@@ -54,6 +56,16 @@ class ScholarshipSource:
     # scrapers/scholarship/incremental.py), so every DSpace IR above that
     # size is windowed (2026-10-11).
     windowed: bool = False
+    # Word-bounded regex over titles, descriptions and subjects
+    # (oai_pmh._record_matches_regex), for sources whose records carry no
+    # subject classification. See scrapers/scholarship/law_vocab.py.
+    match_regex: Optional[str] = None
+    # Same, matched against titles only; a record passes if either matches.
+    title_regex: Optional[str] = None
+    # Library-catalogue source: bibliographic records only, no text and no
+    # online copy (Helveticat, swisscovery). Harvested and counted; served
+    # only when build_legal_scholarship.SERVE_CATALOGUE_SOURCES is on.
+    catalogue_only: bool = False
     active: bool = True
     # For 'custom' kind: module path (e.g. "scrapers.scholarship.leges")
     custom_module: Optional[str] = None
@@ -741,12 +753,113 @@ SOURCES: list[ScholarshipSource] = [
         active=False,
     ),
 
+    # ── BGEx LiterEx parity (WS4, 2026-12-02) ─────────────────────────────
+    # Census and precision checks: docs/claude/bgex-parity-2026-12/ws4_sources.md
+    ScholarshipSource(
+        key="erara_law",
+        name="e-rara — Swiss legal prints, 15th–20th century (ETH Library)",
+        kind="oai_pmh",
+        base_url="https://www.e-rara.ch/oai",
+        set_spec="ch",
+        match_regex=EARLY_PRINT_LAW_STRONG,
+        title_regex=EARLY_PRINT_LAW,
+        rate_limit=1.0,
+        attribution=(
+            "Digitised by the Swiss libraries of e-rara.ch (ETH Library). Each "
+            "record links its free facsimile (DOI 10.3931/e-rara-…). Rights per "
+            "record; the early prints are public domain (PDM 1.0)."
+        ),
+        homepage="https://www.e-rara.ch/",
+        notes="Set 'ch' = Schweizer Drucke (47,956 records, 1470s–20th c.). "
+              "No subject classification in oai_dc or mods, so law is selected "
+              "with the word-bounded EARLY_PRINT_LAW vocabulary (~90% precise "
+              "on a 40-record sample of the 15th/16th-c. sets). 10 records per "
+              "page: the first full walk spans several weekly runs.",
+        windowed=True,
+        active=True,
+    ),
+    ScholarshipSource(
+        key="lory_unilu_law",
+        name="LORY — University of Lucerne, Faculty of Law",
+        kind="oai_pmh",
+        base_url="https://zenodo.org/oai2d",
+        set_spec="user-lory_unilu_rf",
+        rate_limit=1.0,
+        attribution=(
+            "© respective authors. Deposited in LORY, the Lucerne Open "
+            "Repository (Zenodo community of the University of Lucerne, "
+            "Faculty of Law). License per record."
+        ),
+        homepage="https://zenodo.org/communities/lory_unilu_rf",
+        notes="LORY runs as Zenodo communities; the law faculty's own "
+              "sub-community needs no keyword filter (305 records, 2026-12-02).",
+        active=True,
+    ),
+    ScholarshipSource(
+        key="fernuni_law",
+        name="UniDistance Suisse via SONAR — law content",
+        kind="oai_pmh",
+        base_url="https://sonar.rero.ch/oai2d",
+        set_spec="fernuni",
+        subject_filter=("udc/34",),
+        rate_limit=1.0,
+        attribution=(
+            "© respective authors. Deposited in SONAR, the Swiss Open Access "
+            "Repository (set: UniDistance Suisse). License per record."
+        ),
+        homepage="https://sonar.rero.ch/",
+        notes="Records classed UDC 34 (law); ~40 of 382 on 2026-12-02.",
+        active=True,
+    ),
+    ScholarshipSource(
+        key="helveticat_law",
+        name="Helveticat — Swiss National Library, law-classified publications (catalogue)",
+        kind="custom",
+        custom_module="scrapers.scholarship.helveticat_law",
+        catalogue_only=True,
+        license_default="NB-open-data",
+        license_url_default="https://www.nb.admin.ch/snl/en/home/information-professionals/mediation/opendata.html",
+        attribution=(
+            "Bibliographic record from Helveticat, the catalogue of the Swiss "
+            "National Library (metadata usable without restriction under the "
+            "NB open-data policy). Catalogue record only: no text."
+        ),
+        homepage="https://www.helveticat.ch/",
+        notes="Alma SRU, Dewey 340/341–349 and UDC 34 (37,346 records on "
+              "2026-12-02). CATALOGUE-ONLY: access='catalogue_only' per record. "
+              "Year-sliced under the 10,000-hit SRU cap, resumable "
+              "(scrapers/scholarship/sru_alma.py).",
+        active=True,
+    ),
+    ScholarshipSource(
+        key="swisscovery_law",
+        name="swisscovery — law-classified publications from Switzerland (catalogue)",
+        kind="custom",
+        custom_module="scrapers.scholarship.swisscovery_law",
+        catalogue_only=True,
+        license_default="catalogue-metadata-no-stated-licence",
+        attribution=(
+            "Bibliographic record from swisscovery, the network catalogue of "
+            "Swiss academic libraries (SLSP). Catalogue record only: no text."
+        ),
+        homepage="https://swisscovery.slsp.ch/",
+        notes="Alma SRU, Dewey 340/341–349 and UDC 34, country of publication "
+              "Switzerland (103,221 records on 2026-12-02). CATALOGUE-ONLY. "
+              "SLSP states no licence for its catalogue metadata: confirm with "
+              "SLSP before the records are served publicly.",
+        active=True,
+    ),
+
     # (e_periodica_law is now ACTIVE via OAI-PMH near the top — set ddc:340)
 ]
 
 
 def active_sources() -> list[ScholarshipSource]:
     return [s for s in SOURCES if s.active]
+
+
+def catalogue_source_keys() -> frozenset[str]:
+    return frozenset(s.key for s in SOURCES if s.catalogue_only)
 
 
 def by_key(key: str) -> ScholarshipSource | None:

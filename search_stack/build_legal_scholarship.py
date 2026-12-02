@@ -51,6 +51,14 @@ DEFAULT_OK_DB = REPO_ROOT / "output" / "ok_commentaries.db"
 # 2026-05-28 regression where a rebuild dropped 9,168→1,258 full-text records).
 DEFAULT_FULLTEXT_CACHE = REPO_ROOT / "output" / "scholarship_fulltext_cache.db"
 
+# Library-catalogue shards (Helveticat, swisscovery: bibliographic records,
+# no text) are harvested weekly and counted by
+# scripts/scholarship_ws4_counts.py, but stay out of the served DB until this
+# is switched on: they would turn search_scholarship from an open-access text
+# index into one where most hits are catalogue entries. Jonas decides
+# (docs/claude/bgex-parity-2026-12/ws4_deploy_note.md).
+SERVE_CATALOGUE_SOURCES = False
+
 SCHEMA_SQL = """
 CREATE TABLE IF NOT EXISTS publications (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -185,11 +193,11 @@ def ingest_jsonl(conn: sqlite3.Connection, path: Path) -> int:
                     """INSERT OR IGNORE INTO publications
                        (pub_id, source, pub_type, title, authors, abstract,
                         language, publication_date, year, journal, publisher,
-                        doi, issn, url, pdf_url, license, license_url,
+                        doi, isbn, issn, url, pdf_url, license, license_url,
                         keywords, subjects, ingested_at, source_record_id,
                         raw_metadata, has_full_text, full_text)
                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
-                               ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                               ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                     (
                         pub_id,
                         source,
@@ -204,6 +212,7 @@ def ingest_jsonl(conn: sqlite3.Connection, path: Path) -> int:
                         if d.get("sources_raw") else d.get("publisher"),
                         d.get("publisher"),
                         d.get("doi"),
+                        d.get("isbn"),
                         d.get("issn"),
                         d.get("url"),
                         d.get("pdf_url"),
@@ -373,7 +382,14 @@ def build(
 
     # 1. JSONL sources
     if jsonl_dir.exists():
+        from scrapers.scholarship.sources import catalogue_source_keys
+        held_back = set() if SERVE_CATALOGUE_SOURCES else catalogue_source_keys()
         for jsonl in sorted(jsonl_dir.glob("*.jsonl")):
+            if jsonl.stem in held_back:
+                log.info("not serving catalogue shard %s (SERVE_CATALOGUE_SOURCES off)",
+                         jsonl.name)
+                summary.setdefault("catalogue_held_back", []).append(jsonl.stem)
+                continue
             t0 = time.time()
             n = ingest_jsonl(conn, jsonl)
             log.info("ingested %d rows from %s in %.1fs", n, jsonl.name, time.time() - t0)

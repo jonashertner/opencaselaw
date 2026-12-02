@@ -265,6 +265,8 @@ def _source_kwargs(src) -> dict:
         "rate_limit": src.rate_limit,
         "subject_filter": list(src.subject_filter) if src.subject_filter else None,
         "license_override": license_override,
+        "match_regex": getattr(src, "match_regex", None),
+        "title_regex": getattr(src, "title_regex", None),
     }
 
 

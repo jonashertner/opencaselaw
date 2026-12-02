@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Alma SRU searchRetrieve page, Helveticat (41SNL_51_INST), recordSchema=marcxml.
+     Record 1 is the live record 991002170699703976 (fetched 2026-12-02, trimmed to
+     the fields the harvester reads). Records 2 and 3 are synthetic, built in the same
+     shape to pin an ISBN-10, a dissertation note, an online copy (856 ind2=0) and a
+     table-of-contents link (856 ind2=2) that must not count as a copy. -->
+<searchRetrieveResponse xmlns="http://www.loc.gov/zing/srw/">
+  <version>1.2</version>
+  <numberOfRecords>1358</numberOfRecords>
+  <records>
+    <record><recordSchema>marcxml</recordSchema><recordPacking>xml</recordPacking><recordData>
+      <record xmlns="http://www.loc.gov/MARC21/slim">
+        <leader>01500nam a2200421 a 4500</leader>
+        <controlfield tag="001">991002170699703976</controlfield>
+        <controlfield tag="008">170419s2015    sz       m    00| 0 eng d</controlfield>
+        <datafield ind1=" " ind2=" " tag="020"><subfield code="a">9783725571581</subfield><subfield code="q">brosch.</subfield><subfield code="c">CHF 92.-</subfield></datafield>
+        <datafield ind1="7" ind2=" " tag="024"><subfield code="a">https://permalink.snl.ch/bib/sz001782014</subfield><subfield code="2">uri</subfield></datafield>
+        <datafield ind1="7" ind2="4" tag="082"><subfield code="a">340</subfield><subfield code="2">23sdnb</subfield></datafield>
+        <datafield ind1="1" ind2=" " tag="100"><subfield code="a">Knuchel, Sévrine</subfield></datafield>
+        <datafield ind1="1" ind2="0" tag="245"><subfield code="a">"Jus cogens"</subfield><subfield code="b">identification and enforcement of peremptory norms</subfield><subfield code="c">Sévrine Knuchel</subfield></datafield>
+        <datafield ind1=" " ind2=" " tag="260"><subfield code="a">Zürich [etc.]</subfield><subfield code="b">Schulthess</subfield><subfield code="c">2015</subfield></datafield>
+        <datafield ind1=" " ind2=" " tag="300"><subfield code="a">LXVIII, 300 S.</subfield><subfield code="c">23 cm</subfield></datafield>
+        <datafield ind1="1" ind2=" " tag="490"><subfield code="a">Arbeiten aus dem Iuristischen Seminar der Universität Freiburg, Schweiz</subfield><subfield code="v">342</subfield></datafield>
+        <datafield ind1=" " ind2=" " tag="500"><subfield code="a">Zugleich: Diss. Freiburg (Schweiz), 2013</subfield></datafield>
+        <datafield ind1=" " ind2="7" tag="650"><subfield code="a">Völkerrecht</subfield><subfield code="2">gnd</subfield></datafield>
+        <datafield ind1=" " ind2="7" tag="650"><subfield code="a">Zwingendes Recht</subfield><subfield code="2">gnd</subfield></datafield>
+        <datafield ind1="2" ind2=" " tag="710"><subfield code="a">Schulthess Juristische Medien</subfield><subfield code="2">gnd</subfield><subfield code="4">pbl</subfield></datafield>
+      </record>
+    </recordData></record>
+    <record><recordSchema>marcxml</recordSchema><recordPacking>xml</recordPacking><recordData>
+      <record xmlns="http://www.loc.gov/MARC21/slim">
+        <leader>01200nam a2200300 c 4500</leader>
+        <controlfield tag="001">991000000000003976</controlfield>
+        <controlfield tag="008">050101s2004    sz       m    00| 0 ger d</controlfield>
+        <datafield ind1=" " ind2=" " tag="020"><subfield code="a">3-7272-3124-X</subfield></datafield>
+        <datafield ind1="7" ind2="4" tag="082"><subfield code="a">346.494</subfield></datafield>
+        <datafield ind1="1" ind2=" " tag="100"><subfield code="a">Muster, Anna</subfield></datafield>
+        <datafield ind1="1" ind2="0" tag="245"><subfield code="a">Die Haftung des Verwaltungsrates /</subfield></datafield>
+        <datafield ind1=" " ind2="1" tag="264"><subfield code="a">Bern</subfield><subfield code="b">Stämpfli</subfield><subfield code="c">2004</subfield></datafield>
+        <datafield ind1=" " ind2=" " tag="502"><subfield code="a">Diss. Univ. Bern, 2003</subfield></datafield>
+        <datafield ind1="4" ind2="0" tag="856"><subfield code="u">https://www.e-helvetica.nb.admin.ch/directAccess?callnumber=bnl-test</subfield></datafield>
+      </record>
+    </recordData></record>
+    <record><recordSchema>marcxml</recordSchema><recordPacking>xml</recordPacking><recordData>
+      <record xmlns="http://www.loc.gov/MARC21/slim">
+        <leader>00900nam a2200250 c 4500</leader>
+        <controlfield tag="001">991000000000013976</controlfield>
+        <controlfield tag="008">990101s1998    sz       m    00| 0 fre d</controlfield>
+        <datafield ind1="7" ind2=" " tag="080"><subfield code="a">34</subfield></datafield>
+        <datafield ind1="1" ind2="0" tag="245"><subfield code="a">Le droit des obligations</subfield><subfield code="b">jurisprudence choisie</subfield></datafield>
+        <datafield ind1="4" ind2="2" tag="856"><subfield code="3">Inhaltsverzeichnis</subfield><subfield code="u">https://d-nb.info/test/04</subfield></datafield>
+      </record>
+    </recordData></record>
+  </records>
+</searchRetrieveResponse>

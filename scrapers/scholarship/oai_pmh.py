@@ -126,6 +126,18 @@ def _split_identifiers(ids: list[str]) -> dict:
             continue
         if _HTTP_RE.match(ident) and not out["url"]:
             out["url"] = ident
+    # SONAR lists its ARK first, and the n2t.net resolver answers 404 for
+    # these ARKs (checked 2026-12-02); prefer the repository's own landing
+    # page when the record has one.
+    if out["url"] and "n2t.net/ark:" in out["url"]:
+        landing = next((i.strip() for i in ids if _HTTP_RE.match((i or "").strip())
+                        and "n2t.net/" not in i and not i.lower().endswith(".pdf")
+                        and not _DOI_RE.match(i.strip())), None)
+        if landing:
+            out["url"] = landing
+    # Zenodo (LORY) gives a DOI and no landing URL: link the DOI.
+    if not out["url"] and out["doi"]:
+        out["url"] = f"https://doi.org/{out['doi']}"
     return out
 
 
@@ -258,6 +270,37 @@ def _record_matches_subject(record_dict: dict, subject_keywords: list[str]) -> b
         " | ".join(record_dict.get("languages_raw") or []),
     ]).lower()
     return any(k.lower() in haystack for k in subject_keywords)
+
+
+def _record_matches_regex(record_dict: dict, pattern: "re.Pattern[str]") -> bool:
+    """Return True if the compiled `pattern` occurs in the record's titles,
+    descriptions or subjects. For sources whose records carry no subject
+    classification (e-rara's early prints): a word-bounded vocabulary
+    is far more precise there than the substring `subject_filter`."""
+    haystack = " | ".join([
+        record_dict.get("title") or "",
+        " | ".join(record_dict.get("title_alt") or []),
+        record_dict.get("abstract") or "",
+        " | ".join(record_dict.get("abstract_alt") or []),
+        " | ".join(record_dict.get("subjects") or []),
+    ])
+    return pattern.search(haystack) is not None
+
+
+def _record_passes_regexes(record_dict: dict, match_re, title_re) -> bool:
+    """No regex configured: pass. Otherwise keep the record if `match_re`
+    occurs anywhere (titles, descriptions, subjects) OR `title_re` occurs in
+    a title — a strong vocabulary may match descriptions, a broad one only
+    titles (law_vocab.EARLY_PRINT_LAW_STRONG / EARLY_PRINT_LAW)."""
+    if match_re is None and title_re is None:
+        return True
+    if match_re is not None and _record_matches_regex(record_dict, match_re):
+        return True
+    if title_re is not None:
+        titles = " | ".join([record_dict.get("title") or ""]
+                            + list(record_dict.get("title_alt") or []))
+        return title_re.search(titles) is not None
+    return False
 
 
 # ── Windowed harvesting (2026-08-22) ─────────────────────────────────
@@ -487,7 +530,9 @@ class _Walk:
                  record_removals: bool = False,
                  seen_ids: set[str] | None = None,
                  checkpoint=None,
-                 newest_first: bool = False):
+                 newest_first: bool = False,
+                 match_regex: str | None = None,
+                 title_regex: str | None = None):
         self.base_url = base_url
         self.source = source
         self.set_spec = set_spec
@@ -496,6 +541,8 @@ class _Walk:
         self.windowed = windowed
         self.max_window_records = max_window_records
         self.subject_filter = subject_filter
+        self.match_re = re.compile(match_regex) if match_regex else None
+        self.title_re = re.compile(title_regex) if title_regex else None
         self.fetch_timeout = fetch_timeout
         self.license_override = license_override
         self.user_agent = user_agent
@@ -675,8 +722,9 @@ class _Walk:
                 rid = d.get("source_record_id") or ""
                 if rid and rid in self.seen_ids:
                     continue                        # window-boundary duplicate
-                if self.subject_filter and not _record_matches_subject(
-                        d, self.subject_filter):
+                if (self.subject_filter and not _record_matches_subject(
+                        d, self.subject_filter)) or not _record_passes_regexes(
+                            d, self.match_re, self.title_re):
                     page_filtered += 1
                     self._remove(fh, rid, "filtered")
                     continue
@@ -855,6 +903,8 @@ def harvest(
     # only emits a per-author copyright line in OAI dc:rights).
     license_override: tuple[str, str] | None = None,
     user_agent: str = "OpenCaseLaw-scholarship/0.1 (+https://opencaselaw.ch)",
+    match_regex: str | None = None,
+    title_regex: str | None = None,
 ) -> dict:
     """Stream OAI-PMH ListRecords into a JSONL file (one full, unbudgeted
     pass that replaces the shard). The weekly pipeline uses
@@ -873,7 +923,8 @@ def harvest(
         rate_limit=rate_limit, windowed=windowed,
         max_window_records=max_window_records, subject_filter=subject_filter,
         fetch_timeout=fetch_timeout, license_override=license_override,
-        user_agent=user_agent, max_records=max_records)
+        user_agent=user_agent, max_records=max_records,
+        match_regex=match_regex, title_regex=title_regex)
     with tmp_path.open("w", encoding="utf-8") as fh:
         walk.run(fh, _window_plan(windowed, from_date, until_date))
     total, aborted, gaps = walk.total, walk.aborted, walk.gaps

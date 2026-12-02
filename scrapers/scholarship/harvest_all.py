@@ -74,6 +74,8 @@ def run_source(src, *, max_records: int | None = None) -> dict:
             max_records=max_records,
             subject_filter=list(src.subject_filter) if src.subject_filter else None,
             license_override=license_override,
+            match_regex=getattr(src, "match_regex", None),
+            title_regex=getattr(src, "title_regex", None),
         )
     if src.kind == "custom":
         if not src.custom_module:
@@ -92,10 +94,15 @@ def _run_custom(src, timeout: float | None, output_dir: Path) -> dict:
     """A custom adapter in a child process, killed at `timeout` seconds."""
     cmd = [sys.executable, "-m", "scrapers.scholarship.harvest_all",
            "--only", src.key, "--in-process"]
+    # Adapters that can checkpoint (sru_alma) read this wall-clock deadline
+    # and stop cleanly a minute before the kill; the others ignore it.
+    env = dict(os.environ)
+    if timeout is not None:
+        env["OCL_SCHOLARSHIP_CHILD_DEADLINE"] = str(time.time() + timeout - 60)
     try:
         proc = subprocess.run(cmd, stdout=subprocess.PIPE, text=True,
                               timeout=timeout, check=False,
-                              cwd=str(oai_pmh.REPO_ROOT))
+                              cwd=str(oai_pmh.REPO_ROOT), env=env)
     except subprocess.TimeoutExpired:
         log.error("%s: custom harvest killed after %.0f s (its share of the "
                   "budget) — live shard unchanged", src.key, timeout or 0)
