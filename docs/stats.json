@@ -1,9 +1,9 @@
 {
-  "total": 1055515,
-  "source_representations": 1055515,
+  "total": 1055590,
+  "source_representations": 1055590,
   "representation_method_version": "2026-07-23.1",
-  "unique_decisions": 925821,
-  "unique_decisions_lower_bound": 925769,
+  "unique_decisions": 925896,
+  "unique_decisions_lower_bound": 925844,
   "duplicate_representations": 129694,
   "unique_decisions_status": "current",
   "duplicates_by_court": {
@@ -19,10 +19,10 @@
     {
       "court": "bger",
       "canton": "CH",
-      "count": 194945,
+      "count": 195020,
       "earliest": "1996-01-19",
       "latest": "2026-11-23",
-      "last_scraped": "2026-12-01T11:01:31.802666+00:00",
+      "last_scraped": "2026-12-02T11:01:46.313753+00:00",
       "languages": [
         "de",
         "fr",
@@ -1798,8 +1798,8 @@
   ],
   "federal_seats": {
     "bger": {
-      "LU": 36979,
-      "VD": 157966
+      "LU": 36987,
+      "VD": 158033
     },
     "bge": {
       "LU": 3306,
@@ -2153,9 +2153,9 @@
     }
   ],
   "by_language": {
-    "fr": 487108,
-    "de": 478482,
-    "it": 83676,
+    "fr": 487137,
+    "de": 478513,
+    "it": 83691,
     "en": 6249
   },
   "by_year": {
@@ -2308,26 +2308,26 @@
     "2021": 50066,
     "2022": 49569,
     "2023": 48841,
-    "2024": 49552,
-    "2025": 49654,
-    "2026": 33540
+    "2024": 49560,
+    "2025": 49680,
+    "2026": 33581
   },
   "recent_daily": {
     "2026-11-02": 87,
-    "2026-11-03": 103,
+    "2026-11-03": 105,
     "2026-11-04": 70,
-    "2026-11-05": 117,
+    "2026-11-05": 118,
     "2026-11-06": 48,
     "2026-11-09": 55,
-    "2026-11-10": 71,
-    "2026-11-11": 54,
+    "2026-11-10": 72,
+    "2026-11-11": 55,
     "2026-11-12": 49,
     "2026-11-13": 32,
-    "2026-11-16": 36,
-    "2026-11-17": 41,
-    "2026-11-18": 24,
-    "2026-11-19": 20,
-    "2026-11-20": 11,
+    "2026-11-16": 37,
+    "2026-11-17": 43,
+    "2026-11-18": 29,
+    "2026-11-19": 24,
+    "2026-11-20": 12,
     "2026-11-23": 11,
     "2026-11-24": 10,
     "2026-11-25": 4,
@@ -2345,7 +2345,7 @@
     {
       "court": "bger",
       "canton": "CH",
-      "count": 194945
+      "count": 195020
     },
     {
       "court": "ge_gerichte",
@@ -2544,10 +2544,10 @@
     "2023": -1.5,
     "2024": 1.5,
     "2025": 0.2,
-    "2026": -32.5
+    "2026": -32.4
   },
   "federal_vs_cantonal": {
-    "federal": 373272,
+    "federal": 373347,
     "cantonal": 682243
   },
   "language_by_year": {
@@ -2666,22 +2666,22 @@
       "it": 2207
     },
     "2024": {
-      "de": 20882,
+      "de": 20884,
       "en": 367,
-      "fr": 26251,
-      "it": 2052
+      "fr": 26254,
+      "it": 2055
     },
     "2025": {
-      "de": 22142,
+      "de": 22152,
       "en": 379,
-      "fr": 25336,
-      "it": 1797
+      "fr": 25342,
+      "it": 1807
     },
     "2026": {
-      "de": 16915,
+      "de": 16934,
       "en": 282,
-      "fr": 15196,
-      "it": 1147
+      "fr": 15216,
+      "it": 1149
     }
   },
   "by_month": {
@@ -2694,36 +2694,36 @@
     "2024-06": 4541,
     "2024-07": 3812,
     "2024-08": 3744,
-    "2024-09": 3981,
-    "2024-10": 4306,
+    "2024-09": 3982,
+    "2024-10": 4311,
     "2024-11": 4358,
-    "2024-12": 4094,
-    "2025-01": 4026,
+    "2024-12": 4096,
+    "2025-01": 4030,
     "2025-02": 3961,
-    "2025-03": 4457,
-    "2025-04": 3925,
-    "2025-05": 4154,
-    "2025-06": 4606,
+    "2025-03": 4459,
+    "2025-04": 3930,
+    "2025-05": 4157,
+    "2025-06": 4607,
     "2025-07": 3782,
     "2025-08": 3791,
-    "2025-09": 4419,
-    "2025-10": 4442,
-    "2025-11": 4141,
-    "2025-12": 3950,
-    "2026-01": 3249,
-    "2026-02": 3411,
+    "2025-09": 4420,
+    "2025-10": 4445,
+    "2025-11": 4142,
+    "2025-12": 3956,
+    "2026-01": 3256,
+    "2026-02": 3412,
     "2026-03": 4086,
     "2026-04": 3374,
     "2026-05": 3232,
     "2026-06": 3762,
     "2026-07": 3008,
-    "2026-08": 3022,
-    "2026-09": 3192,
-    "2026-10": 2352,
-    "2026-11": 850,
+    "2026-08": 3023,
+    "2026-09": 3195,
+    "2026-10": 2363,
+    "2026-11": 868,
     "2026-12": 2
   },
-  "generated_at": "2026-12-02T11:59:45.108682+00:00",
+  "generated_at": "2026-12-02T19:57:21.495797+00:00",
   "scraper_health": {
     "run_at": "2026-12-02T02:13:45.062074+00:00",
     "run_duration_s": 4364.1,
@@ -3287,7 +3287,7 @@
         "note": null,
         "state_count": 100837,
         "jsonl_size_mb": 1526.2,
-        "jsonl_mtime": "2026-12-02T11:05:02.136139+00:00"
+        "jsonl_mtime": "2026-12-02T12:01:00.356027+00:00"
       },
       "nw_gerichte": {
         "success": true,
@@ -4083,19 +4083,19 @@
       "chapter": 11,
       "bachelor_thesis": 4
     },
-    "citation_edges": 9885791,
-    "statute_edges": 12530515
+    "citation_edges": 9887601,
+    "statute_edges": 12532490
   },
   "interesting_stats": {
     "most_cited_decision": {
       "docket": "125 V 351",
-      "citation_count": 109061,
+      "citation_count": 109067,
       "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
     },
     "most_cited_statute": {
       "law_code": "LTF",
       "article": "100",
-      "ref_count": 196852
+      "ref_count": 196893
     },
     "oldest_decision": {
       "docket": "1_I_3",
@@ -4107,17 +4107,17 @@
       "de_pct": 45.6,
       "fr_pct": 46.4,
       "it_pct": 8.0,
-      "total": 1049206
+      "total": 1049341
     },
     "regeste_coverage": {
       "pct": 37.3,
-      "with_regeste": 393453,
-      "total": 1055454
+      "with_regeste": 393461,
+      "total": 1055590
     },
     "graph_size": {
-      "decision_edges": 9231994,
-      "statute_edges": 12530515,
-      "total": 21762509
+      "decision_edges": 9264767,
+      "statute_edges": 12532490,
+      "total": 21797257
     },
     "echr_switzerland": {
       "total": 1540,
@@ -4134,31 +4134,31 @@
     "top_5_decisions": [
       {
         "docket": "125 V 351",
-        "citation_count": 109061,
+        "citation_count": 109067,
         "regeste_excerpt": "Regeste\n Art. 4 BV; Art. 108 Abs. 1 lit. b UVG; Art. 40 BZP in Verbindung mit Art. 19 VwVG; Art. 95 Abs. 2 in Verbindung mit Art. 113 und 132 OG: Beweiswürdigun",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
       },
       {
         "docket": "122 V 157",
-        "citation_count": 57052,
+        "citation_count": 57053,
         "regeste_excerpt": "Regeste\n Art. 4 BV, Art. 6 Ziff. 1 EMRK. - Art. 4 BV und Art. 6 Ziff. 1 EMRK umfassen keinen formellen Anspruch auf Beizug versicherungsexterner medizinischer G",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_122 V 157"
       },
       {
         "docket": "134 V 231",
-        "citation_count": 39175,
+        "citation_count": 39178,
         "regeste_excerpt": "Regeste\n Art. 6 Abs. 1 UVG; Beweiswert diagnostischer Methoden; funktionelle Magnetresonanztomographie; Schleudertrauma. Eine medizinisch-diagnostische Methode ",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_134 V 231"
       },
       {
         "docket": "126 V 75",
-        "citation_count": 35364,
+        "citation_count": 35365,
         "regeste_excerpt": "Regeste\n Art. 28 Abs. 2 IVG: Kürzung von Tabellenlöhnen. - Für die Bestimmung des Invalideneinkommens ist primär von der beruflich-erwerblichen Situation auszug",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_126 V 75"
       },
       {
         "docket": "115 V 133",
-        "citation_count": 34274,
+        "citation_count": 34275,
         "regeste_excerpt": "Regeste\n Art. 67 und 76 KUVG, Art. 6 und 18 UVG. Präzisierung der in BGE 113 V 307 veröffentlichten Rechtsprechung zum adäquaten Kausalzusammenhang.\n\n \nRegeste\n",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_115 V 133"
       }
@@ -4167,27 +4167,27 @@
       {
         "law_code": "LTF",
         "article": "100",
-        "ref_count": 196852
+        "ref_count": 196893
       },
       {
         "law_code": "LTF",
         "article": "113",
-        "ref_count": 120421
+        "ref_count": 120441
       },
       {
         "law_code": "LTF",
         "article": "42",
-        "ref_count": 108872
+        "ref_count": 108889
       },
       {
         "law_code": "BGG",
         "article": "42",
-        "ref_count": 97844
+        "ref_count": 97856
       },
       {
         "law_code": "BGG",
         "article": "66",
-        "ref_count": 61411
+        "ref_count": 61422
       }
     ],
     "materialien_coverage": {
@@ -4386,7 +4386,7 @@
         "earliest": "1908-11-08",
         "latest": "2026-11-16",
         "span_years": 118,
-        "decision_count": 172122
+        "decision_count": 172143
       },
       {
         "court": "mkg",
@@ -4718,6 +4718,14 @@
         "summary": "mesures provisionnelles de protection immédiate d'un enfant mineur (procédure de retour d'enfant),"
       },
       {
+        "decision_id": "bger_2C_696_2026",
+        "docket": "2C_696/2026",
+        "date": "2026-11-20",
+        "court": "bger",
+        "language": "de",
+        "summary": "Amtshilfe (MAC; UA),"
+      },
+      {
         "decision_id": "bger_1C_632_2026",
         "docket": "1C_632/2026",
         "date": "2026-11-20",
@@ -4750,28 +4758,20 @@
         "summary": "Invalidenversicherung (Invalidenrente; Revision),"
       },
       {
+        "decision_id": "bger_5D_45_2026",
+        "docket": "5D_45/2026",
+        "date": "2026-11-19",
+        "court": "bger",
+        "language": "it",
+        "summary": "rendiconto e remunerazione della curatrice educativa dei figli,"
+      },
+      {
         "decision_id": "bger_5A_1168_2026",
         "docket": "5A_1168/2026",
         "date": "2026-11-19",
         "court": "bger",
         "language": "fr",
         "summary": "prononcé de la faillite,"
-      },
-      {
-        "decision_id": "bger_5A_1167_2026",
-        "docket": "5A_1167/2026",
-        "date": "2026-11-19",
-        "court": "bger",
-        "language": "de",
-        "summary": "Aufschiebende Wirkung (Kontosperre, Verlustscheine),"
-      },
-      {
-        "decision_id": "bger_5A_1127_2026",
-        "docket": "5A_1127/2026",
-        "date": "2026-11-19",
-        "court": "bger",
-        "language": "fr",
-        "summary": "placement à des fins d'assistance,"
       }
     ],
     "cantonal": [
@@ -4990,8 +4990,9 @@
     }
   ],
   "delta": {
-    "total": 61,
+    "total": 136,
     "by_court": {
+      "bger": 33,
       "ge_gerichte": 21,
       "bvger": 26,
       "vd_gerichte": 24,
@@ -5027,7 +5028,9 @@
       "federal_laws": 2,
       "federal_law_articles": 35,
       "cantonal_laws": 7,
-      "cantonal_law_articles": 90
+      "cantonal_law_articles": 90,
+      "citation_edges": 1810,
+      "statute_edges": 1975
     },
     "previous_generated_at": "2026-12-01T23:46:13.263470+00:00"
   }
