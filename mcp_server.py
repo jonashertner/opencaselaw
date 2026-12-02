@@ -39490,6 +39490,14 @@ setInterval(load, 30000);
             ),
             "no_match_with_filters" if law_code else "no_fts_match")
 
+    def _require_curia_vista() -> None:
+        # The four parliament endpoints exist on every server, but the data
+        # only where curia_vista.db is deployed: answer 503, not a 200 that
+        # carries an error (the MCP tools are hidden instead).
+        if not _curia_vista_available():
+            raise HTTPException(status_code=503,
+                                detail="Parliamentary debates are not loaded on this server.")
+
     @rest_api.get("/debates", tags=["Materialien"],
                   summary="Search parliamentary debates (Amtliches Bulletin)",
                   description="Full-text search over the Federal Assembly's verbatim debate "
@@ -39509,6 +39517,7 @@ setInterval(load, 30000);
         scope: str = Query(None, pattern="^(debates|vorstoesse)$",
                            description="debates (default) or vorstoesse"),
     ):
+        _require_curia_vista()
         query = query or q or ""
         if not (query or business or bbl):
             raise HTTPException(status_code=422, detail="Pass `query`, `business` or `bbl`.")
@@ -39520,6 +39529,7 @@ setInterval(load, 30000);
     @rest_api.get("/debates/{debate_id}", tags=["Materialien"],
                   summary="One debate block (speech) with per-passage AB cites")
     async def api_get_debate(debate_id: int):
+        _require_curia_vista()
         result = await asyncio.to_thread(get_debate, debate_id=debate_id)
         if result.get("found") is False:
             raise HTTPException(status_code=404, detail=result["error"])
@@ -39528,6 +39538,7 @@ setInterval(load, 30000);
     @rest_api.get("/debates/historical/{unit_id}", tags=["Materialien"],
                   summary="One scanned Bulletin item 1891-1999, page by page")
     async def api_get_hist_debate(unit_id: int):
+        _require_curia_vista()
         result = await asyncio.to_thread(get_debate, unit_id=unit_id)
         if result.get("found") is False:
             raise HTTPException(status_code=404, detail=result["error"])
@@ -39537,6 +39548,7 @@ setInterval(load, 30000);
                   summary="One parliamentary Geschäft (Curia Vista) with texts and debates")
     async def api_get_business(business: str,
                                language: str = Query(None, pattern="^(de|fr|it)$")):
+        _require_curia_vista()
         result = await asyncio.to_thread(get_business, business=business, language=language)
         if result.get("found") is False:
             raise HTTPException(status_code=404, detail=result["error"])

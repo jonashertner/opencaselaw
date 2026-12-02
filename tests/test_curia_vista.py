@@ -466,3 +466,12 @@ def test_rest_debate_routes(rest_client):
     assert rest_client.get("/api/debates/999").status_code == 404
     tool = rest_client.post("/api/tool/get_debate", json={"debate_id": 3}).json()
     assert tool["passages"][0]["text"] == "Zweite Lesung zum Spielbankengesetz."
+
+
+def test_rest_debate_routes_answer_503_without_the_db(rest_client, server, monkeypatch):
+    """Before curia_vista.db is deployed the routes must not answer 200 with
+    an error body (review of 2026-12-02)."""
+    monkeypatch.setattr(server, "_curia_vista_available", lambda: False)
+    for path, params in [("/api/debates", {"q": "Spielbankengesetz"}), ("/api/debates/1", None),
+                         ("/api/debates/historical/1", None), ("/api/business/99.018", None)]:
+        assert rest_client.get(path, params=params).status_code == 503, path
