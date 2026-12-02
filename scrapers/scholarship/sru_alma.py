@@ -407,10 +407,11 @@ def _save_state(out_dir: Path, key: str, st: dict) -> None:
 PAGE_RETRY_BACKOFF_S = (10, 60, 180)
 
 
-def _page(fetch, url: str) -> tuple[int, list[ET.Element]]:
-    """One SRU page, retried on Alma's transient diagnostic ("Catalog search
-    has encountered an error", seen mid-walk on 2026-12-02)."""
-    for wait in PAGE_RETRY_BACKOFF_S + (None,):
+def _page(fetch, url: str,
+          backoff: tuple[int, ...] = PAGE_RETRY_BACKOFF_S) -> tuple[int, list[ET.Element]]:
+    """One SRU page, retried on Alma's diagnostic "Catalog search has
+    encountered an error" (seen on 2026-12-02)."""
+    for wait in tuple(backoff) + (None,):
         try:
             return _parse_response(fetch(url))
         except (RuntimeError, ET.ParseError) as e:
@@ -446,6 +447,32 @@ def harvest_slice(cat: AlmaCatalogue, s: dict, *, hi_year: int, out_file: Path,
     return n
 
 
+def _narrow(fetch, cat: AlmaCatalogue, q: str, start: int,
+            name: str) -> tuple[int, list[ET.Element]]:
+    """A page that keeps failing holds a record Alma cannot serve (2026-12-02:
+    Helveticat 2020-2027, records 2301-2350, failed on every attempt while
+    every other page answered). Re-read the page in tens, then ones, and skip
+    only the record(s) that still fail."""
+    total, out = 0, []
+    for sub in range(start, start + PAGE_SIZE, 10):
+        try:
+            t, recs = _page(fetch, _sru_url(cat.base_url, q, start=sub, maximum=10),
+                            backoff=(5,))
+            total, out = max(total, t), out + recs
+            continue
+        except RuntimeError:
+            pass
+        for one in range(sub, sub + 10):
+            try:
+                t, recs = _page(fetch, _sru_url(cat.base_url, q, start=one, maximum=1),
+                                backoff=(5,))
+                total, out = max(total, t), out + recs
+            except RuntimeError:
+                log.error("%s slice %s: record #%d cannot be retrieved from the "
+                          "catalogue — skipped", cat.key, name, one)
+    return total, out
+
+
 def _walk_slice(cat: AlmaCatalogue, q: str, tmp: Path, seen: set[str], *,
                 rate_limit: float, fetch, deadline: float | None, name: str) -> int:
     n = 0
@@ -454,8 +481,11 @@ def _walk_slice(cat: AlmaCatalogue, q: str, tmp: Path, seen: set[str], *,
         while True:
             if deadline is not None and time.monotonic() > deadline:
                 raise TimeoutError(name)
-            total, recs = _page(fetch, _sru_url(
-                cat.base_url, q, start=start, maximum=PAGE_SIZE))
+            try:
+                total, recs = _page(fetch, _sru_url(
+                    cat.base_url, q, start=start, maximum=PAGE_SIZE))
+            except RuntimeError:
+                total, recs = _narrow(fetch, cat, q, start, name)
             for r in recs:
                 d = marc_to_dict(r, cat)
                 if d is None or d["source_record_id"] in seen:

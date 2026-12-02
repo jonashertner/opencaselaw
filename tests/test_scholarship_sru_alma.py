@@ -236,3 +236,28 @@ def test_persistent_catalogue_error_leaves_no_partial(tmp_path, monkeypatch):
         sru_alma.harvest_slice(CAT, s, hi_year=2027, out_file=out, rate_limit=0,
                                fetch=lambda url, **kw: b"<not-xml")
     assert not out.exists() and not out.with_name(out.name + ".tmp").exists()
+
+
+def test_poison_record_is_isolated_and_skipped(tmp_path, monkeypatch):
+    """One record breaks every page that contains it; the rest are kept."""
+    monkeypatch.setattr(sru_alma.time, "sleep", lambda s: None)
+    monkeypatch.setattr(sru_alma, "PAGE_SIZE", 20)
+    recs = [_marc(f"r{i}", 2021) for i in range(30)]
+    poison = 13                                  # 0-based index → record #14
+    diag = (b'<searchRetrieveResponse xmlns="http://www.loc.gov/zing/srw/" '
+            b'xmlns:diag="http://www.loc.gov/zing/srw/diagnostic/"><diagnostics>'
+            b'<diag:diagnostic><diag:message>Catalog search has encountered an error'
+            b'</diag:message></diag:diagnostic></diagnostics></searchRetrieveResponse>')
+
+    def fetch(url, **kw):
+        q = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(url).query))
+        a, m = int(q["startRecord"]) - 1, int(q["maximumRecords"])
+        if a <= poison < a + m:
+            return diag
+        return _resp(len(recs), recs[a:a + m])
+
+    s = {"lo": 2021, "hi": 2021, "expected": 30, "truncated": False}
+    out = tmp_path / "2021-2021.jsonl"
+    n = sru_alma.harvest_slice(CAT, s, hi_year=2027, out_file=out, rate_limit=0, fetch=fetch)
+    ids = [json.loads(l)["source_record_id"] for l in out.read_text().splitlines()]
+    assert n == 29 and "helveticat_law:r13" not in ids and "helveticat_law:r14" in ids
