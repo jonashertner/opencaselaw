@@ -1,0 +1,3045 @@
+{
+ "floor": 163,
+ "best_estimate": 187,
+ "arbitral": [
+  {
+   "body": "SIX Swiss Exchange — Schiedsgericht",
+   "court_code": "six_ser",
+   "rows": 7
+  },
+  {
+   "body": "Schweizer Sportgericht / Disziplinarkammer des Schweizer Sports (TA-SST; not CAS)",
+   "court_code": "ta_sst",
+   "rows": 121
+  },
+  {
+   "body": "Tribunal arbitral des assurances (VD, chamber TARB)",
+   "court_code": "vd_gerichte / vd_findinfo",
+   "rows": 116
+  },
+  {
+   "body": "Tribunal arbitral (NE, chamber TARB)",
+   "court_code": "ne_gerichte",
+   "rows": 9
+  }
+ ],
+ "bodies": [
+  {
+   "canton": "CH",
+   "body": "Bundesamt für Zoll und Grenzsicherheit (BAZG)",
+   "kind": "authority",
+   "court_codes": [
+    "bazg"
+   ],
+   "chamber_values": [],
+   "rows": 123,
+   "in_floor": true,
+   "evidence": "registry: own authority; chamber values are publication series, not courts"
+  },
+  {
+   "canton": "CH",
+   "body": "Eidg. Datenschutz- und Öffentlichkeitsbeauftragter (EDÖB)",
+   "kind": "authority",
+   "court_codes": [
+    "edoeb"
+   ],
+   "chamber_values": [],
+   "rows": 1836,
+   "in_floor": true,
+   "evidence": "registry: own authority"
+  },
+  {
+   "canton": "CH",
+   "body": "Eidg. Elektrizitätskommission (ElCom)",
+   "kind": "authority",
+   "court_codes": [
+    "elcom"
+   ],
+   "chamber_values": [],
+   "rows": 436,
+   "in_floor": true,
+   "evidence": "registry: own authority"
+  },
+  {
+   "canton": "CH",
+   "body": "Eidg. Kommunikationskommission (ComCom)",
+   "kind": "authority",
+   "court_codes": [
+    "comcom"
+   ],
+   "chamber_values": [],
+   "rows": 64,
+   "in_floor": true,
+   "evidence": "registry: own authority"
+  },
+  {
+   "canton": "CH",
+   "body": "Eidg. Postkommission (PostCom)",
+   "kind": "authority",
+   "court_codes": [
+    "postcom"
+   ],
+   "chamber_values": [],
+   "rows": 338,
+   "in_floor": true,
+   "evidence": "registry: own authority"
+  },
+  {
+   "canton": "CH",
+   "body": "Unabhängige Beschwerdeinstanz für Radio und Fernsehen (UBI)",
+   "kind": "authority",
+   "court_codes": [
+    "ubi"
+   ],
+   "chamber_values": [],
+   "rows": 684,
+   "in_floor": true,
+   "evidence": "registry: own authority"
+  },
+  {
+   "canton": "CH",
+   "body": "Eidg. Schiedskommission für die Verwertung von Urheberrechten und verwandten Schutzrechten (ESchK)",
+   "kind": "authority",
+   "court_codes": [
+    "eschk"
+   ],
+   "chamber_values": [],
+   "rows": 419,
+   "in_floor": true,
+   "evidence": "registry: own authority"
+  },
+  {
+   "canton": "CH",
+   "body": "Eidg. Spielbankenkommission (ESBK)",
+   "kind": "authority",
+   "court_codes": [
+    "esbk"
+   ],
+   "chamber_values": [],
+   "rows": 65,
+   "in_floor": true,
+   "evidence": "registry: own authority"
+  },
+  {
+   "canton": "CH",
+   "body": "Eidg. Steuerverwaltung (ESTV), Kreisschreiben",
+   "kind": "authority",
+   "court_codes": [
+    "estv"
+   ],
+   "chamber_values": [],
+   "rows": 3,
+   "in_floor": false,
+   "evidence": "registry: own authority | WS5 review 2026-12-02: no row of this body is identifiable in the chamber field (or the rows are circulars, not decisions): best estimate only."
+  },
+  {
+   "canton": "CH",
+   "body": "FINMA",
+   "kind": "authority",
+   "court_codes": [
+    "finma",
+    "finma_versicherungsrecht"
+   ],
+   "chamber_values": [],
+   "rows": 3040,
+   "in_floor": true,
+   "evidence": "registry: finma_versicherungsrecht is FINMA's insurance-law practice, same authority"
+  },
+  {
+   "canton": "CH",
+   "body": "Eidg. Revisionsaufsichtsbehörde (RAB)",
+   "kind": "authority",
+   "court_codes": [
+    "rab"
+   ],
+   "chamber_values": [],
+   "rows": 5,
+   "in_floor": true,
+   "evidence": "registry: own authority"
+  },
+  {
+   "canton": "CH",
+   "body": "Preisüberwachung",
+   "kind": "authority",
+   "court_codes": [
+    "preisueberwacher"
+   ],
+   "chamber_values": [],
+   "rows": 30,
+   "in_floor": true,
+   "evidence": "registry: own authority"
+  },
+  {
+   "canton": "CH",
+   "body": "Wettbewerbskommission (WEKO)",
+   "kind": "authority",
+   "court_codes": [
+    "weko"
+   ],
+   "chamber_values": [],
+   "rows": 299,
+   "in_floor": true,
+   "evidence": "registry: own authority"
+  },
+  {
+   "canton": "CH",
+   "body": "Übernahmekommission (UEK)",
+   "kind": "authority",
+   "court_codes": [
+    "uek"
+   ],
+   "chamber_values": [],
+   "rows": 788,
+   "in_floor": true,
+   "evidence": "registry: own authority"
+  },
+  {
+   "canton": "CH",
+   "body": "Militärkassationsgericht (MKG)",
+   "kind": "court",
+   "court_codes": [
+    "mkg"
+   ],
+   "chamber_values": [],
+   "rows": 1247,
+   "in_floor": true,
+   "evidence": "registry: own federal court, not the Bundesgericht"
+  },
+  {
+   "canton": "CH",
+   "body": "Bundespatentgericht",
+   "kind": "court",
+   "court_codes": [
+    "bpatger"
+   ],
+   "chamber_values": [],
+   "rows": 204,
+   "in_floor": true,
+   "evidence": "registry: own federal court"
+  },
+  {
+   "canton": "CH",
+   "body": "Bundesrat (Beschwerdeentscheide)",
+   "kind": "authority",
+   "court_codes": [
+    "ch_bundesrat"
+   ],
+   "chamber_values": [],
+   "rows": 19,
+   "in_floor": true,
+   "evidence": "registry: own authority"
+  },
+  {
+   "canton": "CH",
+   "body": "Bundesstrafgericht (BStGer)",
+   "kind": "court",
+   "court_codes": [
+    "bstger"
+   ],
+   "chamber_values": [
+    "RR",
+    "BB",
+    "SK",
+    "BG",
+    "TPF",
+    "BV",
+    "BE",
+    "BH",
+    "RH",
+    "CA",
+    "BP",
+    "SN",
+    "CR",
+    "BK",
+    "CN",
+    "RP",
+    "BA",
+    "GS"
+   ],
+   "rows": 11952,
+   "in_floor": true,
+   "evidence": "registry: own federal court; chamber values are its internal Kammern"
+  },
+  {
+   "canton": "CH",
+   "body": "Bundesverwaltungsgericht (BVGer)",
+   "kind": "court",
+   "court_codes": [
+    "bvger"
+   ],
+   "chamber_values": [
+    "Abteilung I",
+    "Abteilung II",
+    "Abteilung III",
+    "Abteilung IV",
+    "Abteilung V",
+    "Abteilung VI"
+   ],
+   "rows": 95482,
+   "in_floor": true,
+   "evidence": "registry: own federal court; chambers are its Abteilungen"
+  },
+  {
+   "canton": "CH",
+   "body": "Schweizerische Asylrekurskommission (EMARK, Vorgängerin des BVGer)",
+   "kind": "authority",
+   "court_codes": [
+    "emark"
+   ],
+   "chamber_values": [
+    "EMARK"
+   ],
+   "rows": 433,
+   "in_floor": true,
+   "evidence": "registry: distinct predecessor body with its own decisions held"
+  },
+  {
+   "canton": "CH",
+   "body": "SIX Exchange Regulation / Sanktionskommission",
+   "kind": "authority",
+   "court_codes": [
+    "six_ser"
+   ],
+   "chamber_values": [
+    "Sanktionskommission",
+    "SIX Exchange Regulation",
+    "Beschwerdeinstanz",
+    "Kotierung & Zulassung"
+   ],
+   "rows": 57,
+   "in_floor": true,
+   "evidence": "chamber values: regulatory sanctions body distinct from its Schiedsgericht (listed separately as arbitral)"
+  },
+  {
+   "canton": "AG",
+   "body": "Anwaltskommission (AG)",
+   "kind": "authority",
+   "court_codes": [
+    "ag_anwaltskommission"
+   ],
+   "chamber_values": [
+    "AVV",
+    "AGVE"
+   ],
+   "rows": 32,
+   "in_floor": true,
+   "evidence": "registry: own body"
+  },
+  {
+   "canton": "AG",
+   "body": "Aufsichtskommission (AG)",
+   "kind": "authority",
+   "court_codes": [
+    "ag_aufsichtskommission"
+   ],
+   "chamber_values": [
+    "AGVE",
+    "IVV"
+   ],
+   "rows": 5,
+   "in_floor": true,
+   "evidence": "registry: own body"
+  },
+  {
+   "canton": "AG",
+   "body": "Departement Bildung, Kultur und Sport (AG)",
+   "kind": "authority",
+   "court_codes": [
+    "ag_departement_bks"
+   ],
+   "chamber_values": [],
+   "rows": 19,
+   "in_floor": true,
+   "evidence": "registry: own department"
+  },
+  {
+   "canton": "AG",
+   "body": "Departement Bau, Verkehr und Umwelt (AG)",
+   "kind": "authority",
+   "court_codes": [
+    "ag_departement_bvu",
+    "ag_baugesetzgebung"
+   ],
+   "chamber_values": [
+    "Rechtsabteilung",
+    "Departement Bau, Verkehr und Umwelt",
+    "Baudepartement"
+   ],
+   "rows": 213,
+   "in_floor": true,
+   "evidence": "registry: own department; ag_baugesetzgebung superseded_by it"
+  },
+  {
+   "canton": "AG",
+   "body": "Departement Gesundheit und Soziales (AG)",
+   "kind": "authority",
+   "court_codes": [
+    "ag_departement_gs"
+   ],
+   "chamber_values": [],
+   "rows": 19,
+   "in_floor": true,
+   "evidence": "registry: own department"
+  },
+  {
+   "canton": "AG",
+   "body": "Departement Volkswirtschaft und Inneres (AG)",
+   "kind": "authority",
+   "court_codes": [
+    "ag_departement_vi",
+    "ag_weitere"
+   ],
+   "chamber_values": [
+    "Generalsekretariat / Rechtsdienst",
+    "Gemeindeabteilung",
+    "Departement des Innern",
+    "Departement Volkswirtschaft und Inneres"
+   ],
+   "rows": 46,
+   "in_floor": true,
+   "evidence": "registry + ag_weitere chamber values name the same department"
+  },
+  {
+   "canton": "AG",
+   "body": "Handelsgericht (AG)",
+   "kind": "court",
+   "court_codes": [
+    "ag_handelsgericht"
+   ],
+   "chamber_values": [
+    "1. Kammer",
+    "2. Kammer"
+   ],
+   "rows": 349,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "AG",
+   "body": "Justizgericht (AG)",
+   "kind": "court",
+   "court_codes": [
+    "ag_justizgericht"
+   ],
+   "chamber_values": [
+    "JG"
+   ],
+   "rows": 6,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "AG",
+   "body": "Regierungsrat (AG)",
+   "kind": "authority",
+   "court_codes": [
+    "ag_regierungsrat",
+    "ag_baugesetzgebung"
+   ],
+   "chamber_values": [
+    "RRB",
+    "Regierungsrat"
+   ],
+   "rows": 293,
+   "in_floor": true,
+   "evidence": "registry: own authority"
+  },
+  {
+   "canton": "AG",
+   "body": "Spezialverwaltungsgericht (AG)",
+   "kind": "court",
+   "court_codes": [
+    "ag_spezialverwaltungsgericht"
+   ],
+   "chamber_values": [
+    "Abteilung Steuern",
+    "Abteilung Kausalabgaben und Enteignungen"
+   ],
+   "rows": 1238,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "AG",
+   "body": "Obergericht, Strafgericht (AG)",
+   "kind": "court",
+   "court_codes": [
+    "ag_strafgericht"
+   ],
+   "chamber_values": [
+    "Beschwerdekammer in Strafsachen",
+    "Berufungskammern",
+    "Jugendstrafkammer",
+    "Beschwerdekammer in Jugendstrafsachen"
+   ],
+   "rows": 2253,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "AG",
+   "body": "Versicherungsgericht (AG)",
+   "kind": "court",
+   "court_codes": [
+    "ag_versicherungsgericht"
+   ],
+   "chamber_values": [
+    "1.-4. Kammer"
+   ],
+   "rows": 2176,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "AG",
+   "body": "Verwaltungsgericht (AG)",
+   "kind": "court",
+   "court_codes": [
+    "ag_verwaltungsgericht",
+    "ag_baugesetzgebung"
+   ],
+   "chamber_values": [
+    "1.-3. Kammer",
+    "Verwaltungsgericht"
+   ],
+   "rows": 2041,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "AG",
+   "body": "Obergericht, Zivilgericht (AG)",
+   "kind": "court",
+   "court_codes": [
+    "ag_zivilgericht"
+   ],
+   "chamber_values": [
+    "1.-5. Zivilkammer",
+    "Kammer für Kindes- und Erwachsenenschutz",
+    "Schuldbetreibungs- und Konkurskommission"
+   ],
+   "rows": 2057,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "AG",
+   "body": "Schätzungskommission nach Baugesetz (AG)",
+   "kind": "authority",
+   "court_codes": [
+    "ag_baugesetzgebung"
+   ],
+   "chamber_values": [
+    "Schätzungskommission nach Baugesetz"
+   ],
+   "rows": 1,
+   "in_floor": false,
+   "evidence": "single chamber value, n=1, pre-2021 collection; plausible distinct expropriation-valuation commission but not independently confirmed"
+  },
+  {
+   "canton": "AI",
+   "body": "Kantonsgericht (AI)",
+   "kind": "court",
+   "court_codes": [
+    "ai_gerichte"
+   ],
+   "chamber_values": [
+    "Kantonsgericht"
+   ],
+   "rows": 69,
+   "in_floor": true,
+   "evidence": "registry name 'AI Kantons- und Bezirksgericht' + chamber value"
+  },
+  {
+   "canton": "AI",
+   "body": "Bezirksgericht (AI)",
+   "kind": "court",
+   "court_codes": [
+    "ai_gerichte"
+   ],
+   "chamber_values": [
+    ""
+   ],
+   "rows": 146,
+   "in_floor": true,
+   "evidence": "registry name 'AI Kantons- und Bezirksgericht'; empty-chamber rows are the main (district court) body"
+  },
+  {
+   "canton": "AR",
+   "body": "Obergericht (AR)",
+   "kind": "court",
+   "court_codes": [
+    "ar_gerichte"
+   ],
+   "chamber_values": [
+    "Obergericht",
+    "Obergericht, 1. Abteilung"
+   ],
+   "rows": 280,
+   "in_floor": true,
+   "evidence": "chamber value + registry"
+  },
+  {
+   "canton": "AR",
+   "body": "Kantonsgericht (AR)",
+   "kind": "court",
+   "court_codes": [
+    "ar_gerichte"
+   ],
+   "chamber_values": [
+    "Kantonsgericht"
+   ],
+   "rows": 2,
+   "in_floor": true,
+   "evidence": "distinct chamber value from Obergericht (AR has both)"
+  },
+  {
+   "canton": "AR",
+   "body": "AR cantonal administrative authorities (unidentified, tagged 'Verwaltung')",
+   "kind": "authority",
+   "court_codes": [
+    "ar_gerichte"
+   ],
+   "chamber_values": [
+    "Verwaltung"
+   ],
+   "rows": 15,
+   "in_floor": false,
+   "evidence": "registry name 'AR Obergericht und Verwaltungsbehörden' implies several distinct administrative authorities, but the chamber field only carries the generic tag 'Verwaltung' — which one(s) cannot be told"
+  },
+  {
+   "canton": "BE",
+   "body": "Anwaltsaufsichtsbehörde (BE)",
+   "kind": "authority",
+   "court_codes": [
+    "be_anwaltsaufsicht"
+   ],
+   "chamber_values": [
+    "AA"
+   ],
+   "rows": 81,
+   "in_floor": true,
+   "evidence": "registry: own body"
+  },
+  {
+   "canton": "BE",
+   "body": "Steuerrekurskommission (BE)",
+   "kind": "authority",
+   "court_codes": [
+    "be_steuerrekurs"
+   ],
+   "chamber_values": [
+    ""
+   ],
+   "rows": 378,
+   "in_floor": true,
+   "evidence": "registry: own body"
+  },
+  {
+   "canton": "BE",
+   "body": "Verwaltungsgericht (BE)",
+   "kind": "court",
+   "court_codes": [
+    "be_verwaltungsgericht"
+   ],
+   "chamber_values": [
+    "Sozialversicherungsrechtliche Abteilung",
+    "Verwaltungsrechtliche Abteilung",
+    "Cour des affaires de langue française"
+   ],
+   "rows": 12309,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "BE",
+   "body": "Obergericht (Zivil- und Strafabteilungen) (BE)",
+   "kind": "court",
+   "court_codes": [
+    "be_zivilstraf"
+   ],
+   "chamber_values": [
+    "BK",
+    "SK",
+    "ZK",
+    "ABS",
+    "KES",
+    "HG",
+    "WSG",
+    "CIV",
+    "PEN"
+   ],
+   "rows": 6142,
+   "in_floor": true,
+   "evidence": "registry 'BE Obergericht (Zivil und Straf)'"
+  },
+  {
+   "canton": "BE",
+   "body": "Bau- und Verkehrsdirektion (BE)",
+   "kind": "authority",
+   "court_codes": [
+    "be_bvd"
+   ],
+   "chamber_values": [
+    ""
+   ],
+   "rows": 2253,
+   "in_floor": true,
+   "evidence": "registry: own department"
+  },
+  {
+   "canton": "BE",
+   "body": "Direktion für Inneres und Justiz (BE)",
+   "kind": "authority",
+   "court_codes": [
+    "be_direktionen"
+   ],
+   "chamber_values": [
+    "DIJ"
+   ],
+   "rows": 268,
+   "in_floor": true,
+   "evidence": "chamber value = official abbreviation of a BE Direktion"
+  },
+  {
+   "canton": "BE",
+   "body": "Gesundheits-, Sozial- und Integrationsdirektion (BE, incl. predecessor GEF)",
+   "kind": "authority",
+   "court_codes": [
+    "be_direktionen"
+   ],
+   "chamber_values": [
+    "GSI",
+    "GEF",
+    "gsi"
+   ],
+   "rows": 265,
+   "in_floor": true,
+   "evidence": "chamber values GSI/GEF are the same BE health/welfare directorate before/after its 2022 renaming"
+  },
+  {
+   "canton": "BE",
+   "body": "Justiz-, Gemeinde- und Kirchendirektion (BE)",
+   "kind": "authority",
+   "court_codes": [
+    "be_direktionen"
+   ],
+   "chamber_values": [
+    "JGK"
+   ],
+   "rows": 63,
+   "in_floor": true,
+   "evidence": "chamber value = official abbreviation"
+  },
+  {
+   "canton": "BE",
+   "body": "Bildungs- und Kulturdirektion (BE, incl. predecessor ERZ)",
+   "kind": "authority",
+   "court_codes": [
+    "be_direktionen"
+   ],
+   "chamber_values": [
+    "BKD",
+    "ERZ"
+   ],
+   "rows": 62,
+   "in_floor": true,
+   "evidence": "BKD/ERZ are the same BE education directorate before/after renaming"
+  },
+  {
+   "canton": "BE",
+   "body": "Sicherheitsdirektion (BE, incl. predecessor POM)",
+   "kind": "authority",
+   "court_codes": [
+    "be_weitere"
+   ],
+   "chamber_values": [],
+   "rows": 0,
+   "in_floor": false,
+   "evidence": "scraper code (chamber_rules.be_weitere): BE directorate docket/host codes POM/SID bundled in be_weitere, not separately tagged in the chamber field we read | WS5 review 2026-12-02: no row of this body is identifiable in the chamber field (or the rows are circulars, not decisions): best estimate only."
+  },
+  {
+   "canton": "BE",
+   "body": "Finanzdirektion (BE)",
+   "kind": "authority",
+   "court_codes": [
+    "be_weitere"
+   ],
+   "chamber_values": [],
+   "rows": 0,
+   "in_floor": false,
+   "evidence": "scraper code: FIN bundled in be_weitere, not separately tagged | WS5 review 2026-12-02: no row of this body is identifiable in the chamber field (or the rows are circulars, not decisions): best estimate only."
+  },
+  {
+   "canton": "BE",
+   "body": "Volkswirtschaftsdirektion (BE, incl. predecessor/successor WEU)",
+   "kind": "authority",
+   "court_codes": [
+    "be_weitere"
+   ],
+   "chamber_values": [],
+   "rows": 0,
+   "in_floor": false,
+   "evidence": "scraper code: VOL/WEU bundled in be_weitere, not separately tagged | WS5 review 2026-12-02: no row of this body is identifiable in the chamber field (or the rows are circulars, not decisions): best estimate only."
+  },
+  {
+   "canton": "BE",
+   "body": "Staatskanzlei (BE)",
+   "kind": "authority",
+   "court_codes": [
+    "be_weitere"
+   ],
+   "chamber_values": [],
+   "rows": 0,
+   "in_floor": false,
+   "evidence": "scraper code: STA bundled in be_weitere, not separately tagged | WS5 review 2026-12-02: no row of this body is identifiable in the chamber field (or the rows are circulars, not decisions): best estimate only."
+  },
+  {
+   "canton": "BL",
+   "body": "Kantonsgericht (BL, mit Abteilungen)",
+   "kind": "court",
+   "court_codes": [
+    "bl_gerichte"
+   ],
+   "chamber_values": [
+    "Kantonsgericht",
+    "Kantonsgericht, Abteilung Sozialversicherungsrecht",
+    "Kantonsgericht, Abteilung Strafrecht",
+    ""
+   ],
+   "rows": 17426,
+   "in_floor": true,
+   "evidence": "chamber_rules.py BL_TABLE: one court, Abteilungen Zivil-/Straf-/Verfassungs-Verwaltungs-/Sozialversicherungsrecht"
+  },
+  {
+   "canton": "BL",
+   "body": "Steuergericht (BL)",
+   "kind": "court",
+   "court_codes": [
+    "bl_gerichte"
+   ],
+   "chamber_values": [
+    "Steuergericht"
+   ],
+   "rows": 305,
+   "in_floor": true,
+   "evidence": "chamber_rules.py _BL_COURTS: distinct court from Kantonsgericht"
+  },
+  {
+   "canton": "BL",
+   "body": "Enteignungsgericht (BL)",
+   "kind": "court",
+   "court_codes": [
+    "bl_gerichte"
+   ],
+   "chamber_values": [
+    "Enteignungsgericht"
+   ],
+   "rows": 29,
+   "in_floor": true,
+   "evidence": "chamber_rules.py _BL_COURTS: distinct court"
+  },
+  {
+   "canton": "BL",
+   "body": "Zwangsmassnahmengericht (BL)",
+   "kind": "court",
+   "court_codes": [
+    "bl_gerichte"
+   ],
+   "chamber_values": [
+    "Zwangsmassnahmengericht"
+   ],
+   "rows": 6,
+   "in_floor": true,
+   "evidence": "chamber_rules.py _BL_COURTS: distinct court"
+  },
+  {
+   "canton": "BS",
+   "body": "Appellationsgericht (BS)",
+   "kind": "court",
+   "court_codes": [
+    "bs_appellationsgericht",
+    "bs_gerichte"
+   ],
+   "chamber_values": [
+    "VD",
+    "BES",
+    "SB",
+    "AUS",
+    "BEZ",
+    "ZB",
+    "HB",
+    "DGS",
+    "DG",
+    "KE",
+    "ZK",
+    "DGZ",
+    "VG",
+    "DGV",
+    "ZS",
+    "AS",
+    "BO",
+    "AZ",
+    "ZZ",
+    "BE",
+    "KR"
+   ],
+   "rows": 8894,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "BS",
+   "body": "Aufsichtskommission über die Anwältinnen und Anwälte (BS)",
+   "kind": "authority",
+   "court_codes": [
+    "bs_appellationsgericht"
+   ],
+   "chamber_values": [
+    "AK"
+   ],
+   "rows": 30,
+   "in_floor": true,
+   "evidence": "scraper docstring confirms 30 Aufsichtskommission rows filed under Appellationsgericht; matches chamber value AK=30 exactly"
+  },
+  {
+   "canton": "BS",
+   "body": "Sozialversicherungsgericht (BS)",
+   "kind": "court",
+   "court_codes": [
+    "bs_sozialversicherungsgericht"
+   ],
+   "chamber_values": [
+    "IV",
+    "UV",
+    "AL",
+    "BV",
+    "KV",
+    "EL",
+    "AH",
+    "ZV",
+    "FZ",
+    "EO",
+    "SG",
+    "MV"
+   ],
+   "rows": 2273,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "BS",
+   "body": "Steuerrekurskommission (BS)",
+   "kind": "authority",
+   "court_codes": [
+    "bs_steuerrekurskommission"
+   ],
+   "chamber_values": [
+    "STRK"
+   ],
+   "rows": 50,
+   "in_floor": true,
+   "evidence": "registry: own body"
+  },
+  {
+   "canton": "BS",
+   "body": "Zivilgericht (BS)",
+   "kind": "court",
+   "court_codes": [
+    "bs_zivilgericht"
+   ],
+   "chamber_values": [
+    "K5",
+    "K3",
+    "GS"
+   ],
+   "rows": 4,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "BS",
+   "body": "Personalrekurskommission (BS)",
+   "kind": "authority",
+   "court_codes": [
+    "bs_personalrekurskommission"
+   ],
+   "chamber_values": [
+    ""
+   ],
+   "rows": 15,
+   "in_floor": true,
+   "evidence": "registry: own body"
+  },
+  {
+   "canton": "FR",
+   "body": "Tribunal cantonal (FR, mit Cours/Chambres)",
+   "kind": "court",
+   "court_codes": [
+    "fr_gerichte"
+   ],
+   "chamber_values": [
+    "Chambre pénale",
+    "Ie Cour d'appel civil",
+    "IIe Cour d'appel civil",
+    "Chambre des poursuites et faillites",
+    "IIe Cour administrative",
+    "Ie Cour administrative",
+    "Cour d'appel pénal",
+    "IIIe Cour administrative",
+    "Ie Cour des assurances sociales",
+    "IIe Cour des assurances sociales",
+    "Cour de protection de l'enfant et de l'adulte",
+    "Steuergerichtshof",
+    "ARB"
+   ],
+   "rows": 14923,
+   "in_floor": true,
+   "evidence": "chamber_rules.py FR_TABLE: one Tribunal cantonal, many Cours"
+  },
+  {
+   "canton": "FR",
+   "body": "Commission du barreau (FR)",
+   "kind": "authority",
+   "court_codes": [
+    "fr_anwaltsaufsicht"
+   ],
+   "chamber_values": [
+    ""
+   ],
+   "rows": 3,
+   "in_floor": true,
+   "evidence": "registry: own body"
+  },
+  {
+   "canton": "GE",
+   "body": "Cour de justice (GE)",
+   "kind": "court",
+   "court_codes": [
+    "ge_gerichte"
+   ],
+   "chamber_values": [
+    "ATAS",
+    "ATA",
+    "ACJC",
+    "ACPR",
+    "DCSO",
+    "AARP",
+    "",
+    "ACST",
+    "CAPH",
+    "CABL",
+    "DAS",
+    "ACOM",
+    "",
+    ""
+   ],
+   "rows": 166412,
+   "in_floor": true,
+   "evidence": "branch_map.py _GE_SERIES + ge_gerichte.py SECTIONS (acjc/caph/cabl/das/dcso/cjp/ata/atas/cst/sommaires): all Cour de Justice chambers"
+  },
+  {
+   "canton": "GE",
+   "body": "Tribunal pénal (GE)",
+   "kind": "court",
+   "court_codes": [
+    "ge_gerichte"
+   ],
+   "chamber_values": [
+    "JTDP",
+    "JTCO",
+    "JTCR",
+    "JTP"
+   ],
+   "rows": 827,
+   "in_floor": true,
+   "evidence": "ge_gerichte.py SECTIONS['jtp']='GE_TP_001' Tribunal pénal, own internal code prefix distinct from Cour de Justice (GE_CJ)"
+  },
+  {
+   "canton": "GE",
+   "body": "Tribunal administratif de première instance (GE, JTAPI)",
+   "kind": "court",
+   "court_codes": [
+    "ge_gerichte"
+   ],
+   "chamber_values": [
+    "JTAPI"
+   ],
+   "rows": 2879,
+   "in_floor": true,
+   "evidence": "ge_gerichte.py SECTIONS['dccr']='GE_TAPI_001'; task rule names JTAPI explicitly"
+  },
+  {
+   "canton": "GE",
+   "body": "Commission du barreau (GE, DCBA)",
+   "kind": "authority",
+   "court_codes": [
+    "ge_gerichte"
+   ],
+   "chamber_values": [
+    "DCBA"
+   ],
+   "rows": 97,
+   "in_floor": true,
+   "evidence": "ge_gerichte.py SECTIONS['dcba']='GE_DCBA_001' attorney discipline; chamber value DCBA=97 confirms"
+  },
+  {
+   "canton": "GE",
+   "body": "Autorité d'assistance juridique (GE, DAAJ)",
+   "kind": "authority",
+   "court_codes": [
+    "ge_gerichte"
+   ],
+   "chamber_values": [
+    "DAAJ"
+   ],
+   "rows": 1839,
+   "in_floor": true,
+   "evidence": "ge_gerichte.py SECTIONS['aj']='GE_CJ_005' Autorité de surveillance/assistance juridique; chamber value DAAJ=1839"
+  },
+  {
+   "canton": "GE",
+   "body": "Tribunal de protection de l'adulte et de l'enfant (GE)",
+   "kind": "court",
+   "court_codes": [
+    "ge_gerichte"
+   ],
+   "chamber_values": [],
+   "rows": 0,
+   "in_floor": false,
+   "evidence": "ge_gerichte.py SECTIONS['parp']/['pcpr'] (Protection de l'adulte, requêtes / curatelle-privation), own internal codes distinct from Cour de Justice; task rule names this body explicitly; no distinguishing chamber tag found so rows fall in the main bucket | WS5 review 2026-12-02: no row of this body is identifiable in the chamber field (or the rows are circulars, not decisions): best estimate only."
+  },
+  {
+   "canton": "GE",
+   "body": "Commission de taxation (GE)",
+   "kind": "authority",
+   "court_codes": [
+    "ge_gerichte"
+   ],
+   "chamber_values": [],
+   "rows": 0,
+   "in_floor": false,
+   "evidence": "ge_gerichte.py SECTIONS['comtax']='GE_CJ_008' Commission de taxation, own internal code; no distinguishing chamber tag found | WS5 review 2026-12-02: no row of this body is identifiable in the chamber field (or the rows are circulars, not decisions): best estimate only."
+  },
+  {
+   "canton": "GE",
+   "body": "Cour d'appel du Pouvoir judiciaire (GE, CAPJ)",
+   "kind": "authority",
+   "court_codes": [
+    "ge_gerichte"
+   ],
+   "chamber_values": [
+    "CAPJ"
+   ],
+   "rows": 68,
+   "in_floor": true,
+   "evidence": "ge_gerichte.py SECTIONS['capj']='GE_CAPJ_001', own internal code prefix distinct from Cour de Justice; chamber value CAPJ=68"
+  },
+  {
+   "canton": "GE",
+   "body": "OCA (GE, unidentified)",
+   "kind": "authority",
+   "court_codes": [
+    "ge_gerichte"
+   ],
+   "chamber_values": [
+    "OCA"
+   ],
+   "rows": 95,
+   "in_floor": false,
+   "evidence": "ge_gerichte.py SECTIONS['oca']='GE_CJ_012' but the comment does not expand the abbreviation; cannot confirm what body this is"
+  },
+  {
+   "canton": "GL",
+   "body": "Obergericht (GL)",
+   "kind": "court",
+   "court_codes": [
+    "gl_gerichte"
+   ],
+   "chamber_values": [
+    "OG"
+   ],
+   "rows": 245,
+   "in_floor": true,
+   "evidence": "scraper docstring 'Court instances: OG, VG, SG, ZG'"
+  },
+  {
+   "canton": "GL",
+   "body": "Verwaltungsgericht (GL)",
+   "kind": "court",
+   "court_codes": [
+    "gl_gerichte"
+   ],
+   "chamber_values": [
+    "VG"
+   ],
+   "rows": 439,
+   "in_floor": true,
+   "evidence": "scraper docstring"
+  },
+  {
+   "canton": "GL",
+   "body": "Zivilgericht (GL)",
+   "kind": "court",
+   "court_codes": [
+    "gl_gerichte"
+   ],
+   "chamber_values": [
+    "ZG"
+   ],
+   "rows": 6,
+   "in_floor": false,
+   "evidence": "scraper docstring lists 'ZG' as a court instance (n=6, low confidence it is not noise)"
+  },
+  {
+   "canton": "GL",
+   "body": "Strafgericht (GL)",
+   "kind": "court",
+   "court_codes": [
+    "gl_gerichte"
+   ],
+   "chamber_values": [
+    "SG"
+   ],
+   "rows": 3,
+   "in_floor": false,
+   "evidence": "scraper docstring lists 'SG' as a court instance (n=3, low confidence)"
+  },
+  {
+   "canton": "GR",
+   "body": "Kantonsgericht (GR, mit Abteilungen/Praxis PKG)",
+   "kind": "court",
+   "court_codes": [
+    "gr_gerichte"
+   ],
+   "chamber_values": [
+    "ZK1",
+    "ZK2",
+    "SK1",
+    "SK2",
+    "ZR1",
+    "SB",
+    "BK",
+    "SKG",
+    "SBK",
+    "ERZ",
+    "PKG"
+   ],
+   "rows": 5266,
+   "in_floor": true,
+   "evidence": "registry 'GR Obergericht und Verwaltungsgericht' (current name Kantonsgericht); branch_map.py GR_SERIES; PKG = its own published Praxis series"
+  },
+  {
+   "canton": "GR",
+   "body": "Verwaltungsgericht (GR, mit Abteilungen/Praxis PVG)",
+   "kind": "court",
+   "court_codes": [
+    "gr_gerichte"
+   ],
+   "chamber_values": [
+    "S",
+    "U",
+    "R",
+    "A",
+    "VR3",
+    "SF",
+    "SR2",
+    "SV2",
+    "SV1",
+    "PVG"
+   ],
+   "rows": 7736,
+   "in_floor": true,
+   "evidence": "registry; PVG = its own published Praxis series"
+  },
+  {
+   "canton": "JU",
+   "body": "Tribunal cantonal (JU)",
+   "kind": "court",
+   "court_codes": [
+    "ju_gerichte"
+   ],
+   "chamber_values": [
+    "ADM",
+    "CC",
+    "CPR",
+    "ASS",
+    "CP",
+    "CON",
+    "CPF",
+    "CIV",
+    "CA"
+   ],
+   "rows": 1204,
+   "in_floor": true,
+   "evidence": "registry 'JU Tribunal cantonal'"
+  },
+  {
+   "canton": "JU",
+   "body": "Tribunal de première instance (JU, TPI)",
+   "kind": "court",
+   "court_codes": [
+    "ju_gerichte"
+   ],
+   "chamber_values": [
+    "TPI"
+   ],
+   "rows": 52,
+   "in_floor": true,
+   "evidence": "scraper docstring 'Tribunal cantonal (TC) + Tribunal de première instance (TPI)'; chamber value TPI=52"
+  },
+  {
+   "canton": "LU",
+   "body": "Kantonsgericht (LU, inkl. Vorgängerin Obergericht)",
+   "kind": "court",
+   "court_codes": [
+    "lu_gerichte"
+   ],
+   "chamber_values": [
+    "OG",
+    "Kantonsgericht / 1.-4. Abteilung",
+    "Obergericht / I./II. Kammer",
+    "Obergericht / 1. Abteilung",
+    ""
+   ],
+   "rows": 3798,
+   "in_floor": true,
+   "evidence": "registry 'LU Kantonsgericht'; OG is the pre-2010-reform name of the same court"
+  },
+  {
+   "canton": "LU",
+   "body": "Regierungsrat (LU)",
+   "kind": "authority",
+   "court_codes": [
+    "lu_gerichte"
+   ],
+   "chamber_values": [
+    "Regierungsrat"
+   ],
+   "rows": 15,
+   "in_floor": true,
+   "evidence": "chamber value"
+  },
+  {
+   "canton": "LU",
+   "body": "Justiz- und Sicherheitsdepartement (LU)",
+   "kind": "authority",
+   "court_codes": [
+    "lu_gerichte"
+   ],
+   "chamber_values": [
+    "JSD"
+   ],
+   "rows": 88,
+   "in_floor": true,
+   "evidence": "chamber value = LU department abbreviation"
+  },
+  {
+   "canton": "LU",
+   "body": "Gesundheits- und Sozialdepartement (LU)",
+   "kind": "authority",
+   "court_codes": [
+    "lu_gerichte"
+   ],
+   "chamber_values": [
+    "GSD"
+   ],
+   "rows": 41,
+   "in_floor": true,
+   "evidence": "chamber value"
+  },
+  {
+   "canton": "LU",
+   "body": "Bildungs- und Kulturdepartement (LU)",
+   "kind": "authority",
+   "court_codes": [
+    "lu_gerichte"
+   ],
+   "chamber_values": [
+    "BKD"
+   ],
+   "rows": 35,
+   "in_floor": true,
+   "evidence": "chamber value"
+  },
+  {
+   "canton": "LU",
+   "body": "Baudepartement (LU)",
+   "kind": "authority",
+   "court_codes": [
+    "lu_gerichte"
+   ],
+   "chamber_values": [
+    "BD"
+   ],
+   "rows": 5,
+   "in_floor": true,
+   "evidence": "chamber value"
+  },
+  {
+   "canton": "LU",
+   "body": "Volkswirtschaftsdepartement (LU)",
+   "kind": "authority",
+   "court_codes": [
+    "lu_gerichte"
+   ],
+   "chamber_values": [
+    "VD"
+   ],
+   "rows": 4,
+   "in_floor": true,
+   "evidence": "chamber value"
+  },
+  {
+   "canton": "LU",
+   "body": "JGKD (LU, unidentified department)",
+   "kind": "authority",
+   "court_codes": [
+    "lu_gerichte"
+   ],
+   "chamber_values": [
+    "JGKD"
+   ],
+   "rows": 5,
+   "in_floor": false,
+   "evidence": "chamber value present but exact department name/whether distinct from JSD not confirmed"
+  },
+  {
+   "canton": "LU",
+   "body": "MPUD (LU, unidentified department)",
+   "kind": "authority",
+   "court_codes": [
+    "lu_gerichte"
+   ],
+   "chamber_values": [
+    "MPUD"
+   ],
+   "rows": 8,
+   "in_floor": false,
+   "evidence": "chamber value present but exact department name not confirmed"
+  },
+  {
+   "canton": "NE",
+   "body": "Tribunal cantonal (NE, mit Cours/Chambres)",
+   "kind": "court",
+   "court_codes": [
+    "ne_gerichte"
+   ],
+   "chamber_values": [
+    "CDP",
+    "TA",
+    "CCC",
+    "CCP",
+    "CACIV",
+    "CPEN",
+    "CC",
+    "CHAC",
+    "CCIV",
+    "ASA",
+    "POL",
+    "MP",
+    "RCHAC",
+    ""
+   ],
+   "rows": 6013,
+   "in_floor": true,
+   "evidence": "registry 'NE Tribunal cantonal'; docstring 'Court instances: 24+ (1e Cour civile, Chambre d'arbitrage, etc.)'"
+  },
+  {
+   "canton": "NE",
+   "body": "Conseil d'État (NE)",
+   "kind": "authority",
+   "court_codes": [
+    "ne_jurisprudence_adm"
+   ],
+   "chamber_values": [
+    "CE"
+   ],
+   "rows": 320,
+   "in_floor": true,
+   "evidence": "scraper docstring: administrative-recourse decisions of the Conseil d'État"
+  },
+  {
+   "canton": "NE",
+   "body": "Chancellerie d'État (NE)",
+   "kind": "authority",
+   "court_codes": [
+    "ne_jurisprudence_adm"
+   ],
+   "chamber_values": [
+    "CHANC"
+   ],
+   "rows": 14,
+   "in_floor": true,
+   "evidence": "chamber value"
+  },
+  {
+   "canton": "NE",
+   "body": "NE cantonal départements (several, exact mapping over reorganisations uncertain)",
+   "kind": "collection",
+   "court_codes": [
+    "ne_jurisprudence_adm"
+   ],
+   "chamber_values": [
+    "DEC",
+    "DEAS",
+    "DGT",
+    "DDTE",
+    "DSAS",
+    "DECS",
+    "DJSF",
+    "DJSC",
+    "DEF",
+    "DESC",
+    "DFS",
+    "DFDS",
+    "DSJS",
+    "DSDC"
+   ],
+   "rows": 1326,
+   "in_floor": false,
+   "evidence": "scraper docstring confirms cantonal departments (Service juridique de l'État) decide here; ~5-9 distinct départements likely across NE's several government reorganisations 1993-2026, but exact count and which codes are renamings of the same department vs. genuinely different departments is not confirmed"
+  },
+  {
+   "canton": "NE",
+   "body": "Autorité de recours en matière de marchés publics (NE, ARMP)",
+   "kind": "authority",
+   "court_codes": [
+    "ne_gerichte"
+   ],
+   "chamber_values": [
+    "ARMP"
+   ],
+   "rows": 933,
+   "in_floor": false,
+   "evidence": "chamber value is substantial (933 rows) and the expansion is plausible for a procurement-appeals authority, but not confirmed against an NE source"
+  },
+  {
+   "canton": "NE",
+   "body": "Autorité de recours en matière de constructions (NE, ARMC)",
+   "kind": "authority",
+   "court_codes": [
+    "ne_gerichte"
+   ],
+   "chamber_values": [
+    "ARMC"
+   ],
+   "rows": 468,
+   "in_floor": false,
+   "evidence": "plausible expansion, not confirmed"
+  },
+  {
+   "canton": "NE",
+   "body": "Chambre des mineurs, de la protection de l'enfant et de l'adulte (NE, CMPEA)",
+   "kind": "court",
+   "court_codes": [
+    "ne_gerichte"
+   ],
+   "chamber_values": [
+    "CMPEA"
+   ],
+   "rows": 319,
+   "in_floor": false,
+   "evidence": "plausible NE equivalent of the GE/task-listed 'Tribunal de protection de l'adulte et de l'enfant' type body, not confirmed"
+  },
+  {
+   "canton": "NE",
+   "body": "Autorité de surveillance de la profession d'avocat (NE, ASLP/ASSLP)",
+   "kind": "authority",
+   "court_codes": [
+    "ne_gerichte"
+   ],
+   "chamber_values": [
+    "ASLP",
+    "ASSLP"
+   ],
+   "rows": 113,
+   "in_floor": false,
+   "evidence": "plausible attorney-oversight authority, abbreviation not confirmed"
+  },
+  {
+   "canton": "NE",
+   "body": "ATS (NE, unidentified authority)",
+   "kind": "authority",
+   "court_codes": [
+    "ne_gerichte"
+   ],
+   "chamber_values": [
+    "ATS"
+   ],
+   "rows": 49,
+   "in_floor": false,
+   "evidence": "abbreviation not confirmed"
+  },
+  {
+   "canton": "NW",
+   "body": "Obergericht (NW, mit Abteilungen)",
+   "kind": "court",
+   "court_codes": [
+    "nw_gerichte"
+   ],
+   "chamber_values": [
+    "ZA",
+    "SA",
+    "BAZ",
+    "BAS"
+   ],
+   "rows": 4,
+   "in_floor": true,
+   "evidence": "chamber_rules.py NW_TABLE + registry 'NW Obergericht und Verwaltungsgericht'"
+  },
+  {
+   "canton": "NW",
+   "body": "Verwaltungsgericht (NW, mit Abteilungen)",
+   "kind": "court",
+   "court_codes": [
+    "nw_gerichte"
+   ],
+   "chamber_values": [
+    "SV",
+    "VA",
+    "ST"
+   ],
+   "rows": 3,
+   "in_floor": true,
+   "evidence": "chamber_rules.py NW_TABLE"
+  },
+  {
+   "canton": "OW",
+   "body": "Obergericht (OW)",
+   "kind": "court",
+   "court_codes": [
+    "ow_gerichte"
+   ],
+   "chamber_values": [
+    "OGVE"
+   ],
+   "rows": 228,
+   "in_floor": true,
+   "evidence": "registry 'OW Obergericht und Verwaltungsgericht'; docstring 'OGVE series'"
+  },
+  {
+   "canton": "OW",
+   "body": "Verwaltungsgericht (OW)",
+   "kind": "court",
+   "court_codes": [
+    "ow_gerichte"
+   ],
+   "chamber_values": [
+    "VVGE",
+    "AbR"
+   ],
+   "rows": 1974,
+   "in_floor": true,
+   "evidence": "registry; VVGE/AbR are its published report series"
+  },
+  {
+   "canton": "SG",
+   "body": "Handelsgericht (SG)",
+   "kind": "court",
+   "court_codes": [
+    "sg_handelsgericht"
+   ],
+   "chamber_values": [
+    "Handelsgericht"
+   ],
+   "rows": 48,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "SG",
+   "body": "Kantonsgericht (SG)",
+   "kind": "court",
+   "court_codes": [
+    "sg_kantonsgericht"
+   ],
+   "chamber_values": [
+    "Kantonsgericht"
+   ],
+   "rows": 1058,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "SG",
+   "body": "Versicherungsgericht (SG)",
+   "kind": "court",
+   "court_codes": [
+    "sg_versicherungsgericht"
+   ],
+   "chamber_values": [
+    "Versicherungsgericht"
+   ],
+   "rows": 7661,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "SG",
+   "body": "Verwaltungsgericht (SG)",
+   "kind": "court",
+   "court_codes": [
+    "sg_verwaltungsgericht"
+   ],
+   "chamber_values": [
+    "Verwaltungsgericht"
+   ],
+   "rows": 2816,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "SG",
+   "body": "Verwaltungsrekurskommission (SG)",
+   "kind": "authority",
+   "court_codes": [
+    "sg_verwaltungsrekurskommission"
+   ],
+   "chamber_values": [
+    "Verwaltungsrekurskommission"
+   ],
+   "rows": 1175,
+   "in_floor": true,
+   "evidence": "registry: own body"
+  },
+  {
+   "canton": "SG",
+   "body": "Bau- und Umweltdepartement (SG)",
+   "kind": "authority",
+   "court_codes": [
+    "sg_publikationen",
+    "sg_gerichte"
+   ],
+   "chamber_values": [
+    "Bau- und Umweltdepartement"
+   ],
+   "rows": 573,
+   "in_floor": true,
+   "evidence": "chamber value"
+  },
+  {
+   "canton": "SG",
+   "body": "Sicherheits- und Justizdepartement (SG)",
+   "kind": "authority",
+   "court_codes": [
+    "sg_publikationen"
+   ],
+   "chamber_values": [
+    "Sicherheits- und Justizdepartement"
+   ],
+   "rows": 110,
+   "in_floor": true,
+   "evidence": "chamber value"
+  },
+  {
+   "canton": "SG",
+   "body": "Volkswirtschaftsdepartement (SG)",
+   "kind": "authority",
+   "court_codes": [
+    "sg_publikationen"
+   ],
+   "chamber_values": [
+    "Volkswirtschaftsdepartement"
+   ],
+   "rows": 50,
+   "in_floor": true,
+   "evidence": "chamber value"
+  },
+  {
+   "canton": "SG",
+   "body": "Departement des Innern (SG)",
+   "kind": "authority",
+   "court_codes": [
+    "sg_publikationen"
+   ],
+   "chamber_values": [
+    "Departement des Innern"
+   ],
+   "rows": 38,
+   "in_floor": true,
+   "evidence": "chamber value"
+  },
+  {
+   "canton": "SG",
+   "body": "Bildungsdepartement (SG)",
+   "kind": "authority",
+   "court_codes": [
+    "sg_publikationen"
+   ],
+   "chamber_values": [
+    "Bildungsdepartement"
+   ],
+   "rows": 14,
+   "in_floor": true,
+   "evidence": "chamber value"
+  },
+  {
+   "canton": "SG",
+   "body": "Finanzdepartement (SG)",
+   "kind": "authority",
+   "court_codes": [
+    "sg_publikationen"
+   ],
+   "chamber_values": [
+    "Finanzdepartement"
+   ],
+   "rows": 1,
+   "in_floor": true,
+   "evidence": "chamber value (n=1, thin but a clean named department)"
+  },
+  {
+   "canton": "SG",
+   "body": "SG Kreisgerichte (district courts, unidentified)",
+   "kind": "collection",
+   "court_codes": [
+    "sg_gerichte"
+   ],
+   "chamber_values": [
+    "B",
+    "IV",
+    "BZ",
+    "HG",
+    "FS",
+    "EL",
+    "UV",
+    "BES",
+    "ST",
+    "AVI"
+   ],
+   "rows": 1339,
+   "in_floor": false,
+   "evidence": "sg_publikationen.py docstring lists 'Kreisgerichte' among SG courts covered via the legacy sg_gerichte feed, but the chamber field mostly carries insurance-branch or unexplained codes, not Kreisgericht names"
+  },
+  {
+   "canton": "SH",
+   "body": "Obergericht (SH)",
+   "kind": "court",
+   "court_codes": [
+    "sh_gerichte",
+    "sh_obergericht"
+   ],
+   "chamber_values": [
+    ""
+   ],
+   "rows": 818,
+   "in_floor": true,
+   "evidence": "registry: single body, chamber_rules.py SINGLE_BODY confirms"
+  },
+  {
+   "canton": "SO",
+   "body": "Obergericht (SO, mit Kammern)",
+   "kind": "court",
+   "court_codes": [
+    "so_gerichte"
+   ],
+   "chamber_values": [
+    "Zivilkammer",
+    "Strafkammer",
+    "Schuldbetreibungs- und Konkurskammer",
+    "Beschwerdekammer",
+    "Obergericht",
+    "Anklagekammer",
+    "Jugendgerichtskammer"
+   ],
+   "rows": 3470,
+   "in_floor": true,
+   "evidence": "registry 'SO Obergericht und Verwaltungsgericht'; docstring 'Court instances: AK, BK, JK, OG, SC, SK, ZK'"
+  },
+  {
+   "canton": "SO",
+   "body": "Verwaltungsgericht (SO)",
+   "kind": "court",
+   "court_codes": [
+    "so_gerichte"
+   ],
+   "chamber_values": [
+    "Verwaltungsgericht"
+   ],
+   "rows": 2860,
+   "in_floor": true,
+   "evidence": "registry"
+  },
+  {
+   "canton": "SO",
+   "body": "Versicherungsgericht (SO)",
+   "kind": "court",
+   "court_codes": [
+    "so_gerichte"
+   ],
+   "chamber_values": [
+    "Versicherungsgericht"
+   ],
+   "rows": 2534,
+   "in_floor": true,
+   "evidence": "docstring 'Court instances' incl. VS=Versicherungsgericht"
+  },
+  {
+   "canton": "SO",
+   "body": "Steuergericht (SO)",
+   "kind": "court",
+   "court_codes": [
+    "so_gerichte"
+   ],
+   "chamber_values": [
+    "Steuergericht",
+    "SGSTA",
+    "VWBES",
+    "VSBES",
+    "STBER",
+    "ZKBER",
+    "SGNEB"
+   ],
+   "rows": 696,
+   "in_floor": true,
+   "evidence": "docstring 'Court instances' incl. SG=Steuergericht"
+  },
+  {
+   "canton": "SO",
+   "body": "Schätzungskommission (SO)",
+   "kind": "authority",
+   "court_codes": [
+    "so_gerichte"
+   ],
+   "chamber_values": [
+    "Schätzungskommission"
+   ],
+   "rows": 8,
+   "in_floor": false,
+   "evidence": "low n=8, plausible distinct expropriation-valuation commission, not independently confirmed"
+  },
+  {
+   "canton": "SZ",
+   "body": "Kantonsgericht (SZ)",
+   "kind": "court",
+   "court_codes": [
+    "sz_gerichte"
+   ],
+   "chamber_values": [
+    "BEK",
+    "ZK1",
+    "ZK2",
+    "STK",
+    "GPR",
+    "PRD",
+    "ZK"
+   ],
+   "rows": 3515,
+   "in_floor": true,
+   "evidence": "registry 'SZ Kantonsgericht'"
+  },
+  {
+   "canton": "SZ",
+   "body": "Verwaltungsgericht (SZ)",
+   "kind": "court",
+   "court_codes": [
+    "sz_verwaltungsgericht"
+   ],
+   "chamber_values": [
+    "I",
+    "II",
+    "III",
+    "V"
+   ],
+   "rows": 2278,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "TG",
+   "body": "Obergericht (TG, mit Abteilungen, RBOG)",
+   "kind": "court",
+   "court_codes": [
+    "tg_gerichte",
+    "tg_obergericht"
+   ],
+   "chamber_values": [
+    "Obergericht",
+    "Obergericht, 1.-3. Abteilung",
+    "RBOG",
+    "Obergerichtspräsidium",
+    "Präsident des Obergerichts",
+    "Obergericht, Einzelrichter"
+   ],
+   "rows": 1062,
+   "in_floor": true,
+   "evidence": "registry 'TG Obergericht und Verwaltungsgericht (RBOG, TVR)'"
+  },
+  {
+   "canton": "TG",
+   "body": "Verwaltungsgericht (TG, TVR)",
+   "kind": "court",
+   "court_codes": [
+    "tg_gerichte"
+   ],
+   "chamber_values": [
+    "TVR",
+    "Verwaltungsgericht",
+    "Verwaltungsgericht als Versicherungsgericht",
+    "Versicherungsgericht",
+    "VG"
+   ],
+   "rows": 978,
+   "in_floor": true,
+   "evidence": "registry"
+  },
+  {
+   "canton": "TG",
+   "body": "Rekurskommission (TG)",
+   "kind": "authority",
+   "court_codes": [
+    "tg_gerichte"
+   ],
+   "chamber_values": [
+    "Rekurskommission"
+   ],
+   "rows": 165,
+   "in_floor": true,
+   "evidence": "chamber value"
+  },
+  {
+   "canton": "TG",
+   "body": "Steuerrekurskommission (TG)",
+   "kind": "authority",
+   "court_codes": [
+    "tg_gerichte"
+   ],
+   "chamber_values": [
+    "Steuerrekurskommission"
+   ],
+   "rows": 32,
+   "in_floor": true,
+   "evidence": "chamber value"
+  },
+  {
+   "canton": "TG",
+   "body": "Personalrekurskommission (TG)",
+   "kind": "authority",
+   "court_codes": [
+    "tg_gerichte"
+   ],
+   "chamber_values": [
+    "Personalrekurskommission"
+   ],
+   "rows": 18,
+   "in_floor": true,
+   "evidence": "chamber value"
+  },
+  {
+   "canton": "TG",
+   "body": "Rekurskommission für Strassenverkehrssachen (TG)",
+   "kind": "authority",
+   "court_codes": [
+    "tg_gerichte"
+   ],
+   "chamber_values": [
+    "Rekurskommission für Strassenverkehrssachen"
+   ],
+   "rows": 5,
+   "in_floor": true,
+   "evidence": "chamber value"
+  },
+  {
+   "canton": "TG",
+   "body": "Regierungsrat (TG)",
+   "kind": "authority",
+   "court_codes": [
+    "tg_gerichte"
+   ],
+   "chamber_values": [
+    "Regierungsrat"
+   ],
+   "rows": 4,
+   "in_floor": true,
+   "evidence": "chamber value"
+  },
+  {
+   "canton": "TG",
+   "body": "Anwaltskommission (TG)",
+   "kind": "authority",
+   "court_codes": [
+    "tg_anwaltskommission"
+   ],
+   "chamber_values": [
+    "AK"
+   ],
+   "rows": 5,
+   "in_floor": true,
+   "evidence": "registry: own body"
+  },
+  {
+   "canton": "TI",
+   "body": "Tribunale d'appello (TI, mit Camere)",
+   "kind": "court",
+   "court_codes": [
+    "ti_gerichte"
+   ],
+   "chamber_values": [],
+   "rows": 60795,
+   "in_floor": true,
+   "evidence": "registry 'TI Tribunale d'appello'; docstring lists camere ICCA/IICCA/IIICC/CCR/CCC/CEF/CDP/CARP/CCRP/CDT/... as chambers of the one apex cantonal court; the stored 'chamber' field holds unrelated numeric codes, not these letters, so camere are not separately verifiable"
+  },
+  {
+   "canton": "TI",
+   "body": "Tribunale cantonale amministrativo / Tribunale delle assicurazioni (TI, TRAM — possibly distinct from Tribunale d'appello)",
+   "kind": "court",
+   "court_codes": [
+    "ti_gerichte"
+   ],
+   "chamber_values": [],
+   "rows": 0,
+   "in_floor": false,
+   "evidence": "docstring names TRAM/TCA among TI court authorities; whether these are organisationally separate from the Tribunale d'appello or just its administrative/insurance camera could not be confirmed"
+  },
+  {
+   "canton": "UR",
+   "body": "Obergericht (UR, mit Abteilungen)",
+   "kind": "court",
+   "court_codes": [
+    "ur_gerichte"
+   ],
+   "chamber_values": [
+    "Obergericht, Verwaltungsrechtliche Abteilung",
+    ""
+   ],
+   "rows": 1262,
+   "in_floor": true,
+   "evidence": "registry 'UR Obergericht'; chamber_rules.py UR_TABLE confirms single body"
+  },
+  {
+   "canton": "VD",
+   "body": "Tribunal cantonal (VD, mit Cours/Chambres)",
+   "kind": "court",
+   "court_codes": [
+    "vd_gerichte",
+    "vd_findinfo"
+   ],
+   "chamber_values": [
+    "CASSO",
+    "CREP",
+    "CACI",
+    "CREC",
+    "CAPE",
+    "CPF",
+    "CCUR",
+    "CCASS",
+    "CTUT",
+    "CCIV",
+    "CA",
+    "CREV",
+    "HC",
+    "AI",
+    "ML",
+    "ACH",
+    "AA",
+    "AM",
+    "AVS",
+    "AP",
+    "PP",
+    "PC",
+    "LAVAM",
+    "MP",
+    "APG",
+    "AMC",
+    "AF"
+   ],
+   "rows": 141459,
+   "in_floor": true,
+   "evidence": "registry 'VD Tribunal cantonal'; chamber_rules.py VD_TABLE; vd_findinfo is the same court's frozen legacy feed"
+  },
+  {
+   "canton": "VD",
+   "body": "Cour de droit administratif et public (VD, CDAP, inkl. Vorgängerin Tribunal administratif TA)",
+   "kind": "court",
+   "court_codes": [
+    "vd_omni"
+   ],
+   "chamber_values": [
+    "CDAP",
+    "TA"
+   ],
+   "rows": 43800,
+   "in_floor": true,
+   "evidence": "scraper docstring: CDAP is the direct successor of the Tribunal administratif (TA, until 2007), same institution"
+  },
+  {
+   "canton": "VD",
+   "body": "Cour constitutionnelle (VD, CCST)",
+   "kind": "court",
+   "court_codes": [
+    "vd_omni"
+   ],
+   "chamber_values": [
+    "CCST"
+   ],
+   "rows": 272,
+   "in_floor": true,
+   "evidence": "scraper docstring"
+  },
+  {
+   "canton": "VD",
+   "body": "VD small unidentified authorities on vd_omni portal (JI, TN, CF, DF, TC, CE)",
+   "kind": "authority",
+   "court_codes": [
+    "vd_omni"
+   ],
+   "chamber_values": [
+    "JI",
+    "TN",
+    "CF",
+    "DF",
+    "TC",
+    "CE"
+   ],
+   "rows": 123,
+   "in_floor": false,
+   "evidence": "scraper docstring says 'a few small authorities filed on the same portal' without expanding the abbreviations"
+  },
+  {
+   "canton": "VS",
+   "body": "Kantonsgericht (VS, mit Abteilungen)",
+   "kind": "court",
+   "court_codes": [
+    "vs_gerichte"
+   ],
+   "chamber_values": [
+    "Kantonsgericht / *"
+   ],
+   "rows": 6789,
+   "in_floor": true,
+   "evidence": "registry 'VS Kantonsgericht'"
+  },
+  {
+   "canton": "VS",
+   "body": "Bezirksgericht Sitten/Sion (VS)",
+   "kind": "court",
+   "court_codes": [
+    "vs_gerichte"
+   ],
+   "chamber_values": [
+    "BG Sitten / *"
+   ],
+   "rows": 123,
+   "in_floor": true,
+   "evidence": "chamber values"
+  },
+  {
+   "canton": "VS",
+   "body": "Bezirksgericht Entremont (VS)",
+   "kind": "court",
+   "court_codes": [
+    "vs_gerichte"
+   ],
+   "chamber_values": [
+    "BG Entremont / *"
+   ],
+   "rows": 60,
+   "in_floor": true,
+   "evidence": "chamber values"
+  },
+  {
+   "canton": "VS",
+   "body": "Bezirksgericht Visp (VS)",
+   "kind": "court",
+   "court_codes": [
+    "vs_gerichte"
+   ],
+   "chamber_values": [
+    "BG Visp / *"
+   ],
+   "rows": 21,
+   "in_floor": true,
+   "evidence": "chamber values"
+  },
+  {
+   "canton": "VS",
+   "body": "Bezirksgericht Leuk (VS)",
+   "kind": "court",
+   "court_codes": [
+    "vs_gerichte"
+   ],
+   "chamber_values": [
+    "BG Leuk / *"
+   ],
+   "rows": 13,
+   "in_floor": true,
+   "evidence": "chamber values"
+  },
+  {
+   "canton": "VS",
+   "body": "Bezirksgericht Brig (VS)",
+   "kind": "court",
+   "court_codes": [
+    "vs_gerichte"
+   ],
+   "chamber_values": [
+    "BG Brig / *"
+   ],
+   "rows": 13,
+   "in_floor": true,
+   "evidence": "chamber values"
+  },
+  {
+   "canton": "VS",
+   "body": "Bezirksgericht Martigny (VS)",
+   "kind": "court",
+   "court_codes": [
+    "vs_gerichte"
+   ],
+   "chamber_values": [
+    "BG Martigny / *"
+   ],
+   "rows": 10,
+   "in_floor": true,
+   "evidence": "chamber values"
+  },
+  {
+   "canton": "VS",
+   "body": "Bezirksgericht Hérens-Conthey (VS)",
+   "kind": "court",
+   "court_codes": [
+    "vs_gerichte"
+   ],
+   "chamber_values": [
+    "BG Hérens Conthey / *"
+   ],
+   "rows": 10,
+   "in_floor": true,
+   "evidence": "chamber values"
+  },
+  {
+   "canton": "VS",
+   "body": "Bezirksgericht Siders/Sierre (VS)",
+   "kind": "court",
+   "court_codes": [
+    "vs_gerichte"
+   ],
+   "chamber_values": [
+    "BG Siders / *"
+   ],
+   "rows": 11,
+   "in_floor": true,
+   "evidence": "chamber values"
+  },
+  {
+   "canton": "VS",
+   "body": "Bezirksgericht Monthey (VS)",
+   "kind": "court",
+   "court_codes": [
+    "vs_gerichte"
+   ],
+   "chamber_values": [
+    "BG Monthey / *"
+   ],
+   "rows": 6,
+   "in_floor": true,
+   "evidence": "chamber values"
+  },
+  {
+   "canton": "VS",
+   "body": "Kantonale Rekurskommission (VS, Steuerrecht)",
+   "kind": "authority",
+   "court_codes": [
+    "vs_gerichte"
+   ],
+   "chamber_values": [
+    "KRK / FI Steuerrecht"
+   ],
+   "rows": 9,
+   "in_floor": true,
+   "evidence": "chamber value"
+  },
+  {
+   "canton": "ZG",
+   "body": "Anwaltsaufsicht (ZG)",
+   "kind": "authority",
+   "court_codes": [
+    "zg_anwaltsaufsicht"
+   ],
+   "chamber_values": [
+    "AK",
+    "AP"
+   ],
+   "rows": 28,
+   "in_floor": true,
+   "evidence": "registry: own body"
+  },
+  {
+   "canton": "ZG",
+   "body": "Datenschutzstelle (ZG)",
+   "kind": "authority",
+   "court_codes": [
+    "zg_datenschutzstelle"
+   ],
+   "chamber_values": [
+    ""
+   ],
+   "rows": 101,
+   "in_floor": true,
+   "evidence": "registry: own body"
+  },
+  {
+   "canton": "ZG",
+   "body": "Kantonsgericht (ZG)",
+   "kind": "court",
+   "court_codes": [
+    "zg_kantonsgericht"
+   ],
+   "chamber_values": [
+    "ES",
+    "A1",
+    "A2",
+    "A3",
+    "EO",
+    "KG",
+    "EV",
+    "UP",
+    "ER"
+   ],
+   "rows": 134,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "ZG",
+   "body": "Obergericht (ZG, mit Kammern/Justizkommission)",
+   "kind": "court",
+   "court_codes": [
+    "zg_obergericht"
+   ],
+   "chamber_values": [
+    "BZ",
+    "BS",
+    "Z1",
+    "Z2",
+    "Justizkommission",
+    "BA",
+    "Zivilabteilung",
+    "Beschwerdeabteilung",
+    "S",
+    "S1",
+    "S2",
+    "Strafabteilung"
+   ],
+   "rows": 1752,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "ZG",
+   "body": "Strafgericht (ZG)",
+   "kind": "court",
+   "court_codes": [
+    "zg_strafgericht"
+   ],
+   "chamber_values": [
+    "SG",
+    "BK",
+    "Berufungskammer"
+   ],
+   "rows": 23,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "ZG",
+   "body": "Verwaltungsgericht (ZG)",
+   "kind": "court",
+   "court_codes": [
+    "zg_verwaltungsgericht"
+   ],
+   "chamber_values": [
+    "Sozialvers.rechtl. Kammer",
+    "Verwaltungsrechtl. Kammer",
+    "Abgaberechtliche Kammer",
+    "Fürsorgerechtliche Kammer"
+   ],
+   "rows": 1958,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "ZG",
+   "body": "Regierungsrat (ZG)",
+   "kind": "authority",
+   "court_codes": [
+    "zg_regierungsrat"
+   ],
+   "chamber_values": [
+    "RR",
+    ""
+   ],
+   "rows": 223,
+   "in_floor": true,
+   "evidence": "chamber value"
+  },
+  {
+   "canton": "ZG",
+   "body": "Direktion des Innern (ZG)",
+   "kind": "authority",
+   "court_codes": [
+    "zg_regierungsrat"
+   ],
+   "chamber_values": [
+    "DI"
+   ],
+   "rows": 55,
+   "in_floor": true,
+   "evidence": "chamber value; ZG has exactly 7 Direktionen"
+  },
+  {
+   "canton": "ZG",
+   "body": "Baudirektion (ZG)",
+   "kind": "authority",
+   "court_codes": [
+    "zg_regierungsrat"
+   ],
+   "chamber_values": [
+    "BD"
+   ],
+   "rows": 9,
+   "in_floor": true,
+   "evidence": "chamber value"
+  },
+  {
+   "canton": "ZG",
+   "body": "Sicherheitsdirektion (ZG)",
+   "kind": "authority",
+   "court_codes": [
+    "zg_regierungsrat"
+   ],
+   "chamber_values": [
+    "SD"
+   ],
+   "rows": 8,
+   "in_floor": true,
+   "evidence": "chamber value"
+  },
+  {
+   "canton": "ZG",
+   "body": "Finanzdirektion (ZG)",
+   "kind": "authority",
+   "court_codes": [
+    "zg_regierungsrat"
+   ],
+   "chamber_values": [
+    "FD"
+   ],
+   "rows": 5,
+   "in_floor": true,
+   "evidence": "chamber value"
+  },
+  {
+   "canton": "ZG",
+   "body": "Direktion für Bildung und Kultur (ZG)",
+   "kind": "authority",
+   "court_codes": [
+    "zg_regierungsrat"
+   ],
+   "chamber_values": [
+    "DBK"
+   ],
+   "rows": 3,
+   "in_floor": true,
+   "evidence": "chamber value"
+  },
+  {
+   "canton": "ZG",
+   "body": "Volkswirtschaftsdirektion (ZG)",
+   "kind": "authority",
+   "court_codes": [
+    "zg_regierungsrat"
+   ],
+   "chamber_values": [
+    "VD"
+   ],
+   "rows": 2,
+   "in_floor": true,
+   "evidence": "chamber value"
+  },
+  {
+   "canton": "ZG",
+   "body": "Gesundheitsdirektion (ZG)",
+   "kind": "authority",
+   "court_codes": [
+    "zg_regierungsrat"
+   ],
+   "chamber_values": [
+    "GD"
+   ],
+   "rows": 1,
+   "in_floor": true,
+   "evidence": "chamber value, n=1"
+  },
+  {
+   "canton": "ZH",
+   "body": "Arbeitsgericht (ZH)",
+   "kind": "court",
+   "court_codes": [
+    "zh_arbeitsgericht"
+   ],
+   "chamber_values": [
+    "3. Abteilung",
+    ""
+   ],
+   "rows": 627,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "ZH",
+   "body": "Baurekursgericht (ZH)",
+   "kind": "court",
+   "court_codes": [
+    "zh_baurekursgericht"
+   ],
+   "chamber_values": [
+    ""
+   ],
+   "rows": 1163,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "ZH",
+   "body": "Bezirksgericht Affoltern (ZH)",
+   "kind": "court",
+   "court_codes": [
+    "zh_bezirksgericht_affoltern"
+   ],
+   "chamber_values": [
+    "Einzelgericht"
+   ],
+   "rows": 12,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "ZH",
+   "body": "Bezirksgericht Andelfingen (ZH)",
+   "kind": "court",
+   "court_codes": [
+    "zh_bezirksgericht_andelfingen"
+   ],
+   "chamber_values": [
+    "Einzelgericht Strafsachen"
+   ],
+   "rows": 11,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "ZH",
+   "body": "Bezirksgericht Bülach (ZH)",
+   "kind": "court",
+   "court_codes": [
+    "zh_bezirksgericht_buelach"
+   ],
+   "chamber_values": [
+    "Einzelgericht",
+    "Arbeitsgericht",
+    "I./II. Abteilung"
+   ],
+   "rows": 91,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "ZH",
+   "body": "Bezirksgericht Dielsdorf (ZH)",
+   "kind": "court",
+   "court_codes": [
+    "zh_bezirksgericht_dielsdorf"
+   ],
+   "chamber_values": [
+    "Strafsachen",
+    "Einzelgericht im vereinfachten Verfahren"
+   ],
+   "rows": 78,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "ZH",
+   "body": "Bezirksgericht Dietikon (ZH)",
+   "kind": "court",
+   "court_codes": [
+    "zh_bezirksgericht_dietikon"
+   ],
+   "chamber_values": [
+    "Einzelgericht in Strafsachen"
+   ],
+   "rows": 93,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "ZH",
+   "body": "Bezirksgericht Hinwil (ZH)",
+   "kind": "court",
+   "court_codes": [
+    "zh_bezirksgericht_hinwil"
+   ],
+   "chamber_values": [
+    "Einzelgericht in Zivil- und Strafsachen"
+   ],
+   "rows": 64,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "ZH",
+   "body": "Bezirksgericht Horgen (ZH)",
+   "kind": "court",
+   "court_codes": [
+    "zh_bezirksgericht_horgen"
+   ],
+   "chamber_values": [
+    "Einzelgericht"
+   ],
+   "rows": 119,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "ZH",
+   "body": "Bezirksgericht Meilen (ZH)",
+   "kind": "court",
+   "court_codes": [
+    "zh_bezirksgericht_meilen"
+   ],
+   "chamber_values": [
+    "Einzelgericht in Strafsachen"
+   ],
+   "rows": 101,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "ZH",
+   "body": "Bezirksgericht Pfäffikon (ZH)",
+   "kind": "court",
+   "court_codes": [
+    "zh_bezirksgericht_pfaeffikon"
+   ],
+   "chamber_values": [
+    "Einzelgericht Strafsachen"
+   ],
+   "rows": 37,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "ZH",
+   "body": "Bezirksgericht Uster (ZH)",
+   "kind": "court",
+   "court_codes": [
+    "zh_bezirksgericht_uster"
+   ],
+   "chamber_values": [
+    "Einzelgericht in Strafsachen"
+   ],
+   "rows": 56,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "ZH",
+   "body": "Bezirksgericht Winterthur (ZH)",
+   "kind": "court",
+   "court_codes": [
+    "zh_bezirksgericht_winterthur"
+   ],
+   "chamber_values": [
+    "Einzelgericht Strafsachen"
+   ],
+   "rows": 102,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "ZH",
+   "body": "Bezirksgericht Zürich (ZH)",
+   "kind": "court",
+   "court_codes": [
+    "zh_bezirksgericht_zuerich"
+   ],
+   "chamber_values": [
+    "10. Abteilung",
+    "1.-9. Abteilung"
+   ],
+   "rows": 471,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "ZH",
+   "body": "Handelsgericht (ZH)",
+   "kind": "court",
+   "court_codes": [
+    "zh_handelsgericht"
+   ],
+   "chamber_values": [
+    ""
+   ],
+   "rows": 4726,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "ZH",
+   "body": "Kassationsgericht (ZH)",
+   "kind": "court",
+   "court_codes": [
+    "zh_kassationsgericht"
+   ],
+   "chamber_values": [
+    ""
+   ],
+   "rows": 1461,
+   "in_floor": true,
+   "evidence": "registry: own court (abolished 2011, decisions held)"
+  },
+  {
+   "canton": "ZH",
+   "body": "Mietgericht (ZH)",
+   "kind": "court",
+   "court_codes": [
+    "zh_mietgericht"
+   ],
+   "chamber_values": [
+    ""
+   ],
+   "rows": 182,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "ZH",
+   "body": "Obergericht (ZH, mit Kammern)",
+   "kind": "court",
+   "court_codes": [
+    "zh_obergericht"
+   ],
+   "chamber_values": [
+    "I./II./III. Zivilkammer",
+    "I./II./III. Strafkammer",
+    "Verwaltungskommission",
+    "Rekurskommission",
+    "Der Präsident"
+   ],
+   "rows": 29054,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "ZH",
+   "body": "Aufsichtskommission über die Anwältinnen und Anwälte (ZH)",
+   "kind": "authority",
+   "court_codes": [
+    "zh_obergericht"
+   ],
+   "chamber_values": [
+    "Aufsichtskommission über die Anwältinnen und Anwälte"
+   ],
+   "rows": 41,
+   "in_floor": true,
+   "evidence": "chamber value: ZH bar oversight commission, distinct disciplinary authority embedded in zh_obergericht"
+  },
+  {
+   "canton": "ZH",
+   "body": "Sozialversicherungsgericht (ZH)",
+   "kind": "court",
+   "court_codes": [
+    "zh_sozialversicherungsgericht"
+   ],
+   "chamber_values": [
+    "IV",
+    "UV",
+    "AL",
+    "BV",
+    "ZL",
+    "AB",
+    "KV",
+    "AK",
+    "KK"
+   ],
+   "rows": 34954,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "ZH",
+   "body": "Steuerrekursgericht (ZH)",
+   "kind": "court",
+   "court_codes": [
+    "zh_steuerrekursgericht"
+   ],
+   "chamber_values": [
+    "DB",
+    "ST",
+    "GR",
+    "QS"
+   ],
+   "rows": 904,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  },
+  {
+   "canton": "ZH",
+   "body": "Verwaltungsgericht (ZH)",
+   "kind": "court",
+   "court_codes": [
+    "zh_verwaltungsgericht"
+   ],
+   "chamber_values": [
+    "VB",
+    "SB",
+    "1.-4. Abteilung/Kammer",
+    "PB",
+    "SR",
+    "AN",
+    "VR",
+    "VK",
+    "RG",
+    "GB",
+    "KE",
+    "PK",
+    "EG"
+   ],
+   "rows": 12843,
+   "in_floor": true,
+   "evidence": "registry: own court"
+  }
+ ],
+ "by_canton": {
+  "AG": {
+   "floor": 14,
+   "best": 15
+  },
+  "AI": {
+   "floor": 2,
+   "best": 2
+  },
+  "AR": {
+   "floor": 2,
+   "best": 3
+  },
+  "BE": {
+   "floor": 9,
+   "best": 13
+  },
+  "BL": {
+   "floor": 4,
+   "best": 4
+  },
+  "BS": {
+   "floor": 6,
+   "best": 6
+  },
+  "CH": {
+   "floor": 20,
+   "best": 21
+  },
+  "FR": {
+   "floor": 2,
+   "best": 2
+  },
+  "GE": {
+   "floor": 6,
+   "best": 9
+  },
+  "GL": {
+   "floor": 2,
+   "best": 4
+  },
+  "GR": {
+   "floor": 2,
+   "best": 2
+  },
+  "JU": {
+   "floor": 2,
+   "best": 2
+  },
+  "LU": {
+   "floor": 7,
+   "best": 9
+  },
+  "NE": {
+   "floor": 3,
+   "best": 9
+  },
+  "NW": {
+   "floor": 2,
+   "best": 2
+  },
+  "OW": {
+   "floor": 2,
+   "best": 2
+  },
+  "SG": {
+   "floor": 11,
+   "best": 12
+  },
+  "SH": {
+   "floor": 1,
+   "best": 1
+  },
+  "SO": {
+   "floor": 4,
+   "best": 5
+  },
+  "SZ": {
+   "floor": 2,
+   "best": 2
+  },
+  "TG": {
+   "floor": 8,
+   "best": 8
+  },
+  "TI": {
+   "floor": 1,
+   "best": 2
+  },
+  "UR": {
+   "floor": 1,
+   "best": 1
+  },
+  "VD": {
+   "floor": 3,
+   "best": 4
+  },
+  "VS": {
+   "floor": 11,
+   "best": 11
+  },
+  "ZG": {
+   "floor": 14,
+   "best": 14
+  },
+  "ZH": {
+   "floor": 22,
+   "best": 22
+  }
+ },
+ "notes": [
+  "WS5 review 2026-12-02: seven bodies moved from floor to best estimate (four BE Direktionen bundled in be_weitere, GE TPAE and Commission de taxation without identifiable rows, ESTV circulars); ESchK renamed (Schiedskommission, not Schätzungskommission); NW rows taken from chamber values.",
+  "Scope: counts distinct Swiss COURTS and AUTHORITIES (Gerichte und Behörden) that decide, matching bgex.ch's framing. The Federal Supreme Court (bger/bge) is excluded, matching bgex's own exclusion. Arbitral/quasi-arbitral tribunals are listed separately (see 'arbitral') and are NOT included in the floor/best_estimate totals, mirroring bgex's phrasing ('...plus arbitral tribunals').",
+  "International/supranational bodies (ECtHR, CJEU, ICJ, UN treaty bodies, WGAD) are excluded as non-Swiss.",
+  "SAV disciplinary rulings (sav_kantone, sav_international) are excluded: the Swiss Bar Association is a private professional association, not a government court or authority.",
+  "Method: for each corpus court code, 'named' (non-aggregate) scraper/registry codes are counted as one body each (e.g. ag_handelsgericht, zh_bezirksgericht_*). Aggregate 'Sammelcode' / legacy entscheidsuche-feed codes (ag_gerichte, zh_gerichte, bs_gerichte, sh_obergericht, tg_obergericht, vd_findinfo) were checked for chamber values naming a body NOT already counted via its dedicated code; where they only reproduce already-counted bodies under old abbreviations, no new body was added.",
+  "chamber_rules.py (fr_gerichte, be_verwaltungsgericht, bl_gerichte, vd_findinfo, nw_gerichte, ur_gerichte, ar_gerichte, zh_baurekursgericht, be_weitere) was used as authoritative evidence that FR/BE-VG/NW/UR's many chamber values are internal Abteilungen of ONE court each, while bl_gerichte's Steuergericht/Enteignungsgericht/Zwangsmassnahmengericht are confirmed as separate courts from the Kantonsgericht.",
+  "scrapers/cantonal/ge_gerichte.py's SECTIONS dict (18 justice.ge.ch subsections with internal id prefixes GE_CJ_*/GE_TP_*/GE_TAPI_*/GE_DCBA_*/GE_CAPJ_*) was used to separate Geneva's Cour de Justice (all GE_CJ_* chambers: ACJC/ATA/ATAS/AARP/ACPR/DCSO/DAS/CAPH/CABL/ACST/sommaires) from the first-instance Tribunal pénal, the Tribunal administratif de première instance (JTAPI), the Tribunal de protection de l'adulte et de l'enfant, the Commission du barreau (DCBA), the legal-aid authority (DAAJ) and the Cour d'appel du Pouvoir judiciaire (CAPJ) — each confirmed by its own internal code prefix and/or a matching chamber tag with a non-trivial row count.",
+  "BE and ZG cantonal Direktionen/Departemente were split out as separate authorities per the task rule ('each cantonal Departement/Direktion that issues decisions is a separate authority'); for ZG the 7 codes found (DI/BD/SD/FD/DBK/VD/GD) match ZG's known 7-Direktionen government structure closely, giving moderate-to-high confidence; for BE and LU, several codes were judged to be the SAME directorate under an old and a new name (e.g. BE GSI/GEF, BKD/ERZ) and merged into one body — a judgment call, flagged here.",
+  "VS's Bezirksgericht chambers ('BG Sitten / ...', 'BG Entremont / ...', etc.) directly name 9 distinct district courts in the chamber field; each is counted once as its own body (floor), even where the row count for a given district is very low (as little as 1).",
+  "vd_omni's scraper docstring gives an exact 2026-11-08 breakdown by authority (CDAP 21,913, TA 21,887, TF 6,186 [federal, excluded], CCST 272, JI 91, TAF 16 [federal, excluded], TN 11, CF 9, DF 7, TC 4, CE/XX/blank 1 each); CDAP and its predecessor TA (Tribunal administratif, until 2007) are the same institution and counted once; JI/TN/CF/DF/TC/CE are not expanded anywhere found and are kept out of the floor.",
+  "Several items were judged genuinely uncertain and kept OUT of the floor, in best_estimate only, with the reason given in their 'evidence' field: GE's 'OCA' section; NE's ARMP/ARMC/CMPEA/ASLP-ASSLP/ATS and its ~9 ne_jurisprudence_adm département codes beyond Conseil d'État/Chancellerie; SG's Kreisgerichte bundled in the legacy sg_gerichte feed; GL's 'ZG'/'SG' chamber values (n=3-6); TI's possible TRAM/TCA as an organisationally distinct court from the Tribunale d'appello; AR's 'Verwaltungsbehörden' bundled under the bare tag 'Verwaltung'; LU's JGKD/MPUD department codes; AG's Schätzungskommission and SO's Schätzungskommission (both n<10).",
+  "TI's ti_gerichte 'chamber' field in the corpus holds 43 unexplained two-digit numeric codes (not the ICCA/CCR/CARP/... letter abbreviations the scraper docstring lists for TI court authorities), so the Tribunale d'appello's internal camere could not be separated from the stored data; it is counted as one body (matching its registry name), which is almost certainly an undercount of its own internal chamber variety but not of distinct BODIES, since in Ticino civil, criminal, administrative and tax appeals are all chambers of the single Tribunale d'appello.",
+  "A striking coincidence: the cantonal-only floor subtotal (149) is close to bgex's combined cantonal+federal claim of 141; once the ~21 federal authorities/courts this corpus holds (FINMA, WEKO, ElCom, BAZG, BStGer, BVGer, Bundespatentgericht, Militärkassationsgericht, Bundesrat, etc., all excluding the Bundesgericht) are added, the floor rises to 170, and the best estimate — adding items noted as plausible-but-unconfirmed above — to 196.",
+  "Bundesgericht (bger/bge) excluded per task instructions (bgex's '141' figure also excludes it).",
+  "International/supranational bodies excluded as non-Swiss: cjeu, icj, ecthr_chamber/committee/grand_chamber, hudoc_ch, bge_egmr, untb_* (UN treaty bodies), unwgad.",
+  "sav_kantone / sav_international (Schweizerischer Anwaltsverband disciplinary rulings) excluded: SAV is a private professional association, not a government court or authority."
+ ],
+ "rule": "One body = one deciding court or authority (chambers of a court are not separate bodies), Swiss only, Federal Supreme Court excluded; floor = a decision of the body is identifiable in the corpus; arbitral bodies listed separately.",
+ "source": "court/chamber columns of the HuggingFace mirror (voilaj/swiss-caselaw, 1 Dec 2026), scrapers/ and chamber_rules.py"
+}

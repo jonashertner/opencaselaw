@@ -1,0 +1,5839 @@
+{
+ "generated_utc": "2026-12-02T11:51:54Z",
+ "inputs": {
+  "bge": "/private/tmp/claude-501/-Users-jonashertner-caselaw-repo-1--claude-worktrees-cranky-vaughan-7bf61d/afcf9506-dfd9-461c-ac05-c15e0a807a55/scratchpad/hf/bge.parquet",
+  "bger": "/private/tmp/claude-501/-Users-jonashertner-caselaw-repo-1--claude-worktrees-cranky-vaughan-7bf61d/afcf9506-dfd9-461c-ac05-c15e0a807a55/scratchpad/hf/bger.parquet",
+  "toc": "docs/claude/bgex-parity-2026-12/bge_toc.json",
+  "aza": "docs/claude/bgex-parity-2026-12/bger_aza_census.json",
+  "bodies": "docs/claude/bgex-parity-2026-12/ws5_bodies.json"
+ },
+ "bgex": {
+  "as_of": "2026-12-02",
+  "source": "https://bgex.ch/info/quellen",
+  "federal_supreme_court_total": 214556,
+  "bge_volumes_1_152": 34449,
+  "bger_other_since_2000": 180107,
+  "bge_1996_deduplicated": 8059,
+  "bge_pre_1954": 13533,
+  "kantex_decisions": 622154,
+  "kantex_bodies": 141
+ },
+ "like_for_like": {
+  "rule_bgex_sum": {
+   "rule": "BGE vol. 1-152 + every BGer judgment since 2000 (one per docket and date), the arithmetic of BGEx's own total",
+   "ours": 215916,
+   "bgex": 214556,
+   "lead": 1360
+  },
+  "rule_net_of_overlap": {
+   "rule": "BGE vol. 1-152 + BGer judgments since 2000 not published as BGE; BGEx's total less the 8,059 BGE it says it deduplicated",
+   "ours": 209112,
+   "bgex": 206497,
+   "lead": 2615
+  },
+  "ours_bge": 35882,
+  "bgex_bge": 34449,
+  "ours_bge_vol_1_79": 14966,
+  "bgex_bge_pre_1954": 13533,
+  "ours_bge_vol_80_on": 20916,
+  "bgex_bge_vol_80_on": 20916,
+  "ours_bger_since_2000": 180034,
+  "bgex_bger_since_2000": 180107,
+  "court_aza_since_2000": 180095,
+  "ours_bger_published_as_bge": 6804,
+  "bgex_bge_deduplicated": 8059,
+  "ours_bger_before_2000": 4
+ },
+ "bge": {
+  "rows": 35882,
+  "unparsed": [],
+  "ours_total": 35882,
+  "listed_total": 35885,
+  "ours_vol_1_79": 14966,
+  "listed_vol_1_79": 14969,
+  "ours_vol_80_on": 20916,
+  "listed_vol_80_on": 20916,
+  "missing": [
+   "BGE 52 I 1",
+   "BGE 52 I 8",
+   "BGE 52 I 230"
+  ],
+  "not_listed": [],
+  "per_volume": {
+   "1": {
+    "ours": 153,
+    "listed": 153,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "2": {
+    "ours": 123,
+    "listed": 123,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "3": {
+    "ours": 134,
+    "listed": 134,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "4": {
+    "ours": 125,
+    "listed": 125,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "5": {
+    "ours": 125,
+    "listed": 125,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "6": {
+    "ours": 110,
+    "listed": 110,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "7": {
+    "ours": 113,
+    "listed": 113,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "8": {
+    "ours": 119,
+    "listed": 119,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "9": {
+    "ours": 93,
+    "listed": 93,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "10": {
+    "ours": 97,
+    "listed": 97,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "11": {
+    "ours": 85,
+    "listed": 85,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "12": {
+    "ours": 104,
+    "listed": 104,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "13": {
+    "ours": 87,
+    "listed": 87,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "14": {
+    "ours": 110,
+    "listed": 110,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "15": {
+    "ours": 124,
+    "listed": 124,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "16": {
+    "ours": 121,
+    "listed": 121,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "17": {
+    "ours": 123,
+    "listed": 123,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "18": {
+    "ours": 147,
+    "listed": 147,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "19": {
+    "ours": 150,
+    "listed": 150,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "20": {
+    "ours": 171,
+    "listed": 171,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "21": {
+    "ours": 165,
+    "listed": 165,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "22": {
+    "ours": 213,
+    "listed": 213,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "23": {
+    "ours": 270,
+    "listed": 270,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "24": {
+    "ours": 268,
+    "listed": 268,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "25": {
+    "ours": 249,
+    "listed": 249,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "26": {
+    "ours": 208,
+    "listed": 208,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "27": {
+    "ours": 195,
+    "listed": 195,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "28": {
+    "ours": 174,
+    "listed": 174,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "29": {
+    "ours": 228,
+    "listed": 228,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "30": {
+    "ours": 230,
+    "listed": 230,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "31": {
+    "ours": 245,
+    "listed": 245,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "32": {
+    "ours": 230,
+    "listed": 230,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "33": {
+    "ours": 257,
+    "listed": 257,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "34": {
+    "ours": 242,
+    "listed": 242,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "35": {
+    "ours": 246,
+    "listed": 246,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "36": {
+    "ours": 225,
+    "listed": 225,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "37": {
+    "ours": 214,
+    "listed": 214,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "38": {
+    "ours": 264,
+    "listed": 264,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "39": {
+    "ours": 261,
+    "listed": 261,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "40": {
+    "ours": 255,
+    "listed": 255,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "41": {
+    "ours": 278,
+    "listed": 278,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "42": {
+    "ours": 245,
+    "listed": 245,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "43": {
+    "ours": 225,
+    "listed": 225,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "44": {
+    "ours": 181,
+    "listed": 181,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "45": {
+    "ours": 200,
+    "listed": 200,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "46": {
+    "ours": 179,
+    "listed": 179,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "47": {
+    "ours": 208,
+    "listed": 208,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "48": {
+    "ours": 209,
+    "listed": 209,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "49": {
+    "ours": 193,
+    "listed": 193,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "50": {
+    "ours": 194,
+    "listed": 194,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "51": {
+    "ours": 210,
+    "listed": 210,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "52": {
+    "ours": 177,
+    "listed": 180,
+    "missing": 3,
+    "not_listed": 0
+   },
+   "53": {
+    "ours": 200,
+    "listed": 200,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "54": {
+    "ours": 223,
+    "listed": 223,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "55": {
+    "ours": 187,
+    "listed": 187,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "56": {
+    "ours": 223,
+    "listed": 223,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "57": {
+    "ours": 220,
+    "listed": 220,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "58": {
+    "ours": 188,
+    "listed": 188,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "59": {
+    "ours": 194,
+    "listed": 194,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "60": {
+    "ours": 206,
+    "listed": 206,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "61": {
+    "ours": 216,
+    "listed": 216,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "62": {
+    "ours": 197,
+    "listed": 197,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "63": {
+    "ours": 191,
+    "listed": 191,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "64": {
+    "ours": 195,
+    "listed": 195,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "65": {
+    "ours": 150,
+    "listed": 150,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "66": {
+    "ours": 136,
+    "listed": 136,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "67": {
+    "ours": 156,
+    "listed": 156,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "68": {
+    "ours": 184,
+    "listed": 184,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "69": {
+    "ours": 196,
+    "listed": 196,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "70": {
+    "ours": 196,
+    "listed": 196,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "71": {
+    "ours": 247,
+    "listed": 247,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "72": {
+    "ours": 219,
+    "listed": 219,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "73": {
+    "ours": 215,
+    "listed": 215,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "74": {
+    "ours": 206,
+    "listed": 206,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "75": {
+    "ours": 189,
+    "listed": 189,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "76": {
+    "ours": 206,
+    "listed": 206,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "77": {
+    "ours": 209,
+    "listed": 209,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "78": {
+    "ours": 244,
+    "listed": 244,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "79": {
+    "ours": 221,
+    "listed": 221,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "80": {
+    "ours": 224,
+    "listed": 224,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "81": {
+    "ours": 271,
+    "listed": 271,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "82": {
+    "ours": 207,
+    "listed": 207,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "83": {
+    "ours": 222,
+    "listed": 222,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "84": {
+    "ours": 207,
+    "listed": 207,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "85": {
+    "ours": 236,
+    "listed": 236,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "86": {
+    "ours": 206,
+    "listed": 206,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "87": {
+    "ours": 196,
+    "listed": 196,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "88": {
+    "ours": 183,
+    "listed": 183,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "89": {
+    "ours": 199,
+    "listed": 199,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "90": {
+    "ours": 190,
+    "listed": 190,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "91": {
+    "ours": 219,
+    "listed": 219,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "92": {
+    "ours": 198,
+    "listed": 198,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "93": {
+    "ours": 203,
+    "listed": 203,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "94": {
+    "ours": 199,
+    "listed": 199,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "95": {
+    "ours": 235,
+    "listed": 235,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "96": {
+    "ours": 282,
+    "listed": 282,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "97": {
+    "ours": 328,
+    "listed": 328,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "98": {
+    "ours": 375,
+    "listed": 375,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "99": {
+    "ours": 359,
+    "listed": 359,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "100": {
+    "ours": 356,
+    "listed": 356,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "101": {
+    "ours": 408,
+    "listed": 408,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "102": {
+    "ours": 354,
+    "listed": 354,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "103": {
+    "ours": 351,
+    "listed": 351,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "104": {
+    "ours": 339,
+    "listed": 339,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "105": {
+    "ours": 371,
+    "listed": 371,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "106": {
+    "ours": 382,
+    "listed": 382,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "107": {
+    "ours": 370,
+    "listed": 370,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "108": {
+    "ours": 398,
+    "listed": 398,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "109": {
+    "ours": 345,
+    "listed": 345,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "110": {
+    "ours": 332,
+    "listed": 332,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "111": {
+    "ours": 356,
+    "listed": 356,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "112": {
+    "ours": 379,
+    "listed": 379,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "113": {
+    "ours": 355,
+    "listed": 355,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "114": {
+    "ours": 360,
+    "listed": 360,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "115": {
+    "ours": 372,
+    "listed": 372,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "116": {
+    "ours": 406,
+    "listed": 406,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "117": {
+    "ours": 420,
+    "listed": 420,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "118": {
+    "ours": 372,
+    "listed": 372,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "119": {
+    "ours": 378,
+    "listed": 378,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "120": {
+    "ours": 384,
+    "listed": 384,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "121": {
+    "ours": 324,
+    "listed": 324,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "122": {
+    "ours": 316,
+    "listed": 316,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "123": {
+    "ours": 265,
+    "listed": 265,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "124": {
+    "ours": 306,
+    "listed": 306,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "125": {
+    "ours": 314,
+    "listed": 314,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "126": {
+    "ours": 307,
+    "listed": 307,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "127": {
+    "ours": 266,
+    "listed": 266,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "128": {
+    "ours": 258,
+    "listed": 258,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "129": {
+    "ours": 328,
+    "listed": 328,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "130": {
+    "ours": 296,
+    "listed": 296,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "131": {
+    "ours": 287,
+    "listed": 287,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "132": {
+    "ours": 236,
+    "listed": 236,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "133": {
+    "ours": 303,
+    "listed": 303,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "134": {
+    "ours": 265,
+    "listed": 265,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "135": {
+    "ours": 263,
+    "listed": 263,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "136": {
+    "ours": 262,
+    "listed": 262,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "137": {
+    "ours": 271,
+    "listed": 271,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "138": {
+    "ours": 304,
+    "listed": 304,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "139": {
+    "ours": 275,
+    "listed": 275,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "140": {
+    "ours": 275,
+    "listed": 275,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "141": {
+    "ours": 275,
+    "listed": 275,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "142": {
+    "ours": 286,
+    "listed": 286,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "143": {
+    "ours": 290,
+    "listed": 290,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "144": {
+    "ours": 227,
+    "listed": 227,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "145": {
+    "ours": 211,
+    "listed": 211,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "146": {
+    "ours": 169,
+    "listed": 169,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "147": {
+    "ours": 241,
+    "listed": 241,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "148": {
+    "ours": 200,
+    "listed": 200,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "149": {
+    "ours": 191,
+    "listed": 191,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "150": {
+    "ours": 199,
+    "listed": 199,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "151": {
+    "ours": 226,
+    "listed": 226,
+    "missing": 0,
+    "not_listed": 0
+   },
+   "152": {
+    "ours": 153,
+    "listed": 153,
+    "missing": 0,
+    "not_listed": 0
+   }
+  }
+ },
+ "bger": {
+  "rows": 194987,
+  "unparsed_dockets": 0,
+  "judgments": 180038,
+  "surplus_rows_folded": 14949,
+  "judgments_before_2000": 4,
+  "judgments_since_2000": 180034,
+  "published_as_bge": 6804,
+  "overlap_matched_by": {
+   "docket": 6273,
+   "text": 536
+  },
+  "bge_since_2000_without_bger_twin": 28,
+  "bge_without_twin_sample": [
+   "BGE 134 III 438",
+   "BGE 130 III 763",
+   "BGE 128 III 153",
+   "BGE 126 I 97",
+   "BGE 126 I 172",
+   "BGE 126 I 219",
+   "BGE 126 II 249",
+   "BGE 126 II 275",
+   "BGE 126 II 348",
+   "BGE 126 III 294",
+   "BGE 126 III 382",
+   "BGE 126 III 476",
+   "BGE 126 III 479",
+   "BGE 126 III 481",
+   "BGE 126 III 490",
+   "BGE 126 IV 165",
+   "BGE 126 V 30",
+   "BGE 126 V 124",
+   "BGE 126 V 153",
+   "BGE 126 V 163",
+   "BGE 126 V 172",
+   "BGE 126 V 226",
+   "BGE 126 V 244",
+   "BGE 126 V 252",
+   "BGE 126 V 299",
+   "BGE 126 V 330",
+   "BGE 126 V 403",
+   "BGE 126 V 480"
+  ],
+  "judgments_since_2000_not_bge": 173230,
+  "by_year": {
+   "1996": {
+    "ours": 1
+   },
+   "1997": {
+    "ours": 1
+   },
+   "1998": {
+    "ours": 1
+   },
+   "1999": {
+    "ours": 1
+   },
+   "2000": {
+    "ours": 3830,
+    "aza": 3830,
+    "ours_minus_aza": 0
+   },
+   "2001": {
+    "ours": 4401,
+    "aza": 4408,
+    "ours_minus_aza": -7
+   },
+   "2002": {
+    "ours": 4469,
+    "aza": 4474,
+    "ours_minus_aza": -5
+   },
+   "2003": {
+    "ours": 5069,
+    "aza": 5070,
+    "ours_minus_aza": -1
+   },
+   "2004": {
+    "ours": 5107,
+    "aza": 5111,
+    "ours_minus_aza": -4
+   },
+   "2005": {
+    "ours": 5263,
+    "aza": 5261,
+    "ours_minus_aza": 2
+   },
+   "2006": {
+    "ours": 5553,
+    "aza": 5556,
+    "ours_minus_aza": -3
+   },
+   "2007": {
+    "ours": 7500,
+    "aza": 7512,
+    "ours_minus_aza": -12
+   },
+   "2008": {
+    "ours": 7303,
+    "aza": 7307,
+    "ours_minus_aza": -4
+   },
+   "2009": {
+    "ours": 7057,
+    "aza": 7056,
+    "ours_minus_aza": 1
+   },
+   "2010": {
+    "ours": 7235,
+    "aza": 7235,
+    "ours_minus_aza": 0
+   },
+   "2011": {
+    "ours": 7127,
+    "aza": 7129,
+    "ours_minus_aza": -2
+   },
+   "2012": {
+    "ours": 7395,
+    "aza": 7395,
+    "ours_minus_aza": 0
+   },
+   "2013": {
+    "ours": 7529,
+    "aza": 7528,
+    "ours_minus_aza": 1
+   },
+   "2014": {
+    "ours": 7237,
+    "aza": 7241,
+    "ours_minus_aza": -4
+   },
+   "2015": {
+    "ours": 7400,
+    "aza": 7400,
+    "ours_minus_aza": 0
+   },
+   "2016": {
+    "ours": 7458,
+    "aza": 7458,
+    "ours_minus_aza": 0
+   },
+   "2017": {
+    "ours": 7450,
+    "aza": 7450,
+    "ours_minus_aza": 0
+   },
+   "2018": {
+    "ours": 7770,
+    "aza": 7769,
+    "ours_minus_aza": 1
+   },
+   "2019": {
+    "ours": 7674,
+    "aza": 7672,
+    "ours_minus_aza": 2
+   },
+   "2020": {
+    "ours": 7508,
+    "aza": 7509,
+    "ours_minus_aza": -1
+   },
+   "2021": {
+    "ours": 7251,
+    "aza": 7249,
+    "ours_minus_aza": 2
+   },
+   "2022": {
+    "ours": 6888,
+    "aza": 6886,
+    "ours_minus_aza": 2
+   },
+   "2023": {
+    "ours": 7100,
+    "aza": 7099,
+    "ours_minus_aza": 1
+   },
+   "2024": {
+    "ours": 7034,
+    "aza": 7033,
+    "ours_minus_aza": 1
+   },
+   "2025": {
+    "ours": 7511,
+    "aza": 7511,
+    "ours_minus_aza": 0
+   },
+   "2026": {
+    "ours": 6915,
+    "aza": 6946,
+    "ours_minus_aza": -31
+   }
+  },
+  "aza_total": 180095,
+  "aza_months": {
+   "2000-01": {
+    "aza": 324,
+    "ours": 324,
+    "ours_minus_aza": 0
+   },
+   "2000-02": {
+    "aza": 343,
+    "ours": 344,
+    "ours_minus_aza": 1
+   },
+   "2000-03": {
+    "aza": 373,
+    "ours": 373,
+    "ours_minus_aza": 0
+   },
+   "2000-04": {
+    "aza": 298,
+    "ours": 298,
+    "ours_minus_aza": 0
+   },
+   "2000-05": {
+    "aza": 375,
+    "ours": 375,
+    "ours_minus_aza": 0
+   },
+   "2000-06": {
+    "aza": 237,
+    "ours": 236,
+    "ours_minus_aza": -1
+   },
+   "2000-07": {
+    "aza": 235,
+    "ours": 235,
+    "ours_minus_aza": 0
+   },
+   "2000-08": {
+    "aza": 252,
+    "ours": 253,
+    "ours_minus_aza": 1
+   },
+   "2000-09": {
+    "aza": 355,
+    "ours": 355,
+    "ours_minus_aza": 0
+   },
+   "2000-10": {
+    "aza": 369,
+    "ours": 368,
+    "ours_minus_aza": -1
+   },
+   "2000-11": {
+    "aza": 354,
+    "ours": 354,
+    "ours_minus_aza": 0
+   },
+   "2000-12": {
+    "aza": 315,
+    "ours": 315,
+    "ours_minus_aza": 0
+   },
+   "2001-01": {
+    "aza": 327,
+    "ours": 324,
+    "ours_minus_aza": -3
+   },
+   "2001-02": {
+    "aza": 345,
+    "ours": 345,
+    "ours_minus_aza": 0
+   },
+   "2001-03": {
+    "aza": 405,
+    "ours": 405,
+    "ours_minus_aza": 0
+   },
+   "2001-04": {
+    "aza": 345,
+    "ours": 345,
+    "ours_minus_aza": 0
+   },
+   "2001-05": {
+    "aza": 389,
+    "ours": 388,
+    "ours_minus_aza": -1
+   },
+   "2001-06": {
+    "aza": 348,
+    "ours": 348,
+    "ours_minus_aza": 0
+   },
+   "2001-07": {
+    "aza": 403,
+    "ours": 401,
+    "ours_minus_aza": -2
+   },
+   "2001-08": {
+    "aza": 392,
+    "ours": 392,
+    "ours_minus_aza": 0
+   },
+   "2001-09": {
+    "aza": 278,
+    "ours": 278,
+    "ours_minus_aza": 0
+   },
+   "2001-10": {
+    "aza": 403,
+    "ours": 402,
+    "ours_minus_aza": -1
+   },
+   "2001-11": {
+    "aza": 424,
+    "ours": 424,
+    "ours_minus_aza": 0
+   },
+   "2001-12": {
+    "aza": 349,
+    "ours": 349,
+    "ours_minus_aza": 0
+   },
+   "2002-01": {
+    "aza": 354,
+    "ours": 353,
+    "ours_minus_aza": -1
+   },
+   "2002-02": {
+    "aza": 383,
+    "ours": 383,
+    "ours_minus_aza": 0
+   },
+   "2002-03": {
+    "aza": 428,
+    "ours": 428,
+    "ours_minus_aza": 0
+   },
+   "2002-04": {
+    "aza": 422,
+    "ours": 422,
+    "ours_minus_aza": 0
+   },
+   "2002-05": {
+    "aza": 388,
+    "ours": 388,
+    "ours_minus_aza": 0
+   },
+   "2002-06": {
+    "aza": 375,
+    "ours": 375,
+    "ours_minus_aza": 0
+   },
+   "2002-07": {
+    "aza": 406,
+    "ours": 403,
+    "ours_minus_aza": -3
+   },
+   "2002-08": {
+    "aza": 303,
+    "ours": 303,
+    "ours_minus_aza": 0
+   },
+   "2002-09": {
+    "aza": 336,
+    "ours": 336,
+    "ours_minus_aza": 0
+   },
+   "2002-10": {
+    "aza": 363,
+    "ours": 363,
+    "ours_minus_aza": 0
+   },
+   "2002-11": {
+    "aza": 400,
+    "ours": 399,
+    "ours_minus_aza": -1
+   },
+   "2002-12": {
+    "aza": 316,
+    "ours": 316,
+    "ours_minus_aza": 0
+   },
+   "2003-01": {
+    "aza": 407,
+    "ours": 406,
+    "ours_minus_aza": -1
+   },
+   "2003-02": {
+    "aza": 407,
+    "ours": 407,
+    "ours_minus_aza": 0
+   },
+   "2003-03": {
+    "aza": 455,
+    "ours": 455,
+    "ours_minus_aza": 0
+   },
+   "2003-04": {
+    "aza": 403,
+    "ours": 404,
+    "ours_minus_aza": 1
+   },
+   "2003-05": {
+    "aza": 428,
+    "ours": 426,
+    "ours_minus_aza": -2
+   },
+   "2003-06": {
+    "aza": 377,
+    "ours": 377,
+    "ours_minus_aza": 0
+   },
+   "2003-07": {
+    "aza": 489,
+    "ours": 490,
+    "ours_minus_aza": 1
+   },
+   "2003-08": {
+    "aza": 397,
+    "ours": 397,
+    "ours_minus_aza": 0
+   },
+   "2003-09": {
+    "aza": 437,
+    "ours": 437,
+    "ours_minus_aza": 0
+   },
+   "2003-10": {
+    "aza": 444,
+    "ours": 444,
+    "ours_minus_aza": 0
+   },
+   "2003-11": {
+    "aza": 393,
+    "ours": 393,
+    "ours_minus_aza": 0
+   },
+   "2003-12": {
+    "aza": 433,
+    "ours": 433,
+    "ours_minus_aza": 0
+   },
+   "2004-01": {
+    "aza": 391,
+    "ours": 391,
+    "ours_minus_aza": 0
+   },
+   "2004-02": {
+    "aza": 390,
+    "ours": 390,
+    "ours_minus_aza": 0
+   },
+   "2004-03": {
+    "aza": 474,
+    "ours": 474,
+    "ours_minus_aza": 0
+   },
+   "2004-04": {
+    "aza": 404,
+    "ours": 404,
+    "ours_minus_aza": 0
+   },
+   "2004-05": {
+    "aza": 380,
+    "ours": 379,
+    "ours_minus_aza": -1
+   },
+   "2004-06": {
+    "aza": 506,
+    "ours": 507,
+    "ours_minus_aza": 1
+   },
+   "2004-07": {
+    "aza": 391,
+    "ours": 391,
+    "ours_minus_aza": 0
+   },
+   "2004-08": {
+    "aza": 386,
+    "ours": 386,
+    "ours_minus_aza": 0
+   },
+   "2004-09": {
+    "aza": 462,
+    "ours": 461,
+    "ours_minus_aza": -1
+   },
+   "2004-10": {
+    "aza": 437,
+    "ours": 435,
+    "ours_minus_aza": -2
+   },
+   "2004-11": {
+    "aza": 471,
+    "ours": 471,
+    "ours_minus_aza": 0
+   },
+   "2004-12": {
+    "aza": 419,
+    "ours": 418,
+    "ours_minus_aza": -1
+   },
+   "2005-01": {
+    "aza": 386,
+    "ours": 386,
+    "ours_minus_aza": 0
+   },
+   "2005-02": {
+    "aza": 459,
+    "ours": 459,
+    "ours_minus_aza": 0
+   },
+   "2005-03": {
+    "aza": 454,
+    "ours": 456,
+    "ours_minus_aza": 2
+   },
+   "2005-04": {
+    "aza": 486,
+    "ours": 486,
+    "ours_minus_aza": 0
+   },
+   "2005-05": {
+    "aza": 455,
+    "ours": 455,
+    "ours_minus_aza": 0
+   },
+   "2005-06": {
+    "aza": 464,
+    "ours": 464,
+    "ours_minus_aza": 0
+   },
+   "2005-07": {
+    "aza": 432,
+    "ours": 432,
+    "ours_minus_aza": 0
+   },
+   "2005-08": {
+    "aza": 451,
+    "ours": 451,
+    "ours_minus_aza": 0
+   },
+   "2005-09": {
+    "aza": 434,
+    "ours": 434,
+    "ours_minus_aza": 0
+   },
+   "2005-10": {
+    "aza": 443,
+    "ours": 444,
+    "ours_minus_aza": 1
+   },
+   "2005-11": {
+    "aza": 417,
+    "ours": 416,
+    "ours_minus_aza": -1
+   },
+   "2005-12": {
+    "aza": 380,
+    "ours": 380,
+    "ours_minus_aza": 0
+   },
+   "2006-01": {
+    "aza": 493,
+    "ours": 493,
+    "ours_minus_aza": 0
+   },
+   "2006-02": {
+    "aza": 456,
+    "ours": 456,
+    "ours_minus_aza": 0
+   },
+   "2006-03": {
+    "aza": 549,
+    "ours": 549,
+    "ours_minus_aza": 0
+   },
+   "2006-04": {
+    "aza": 410,
+    "ours": 409,
+    "ours_minus_aza": -1
+   },
+   "2006-05": {
+    "aza": 521,
+    "ours": 521,
+    "ours_minus_aza": 0
+   },
+   "2006-06": {
+    "aza": 440,
+    "ours": 441,
+    "ours_minus_aza": 1
+   },
+   "2006-07": {
+    "aza": 423,
+    "ours": 423,
+    "ours_minus_aza": 0
+   },
+   "2006-08": {
+    "aza": 452,
+    "ours": 450,
+    "ours_minus_aza": -2
+   },
+   "2006-09": {
+    "aza": 444,
+    "ours": 444,
+    "ours_minus_aza": 0
+   },
+   "2006-10": {
+    "aza": 422,
+    "ours": 422,
+    "ours_minus_aza": 0
+   },
+   "2006-11": {
+    "aza": 509,
+    "ours": 509,
+    "ours_minus_aza": 0
+   },
+   "2006-12": {
+    "aza": 437,
+    "ours": 436,
+    "ours_minus_aza": -1
+   },
+   "2007-01": {
+    "aza": 548,
+    "ours": 548,
+    "ours_minus_aza": 0
+   },
+   "2007-02": {
+    "aza": 648,
+    "ours": 646,
+    "ours_minus_aza": -2
+   },
+   "2007-03": {
+    "aza": 703,
+    "ours": 701,
+    "ours_minus_aza": -2
+   },
+   "2007-04": {
+    "aza": 593,
+    "ours": 593,
+    "ours_minus_aza": 0
+   },
+   "2007-05": {
+    "aza": 679,
+    "ours": 678,
+    "ours_minus_aza": -1
+   },
+   "2007-06": {
+    "aza": 660,
+    "ours": 659,
+    "ours_minus_aza": -1
+   },
+   "2007-07": {
+    "aza": 643,
+    "ours": 643,
+    "ours_minus_aza": 0
+   },
+   "2007-08": {
+    "aza": 599,
+    "ours": 599,
+    "ours_minus_aza": 0
+   },
+   "2007-09": {
+    "aza": 607,
+    "ours": 605,
+    "ours_minus_aza": -2
+   },
+   "2007-10": {
+    "aza": 705,
+    "ours": 702,
+    "ours_minus_aza": -3
+   },
+   "2007-11": {
+    "aza": 652,
+    "ours": 651,
+    "ours_minus_aza": -1
+   },
+   "2007-12": {
+    "aza": 475,
+    "ours": 475,
+    "ours_minus_aza": 0
+   },
+   "2008-01": {
+    "aza": 679,
+    "ours": 679,
+    "ours_minus_aza": 0
+   },
+   "2008-02": {
+    "aza": 622,
+    "ours": 624,
+    "ours_minus_aza": 2
+   },
+   "2008-03": {
+    "aza": 588,
+    "ours": 587,
+    "ours_minus_aza": -1
+   },
+   "2008-04": {
+    "aza": 662,
+    "ours": 661,
+    "ours_minus_aza": -1
+   },
+   "2008-05": {
+    "aza": 597,
+    "ours": 597,
+    "ours_minus_aza": 0
+   },
+   "2008-06": {
+    "aza": 632,
+    "ours": 632,
+    "ours_minus_aza": 0
+   },
+   "2008-07": {
+    "aza": 606,
+    "ours": 605,
+    "ours_minus_aza": -1
+   },
+   "2008-08": {
+    "aza": 514,
+    "ours": 511,
+    "ours_minus_aza": -3
+   },
+   "2008-09": {
+    "aza": 600,
+    "ours": 600,
+    "ours_minus_aza": 0
+   },
+   "2008-10": {
+    "aza": 626,
+    "ours": 626,
+    "ours_minus_aza": 0
+   },
+   "2008-11": {
+    "aza": 636,
+    "ours": 636,
+    "ours_minus_aza": 0
+   },
+   "2008-12": {
+    "aza": 545,
+    "ours": 545,
+    "ours_minus_aza": 0
+   },
+   "2009-01": {
+    "aza": 571,
+    "ours": 571,
+    "ours_minus_aza": 0
+   },
+   "2009-02": {
+    "aza": 580,
+    "ours": 580,
+    "ours_minus_aza": 0
+   },
+   "2009-03": {
+    "aza": 675,
+    "ours": 675,
+    "ours_minus_aza": 0
+   },
+   "2009-04": {
+    "aza": 535,
+    "ours": 535,
+    "ours_minus_aza": 0
+   },
+   "2009-05": {
+    "aza": 585,
+    "ours": 585,
+    "ours_minus_aza": 0
+   },
+   "2009-06": {
+    "aza": 684,
+    "ours": 685,
+    "ours_minus_aza": 1
+   },
+   "2009-07": {
+    "aza": 624,
+    "ours": 624,
+    "ours_minus_aza": 0
+   },
+   "2009-08": {
+    "aza": 483,
+    "ours": 483,
+    "ours_minus_aza": 0
+   },
+   "2009-09": {
+    "aza": 607,
+    "ours": 607,
+    "ours_minus_aza": 0
+   },
+   "2009-10": {
+    "aza": 583,
+    "ours": 583,
+    "ours_minus_aza": 0
+   },
+   "2009-11": {
+    "aza": 585,
+    "ours": 585,
+    "ours_minus_aza": 0
+   },
+   "2009-12": {
+    "aza": 544,
+    "ours": 544,
+    "ours_minus_aza": 0
+   },
+   "2010-01": {
+    "aza": 553,
+    "ours": 553,
+    "ours_minus_aza": 0
+   },
+   "2010-02": {
+    "aza": 632,
+    "ours": 632,
+    "ours_minus_aza": 0
+   },
+   "2010-03": {
+    "aza": 733,
+    "ours": 732,
+    "ours_minus_aza": -1
+   },
+   "2010-04": {
+    "aza": 626,
+    "ours": 626,
+    "ours_minus_aza": 0
+   },
+   "2010-05": {
+    "aza": 547,
+    "ours": 548,
+    "ours_minus_aza": 1
+   },
+   "2010-06": {
+    "aza": 674,
+    "ours": 674,
+    "ours_minus_aza": 0
+   },
+   "2010-07": {
+    "aza": 580,
+    "ours": 580,
+    "ours_minus_aza": 0
+   },
+   "2010-08": {
+    "aza": 538,
+    "ours": 537,
+    "ours_minus_aza": -1
+   },
+   "2010-09": {
+    "aza": 563,
+    "ours": 563,
+    "ours_minus_aza": 0
+   },
+   "2010-10": {
+    "aza": 560,
+    "ours": 561,
+    "ours_minus_aza": 1
+   },
+   "2010-11": {
+    "aza": 639,
+    "ours": 639,
+    "ours_minus_aza": 0
+   },
+   "2010-12": {
+    "aza": 590,
+    "ours": 590,
+    "ours_minus_aza": 0
+   },
+   "2011-01": {
+    "aza": 582,
+    "ours": 581,
+    "ours_minus_aza": -1
+   },
+   "2011-02": {
+    "aza": 554,
+    "ours": 554,
+    "ours_minus_aza": 0
+   },
+   "2011-03": {
+    "aza": 684,
+    "ours": 685,
+    "ours_minus_aza": 1
+   },
+   "2011-04": {
+    "aza": 591,
+    "ours": 589,
+    "ours_minus_aza": -2
+   },
+   "2011-05": {
+    "aza": 555,
+    "ours": 554,
+    "ours_minus_aza": -1
+   },
+   "2011-06": {
+    "aza": 648,
+    "ours": 649,
+    "ours_minus_aza": 1
+   },
+   "2011-07": {
+    "aza": 588,
+    "ours": 590,
+    "ours_minus_aza": 2
+   },
+   "2011-08": {
+    "aza": 499,
+    "ours": 498,
+    "ours_minus_aza": -1
+   },
+   "2011-09": {
+    "aza": 646,
+    "ours": 646,
+    "ours_minus_aza": 0
+   },
+   "2011-10": {
+    "aza": 550,
+    "ours": 551,
+    "ours_minus_aza": 1
+   },
+   "2011-11": {
+    "aza": 667,
+    "ours": 665,
+    "ours_minus_aza": -2
+   },
+   "2011-12": {
+    "aza": 565,
+    "ours": 565,
+    "ours_minus_aza": 0
+   },
+   "2012-01": {
+    "aza": 607,
+    "ours": 606,
+    "ours_minus_aza": -1
+   },
+   "2012-02": {
+    "aza": 659,
+    "ours": 658,
+    "ours_minus_aza": -1
+   },
+   "2012-03": {
+    "aza": 680,
+    "ours": 680,
+    "ours_minus_aza": 0
+   },
+   "2012-04": {
+    "aza": 542,
+    "ours": 540,
+    "ours_minus_aza": -2
+   },
+   "2012-05": {
+    "aza": 628,
+    "ours": 629,
+    "ours_minus_aza": 1
+   },
+   "2012-06": {
+    "aza": 638,
+    "ours": 639,
+    "ours_minus_aza": 1
+   },
+   "2012-07": {
+    "aza": 618,
+    "ours": 618,
+    "ours_minus_aza": 0
+   },
+   "2012-08": {
+    "aza": 563,
+    "ours": 563,
+    "ours_minus_aza": 0
+   },
+   "2012-09": {
+    "aza": 572,
+    "ours": 572,
+    "ours_minus_aza": 0
+   },
+   "2012-10": {
+    "aza": 644,
+    "ours": 645,
+    "ours_minus_aza": 1
+   },
+   "2012-11": {
+    "aza": 684,
+    "ours": 684,
+    "ours_minus_aza": 0
+   },
+   "2012-12": {
+    "aza": 560,
+    "ours": 561,
+    "ours_minus_aza": 1
+   },
+   "2013-01": {
+    "aza": 616,
+    "ours": 616,
+    "ours_minus_aza": 0
+   },
+   "2013-02": {
+    "aza": 629,
+    "ours": 629,
+    "ours_minus_aza": 0
+   },
+   "2013-03": {
+    "aza": 608,
+    "ours": 607,
+    "ours_minus_aza": -1
+   },
+   "2013-04": {
+    "aza": 636,
+    "ours": 636,
+    "ours_minus_aza": 0
+   },
+   "2013-05": {
+    "aza": 675,
+    "ours": 677,
+    "ours_minus_aza": 2
+   },
+   "2013-06": {
+    "aza": 629,
+    "ours": 629,
+    "ours_minus_aza": 0
+   },
+   "2013-07": {
+    "aza": 666,
+    "ours": 664,
+    "ours_minus_aza": -2
+   },
+   "2013-08": {
+    "aza": 499,
+    "ours": 499,
+    "ours_minus_aza": 0
+   },
+   "2013-09": {
+    "aza": 642,
+    "ours": 645,
+    "ours_minus_aza": 3
+   },
+   "2013-10": {
+    "aza": 710,
+    "ours": 709,
+    "ours_minus_aza": -1
+   },
+   "2013-11": {
+    "aza": 704,
+    "ours": 703,
+    "ours_minus_aza": -1
+   },
+   "2013-12": {
+    "aza": 514,
+    "ours": 515,
+    "ours_minus_aza": 1
+   },
+   "2014-01": {
+    "aza": 648,
+    "ours": 648,
+    "ours_minus_aza": 0
+   },
+   "2014-02": {
+    "aza": 625,
+    "ours": 626,
+    "ours_minus_aza": 1
+   },
+   "2014-03": {
+    "aza": 645,
+    "ours": 647,
+    "ours_minus_aza": 2
+   },
+   "2014-04": {
+    "aza": 598,
+    "ours": 597,
+    "ours_minus_aza": -1
+   },
+   "2014-05": {
+    "aza": 596,
+    "ours": 591,
+    "ours_minus_aza": -5
+   },
+   "2014-06": {
+    "aza": 638,
+    "ours": 638,
+    "ours_minus_aza": 0
+   },
+   "2014-07": {
+    "aza": 641,
+    "ours": 641,
+    "ours_minus_aza": 0
+   },
+   "2014-08": {
+    "aza": 442,
+    "ours": 441,
+    "ours_minus_aza": -1
+   },
+   "2014-09": {
+    "aza": 590,
+    "ours": 590,
+    "ours_minus_aza": 0
+   },
+   "2014-10": {
+    "aza": 680,
+    "ours": 680,
+    "ours_minus_aza": 0
+   },
+   "2014-11": {
+    "aza": 563,
+    "ours": 563,
+    "ours_minus_aza": 0
+   },
+   "2014-12": {
+    "aza": 575,
+    "ours": 575,
+    "ours_minus_aza": 0
+   },
+   "2015-01": {
+    "aza": 623,
+    "ours": 624,
+    "ours_minus_aza": 1
+   },
+   "2015-02": {
+    "aza": 622,
+    "ours": 622,
+    "ours_minus_aza": 0
+   },
+   "2015-03": {
+    "aza": 666,
+    "ours": 666,
+    "ours_minus_aza": 0
+   },
+   "2015-04": {
+    "aza": 605,
+    "ours": 606,
+    "ours_minus_aza": 1
+   },
+   "2015-05": {
+    "aza": 596,
+    "ours": 596,
+    "ours_minus_aza": 0
+   },
+   "2015-06": {
+    "aza": 609,
+    "ours": 609,
+    "ours_minus_aza": 0
+   },
+   "2015-07": {
+    "aza": 579,
+    "ours": 578,
+    "ours_minus_aza": -1
+   },
+   "2015-08": {
+    "aza": 528,
+    "ours": 528,
+    "ours_minus_aza": 0
+   },
+   "2015-09": {
+    "aza": 613,
+    "ours": 614,
+    "ours_minus_aza": 1
+   },
+   "2015-10": {
+    "aza": 631,
+    "ours": 631,
+    "ours_minus_aza": 0
+   },
+   "2015-11": {
+    "aza": 709,
+    "ours": 708,
+    "ours_minus_aza": -1
+   },
+   "2015-12": {
+    "aza": 619,
+    "ours": 618,
+    "ours_minus_aza": -1
+   },
+   "2016-01": {
+    "aza": 645,
+    "ours": 645,
+    "ours_minus_aza": 0
+   },
+   "2016-02": {
+    "aza": 689,
+    "ours": 689,
+    "ours_minus_aza": 0
+   },
+   "2016-03": {
+    "aza": 631,
+    "ours": 630,
+    "ours_minus_aza": -1
+   },
+   "2016-04": {
+    "aza": 650,
+    "ours": 650,
+    "ours_minus_aza": 0
+   },
+   "2016-05": {
+    "aza": 668,
+    "ours": 668,
+    "ours_minus_aza": 0
+   },
+   "2016-06": {
+    "aza": 676,
+    "ours": 676,
+    "ours_minus_aza": 0
+   },
+   "2016-07": {
+    "aza": 529,
+    "ours": 529,
+    "ours_minus_aza": 0
+   },
+   "2016-08": {
+    "aza": 508,
+    "ours": 509,
+    "ours_minus_aza": 1
+   },
+   "2016-09": {
+    "aza": 663,
+    "ours": 663,
+    "ours_minus_aza": 0
+   },
+   "2016-10": {
+    "aza": 531,
+    "ours": 531,
+    "ours_minus_aza": 0
+   },
+   "2016-11": {
+    "aza": 683,
+    "ours": 683,
+    "ours_minus_aza": 0
+   },
+   "2016-12": {
+    "aza": 585,
+    "ours": 585,
+    "ours_minus_aza": 0
+   },
+   "2017-01": {
+    "aza": 562,
+    "ours": 562,
+    "ours_minus_aza": 0
+   },
+   "2017-02": {
+    "aza": 575,
+    "ours": 575,
+    "ours_minus_aza": 0
+   },
+   "2017-03": {
+    "aza": 759,
+    "ours": 760,
+    "ours_minus_aza": 1
+   },
+   "2017-04": {
+    "aza": 559,
+    "ours": 559,
+    "ours_minus_aza": 0
+   },
+   "2017-05": {
+    "aza": 641,
+    "ours": 640,
+    "ours_minus_aza": -1
+   },
+   "2017-06": {
+    "aza": 713,
+    "ours": 714,
+    "ours_minus_aza": 1
+   },
+   "2017-07": {
+    "aza": 589,
+    "ours": 589,
+    "ours_minus_aza": 0
+   },
+   "2017-08": {
+    "aza": 545,
+    "ours": 545,
+    "ours_minus_aza": 0
+   },
+   "2017-09": {
+    "aza": 574,
+    "ours": 574,
+    "ours_minus_aza": 0
+   },
+   "2017-10": {
+    "aza": 687,
+    "ours": 687,
+    "ours_minus_aza": 0
+   },
+   "2017-11": {
+    "aza": 687,
+    "ours": 686,
+    "ours_minus_aza": -1
+   },
+   "2017-12": {
+    "aza": 559,
+    "ours": 559,
+    "ours_minus_aza": 0
+   },
+   "2018-01": {
+    "aza": 615,
+    "ours": 616,
+    "ours_minus_aza": 1
+   },
+   "2018-02": {
+    "aza": 635,
+    "ours": 635,
+    "ours_minus_aza": 0
+   },
+   "2018-03": {
+    "aza": 732,
+    "ours": 732,
+    "ours_minus_aza": 0
+   },
+   "2018-04": {
+    "aza": 606,
+    "ours": 606,
+    "ours_minus_aza": 0
+   },
+   "2018-05": {
+    "aza": 734,
+    "ours": 734,
+    "ours_minus_aza": 0
+   },
+   "2018-06": {
+    "aza": 697,
+    "ours": 696,
+    "ours_minus_aza": -1
+   },
+   "2018-07": {
+    "aza": 601,
+    "ours": 601,
+    "ours_minus_aza": 0
+   },
+   "2018-08": {
+    "aza": 596,
+    "ours": 597,
+    "ours_minus_aza": 1
+   },
+   "2018-09": {
+    "aza": 638,
+    "ours": 638,
+    "ours_minus_aza": 0
+   },
+   "2018-10": {
+    "aza": 689,
+    "ours": 688,
+    "ours_minus_aza": -1
+   },
+   "2018-11": {
+    "aza": 702,
+    "ours": 702,
+    "ours_minus_aza": 0
+   },
+   "2018-12": {
+    "aza": 524,
+    "ours": 525,
+    "ours_minus_aza": 1
+   },
+   "2019-01": {
+    "aza": 660,
+    "ours": 660,
+    "ours_minus_aza": 0
+   },
+   "2019-02": {
+    "aza": 657,
+    "ours": 657,
+    "ours_minus_aza": 0
+   },
+   "2019-03": {
+    "aza": 701,
+    "ours": 701,
+    "ours_minus_aza": 0
+   },
+   "2019-04": {
+    "aza": 612,
+    "ours": 613,
+    "ours_minus_aza": 1
+   },
+   "2019-05": {
+    "aza": 716,
+    "ours": 714,
+    "ours_minus_aza": -2
+   },
+   "2019-06": {
+    "aza": 592,
+    "ours": 592,
+    "ours_minus_aza": 0
+   },
+   "2019-07": {
+    "aza": 655,
+    "ours": 655,
+    "ours_minus_aza": 0
+   },
+   "2019-08": {
+    "aza": 558,
+    "ours": 559,
+    "ours_minus_aza": 1
+   },
+   "2019-09": {
+    "aza": 728,
+    "ours": 728,
+    "ours_minus_aza": 0
+   },
+   "2019-10": {
+    "aza": 626,
+    "ours": 627,
+    "ours_minus_aza": 1
+   },
+   "2019-11": {
+    "aza": 661,
+    "ours": 662,
+    "ours_minus_aza": 1
+   },
+   "2019-12": {
+    "aza": 506,
+    "ours": 506,
+    "ours_minus_aza": 0
+   },
+   "2020-01": {
+    "aza": 629,
+    "ours": 629,
+    "ours_minus_aza": 0
+   },
+   "2020-02": {
+    "aza": 647,
+    "ours": 646,
+    "ours_minus_aza": -1
+   },
+   "2020-03": {
+    "aza": 544,
+    "ours": 544,
+    "ours_minus_aza": 0
+   },
+   "2020-04": {
+    "aza": 594,
+    "ours": 594,
+    "ours_minus_aza": 0
+   },
+   "2020-05": {
+    "aza": 728,
+    "ours": 728,
+    "ours_minus_aza": 0
+   },
+   "2020-06": {
+    "aza": 675,
+    "ours": 675,
+    "ours_minus_aza": 0
+   },
+   "2020-07": {
+    "aza": 585,
+    "ours": 585,
+    "ours_minus_aza": 0
+   },
+   "2020-08": {
+    "aza": 557,
+    "ours": 556,
+    "ours_minus_aza": -1
+   },
+   "2020-09": {
+    "aza": 630,
+    "ours": 630,
+    "ours_minus_aza": 0
+   },
+   "2020-10": {
+    "aza": 632,
+    "ours": 632,
+    "ours_minus_aza": 0
+   },
+   "2020-11": {
+    "aza": 653,
+    "ours": 654,
+    "ours_minus_aza": 1
+   },
+   "2020-12": {
+    "aza": 635,
+    "ours": 635,
+    "ours_minus_aza": 0
+   },
+   "2021-01": {
+    "aza": 479,
+    "ours": 479,
+    "ours_minus_aza": 0
+   },
+   "2021-02": {
+    "aza": 653,
+    "ours": 653,
+    "ours_minus_aza": 0
+   },
+   "2021-03": {
+    "aza": 710,
+    "ours": 710,
+    "ours_minus_aza": 0
+   },
+   "2021-04": {
+    "aza": 553,
+    "ours": 553,
+    "ours_minus_aza": 0
+   },
+   "2021-05": {
+    "aza": 611,
+    "ours": 611,
+    "ours_minus_aza": 0
+   },
+   "2021-06": {
+    "aza": 689,
+    "ours": 690,
+    "ours_minus_aza": 1
+   },
+   "2021-07": {
+    "aza": 589,
+    "ours": 589,
+    "ours_minus_aza": 0
+   },
+   "2021-08": {
+    "aza": 534,
+    "ours": 534,
+    "ours_minus_aza": 0
+   },
+   "2021-09": {
+    "aza": 618,
+    "ours": 619,
+    "ours_minus_aza": 1
+   },
+   "2021-10": {
+    "aza": 562,
+    "ours": 562,
+    "ours_minus_aza": 0
+   },
+   "2021-11": {
+    "aza": 641,
+    "ours": 641,
+    "ours_minus_aza": 0
+   },
+   "2021-12": {
+    "aza": 610,
+    "ours": 610,
+    "ours_minus_aza": 0
+   },
+   "2022-01": {
+    "aza": 580,
+    "ours": 580,
+    "ours_minus_aza": 0
+   },
+   "2022-02": {
+    "aza": 593,
+    "ours": 594,
+    "ours_minus_aza": 1
+   },
+   "2022-03": {
+    "aza": 763,
+    "ours": 763,
+    "ours_minus_aza": 0
+   },
+   "2022-04": {
+    "aza": 514,
+    "ours": 515,
+    "ours_minus_aza": 1
+   },
+   "2022-05": {
+    "aza": 589,
+    "ours": 589,
+    "ours_minus_aza": 0
+   },
+   "2022-06": {
+    "aza": 578,
+    "ours": 578,
+    "ours_minus_aza": 0
+   },
+   "2022-07": {
+    "aza": 424,
+    "ours": 424,
+    "ours_minus_aza": 0
+   },
+   "2022-08": {
+    "aza": 573,
+    "ours": 573,
+    "ours_minus_aza": 0
+   },
+   "2022-09": {
+    "aza": 607,
+    "ours": 607,
+    "ours_minus_aza": 0
+   },
+   "2022-10": {
+    "aza": 497,
+    "ours": 497,
+    "ours_minus_aza": 0
+   },
+   "2022-11": {
+    "aza": 642,
+    "ours": 642,
+    "ours_minus_aza": 0
+   },
+   "2022-12": {
+    "aza": 526,
+    "ours": 526,
+    "ours_minus_aza": 0
+   },
+   "2023-01": {
+    "aza": 553,
+    "ours": 553,
+    "ours_minus_aza": 0
+   },
+   "2023-02": {
+    "aza": 553,
+    "ours": 553,
+    "ours_minus_aza": 0
+   },
+   "2023-03": {
+    "aza": 678,
+    "ours": 678,
+    "ours_minus_aza": 0
+   },
+   "2023-04": {
+    "aza": 489,
+    "ours": 489,
+    "ours_minus_aza": 0
+   },
+   "2023-05": {
+    "aza": 588,
+    "ours": 588,
+    "ours_minus_aza": 0
+   },
+   "2023-06": {
+    "aza": 701,
+    "ours": 702,
+    "ours_minus_aza": 1
+   },
+   "2023-07": {
+    "aza": 576,
+    "ours": 576,
+    "ours_minus_aza": 0
+   },
+   "2023-08": {
+    "aza": 587,
+    "ours": 587,
+    "ours_minus_aza": 0
+   },
+   "2023-09": {
+    "aza": 587,
+    "ours": 587,
+    "ours_minus_aza": 0
+   },
+   "2023-10": {
+    "aza": 637,
+    "ours": 637,
+    "ours_minus_aza": 0
+   },
+   "2023-11": {
+    "aza": 659,
+    "ours": 659,
+    "ours_minus_aza": 0
+   },
+   "2023-12": {
+    "aza": 491,
+    "ours": 491,
+    "ours_minus_aza": 0
+   },
+   "2024-01": {
+    "aza": 580,
+    "ours": 581,
+    "ours_minus_aza": 1
+   },
+   "2024-02": {
+    "aza": 627,
+    "ours": 627,
+    "ours_minus_aza": 0
+   },
+   "2024-03": {
+    "aza": 629,
+    "ours": 629,
+    "ours_minus_aza": 0
+   },
+   "2024-04": {
+    "aza": 604,
+    "ours": 604,
+    "ours_minus_aza": 0
+   },
+   "2024-05": {
+    "aza": 607,
+    "ours": 607,
+    "ours_minus_aza": 0
+   },
+   "2024-06": {
+    "aza": 612,
+    "ours": 612,
+    "ours_minus_aza": 0
+   },
+   "2024-07": {
+    "aza": 605,
+    "ours": 604,
+    "ours_minus_aza": -1
+   },
+   "2024-08": {
+    "aza": 446,
+    "ours": 445,
+    "ours_minus_aza": -1
+   },
+   "2024-09": {
+    "aza": 552,
+    "ours": 553,
+    "ours_minus_aza": 1
+   },
+   "2024-10": {
+    "aza": 644,
+    "ours": 644,
+    "ours_minus_aza": 0
+   },
+   "2024-11": {
+    "aza": 582,
+    "ours": 583,
+    "ours_minus_aza": 1
+   },
+   "2024-12": {
+    "aza": 545,
+    "ours": 545,
+    "ours_minus_aza": 0
+   },
+   "2025-01": {
+    "aza": 698,
+    "ours": 698,
+    "ours_minus_aza": 0
+   },
+   "2025-02": {
+    "aza": 628,
+    "ours": 628,
+    "ours_minus_aza": 0
+   },
+   "2025-03": {
+    "aza": 706,
+    "ours": 706,
+    "ours_minus_aza": 0
+   },
+   "2025-04": {
+    "aza": 582,
+    "ours": 582,
+    "ours_minus_aza": 0
+   },
+   "2025-05": {
+    "aza": 597,
+    "ours": 597,
+    "ours_minus_aza": 0
+   },
+   "2025-06": {
+    "aza": 620,
+    "ours": 620,
+    "ours_minus_aza": 0
+   },
+   "2025-07": {
+    "aza": 537,
+    "ours": 537,
+    "ours_minus_aza": 0
+   },
+   "2025-08": {
+    "aza": 530,
+    "ours": 530,
+    "ours_minus_aza": 0
+   },
+   "2025-09": {
+    "aza": 682,
+    "ours": 682,
+    "ours_minus_aza": 0
+   },
+   "2025-10": {
+    "aza": 712,
+    "ours": 712,
+    "ours_minus_aza": 0
+   },
+   "2025-11": {
+    "aza": 636,
+    "ours": 636,
+    "ours_minus_aza": 0
+   },
+   "2025-12": {
+    "aza": 583,
+    "ours": 583,
+    "ours_minus_aza": 0
+   },
+   "2026-01": {
+    "aza": 609,
+    "ours": 609,
+    "ours_minus_aza": 0
+   },
+   "2026-02": {
+    "aza": 668,
+    "ours": 668,
+    "ours_minus_aza": 0
+   },
+   "2026-03": {
+    "aza": 727,
+    "ours": 728,
+    "ours_minus_aza": 1
+   },
+   "2026-04": {
+    "aza": 677,
+    "ours": 677,
+    "ours_minus_aza": 0
+   },
+   "2026-05": {
+    "aza": 646,
+    "ours": 646,
+    "ours_minus_aza": 0
+   },
+   "2026-06": {
+    "aza": 773,
+    "ours": 773,
+    "ours_minus_aza": 0
+   },
+   "2026-07": {
+    "aza": 604,
+    "ours": 604,
+    "ours_minus_aza": 0
+   },
+   "2026-08": {
+    "aza": 653,
+    "ours": 652,
+    "ours_minus_aza": -1
+   },
+   "2026-09": {
+    "aza": 784,
+    "ours": 781,
+    "ours_minus_aza": -3
+   },
+   "2026-10": {
+    "aza": 576,
+    "ours": 566,
+    "ours_minus_aza": -10
+   },
+   "2026-11": {
+    "aza": 229,
+    "ours": 211,
+    "ours_minus_aza": -18
+   },
+   "2026-12": {
+    "aza": 0,
+    "ours": 0,
+    "ours_minus_aza": 0
+   }
+  }
+ },
+ "bodies": {
+  "floor": 163,
+  "best_estimate": 187,
+  "arbitral": [
+   {
+    "body": "SIX Swiss Exchange — Schiedsgericht",
+    "court_code": "six_ser",
+    "rows": 7
+   },
+   {
+    "body": "Schweizer Sportgericht / Disziplinarkammer des Schweizer Sports (TA-SST; not CAS)",
+    "court_code": "ta_sst",
+    "rows": 121
+   },
+   {
+    "body": "Tribunal arbitral des assurances (VD, chamber TARB)",
+    "court_code": "vd_gerichte / vd_findinfo",
+    "rows": 116
+   },
+   {
+    "body": "Tribunal arbitral (NE, chamber TARB)",
+    "court_code": "ne_gerichte",
+    "rows": 9
+   }
+  ],
+  "bodies": [
+   {
+    "canton": "CH",
+    "body": "Bundesamt für Zoll und Grenzsicherheit (BAZG)",
+    "kind": "authority",
+    "court_codes": [
+     "bazg"
+    ],
+    "chamber_values": [],
+    "rows": 123,
+    "in_floor": true,
+    "evidence": "registry: own authority; chamber values are publication series, not courts"
+   },
+   {
+    "canton": "CH",
+    "body": "Eidg. Datenschutz- und Öffentlichkeitsbeauftragter (EDÖB)",
+    "kind": "authority",
+    "court_codes": [
+     "edoeb"
+    ],
+    "chamber_values": [],
+    "rows": 1836,
+    "in_floor": true,
+    "evidence": "registry: own authority"
+   },
+   {
+    "canton": "CH",
+    "body": "Eidg. Elektrizitätskommission (ElCom)",
+    "kind": "authority",
+    "court_codes": [
+     "elcom"
+    ],
+    "chamber_values": [],
+    "rows": 436,
+    "in_floor": true,
+    "evidence": "registry: own authority"
+   },
+   {
+    "canton": "CH",
+    "body": "Eidg. Kommunikationskommission (ComCom)",
+    "kind": "authority",
+    "court_codes": [
+     "comcom"
+    ],
+    "chamber_values": [],
+    "rows": 64,
+    "in_floor": true,
+    "evidence": "registry: own authority"
+   },
+   {
+    "canton": "CH",
+    "body": "Eidg. Postkommission (PostCom)",
+    "kind": "authority",
+    "court_codes": [
+     "postcom"
+    ],
+    "chamber_values": [],
+    "rows": 338,
+    "in_floor": true,
+    "evidence": "registry: own authority"
+   },
+   {
+    "canton": "CH",
+    "body": "Unabhängige Beschwerdeinstanz für Radio und Fernsehen (UBI)",
+    "kind": "authority",
+    "court_codes": [
+     "ubi"
+    ],
+    "chamber_values": [],
+    "rows": 684,
+    "in_floor": true,
+    "evidence": "registry: own authority"
+   },
+   {
+    "canton": "CH",
+    "body": "Eidg. Schiedskommission für die Verwertung von Urheberrechten und verwandten Schutzrechten (ESchK)",
+    "kind": "authority",
+    "court_codes": [
+     "eschk"
+    ],
+    "chamber_values": [],
+    "rows": 419,
+    "in_floor": true,
+    "evidence": "registry: own authority"
+   },
+   {
+    "canton": "CH",
+    "body": "Eidg. Spielbankenkommission (ESBK)",
+    "kind": "authority",
+    "court_codes": [
+     "esbk"
+    ],
+    "chamber_values": [],
+    "rows": 65,
+    "in_floor": true,
+    "evidence": "registry: own authority"
+   },
+   {
+    "canton": "CH",
+    "body": "Eidg. Steuerverwaltung (ESTV), Kreisschreiben",
+    "kind": "authority",
+    "court_codes": [
+     "estv"
+    ],
+    "chamber_values": [],
+    "rows": 3,
+    "in_floor": false,
+    "evidence": "registry: own authority | WS5 review 2026-12-02: no row of this body is identifiable in the chamber field (or the rows are circulars, not decisions): best estimate only."
+   },
+   {
+    "canton": "CH",
+    "body": "FINMA",
+    "kind": "authority",
+    "court_codes": [
+     "finma",
+     "finma_versicherungsrecht"
+    ],
+    "chamber_values": [],
+    "rows": 3040,
+    "in_floor": true,
+    "evidence": "registry: finma_versicherungsrecht is FINMA's insurance-law practice, same authority"
+   },
+   {
+    "canton": "CH",
+    "body": "Eidg. Revisionsaufsichtsbehörde (RAB)",
+    "kind": "authority",
+    "court_codes": [
+     "rab"
+    ],
+    "chamber_values": [],
+    "rows": 5,
+    "in_floor": true,
+    "evidence": "registry: own authority"
+   },
+   {
+    "canton": "CH",
+    "body": "Preisüberwachung",
+    "kind": "authority",
+    "court_codes": [
+     "preisueberwacher"
+    ],
+    "chamber_values": [],
+    "rows": 30,
+    "in_floor": true,
+    "evidence": "registry: own authority"
+   },
+   {
+    "canton": "CH",
+    "body": "Wettbewerbskommission (WEKO)",
+    "kind": "authority",
+    "court_codes": [
+     "weko"
+    ],
+    "chamber_values": [],
+    "rows": 299,
+    "in_floor": true,
+    "evidence": "registry: own authority"
+   },
+   {
+    "canton": "CH",
+    "body": "Übernahmekommission (UEK)",
+    "kind": "authority",
+    "court_codes": [
+     "uek"
+    ],
+    "chamber_values": [],
+    "rows": 788,
+    "in_floor": true,
+    "evidence": "registry: own authority"
+   },
+   {
+    "canton": "CH",
+    "body": "Militärkassationsgericht (MKG)",
+    "kind": "court",
+    "court_codes": [
+     "mkg"
+    ],
+    "chamber_values": [],
+    "rows": 1247,
+    "in_floor": true,
+    "evidence": "registry: own federal court, not the Bundesgericht"
+   },
+   {
+    "canton": "CH",
+    "body": "Bundespatentgericht",
+    "kind": "court",
+    "court_codes": [
+     "bpatger"
+    ],
+    "chamber_values": [],
+    "rows": 204,
+    "in_floor": true,
+    "evidence": "registry: own federal court"
+   },
+   {
+    "canton": "CH",
+    "body": "Bundesrat (Beschwerdeentscheide)",
+    "kind": "authority",
+    "court_codes": [
+     "ch_bundesrat"
+    ],
+    "chamber_values": [],
+    "rows": 19,
+    "in_floor": true,
+    "evidence": "registry: own authority"
+   },
+   {
+    "canton": "CH",
+    "body": "Bundesstrafgericht (BStGer)",
+    "kind": "court",
+    "court_codes": [
+     "bstger"
+    ],
+    "chamber_values": [
+     "RR",
+     "BB",
+     "SK",
+     "BG",
+     "TPF",
+     "BV",
+     "BE",
+     "BH",
+     "RH",
+     "CA",
+     "BP",
+     "SN",
+     "CR",
+     "BK",
+     "CN",
+     "RP",
+     "BA",
+     "GS"
+    ],
+    "rows": 11952,
+    "in_floor": true,
+    "evidence": "registry: own federal court; chamber values are its internal Kammern"
+   },
+   {
+    "canton": "CH",
+    "body": "Bundesverwaltungsgericht (BVGer)",
+    "kind": "court",
+    "court_codes": [
+     "bvger"
+    ],
+    "chamber_values": [
+     "Abteilung I",
+     "Abteilung II",
+     "Abteilung III",
+     "Abteilung IV",
+     "Abteilung V",
+     "Abteilung VI"
+    ],
+    "rows": 95482,
+    "in_floor": true,
+    "evidence": "registry: own federal court; chambers are its Abteilungen"
+   },
+   {
+    "canton": "CH",
+    "body": "Schweizerische Asylrekurskommission (EMARK, Vorgängerin des BVGer)",
+    "kind": "authority",
+    "court_codes": [
+     "emark"
+    ],
+    "chamber_values": [
+     "EMARK"
+    ],
+    "rows": 433,
+    "in_floor": true,
+    "evidence": "registry: distinct predecessor body with its own decisions held"
+   },
+   {
+    "canton": "CH",
+    "body": "SIX Exchange Regulation / Sanktionskommission",
+    "kind": "authority",
+    "court_codes": [
+     "six_ser"
+    ],
+    "chamber_values": [
+     "Sanktionskommission",
+     "SIX Exchange Regulation",
+     "Beschwerdeinstanz",
+     "Kotierung & Zulassung"
+    ],
+    "rows": 57,
+    "in_floor": true,
+    "evidence": "chamber values: regulatory sanctions body distinct from its Schiedsgericht (listed separately as arbitral)"
+   },
+   {
+    "canton": "AG",
+    "body": "Anwaltskommission (AG)",
+    "kind": "authority",
+    "court_codes": [
+     "ag_anwaltskommission"
+    ],
+    "chamber_values": [
+     "AVV",
+     "AGVE"
+    ],
+    "rows": 32,
+    "in_floor": true,
+    "evidence": "registry: own body"
+   },
+   {
+    "canton": "AG",
+    "body": "Aufsichtskommission (AG)",
+    "kind": "authority",
+    "court_codes": [
+     "ag_aufsichtskommission"
+    ],
+    "chamber_values": [
+     "AGVE",
+     "IVV"
+    ],
+    "rows": 5,
+    "in_floor": true,
+    "evidence": "registry: own body"
+   },
+   {
+    "canton": "AG",
+    "body": "Departement Bildung, Kultur und Sport (AG)",
+    "kind": "authority",
+    "court_codes": [
+     "ag_departement_bks"
+    ],
+    "chamber_values": [],
+    "rows": 19,
+    "in_floor": true,
+    "evidence": "registry: own department"
+   },
+   {
+    "canton": "AG",
+    "body": "Departement Bau, Verkehr und Umwelt (AG)",
+    "kind": "authority",
+    "court_codes": [
+     "ag_departement_bvu",
+     "ag_baugesetzgebung"
+    ],
+    "chamber_values": [
+     "Rechtsabteilung",
+     "Departement Bau, Verkehr und Umwelt",
+     "Baudepartement"
+    ],
+    "rows": 213,
+    "in_floor": true,
+    "evidence": "registry: own department; ag_baugesetzgebung superseded_by it"
+   },
+   {
+    "canton": "AG",
+    "body": "Departement Gesundheit und Soziales (AG)",
+    "kind": "authority",
+    "court_codes": [
+     "ag_departement_gs"
+    ],
+    "chamber_values": [],
+    "rows": 19,
+    "in_floor": true,
+    "evidence": "registry: own department"
+   },
+   {
+    "canton": "AG",
+    "body": "Departement Volkswirtschaft und Inneres (AG)",
+    "kind": "authority",
+    "court_codes": [
+     "ag_departement_vi",
+     "ag_weitere"
+    ],
+    "chamber_values": [
+     "Generalsekretariat / Rechtsdienst",
+     "Gemeindeabteilung",
+     "Departement des Innern",
+     "Departement Volkswirtschaft und Inneres"
+    ],
+    "rows": 46,
+    "in_floor": true,
+    "evidence": "registry + ag_weitere chamber values name the same department"
+   },
+   {
+    "canton": "AG",
+    "body": "Handelsgericht (AG)",
+    "kind": "court",
+    "court_codes": [
+     "ag_handelsgericht"
+    ],
+    "chamber_values": [
+     "1. Kammer",
+     "2. Kammer"
+    ],
+    "rows": 349,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "AG",
+    "body": "Justizgericht (AG)",
+    "kind": "court",
+    "court_codes": [
+     "ag_justizgericht"
+    ],
+    "chamber_values": [
+     "JG"
+    ],
+    "rows": 6,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "AG",
+    "body": "Regierungsrat (AG)",
+    "kind": "authority",
+    "court_codes": [
+     "ag_regierungsrat",
+     "ag_baugesetzgebung"
+    ],
+    "chamber_values": [
+     "RRB",
+     "Regierungsrat"
+    ],
+    "rows": 293,
+    "in_floor": true,
+    "evidence": "registry: own authority"
+   },
+   {
+    "canton": "AG",
+    "body": "Spezialverwaltungsgericht (AG)",
+    "kind": "court",
+    "court_codes": [
+     "ag_spezialverwaltungsgericht"
+    ],
+    "chamber_values": [
+     "Abteilung Steuern",
+     "Abteilung Kausalabgaben und Enteignungen"
+    ],
+    "rows": 1238,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "AG",
+    "body": "Obergericht, Strafgericht (AG)",
+    "kind": "court",
+    "court_codes": [
+     "ag_strafgericht"
+    ],
+    "chamber_values": [
+     "Beschwerdekammer in Strafsachen",
+     "Berufungskammern",
+     "Jugendstrafkammer",
+     "Beschwerdekammer in Jugendstrafsachen"
+    ],
+    "rows": 2253,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "AG",
+    "body": "Versicherungsgericht (AG)",
+    "kind": "court",
+    "court_codes": [
+     "ag_versicherungsgericht"
+    ],
+    "chamber_values": [
+     "1.-4. Kammer"
+    ],
+    "rows": 2176,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "AG",
+    "body": "Verwaltungsgericht (AG)",
+    "kind": "court",
+    "court_codes": [
+     "ag_verwaltungsgericht",
+     "ag_baugesetzgebung"
+    ],
+    "chamber_values": [
+     "1.-3. Kammer",
+     "Verwaltungsgericht"
+    ],
+    "rows": 2041,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "AG",
+    "body": "Obergericht, Zivilgericht (AG)",
+    "kind": "court",
+    "court_codes": [
+     "ag_zivilgericht"
+    ],
+    "chamber_values": [
+     "1.-5. Zivilkammer",
+     "Kammer für Kindes- und Erwachsenenschutz",
+     "Schuldbetreibungs- und Konkurskommission"
+    ],
+    "rows": 2057,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "AG",
+    "body": "Schätzungskommission nach Baugesetz (AG)",
+    "kind": "authority",
+    "court_codes": [
+     "ag_baugesetzgebung"
+    ],
+    "chamber_values": [
+     "Schätzungskommission nach Baugesetz"
+    ],
+    "rows": 1,
+    "in_floor": false,
+    "evidence": "single chamber value, n=1, pre-2021 collection; plausible distinct expropriation-valuation commission but not independently confirmed"
+   },
+   {
+    "canton": "AI",
+    "body": "Kantonsgericht (AI)",
+    "kind": "court",
+    "court_codes": [
+     "ai_gerichte"
+    ],
+    "chamber_values": [
+     "Kantonsgericht"
+    ],
+    "rows": 69,
+    "in_floor": true,
+    "evidence": "registry name 'AI Kantons- und Bezirksgericht' + chamber value"
+   },
+   {
+    "canton": "AI",
+    "body": "Bezirksgericht (AI)",
+    "kind": "court",
+    "court_codes": [
+     "ai_gerichte"
+    ],
+    "chamber_values": [
+     ""
+    ],
+    "rows": 146,
+    "in_floor": true,
+    "evidence": "registry name 'AI Kantons- und Bezirksgericht'; empty-chamber rows are the main (district court) body"
+   },
+   {
+    "canton": "AR",
+    "body": "Obergericht (AR)",
+    "kind": "court",
+    "court_codes": [
+     "ar_gerichte"
+    ],
+    "chamber_values": [
+     "Obergericht",
+     "Obergericht, 1. Abteilung"
+    ],
+    "rows": 280,
+    "in_floor": true,
+    "evidence": "chamber value + registry"
+   },
+   {
+    "canton": "AR",
+    "body": "Kantonsgericht (AR)",
+    "kind": "court",
+    "court_codes": [
+     "ar_gerichte"
+    ],
+    "chamber_values": [
+     "Kantonsgericht"
+    ],
+    "rows": 2,
+    "in_floor": true,
+    "evidence": "distinct chamber value from Obergericht (AR has both)"
+   },
+   {
+    "canton": "AR",
+    "body": "AR cantonal administrative authorities (unidentified, tagged 'Verwaltung')",
+    "kind": "authority",
+    "court_codes": [
+     "ar_gerichte"
+    ],
+    "chamber_values": [
+     "Verwaltung"
+    ],
+    "rows": 15,
+    "in_floor": false,
+    "evidence": "registry name 'AR Obergericht und Verwaltungsbehörden' implies several distinct administrative authorities, but the chamber field only carries the generic tag 'Verwaltung' — which one(s) cannot be told"
+   },
+   {
+    "canton": "BE",
+    "body": "Anwaltsaufsichtsbehörde (BE)",
+    "kind": "authority",
+    "court_codes": [
+     "be_anwaltsaufsicht"
+    ],
+    "chamber_values": [
+     "AA"
+    ],
+    "rows": 81,
+    "in_floor": true,
+    "evidence": "registry: own body"
+   },
+   {
+    "canton": "BE",
+    "body": "Steuerrekurskommission (BE)",
+    "kind": "authority",
+    "court_codes": [
+     "be_steuerrekurs"
+    ],
+    "chamber_values": [
+     ""
+    ],
+    "rows": 378,
+    "in_floor": true,
+    "evidence": "registry: own body"
+   },
+   {
+    "canton": "BE",
+    "body": "Verwaltungsgericht (BE)",
+    "kind": "court",
+    "court_codes": [
+     "be_verwaltungsgericht"
+    ],
+    "chamber_values": [
+     "Sozialversicherungsrechtliche Abteilung",
+     "Verwaltungsrechtliche Abteilung",
+     "Cour des affaires de langue française"
+    ],
+    "rows": 12309,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "BE",
+    "body": "Obergericht (Zivil- und Strafabteilungen) (BE)",
+    "kind": "court",
+    "court_codes": [
+     "be_zivilstraf"
+    ],
+    "chamber_values": [
+     "BK",
+     "SK",
+     "ZK",
+     "ABS",
+     "KES",
+     "HG",
+     "WSG",
+     "CIV",
+     "PEN"
+    ],
+    "rows": 6142,
+    "in_floor": true,
+    "evidence": "registry 'BE Obergericht (Zivil und Straf)'"
+   },
+   {
+    "canton": "BE",
+    "body": "Bau- und Verkehrsdirektion (BE)",
+    "kind": "authority",
+    "court_codes": [
+     "be_bvd"
+    ],
+    "chamber_values": [
+     ""
+    ],
+    "rows": 2253,
+    "in_floor": true,
+    "evidence": "registry: own department"
+   },
+   {
+    "canton": "BE",
+    "body": "Direktion für Inneres und Justiz (BE)",
+    "kind": "authority",
+    "court_codes": [
+     "be_direktionen"
+    ],
+    "chamber_values": [
+     "DIJ"
+    ],
+    "rows": 268,
+    "in_floor": true,
+    "evidence": "chamber value = official abbreviation of a BE Direktion"
+   },
+   {
+    "canton": "BE",
+    "body": "Gesundheits-, Sozial- und Integrationsdirektion (BE, incl. predecessor GEF)",
+    "kind": "authority",
+    "court_codes": [
+     "be_direktionen"
+    ],
+    "chamber_values": [
+     "GSI",
+     "GEF",
+     "gsi"
+    ],
+    "rows": 265,
+    "in_floor": true,
+    "evidence": "chamber values GSI/GEF are the same BE health/welfare directorate before/after its 2022 renaming"
+   },
+   {
+    "canton": "BE",
+    "body": "Justiz-, Gemeinde- und Kirchendirektion (BE)",
+    "kind": "authority",
+    "court_codes": [
+     "be_direktionen"
+    ],
+    "chamber_values": [
+     "JGK"
+    ],
+    "rows": 63,
+    "in_floor": true,
+    "evidence": "chamber value = official abbreviation"
+   },
+   {
+    "canton": "BE",
+    "body": "Bildungs- und Kulturdirektion (BE, incl. predecessor ERZ)",
+    "kind": "authority",
+    "court_codes": [
+     "be_direktionen"
+    ],
+    "chamber_values": [
+     "BKD",
+     "ERZ"
+    ],
+    "rows": 62,
+    "in_floor": true,
+    "evidence": "BKD/ERZ are the same BE education directorate before/after renaming"
+   },
+   {
+    "canton": "BE",
+    "body": "Sicherheitsdirektion (BE, incl. predecessor POM)",
+    "kind": "authority",
+    "court_codes": [
+     "be_weitere"
+    ],
+    "chamber_values": [],
+    "rows": 0,
+    "in_floor": false,
+    "evidence": "scraper code (chamber_rules.be_weitere): BE directorate docket/host codes POM/SID bundled in be_weitere, not separately tagged in the chamber field we read | WS5 review 2026-12-02: no row of this body is identifiable in the chamber field (or the rows are circulars, not decisions): best estimate only."
+   },
+   {
+    "canton": "BE",
+    "body": "Finanzdirektion (BE)",
+    "kind": "authority",
+    "court_codes": [
+     "be_weitere"
+    ],
+    "chamber_values": [],
+    "rows": 0,
+    "in_floor": false,
+    "evidence": "scraper code: FIN bundled in be_weitere, not separately tagged | WS5 review 2026-12-02: no row of this body is identifiable in the chamber field (or the rows are circulars, not decisions): best estimate only."
+   },
+   {
+    "canton": "BE",
+    "body": "Volkswirtschaftsdirektion (BE, incl. predecessor/successor WEU)",
+    "kind": "authority",
+    "court_codes": [
+     "be_weitere"
+    ],
+    "chamber_values": [],
+    "rows": 0,
+    "in_floor": false,
+    "evidence": "scraper code: VOL/WEU bundled in be_weitere, not separately tagged | WS5 review 2026-12-02: no row of this body is identifiable in the chamber field (or the rows are circulars, not decisions): best estimate only."
+   },
+   {
+    "canton": "BE",
+    "body": "Staatskanzlei (BE)",
+    "kind": "authority",
+    "court_codes": [
+     "be_weitere"
+    ],
+    "chamber_values": [],
+    "rows": 0,
+    "in_floor": false,
+    "evidence": "scraper code: STA bundled in be_weitere, not separately tagged | WS5 review 2026-12-02: no row of this body is identifiable in the chamber field (or the rows are circulars, not decisions): best estimate only."
+   },
+   {
+    "canton": "BL",
+    "body": "Kantonsgericht (BL, mit Abteilungen)",
+    "kind": "court",
+    "court_codes": [
+     "bl_gerichte"
+    ],
+    "chamber_values": [
+     "Kantonsgericht",
+     "Kantonsgericht, Abteilung Sozialversicherungsrecht",
+     "Kantonsgericht, Abteilung Strafrecht",
+     ""
+    ],
+    "rows": 17426,
+    "in_floor": true,
+    "evidence": "chamber_rules.py BL_TABLE: one court, Abteilungen Zivil-/Straf-/Verfassungs-Verwaltungs-/Sozialversicherungsrecht"
+   },
+   {
+    "canton": "BL",
+    "body": "Steuergericht (BL)",
+    "kind": "court",
+    "court_codes": [
+     "bl_gerichte"
+    ],
+    "chamber_values": [
+     "Steuergericht"
+    ],
+    "rows": 305,
+    "in_floor": true,
+    "evidence": "chamber_rules.py _BL_COURTS: distinct court from Kantonsgericht"
+   },
+   {
+    "canton": "BL",
+    "body": "Enteignungsgericht (BL)",
+    "kind": "court",
+    "court_codes": [
+     "bl_gerichte"
+    ],
+    "chamber_values": [
+     "Enteignungsgericht"
+    ],
+    "rows": 29,
+    "in_floor": true,
+    "evidence": "chamber_rules.py _BL_COURTS: distinct court"
+   },
+   {
+    "canton": "BL",
+    "body": "Zwangsmassnahmengericht (BL)",
+    "kind": "court",
+    "court_codes": [
+     "bl_gerichte"
+    ],
+    "chamber_values": [
+     "Zwangsmassnahmengericht"
+    ],
+    "rows": 6,
+    "in_floor": true,
+    "evidence": "chamber_rules.py _BL_COURTS: distinct court"
+   },
+   {
+    "canton": "BS",
+    "body": "Appellationsgericht (BS)",
+    "kind": "court",
+    "court_codes": [
+     "bs_appellationsgericht",
+     "bs_gerichte"
+    ],
+    "chamber_values": [
+     "VD",
+     "BES",
+     "SB",
+     "AUS",
+     "BEZ",
+     "ZB",
+     "HB",
+     "DGS",
+     "DG",
+     "KE",
+     "ZK",
+     "DGZ",
+     "VG",
+     "DGV",
+     "ZS",
+     "AS",
+     "BO",
+     "AZ",
+     "ZZ",
+     "BE",
+     "KR"
+    ],
+    "rows": 8894,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "BS",
+    "body": "Aufsichtskommission über die Anwältinnen und Anwälte (BS)",
+    "kind": "authority",
+    "court_codes": [
+     "bs_appellationsgericht"
+    ],
+    "chamber_values": [
+     "AK"
+    ],
+    "rows": 30,
+    "in_floor": true,
+    "evidence": "scraper docstring confirms 30 Aufsichtskommission rows filed under Appellationsgericht; matches chamber value AK=30 exactly"
+   },
+   {
+    "canton": "BS",
+    "body": "Sozialversicherungsgericht (BS)",
+    "kind": "court",
+    "court_codes": [
+     "bs_sozialversicherungsgericht"
+    ],
+    "chamber_values": [
+     "IV",
+     "UV",
+     "AL",
+     "BV",
+     "KV",
+     "EL",
+     "AH",
+     "ZV",
+     "FZ",
+     "EO",
+     "SG",
+     "MV"
+    ],
+    "rows": 2273,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "BS",
+    "body": "Steuerrekurskommission (BS)",
+    "kind": "authority",
+    "court_codes": [
+     "bs_steuerrekurskommission"
+    ],
+    "chamber_values": [
+     "STRK"
+    ],
+    "rows": 50,
+    "in_floor": true,
+    "evidence": "registry: own body"
+   },
+   {
+    "canton": "BS",
+    "body": "Zivilgericht (BS)",
+    "kind": "court",
+    "court_codes": [
+     "bs_zivilgericht"
+    ],
+    "chamber_values": [
+     "K5",
+     "K3",
+     "GS"
+    ],
+    "rows": 4,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "BS",
+    "body": "Personalrekurskommission (BS)",
+    "kind": "authority",
+    "court_codes": [
+     "bs_personalrekurskommission"
+    ],
+    "chamber_values": [
+     ""
+    ],
+    "rows": 15,
+    "in_floor": true,
+    "evidence": "registry: own body"
+   },
+   {
+    "canton": "FR",
+    "body": "Tribunal cantonal (FR, mit Cours/Chambres)",
+    "kind": "court",
+    "court_codes": [
+     "fr_gerichte"
+    ],
+    "chamber_values": [
+     "Chambre pénale",
+     "Ie Cour d'appel civil",
+     "IIe Cour d'appel civil",
+     "Chambre des poursuites et faillites",
+     "IIe Cour administrative",
+     "Ie Cour administrative",
+     "Cour d'appel pénal",
+     "IIIe Cour administrative",
+     "Ie Cour des assurances sociales",
+     "IIe Cour des assurances sociales",
+     "Cour de protection de l'enfant et de l'adulte",
+     "Steuergerichtshof",
+     "ARB"
+    ],
+    "rows": 14923,
+    "in_floor": true,
+    "evidence": "chamber_rules.py FR_TABLE: one Tribunal cantonal, many Cours"
+   },
+   {
+    "canton": "FR",
+    "body": "Commission du barreau (FR)",
+    "kind": "authority",
+    "court_codes": [
+     "fr_anwaltsaufsicht"
+    ],
+    "chamber_values": [
+     ""
+    ],
+    "rows": 3,
+    "in_floor": true,
+    "evidence": "registry: own body"
+   },
+   {
+    "canton": "GE",
+    "body": "Cour de justice (GE)",
+    "kind": "court",
+    "court_codes": [
+     "ge_gerichte"
+    ],
+    "chamber_values": [
+     "ATAS",
+     "ATA",
+     "ACJC",
+     "ACPR",
+     "DCSO",
+     "AARP",
+     "",
+     "ACST",
+     "CAPH",
+     "CABL",
+     "DAS",
+     "ACOM",
+     "",
+     ""
+    ],
+    "rows": 166412,
+    "in_floor": true,
+    "evidence": "branch_map.py _GE_SERIES + ge_gerichte.py SECTIONS (acjc/caph/cabl/das/dcso/cjp/ata/atas/cst/sommaires): all Cour de Justice chambers"
+   },
+   {
+    "canton": "GE",
+    "body": "Tribunal pénal (GE)",
+    "kind": "court",
+    "court_codes": [
+     "ge_gerichte"
+    ],
+    "chamber_values": [
+     "JTDP",
+     "JTCO",
+     "JTCR",
+     "JTP"
+    ],
+    "rows": 827,
+    "in_floor": true,
+    "evidence": "ge_gerichte.py SECTIONS['jtp']='GE_TP_001' Tribunal pénal, own internal code prefix distinct from Cour de Justice (GE_CJ)"
+   },
+   {
+    "canton": "GE",
+    "body": "Tribunal administratif de première instance (GE, JTAPI)",
+    "kind": "court",
+    "court_codes": [
+     "ge_gerichte"
+    ],
+    "chamber_values": [
+     "JTAPI"
+    ],
+    "rows": 2879,
+    "in_floor": true,
+    "evidence": "ge_gerichte.py SECTIONS['dccr']='GE_TAPI_001'; task rule names JTAPI explicitly"
+   },
+   {
+    "canton": "GE",
+    "body": "Commission du barreau (GE, DCBA)",
+    "kind": "authority",
+    "court_codes": [
+     "ge_gerichte"
+    ],
+    "chamber_values": [
+     "DCBA"
+    ],
+    "rows": 97,
+    "in_floor": true,
+    "evidence": "ge_gerichte.py SECTIONS['dcba']='GE_DCBA_001' attorney discipline; chamber value DCBA=97 confirms"
+   },
+   {
+    "canton": "GE",
+    "body": "Autorité d'assistance juridique (GE, DAAJ)",
+    "kind": "authority",
+    "court_codes": [
+     "ge_gerichte"
+    ],
+    "chamber_values": [
+     "DAAJ"
+    ],
+    "rows": 1839,
+    "in_floor": true,
+    "evidence": "ge_gerichte.py SECTIONS['aj']='GE_CJ_005' Autorité de surveillance/assistance juridique; chamber value DAAJ=1839"
+   },
+   {
+    "canton": "GE",
+    "body": "Tribunal de protection de l'adulte et de l'enfant (GE)",
+    "kind": "court",
+    "court_codes": [
+     "ge_gerichte"
+    ],
+    "chamber_values": [],
+    "rows": 0,
+    "in_floor": false,
+    "evidence": "ge_gerichte.py SECTIONS['parp']/['pcpr'] (Protection de l'adulte, requêtes / curatelle-privation), own internal codes distinct from Cour de Justice; task rule names this body explicitly; no distinguishing chamber tag found so rows fall in the main bucket | WS5 review 2026-12-02: no row of this body is identifiable in the chamber field (or the rows are circulars, not decisions): best estimate only."
+   },
+   {
+    "canton": "GE",
+    "body": "Commission de taxation (GE)",
+    "kind": "authority",
+    "court_codes": [
+     "ge_gerichte"
+    ],
+    "chamber_values": [],
+    "rows": 0,
+    "in_floor": false,
+    "evidence": "ge_gerichte.py SECTIONS['comtax']='GE_CJ_008' Commission de taxation, own internal code; no distinguishing chamber tag found | WS5 review 2026-12-02: no row of this body is identifiable in the chamber field (or the rows are circulars, not decisions): best estimate only."
+   },
+   {
+    "canton": "GE",
+    "body": "Cour d'appel du Pouvoir judiciaire (GE, CAPJ)",
+    "kind": "authority",
+    "court_codes": [
+     "ge_gerichte"
+    ],
+    "chamber_values": [
+     "CAPJ"
+    ],
+    "rows": 68,
+    "in_floor": true,
+    "evidence": "ge_gerichte.py SECTIONS['capj']='GE_CAPJ_001', own internal code prefix distinct from Cour de Justice; chamber value CAPJ=68"
+   },
+   {
+    "canton": "GE",
+    "body": "OCA (GE, unidentified)",
+    "kind": "authority",
+    "court_codes": [
+     "ge_gerichte"
+    ],
+    "chamber_values": [
+     "OCA"
+    ],
+    "rows": 95,
+    "in_floor": false,
+    "evidence": "ge_gerichte.py SECTIONS['oca']='GE_CJ_012' but the comment does not expand the abbreviation; cannot confirm what body this is"
+   },
+   {
+    "canton": "GL",
+    "body": "Obergericht (GL)",
+    "kind": "court",
+    "court_codes": [
+     "gl_gerichte"
+    ],
+    "chamber_values": [
+     "OG"
+    ],
+    "rows": 245,
+    "in_floor": true,
+    "evidence": "scraper docstring 'Court instances: OG, VG, SG, ZG'"
+   },
+   {
+    "canton": "GL",
+    "body": "Verwaltungsgericht (GL)",
+    "kind": "court",
+    "court_codes": [
+     "gl_gerichte"
+    ],
+    "chamber_values": [
+     "VG"
+    ],
+    "rows": 439,
+    "in_floor": true,
+    "evidence": "scraper docstring"
+   },
+   {
+    "canton": "GL",
+    "body": "Zivilgericht (GL)",
+    "kind": "court",
+    "court_codes": [
+     "gl_gerichte"
+    ],
+    "chamber_values": [
+     "ZG"
+    ],
+    "rows": 6,
+    "in_floor": false,
+    "evidence": "scraper docstring lists 'ZG' as a court instance (n=6, low confidence it is not noise)"
+   },
+   {
+    "canton": "GL",
+    "body": "Strafgericht (GL)",
+    "kind": "court",
+    "court_codes": [
+     "gl_gerichte"
+    ],
+    "chamber_values": [
+     "SG"
+    ],
+    "rows": 3,
+    "in_floor": false,
+    "evidence": "scraper docstring lists 'SG' as a court instance (n=3, low confidence)"
+   },
+   {
+    "canton": "GR",
+    "body": "Kantonsgericht (GR, mit Abteilungen/Praxis PKG)",
+    "kind": "court",
+    "court_codes": [
+     "gr_gerichte"
+    ],
+    "chamber_values": [
+     "ZK1",
+     "ZK2",
+     "SK1",
+     "SK2",
+     "ZR1",
+     "SB",
+     "BK",
+     "SKG",
+     "SBK",
+     "ERZ",
+     "PKG"
+    ],
+    "rows": 5266,
+    "in_floor": true,
+    "evidence": "registry 'GR Obergericht und Verwaltungsgericht' (current name Kantonsgericht); branch_map.py GR_SERIES; PKG = its own published Praxis series"
+   },
+   {
+    "canton": "GR",
+    "body": "Verwaltungsgericht (GR, mit Abteilungen/Praxis PVG)",
+    "kind": "court",
+    "court_codes": [
+     "gr_gerichte"
+    ],
+    "chamber_values": [
+     "S",
+     "U",
+     "R",
+     "A",
+     "VR3",
+     "SF",
+     "SR2",
+     "SV2",
+     "SV1",
+     "PVG"
+    ],
+    "rows": 7736,
+    "in_floor": true,
+    "evidence": "registry; PVG = its own published Praxis series"
+   },
+   {
+    "canton": "JU",
+    "body": "Tribunal cantonal (JU)",
+    "kind": "court",
+    "court_codes": [
+     "ju_gerichte"
+    ],
+    "chamber_values": [
+     "ADM",
+     "CC",
+     "CPR",
+     "ASS",
+     "CP",
+     "CON",
+     "CPF",
+     "CIV",
+     "CA"
+    ],
+    "rows": 1204,
+    "in_floor": true,
+    "evidence": "registry 'JU Tribunal cantonal'"
+   },
+   {
+    "canton": "JU",
+    "body": "Tribunal de première instance (JU, TPI)",
+    "kind": "court",
+    "court_codes": [
+     "ju_gerichte"
+    ],
+    "chamber_values": [
+     "TPI"
+    ],
+    "rows": 52,
+    "in_floor": true,
+    "evidence": "scraper docstring 'Tribunal cantonal (TC) + Tribunal de première instance (TPI)'; chamber value TPI=52"
+   },
+   {
+    "canton": "LU",
+    "body": "Kantonsgericht (LU, inkl. Vorgängerin Obergericht)",
+    "kind": "court",
+    "court_codes": [
+     "lu_gerichte"
+    ],
+    "chamber_values": [
+     "OG",
+     "Kantonsgericht / 1.-4. Abteilung",
+     "Obergericht / I./II. Kammer",
+     "Obergericht / 1. Abteilung",
+     ""
+    ],
+    "rows": 3798,
+    "in_floor": true,
+    "evidence": "registry 'LU Kantonsgericht'; OG is the pre-2010-reform name of the same court"
+   },
+   {
+    "canton": "LU",
+    "body": "Regierungsrat (LU)",
+    "kind": "authority",
+    "court_codes": [
+     "lu_gerichte"
+    ],
+    "chamber_values": [
+     "Regierungsrat"
+    ],
+    "rows": 15,
+    "in_floor": true,
+    "evidence": "chamber value"
+   },
+   {
+    "canton": "LU",
+    "body": "Justiz- und Sicherheitsdepartement (LU)",
+    "kind": "authority",
+    "court_codes": [
+     "lu_gerichte"
+    ],
+    "chamber_values": [
+     "JSD"
+    ],
+    "rows": 88,
+    "in_floor": true,
+    "evidence": "chamber value = LU department abbreviation"
+   },
+   {
+    "canton": "LU",
+    "body": "Gesundheits- und Sozialdepartement (LU)",
+    "kind": "authority",
+    "court_codes": [
+     "lu_gerichte"
+    ],
+    "chamber_values": [
+     "GSD"
+    ],
+    "rows": 41,
+    "in_floor": true,
+    "evidence": "chamber value"
+   },
+   {
+    "canton": "LU",
+    "body": "Bildungs- und Kulturdepartement (LU)",
+    "kind": "authority",
+    "court_codes": [
+     "lu_gerichte"
+    ],
+    "chamber_values": [
+     "BKD"
+    ],
+    "rows": 35,
+    "in_floor": true,
+    "evidence": "chamber value"
+   },
+   {
+    "canton": "LU",
+    "body": "Baudepartement (LU)",
+    "kind": "authority",
+    "court_codes": [
+     "lu_gerichte"
+    ],
+    "chamber_values": [
+     "BD"
+    ],
+    "rows": 5,
+    "in_floor": true,
+    "evidence": "chamber value"
+   },
+   {
+    "canton": "LU",
+    "body": "Volkswirtschaftsdepartement (LU)",
+    "kind": "authority",
+    "court_codes": [
+     "lu_gerichte"
+    ],
+    "chamber_values": [
+     "VD"
+    ],
+    "rows": 4,
+    "in_floor": true,
+    "evidence": "chamber value"
+   },
+   {
+    "canton": "LU",
+    "body": "JGKD (LU, unidentified department)",
+    "kind": "authority",
+    "court_codes": [
+     "lu_gerichte"
+    ],
+    "chamber_values": [
+     "JGKD"
+    ],
+    "rows": 5,
+    "in_floor": false,
+    "evidence": "chamber value present but exact department name/whether distinct from JSD not confirmed"
+   },
+   {
+    "canton": "LU",
+    "body": "MPUD (LU, unidentified department)",
+    "kind": "authority",
+    "court_codes": [
+     "lu_gerichte"
+    ],
+    "chamber_values": [
+     "MPUD"
+    ],
+    "rows": 8,
+    "in_floor": false,
+    "evidence": "chamber value present but exact department name not confirmed"
+   },
+   {
+    "canton": "NE",
+    "body": "Tribunal cantonal (NE, mit Cours/Chambres)",
+    "kind": "court",
+    "court_codes": [
+     "ne_gerichte"
+    ],
+    "chamber_values": [
+     "CDP",
+     "TA",
+     "CCC",
+     "CCP",
+     "CACIV",
+     "CPEN",
+     "CC",
+     "CHAC",
+     "CCIV",
+     "ASA",
+     "POL",
+     "MP",
+     "RCHAC",
+     ""
+    ],
+    "rows": 6013,
+    "in_floor": true,
+    "evidence": "registry 'NE Tribunal cantonal'; docstring 'Court instances: 24+ (1e Cour civile, Chambre d'arbitrage, etc.)'"
+   },
+   {
+    "canton": "NE",
+    "body": "Conseil d'État (NE)",
+    "kind": "authority",
+    "court_codes": [
+     "ne_jurisprudence_adm"
+    ],
+    "chamber_values": [
+     "CE"
+    ],
+    "rows": 320,
+    "in_floor": true,
+    "evidence": "scraper docstring: administrative-recourse decisions of the Conseil d'État"
+   },
+   {
+    "canton": "NE",
+    "body": "Chancellerie d'État (NE)",
+    "kind": "authority",
+    "court_codes": [
+     "ne_jurisprudence_adm"
+    ],
+    "chamber_values": [
+     "CHANC"
+    ],
+    "rows": 14,
+    "in_floor": true,
+    "evidence": "chamber value"
+   },
+   {
+    "canton": "NE",
+    "body": "NE cantonal départements (several, exact mapping over reorganisations uncertain)",
+    "kind": "collection",
+    "court_codes": [
+     "ne_jurisprudence_adm"
+    ],
+    "chamber_values": [
+     "DEC",
+     "DEAS",
+     "DGT",
+     "DDTE",
+     "DSAS",
+     "DECS",
+     "DJSF",
+     "DJSC",
+     "DEF",
+     "DESC",
+     "DFS",
+     "DFDS",
+     "DSJS",
+     "DSDC"
+    ],
+    "rows": 1326,
+    "in_floor": false,
+    "evidence": "scraper docstring confirms cantonal departments (Service juridique de l'État) decide here; ~5-9 distinct départements likely across NE's several government reorganisations 1993-2026, but exact count and which codes are renamings of the same department vs. genuinely different departments is not confirmed"
+   },
+   {
+    "canton": "NE",
+    "body": "Autorité de recours en matière de marchés publics (NE, ARMP)",
+    "kind": "authority",
+    "court_codes": [
+     "ne_gerichte"
+    ],
+    "chamber_values": [
+     "ARMP"
+    ],
+    "rows": 933,
+    "in_floor": false,
+    "evidence": "chamber value is substantial (933 rows) and the expansion is plausible for a procurement-appeals authority, but not confirmed against an NE source"
+   },
+   {
+    "canton": "NE",
+    "body": "Autorité de recours en matière de constructions (NE, ARMC)",
+    "kind": "authority",
+    "court_codes": [
+     "ne_gerichte"
+    ],
+    "chamber_values": [
+     "ARMC"
+    ],
+    "rows": 468,
+    "in_floor": false,
+    "evidence": "plausible expansion, not confirmed"
+   },
+   {
+    "canton": "NE",
+    "body": "Chambre des mineurs, de la protection de l'enfant et de l'adulte (NE, CMPEA)",
+    "kind": "court",
+    "court_codes": [
+     "ne_gerichte"
+    ],
+    "chamber_values": [
+     "CMPEA"
+    ],
+    "rows": 319,
+    "in_floor": false,
+    "evidence": "plausible NE equivalent of the GE/task-listed 'Tribunal de protection de l'adulte et de l'enfant' type body, not confirmed"
+   },
+   {
+    "canton": "NE",
+    "body": "Autorité de surveillance de la profession d'avocat (NE, ASLP/ASSLP)",
+    "kind": "authority",
+    "court_codes": [
+     "ne_gerichte"
+    ],
+    "chamber_values": [
+     "ASLP",
+     "ASSLP"
+    ],
+    "rows": 113,
+    "in_floor": false,
+    "evidence": "plausible attorney-oversight authority, abbreviation not confirmed"
+   },
+   {
+    "canton": "NE",
+    "body": "ATS (NE, unidentified authority)",
+    "kind": "authority",
+    "court_codes": [
+     "ne_gerichte"
+    ],
+    "chamber_values": [
+     "ATS"
+    ],
+    "rows": 49,
+    "in_floor": false,
+    "evidence": "abbreviation not confirmed"
+   },
+   {
+    "canton": "NW",
+    "body": "Obergericht (NW, mit Abteilungen)",
+    "kind": "court",
+    "court_codes": [
+     "nw_gerichte"
+    ],
+    "chamber_values": [
+     "ZA",
+     "SA",
+     "BAZ",
+     "BAS"
+    ],
+    "rows": 4,
+    "in_floor": true,
+    "evidence": "chamber_rules.py NW_TABLE + registry 'NW Obergericht und Verwaltungsgericht'"
+   },
+   {
+    "canton": "NW",
+    "body": "Verwaltungsgericht (NW, mit Abteilungen)",
+    "kind": "court",
+    "court_codes": [
+     "nw_gerichte"
+    ],
+    "chamber_values": [
+     "SV",
+     "VA",
+     "ST"
+    ],
+    "rows": 3,
+    "in_floor": true,
+    "evidence": "chamber_rules.py NW_TABLE"
+   },
+   {
+    "canton": "OW",
+    "body": "Obergericht (OW)",
+    "kind": "court",
+    "court_codes": [
+     "ow_gerichte"
+    ],
+    "chamber_values": [
+     "OGVE"
+    ],
+    "rows": 228,
+    "in_floor": true,
+    "evidence": "registry 'OW Obergericht und Verwaltungsgericht'; docstring 'OGVE series'"
+   },
+   {
+    "canton": "OW",
+    "body": "Verwaltungsgericht (OW)",
+    "kind": "court",
+    "court_codes": [
+     "ow_gerichte"
+    ],
+    "chamber_values": [
+     "VVGE",
+     "AbR"
+    ],
+    "rows": 1974,
+    "in_floor": true,
+    "evidence": "registry; VVGE/AbR are its published report series"
+   },
+   {
+    "canton": "SG",
+    "body": "Handelsgericht (SG)",
+    "kind": "court",
+    "court_codes": [
+     "sg_handelsgericht"
+    ],
+    "chamber_values": [
+     "Handelsgericht"
+    ],
+    "rows": 48,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "SG",
+    "body": "Kantonsgericht (SG)",
+    "kind": "court",
+    "court_codes": [
+     "sg_kantonsgericht"
+    ],
+    "chamber_values": [
+     "Kantonsgericht"
+    ],
+    "rows": 1058,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "SG",
+    "body": "Versicherungsgericht (SG)",
+    "kind": "court",
+    "court_codes": [
+     "sg_versicherungsgericht"
+    ],
+    "chamber_values": [
+     "Versicherungsgericht"
+    ],
+    "rows": 7661,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "SG",
+    "body": "Verwaltungsgericht (SG)",
+    "kind": "court",
+    "court_codes": [
+     "sg_verwaltungsgericht"
+    ],
+    "chamber_values": [
+     "Verwaltungsgericht"
+    ],
+    "rows": 2816,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "SG",
+    "body": "Verwaltungsrekurskommission (SG)",
+    "kind": "authority",
+    "court_codes": [
+     "sg_verwaltungsrekurskommission"
+    ],
+    "chamber_values": [
+     "Verwaltungsrekurskommission"
+    ],
+    "rows": 1175,
+    "in_floor": true,
+    "evidence": "registry: own body"
+   },
+   {
+    "canton": "SG",
+    "body": "Bau- und Umweltdepartement (SG)",
+    "kind": "authority",
+    "court_codes": [
+     "sg_publikationen",
+     "sg_gerichte"
+    ],
+    "chamber_values": [
+     "Bau- und Umweltdepartement"
+    ],
+    "rows": 573,
+    "in_floor": true,
+    "evidence": "chamber value"
+   },
+   {
+    "canton": "SG",
+    "body": "Sicherheits- und Justizdepartement (SG)",
+    "kind": "authority",
+    "court_codes": [
+     "sg_publikationen"
+    ],
+    "chamber_values": [
+     "Sicherheits- und Justizdepartement"
+    ],
+    "rows": 110,
+    "in_floor": true,
+    "evidence": "chamber value"
+   },
+   {
+    "canton": "SG",
+    "body": "Volkswirtschaftsdepartement (SG)",
+    "kind": "authority",
+    "court_codes": [
+     "sg_publikationen"
+    ],
+    "chamber_values": [
+     "Volkswirtschaftsdepartement"
+    ],
+    "rows": 50,
+    "in_floor": true,
+    "evidence": "chamber value"
+   },
+   {
+    "canton": "SG",
+    "body": "Departement des Innern (SG)",
+    "kind": "authority",
+    "court_codes": [
+     "sg_publikationen"
+    ],
+    "chamber_values": [
+     "Departement des Innern"
+    ],
+    "rows": 38,
+    "in_floor": true,
+    "evidence": "chamber value"
+   },
+   {
+    "canton": "SG",
+    "body": "Bildungsdepartement (SG)",
+    "kind": "authority",
+    "court_codes": [
+     "sg_publikationen"
+    ],
+    "chamber_values": [
+     "Bildungsdepartement"
+    ],
+    "rows": 14,
+    "in_floor": true,
+    "evidence": "chamber value"
+   },
+   {
+    "canton": "SG",
+    "body": "Finanzdepartement (SG)",
+    "kind": "authority",
+    "court_codes": [
+     "sg_publikationen"
+    ],
+    "chamber_values": [
+     "Finanzdepartement"
+    ],
+    "rows": 1,
+    "in_floor": true,
+    "evidence": "chamber value (n=1, thin but a clean named department)"
+   },
+   {
+    "canton": "SG",
+    "body": "SG Kreisgerichte (district courts, unidentified)",
+    "kind": "collection",
+    "court_codes": [
+     "sg_gerichte"
+    ],
+    "chamber_values": [
+     "B",
+     "IV",
+     "BZ",
+     "HG",
+     "FS",
+     "EL",
+     "UV",
+     "BES",
+     "ST",
+     "AVI"
+    ],
+    "rows": 1339,
+    "in_floor": false,
+    "evidence": "sg_publikationen.py docstring lists 'Kreisgerichte' among SG courts covered via the legacy sg_gerichte feed, but the chamber field mostly carries insurance-branch or unexplained codes, not Kreisgericht names"
+   },
+   {
+    "canton": "SH",
+    "body": "Obergericht (SH)",
+    "kind": "court",
+    "court_codes": [
+     "sh_gerichte",
+     "sh_obergericht"
+    ],
+    "chamber_values": [
+     ""
+    ],
+    "rows": 818,
+    "in_floor": true,
+    "evidence": "registry: single body, chamber_rules.py SINGLE_BODY confirms"
+   },
+   {
+    "canton": "SO",
+    "body": "Obergericht (SO, mit Kammern)",
+    "kind": "court",
+    "court_codes": [
+     "so_gerichte"
+    ],
+    "chamber_values": [
+     "Zivilkammer",
+     "Strafkammer",
+     "Schuldbetreibungs- und Konkurskammer",
+     "Beschwerdekammer",
+     "Obergericht",
+     "Anklagekammer",
+     "Jugendgerichtskammer"
+    ],
+    "rows": 3470,
+    "in_floor": true,
+    "evidence": "registry 'SO Obergericht und Verwaltungsgericht'; docstring 'Court instances: AK, BK, JK, OG, SC, SK, ZK'"
+   },
+   {
+    "canton": "SO",
+    "body": "Verwaltungsgericht (SO)",
+    "kind": "court",
+    "court_codes": [
+     "so_gerichte"
+    ],
+    "chamber_values": [
+     "Verwaltungsgericht"
+    ],
+    "rows": 2860,
+    "in_floor": true,
+    "evidence": "registry"
+   },
+   {
+    "canton": "SO",
+    "body": "Versicherungsgericht (SO)",
+    "kind": "court",
+    "court_codes": [
+     "so_gerichte"
+    ],
+    "chamber_values": [
+     "Versicherungsgericht"
+    ],
+    "rows": 2534,
+    "in_floor": true,
+    "evidence": "docstring 'Court instances' incl. VS=Versicherungsgericht"
+   },
+   {
+    "canton": "SO",
+    "body": "Steuergericht (SO)",
+    "kind": "court",
+    "court_codes": [
+     "so_gerichte"
+    ],
+    "chamber_values": [
+     "Steuergericht",
+     "SGSTA",
+     "VWBES",
+     "VSBES",
+     "STBER",
+     "ZKBER",
+     "SGNEB"
+    ],
+    "rows": 696,
+    "in_floor": true,
+    "evidence": "docstring 'Court instances' incl. SG=Steuergericht"
+   },
+   {
+    "canton": "SO",
+    "body": "Schätzungskommission (SO)",
+    "kind": "authority",
+    "court_codes": [
+     "so_gerichte"
+    ],
+    "chamber_values": [
+     "Schätzungskommission"
+    ],
+    "rows": 8,
+    "in_floor": false,
+    "evidence": "low n=8, plausible distinct expropriation-valuation commission, not independently confirmed"
+   },
+   {
+    "canton": "SZ",
+    "body": "Kantonsgericht (SZ)",
+    "kind": "court",
+    "court_codes": [
+     "sz_gerichte"
+    ],
+    "chamber_values": [
+     "BEK",
+     "ZK1",
+     "ZK2",
+     "STK",
+     "GPR",
+     "PRD",
+     "ZK"
+    ],
+    "rows": 3515,
+    "in_floor": true,
+    "evidence": "registry 'SZ Kantonsgericht'"
+   },
+   {
+    "canton": "SZ",
+    "body": "Verwaltungsgericht (SZ)",
+    "kind": "court",
+    "court_codes": [
+     "sz_verwaltungsgericht"
+    ],
+    "chamber_values": [
+     "I",
+     "II",
+     "III",
+     "V"
+    ],
+    "rows": 2278,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "TG",
+    "body": "Obergericht (TG, mit Abteilungen, RBOG)",
+    "kind": "court",
+    "court_codes": [
+     "tg_gerichte",
+     "tg_obergericht"
+    ],
+    "chamber_values": [
+     "Obergericht",
+     "Obergericht, 1.-3. Abteilung",
+     "RBOG",
+     "Obergerichtspräsidium",
+     "Präsident des Obergerichts",
+     "Obergericht, Einzelrichter"
+    ],
+    "rows": 1062,
+    "in_floor": true,
+    "evidence": "registry 'TG Obergericht und Verwaltungsgericht (RBOG, TVR)'"
+   },
+   {
+    "canton": "TG",
+    "body": "Verwaltungsgericht (TG, TVR)",
+    "kind": "court",
+    "court_codes": [
+     "tg_gerichte"
+    ],
+    "chamber_values": [
+     "TVR",
+     "Verwaltungsgericht",
+     "Verwaltungsgericht als Versicherungsgericht",
+     "Versicherungsgericht",
+     "VG"
+    ],
+    "rows": 978,
+    "in_floor": true,
+    "evidence": "registry"
+   },
+   {
+    "canton": "TG",
+    "body": "Rekurskommission (TG)",
+    "kind": "authority",
+    "court_codes": [
+     "tg_gerichte"
+    ],
+    "chamber_values": [
+     "Rekurskommission"
+    ],
+    "rows": 165,
+    "in_floor": true,
+    "evidence": "chamber value"
+   },
+   {
+    "canton": "TG",
+    "body": "Steuerrekurskommission (TG)",
+    "kind": "authority",
+    "court_codes": [
+     "tg_gerichte"
+    ],
+    "chamber_values": [
+     "Steuerrekurskommission"
+    ],
+    "rows": 32,
+    "in_floor": true,
+    "evidence": "chamber value"
+   },
+   {
+    "canton": "TG",
+    "body": "Personalrekurskommission (TG)",
+    "kind": "authority",
+    "court_codes": [
+     "tg_gerichte"
+    ],
+    "chamber_values": [
+     "Personalrekurskommission"
+    ],
+    "rows": 18,
+    "in_floor": true,
+    "evidence": "chamber value"
+   },
+   {
+    "canton": "TG",
+    "body": "Rekurskommission für Strassenverkehrssachen (TG)",
+    "kind": "authority",
+    "court_codes": [
+     "tg_gerichte"
+    ],
+    "chamber_values": [
+     "Rekurskommission für Strassenverkehrssachen"
+    ],
+    "rows": 5,
+    "in_floor": true,
+    "evidence": "chamber value"
+   },
+   {
+    "canton": "TG",
+    "body": "Regierungsrat (TG)",
+    "kind": "authority",
+    "court_codes": [
+     "tg_gerichte"
+    ],
+    "chamber_values": [
+     "Regierungsrat"
+    ],
+    "rows": 4,
+    "in_floor": true,
+    "evidence": "chamber value"
+   },
+   {
+    "canton": "TG",
+    "body": "Anwaltskommission (TG)",
+    "kind": "authority",
+    "court_codes": [
+     "tg_anwaltskommission"
+    ],
+    "chamber_values": [
+     "AK"
+    ],
+    "rows": 5,
+    "in_floor": true,
+    "evidence": "registry: own body"
+   },
+   {
+    "canton": "TI",
+    "body": "Tribunale d'appello (TI, mit Camere)",
+    "kind": "court",
+    "court_codes": [
+     "ti_gerichte"
+    ],
+    "chamber_values": [],
+    "rows": 60795,
+    "in_floor": true,
+    "evidence": "registry 'TI Tribunale d'appello'; docstring lists camere ICCA/IICCA/IIICC/CCR/CCC/CEF/CDP/CARP/CCRP/CDT/... as chambers of the one apex cantonal court; the stored 'chamber' field holds unrelated numeric codes, not these letters, so camere are not separately verifiable"
+   },
+   {
+    "canton": "TI",
+    "body": "Tribunale cantonale amministrativo / Tribunale delle assicurazioni (TI, TRAM — possibly distinct from Tribunale d'appello)",
+    "kind": "court",
+    "court_codes": [
+     "ti_gerichte"
+    ],
+    "chamber_values": [],
+    "rows": 0,
+    "in_floor": false,
+    "evidence": "docstring names TRAM/TCA among TI court authorities; whether these are organisationally separate from the Tribunale d'appello or just its administrative/insurance camera could not be confirmed"
+   },
+   {
+    "canton": "UR",
+    "body": "Obergericht (UR, mit Abteilungen)",
+    "kind": "court",
+    "court_codes": [
+     "ur_gerichte"
+    ],
+    "chamber_values": [
+     "Obergericht, Verwaltungsrechtliche Abteilung",
+     ""
+    ],
+    "rows": 1262,
+    "in_floor": true,
+    "evidence": "registry 'UR Obergericht'; chamber_rules.py UR_TABLE confirms single body"
+   },
+   {
+    "canton": "VD",
+    "body": "Tribunal cantonal (VD, mit Cours/Chambres)",
+    "kind": "court",
+    "court_codes": [
+     "vd_gerichte",
+     "vd_findinfo"
+    ],
+    "chamber_values": [
+     "CASSO",
+     "CREP",
+     "CACI",
+     "CREC",
+     "CAPE",
+     "CPF",
+     "CCUR",
+     "CCASS",
+     "CTUT",
+     "CCIV",
+     "CA",
+     "CREV",
+     "HC",
+     "AI",
+     "ML",
+     "ACH",
+     "AA",
+     "AM",
+     "AVS",
+     "AP",
+     "PP",
+     "PC",
+     "LAVAM",
+     "MP",
+     "APG",
+     "AMC",
+     "AF"
+    ],
+    "rows": 141459,
+    "in_floor": true,
+    "evidence": "registry 'VD Tribunal cantonal'; chamber_rules.py VD_TABLE; vd_findinfo is the same court's frozen legacy feed"
+   },
+   {
+    "canton": "VD",
+    "body": "Cour de droit administratif et public (VD, CDAP, inkl. Vorgängerin Tribunal administratif TA)",
+    "kind": "court",
+    "court_codes": [
+     "vd_omni"
+    ],
+    "chamber_values": [
+     "CDAP",
+     "TA"
+    ],
+    "rows": 43800,
+    "in_floor": true,
+    "evidence": "scraper docstring: CDAP is the direct successor of the Tribunal administratif (TA, until 2007), same institution"
+   },
+   {
+    "canton": "VD",
+    "body": "Cour constitutionnelle (VD, CCST)",
+    "kind": "court",
+    "court_codes": [
+     "vd_omni"
+    ],
+    "chamber_values": [
+     "CCST"
+    ],
+    "rows": 272,
+    "in_floor": true,
+    "evidence": "scraper docstring"
+   },
+   {
+    "canton": "VD",
+    "body": "VD small unidentified authorities on vd_omni portal (JI, TN, CF, DF, TC, CE)",
+    "kind": "authority",
+    "court_codes": [
+     "vd_omni"
+    ],
+    "chamber_values": [
+     "JI",
+     "TN",
+     "CF",
+     "DF",
+     "TC",
+     "CE"
+    ],
+    "rows": 123,
+    "in_floor": false,
+    "evidence": "scraper docstring says 'a few small authorities filed on the same portal' without expanding the abbreviations"
+   },
+   {
+    "canton": "VS",
+    "body": "Kantonsgericht (VS, mit Abteilungen)",
+    "kind": "court",
+    "court_codes": [
+     "vs_gerichte"
+    ],
+    "chamber_values": [
+     "Kantonsgericht / *"
+    ],
+    "rows": 6789,
+    "in_floor": true,
+    "evidence": "registry 'VS Kantonsgericht'"
+   },
+   {
+    "canton": "VS",
+    "body": "Bezirksgericht Sitten/Sion (VS)",
+    "kind": "court",
+    "court_codes": [
+     "vs_gerichte"
+    ],
+    "chamber_values": [
+     "BG Sitten / *"
+    ],
+    "rows": 123,
+    "in_floor": true,
+    "evidence": "chamber values"
+   },
+   {
+    "canton": "VS",
+    "body": "Bezirksgericht Entremont (VS)",
+    "kind": "court",
+    "court_codes": [
+     "vs_gerichte"
+    ],
+    "chamber_values": [
+     "BG Entremont / *"
+    ],
+    "rows": 60,
+    "in_floor": true,
+    "evidence": "chamber values"
+   },
+   {
+    "canton": "VS",
+    "body": "Bezirksgericht Visp (VS)",
+    "kind": "court",
+    "court_codes": [
+     "vs_gerichte"
+    ],
+    "chamber_values": [
+     "BG Visp / *"
+    ],
+    "rows": 21,
+    "in_floor": true,
+    "evidence": "chamber values"
+   },
+   {
+    "canton": "VS",
+    "body": "Bezirksgericht Leuk (VS)",
+    "kind": "court",
+    "court_codes": [
+     "vs_gerichte"
+    ],
+    "chamber_values": [
+     "BG Leuk / *"
+    ],
+    "rows": 13,
+    "in_floor": true,
+    "evidence": "chamber values"
+   },
+   {
+    "canton": "VS",
+    "body": "Bezirksgericht Brig (VS)",
+    "kind": "court",
+    "court_codes": [
+     "vs_gerichte"
+    ],
+    "chamber_values": [
+     "BG Brig / *"
+    ],
+    "rows": 13,
+    "in_floor": true,
+    "evidence": "chamber values"
+   },
+   {
+    "canton": "VS",
+    "body": "Bezirksgericht Martigny (VS)",
+    "kind": "court",
+    "court_codes": [
+     "vs_gerichte"
+    ],
+    "chamber_values": [
+     "BG Martigny / *"
+    ],
+    "rows": 10,
+    "in_floor": true,
+    "evidence": "chamber values"
+   },
+   {
+    "canton": "VS",
+    "body": "Bezirksgericht Hérens-Conthey (VS)",
+    "kind": "court",
+    "court_codes": [
+     "vs_gerichte"
+    ],
+    "chamber_values": [
+     "BG Hérens Conthey / *"
+    ],
+    "rows": 10,
+    "in_floor": true,
+    "evidence": "chamber values"
+   },
+   {
+    "canton": "VS",
+    "body": "Bezirksgericht Siders/Sierre (VS)",
+    "kind": "court",
+    "court_codes": [
+     "vs_gerichte"
+    ],
+    "chamber_values": [
+     "BG Siders / *"
+    ],
+    "rows": 11,
+    "in_floor": true,
+    "evidence": "chamber values"
+   },
+   {
+    "canton": "VS",
+    "body": "Bezirksgericht Monthey (VS)",
+    "kind": "court",
+    "court_codes": [
+     "vs_gerichte"
+    ],
+    "chamber_values": [
+     "BG Monthey / *"
+    ],
+    "rows": 6,
+    "in_floor": true,
+    "evidence": "chamber values"
+   },
+   {
+    "canton": "VS",
+    "body": "Kantonale Rekurskommission (VS, Steuerrecht)",
+    "kind": "authority",
+    "court_codes": [
+     "vs_gerichte"
+    ],
+    "chamber_values": [
+     "KRK / FI Steuerrecht"
+    ],
+    "rows": 9,
+    "in_floor": true,
+    "evidence": "chamber value"
+   },
+   {
+    "canton": "ZG",
+    "body": "Anwaltsaufsicht (ZG)",
+    "kind": "authority",
+    "court_codes": [
+     "zg_anwaltsaufsicht"
+    ],
+    "chamber_values": [
+     "AK",
+     "AP"
+    ],
+    "rows": 28,
+    "in_floor": true,
+    "evidence": "registry: own body"
+   },
+   {
+    "canton": "ZG",
+    "body": "Datenschutzstelle (ZG)",
+    "kind": "authority",
+    "court_codes": [
+     "zg_datenschutzstelle"
+    ],
+    "chamber_values": [
+     ""
+    ],
+    "rows": 101,
+    "in_floor": true,
+    "evidence": "registry: own body"
+   },
+   {
+    "canton": "ZG",
+    "body": "Kantonsgericht (ZG)",
+    "kind": "court",
+    "court_codes": [
+     "zg_kantonsgericht"
+    ],
+    "chamber_values": [
+     "ES",
+     "A1",
+     "A2",
+     "A3",
+     "EO",
+     "KG",
+     "EV",
+     "UP",
+     "ER"
+    ],
+    "rows": 134,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "ZG",
+    "body": "Obergericht (ZG, mit Kammern/Justizkommission)",
+    "kind": "court",
+    "court_codes": [
+     "zg_obergericht"
+    ],
+    "chamber_values": [
+     "BZ",
+     "BS",
+     "Z1",
+     "Z2",
+     "Justizkommission",
+     "BA",
+     "Zivilabteilung",
+     "Beschwerdeabteilung",
+     "S",
+     "S1",
+     "S2",
+     "Strafabteilung"
+    ],
+    "rows": 1752,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "ZG",
+    "body": "Strafgericht (ZG)",
+    "kind": "court",
+    "court_codes": [
+     "zg_strafgericht"
+    ],
+    "chamber_values": [
+     "SG",
+     "BK",
+     "Berufungskammer"
+    ],
+    "rows": 23,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "ZG",
+    "body": "Verwaltungsgericht (ZG)",
+    "kind": "court",
+    "court_codes": [
+     "zg_verwaltungsgericht"
+    ],
+    "chamber_values": [
+     "Sozialvers.rechtl. Kammer",
+     "Verwaltungsrechtl. Kammer",
+     "Abgaberechtliche Kammer",
+     "Fürsorgerechtliche Kammer"
+    ],
+    "rows": 1958,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "ZG",
+    "body": "Regierungsrat (ZG)",
+    "kind": "authority",
+    "court_codes": [
+     "zg_regierungsrat"
+    ],
+    "chamber_values": [
+     "RR",
+     ""
+    ],
+    "rows": 223,
+    "in_floor": true,
+    "evidence": "chamber value"
+   },
+   {
+    "canton": "ZG",
+    "body": "Direktion des Innern (ZG)",
+    "kind": "authority",
+    "court_codes": [
+     "zg_regierungsrat"
+    ],
+    "chamber_values": [
+     "DI"
+    ],
+    "rows": 55,
+    "in_floor": true,
+    "evidence": "chamber value; ZG has exactly 7 Direktionen"
+   },
+   {
+    "canton": "ZG",
+    "body": "Baudirektion (ZG)",
+    "kind": "authority",
+    "court_codes": [
+     "zg_regierungsrat"
+    ],
+    "chamber_values": [
+     "BD"
+    ],
+    "rows": 9,
+    "in_floor": true,
+    "evidence": "chamber value"
+   },
+   {
+    "canton": "ZG",
+    "body": "Sicherheitsdirektion (ZG)",
+    "kind": "authority",
+    "court_codes": [
+     "zg_regierungsrat"
+    ],
+    "chamber_values": [
+     "SD"
+    ],
+    "rows": 8,
+    "in_floor": true,
+    "evidence": "chamber value"
+   },
+   {
+    "canton": "ZG",
+    "body": "Finanzdirektion (ZG)",
+    "kind": "authority",
+    "court_codes": [
+     "zg_regierungsrat"
+    ],
+    "chamber_values": [
+     "FD"
+    ],
+    "rows": 5,
+    "in_floor": true,
+    "evidence": "chamber value"
+   },
+   {
+    "canton": "ZG",
+    "body": "Direktion für Bildung und Kultur (ZG)",
+    "kind": "authority",
+    "court_codes": [
+     "zg_regierungsrat"
+    ],
+    "chamber_values": [
+     "DBK"
+    ],
+    "rows": 3,
+    "in_floor": true,
+    "evidence": "chamber value"
+   },
+   {
+    "canton": "ZG",
+    "body": "Volkswirtschaftsdirektion (ZG)",
+    "kind": "authority",
+    "court_codes": [
+     "zg_regierungsrat"
+    ],
+    "chamber_values": [
+     "VD"
+    ],
+    "rows": 2,
+    "in_floor": true,
+    "evidence": "chamber value"
+   },
+   {
+    "canton": "ZG",
+    "body": "Gesundheitsdirektion (ZG)",
+    "kind": "authority",
+    "court_codes": [
+     "zg_regierungsrat"
+    ],
+    "chamber_values": [
+     "GD"
+    ],
+    "rows": 1,
+    "in_floor": true,
+    "evidence": "chamber value, n=1"
+   },
+   {
+    "canton": "ZH",
+    "body": "Arbeitsgericht (ZH)",
+    "kind": "court",
+    "court_codes": [
+     "zh_arbeitsgericht"
+    ],
+    "chamber_values": [
+     "3. Abteilung",
+     ""
+    ],
+    "rows": 627,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "ZH",
+    "body": "Baurekursgericht (ZH)",
+    "kind": "court",
+    "court_codes": [
+     "zh_baurekursgericht"
+    ],
+    "chamber_values": [
+     ""
+    ],
+    "rows": 1163,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "ZH",
+    "body": "Bezirksgericht Affoltern (ZH)",
+    "kind": "court",
+    "court_codes": [
+     "zh_bezirksgericht_affoltern"
+    ],
+    "chamber_values": [
+     "Einzelgericht"
+    ],
+    "rows": 12,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "ZH",
+    "body": "Bezirksgericht Andelfingen (ZH)",
+    "kind": "court",
+    "court_codes": [
+     "zh_bezirksgericht_andelfingen"
+    ],
+    "chamber_values": [
+     "Einzelgericht Strafsachen"
+    ],
+    "rows": 11,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "ZH",
+    "body": "Bezirksgericht Bülach (ZH)",
+    "kind": "court",
+    "court_codes": [
+     "zh_bezirksgericht_buelach"
+    ],
+    "chamber_values": [
+     "Einzelgericht",
+     "Arbeitsgericht",
+     "I./II. Abteilung"
+    ],
+    "rows": 91,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "ZH",
+    "body": "Bezirksgericht Dielsdorf (ZH)",
+    "kind": "court",
+    "court_codes": [
+     "zh_bezirksgericht_dielsdorf"
+    ],
+    "chamber_values": [
+     "Strafsachen",
+     "Einzelgericht im vereinfachten Verfahren"
+    ],
+    "rows": 78,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "ZH",
+    "body": "Bezirksgericht Dietikon (ZH)",
+    "kind": "court",
+    "court_codes": [
+     "zh_bezirksgericht_dietikon"
+    ],
+    "chamber_values": [
+     "Einzelgericht in Strafsachen"
+    ],
+    "rows": 93,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "ZH",
+    "body": "Bezirksgericht Hinwil (ZH)",
+    "kind": "court",
+    "court_codes": [
+     "zh_bezirksgericht_hinwil"
+    ],
+    "chamber_values": [
+     "Einzelgericht in Zivil- und Strafsachen"
+    ],
+    "rows": 64,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "ZH",
+    "body": "Bezirksgericht Horgen (ZH)",
+    "kind": "court",
+    "court_codes": [
+     "zh_bezirksgericht_horgen"
+    ],
+    "chamber_values": [
+     "Einzelgericht"
+    ],
+    "rows": 119,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "ZH",
+    "body": "Bezirksgericht Meilen (ZH)",
+    "kind": "court",
+    "court_codes": [
+     "zh_bezirksgericht_meilen"
+    ],
+    "chamber_values": [
+     "Einzelgericht in Strafsachen"
+    ],
+    "rows": 101,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "ZH",
+    "body": "Bezirksgericht Pfäffikon (ZH)",
+    "kind": "court",
+    "court_codes": [
+     "zh_bezirksgericht_pfaeffikon"
+    ],
+    "chamber_values": [
+     "Einzelgericht Strafsachen"
+    ],
+    "rows": 37,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "ZH",
+    "body": "Bezirksgericht Uster (ZH)",
+    "kind": "court",
+    "court_codes": [
+     "zh_bezirksgericht_uster"
+    ],
+    "chamber_values": [
+     "Einzelgericht in Strafsachen"
+    ],
+    "rows": 56,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "ZH",
+    "body": "Bezirksgericht Winterthur (ZH)",
+    "kind": "court",
+    "court_codes": [
+     "zh_bezirksgericht_winterthur"
+    ],
+    "chamber_values": [
+     "Einzelgericht Strafsachen"
+    ],
+    "rows": 102,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "ZH",
+    "body": "Bezirksgericht Zürich (ZH)",
+    "kind": "court",
+    "court_codes": [
+     "zh_bezirksgericht_zuerich"
+    ],
+    "chamber_values": [
+     "10. Abteilung",
+     "1.-9. Abteilung"
+    ],
+    "rows": 471,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "ZH",
+    "body": "Handelsgericht (ZH)",
+    "kind": "court",
+    "court_codes": [
+     "zh_handelsgericht"
+    ],
+    "chamber_values": [
+     ""
+    ],
+    "rows": 4726,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "ZH",
+    "body": "Kassationsgericht (ZH)",
+    "kind": "court",
+    "court_codes": [
+     "zh_kassationsgericht"
+    ],
+    "chamber_values": [
+     ""
+    ],
+    "rows": 1461,
+    "in_floor": true,
+    "evidence": "registry: own court (abolished 2011, decisions held)"
+   },
+   {
+    "canton": "ZH",
+    "body": "Mietgericht (ZH)",
+    "kind": "court",
+    "court_codes": [
+     "zh_mietgericht"
+    ],
+    "chamber_values": [
+     ""
+    ],
+    "rows": 182,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "ZH",
+    "body": "Obergericht (ZH, mit Kammern)",
+    "kind": "court",
+    "court_codes": [
+     "zh_obergericht"
+    ],
+    "chamber_values": [
+     "I./II./III. Zivilkammer",
+     "I./II./III. Strafkammer",
+     "Verwaltungskommission",
+     "Rekurskommission",
+     "Der Präsident"
+    ],
+    "rows": 29054,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "ZH",
+    "body": "Aufsichtskommission über die Anwältinnen und Anwälte (ZH)",
+    "kind": "authority",
+    "court_codes": [
+     "zh_obergericht"
+    ],
+    "chamber_values": [
+     "Aufsichtskommission über die Anwältinnen und Anwälte"
+    ],
+    "rows": 41,
+    "in_floor": true,
+    "evidence": "chamber value: ZH bar oversight commission, distinct disciplinary authority embedded in zh_obergericht"
+   },
+   {
+    "canton": "ZH",
+    "body": "Sozialversicherungsgericht (ZH)",
+    "kind": "court",
+    "court_codes": [
+     "zh_sozialversicherungsgericht"
+    ],
+    "chamber_values": [
+     "IV",
+     "UV",
+     "AL",
+     "BV",
+     "ZL",
+     "AB",
+     "KV",
+     "AK",
+     "KK"
+    ],
+    "rows": 34954,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "ZH",
+    "body": "Steuerrekursgericht (ZH)",
+    "kind": "court",
+    "court_codes": [
+     "zh_steuerrekursgericht"
+    ],
+    "chamber_values": [
+     "DB",
+     "ST",
+     "GR",
+     "QS"
+    ],
+    "rows": 904,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   },
+   {
+    "canton": "ZH",
+    "body": "Verwaltungsgericht (ZH)",
+    "kind": "court",
+    "court_codes": [
+     "zh_verwaltungsgericht"
+    ],
+    "chamber_values": [
+     "VB",
+     "SB",
+     "1.-4. Abteilung/Kammer",
+     "PB",
+     "SR",
+     "AN",
+     "VR",
+     "VK",
+     "RG",
+     "GB",
+     "KE",
+     "PK",
+     "EG"
+    ],
+    "rows": 12843,
+    "in_floor": true,
+    "evidence": "registry: own court"
+   }
+  ],
+  "by_canton": {
+   "AG": {
+    "floor": 14,
+    "best": 15
+   },
+   "AI": {
+    "floor": 2,
+    "best": 2
+   },
+   "AR": {
+    "floor": 2,
+    "best": 3
+   },
+   "BE": {
+    "floor": 9,
+    "best": 13
+   },
+   "BL": {
+    "floor": 4,
+    "best": 4
+   },
+   "BS": {
+    "floor": 6,
+    "best": 6
+   },
+   "CH": {
+    "floor": 20,
+    "best": 21
+   },
+   "FR": {
+    "floor": 2,
+    "best": 2
+   },
+   "GE": {
+    "floor": 6,
+    "best": 9
+   },
+   "GL": {
+    "floor": 2,
+    "best": 4
+   },
+   "GR": {
+    "floor": 2,
+    "best": 2
+   },
+   "JU": {
+    "floor": 2,
+    "best": 2
+   },
+   "LU": {
+    "floor": 7,
+    "best": 9
+   },
+   "NE": {
+    "floor": 3,
+    "best": 9
+   },
+   "NW": {
+    "floor": 2,
+    "best": 2
+   },
+   "OW": {
+    "floor": 2,
+    "best": 2
+   },
+   "SG": {
+    "floor": 11,
+    "best": 12
+   },
+   "SH": {
+    "floor": 1,
+    "best": 1
+   },
+   "SO": {
+    "floor": 4,
+    "best": 5
+   },
+   "SZ": {
+    "floor": 2,
+    "best": 2
+   },
+   "TG": {
+    "floor": 8,
+    "best": 8
+   },
+   "TI": {
+    "floor": 1,
+    "best": 2
+   },
+   "UR": {
+    "floor": 1,
+    "best": 1
+   },
+   "VD": {
+    "floor": 3,
+    "best": 4
+   },
+   "VS": {
+    "floor": 11,
+    "best": 11
+   },
+   "ZG": {
+    "floor": 14,
+    "best": 14
+   },
+   "ZH": {
+    "floor": 22,
+    "best": 22
+   }
+  },
+  "notes": [
+   "WS5 review 2026-12-02: seven bodies moved from floor to best estimate (four BE Direktionen bundled in be_weitere, GE TPAE and Commission de taxation without identifiable rows, ESTV circulars); ESchK renamed (Schiedskommission, not Schätzungskommission); NW rows taken from chamber values.",
+   "Scope: counts distinct Swiss COURTS and AUTHORITIES (Gerichte und Behörden) that decide, matching bgex.ch's framing. The Federal Supreme Court (bger/bge) is excluded, matching bgex's own exclusion. Arbitral/quasi-arbitral tribunals are listed separately (see 'arbitral') and are NOT included in the floor/best_estimate totals, mirroring bgex's phrasing ('...plus arbitral tribunals').",
+   "International/supranational bodies (ECtHR, CJEU, ICJ, UN treaty bodies, WGAD) are excluded as non-Swiss.",
+   "SAV disciplinary rulings (sav_kantone, sav_international) are excluded: the Swiss Bar Association is a private professional association, not a government court or authority.",
+   "Method: for each corpus court code, 'named' (non-aggregate) scraper/registry codes are counted as one body each (e.g. ag_handelsgericht, zh_bezirksgericht_*). Aggregate 'Sammelcode' / legacy entscheidsuche-feed codes (ag_gerichte, zh_gerichte, bs_gerichte, sh_obergericht, tg_obergericht, vd_findinfo) were checked for chamber values naming a body NOT already counted via its dedicated code; where they only reproduce already-counted bodies under old abbreviations, no new body was added.",
+   "chamber_rules.py (fr_gerichte, be_verwaltungsgericht, bl_gerichte, vd_findinfo, nw_gerichte, ur_gerichte, ar_gerichte, zh_baurekursgericht, be_weitere) was used as authoritative evidence that FR/BE-VG/NW/UR's many chamber values are internal Abteilungen of ONE court each, while bl_gerichte's Steuergericht/Enteignungsgericht/Zwangsmassnahmengericht are confirmed as separate courts from the Kantonsgericht.",
+   "scrapers/cantonal/ge_gerichte.py's SECTIONS dict (18 justice.ge.ch subsections with internal id prefixes GE_CJ_*/GE_TP_*/GE_TAPI_*/GE_DCBA_*/GE_CAPJ_*) was used to separate Geneva's Cour de Justice (all GE_CJ_* chambers: ACJC/ATA/ATAS/AARP/ACPR/DCSO/DAS/CAPH/CABL/ACST/sommaires) from the first-instance Tribunal pénal, the Tribunal administratif de première instance (JTAPI), the Tribunal de protection de l'adulte et de l'enfant, the Commission du barreau (DCBA), the legal-aid authority (DAAJ) and the Cour d'appel du Pouvoir judiciaire (CAPJ) — each confirmed by its own internal code prefix and/or a matching chamber tag with a non-trivial row count.",
+   "BE and ZG cantonal Direktionen/Departemente were split out as separate authorities per the task rule ('each cantonal Departement/Direktion that issues decisions is a separate authority'); for ZG the 7 codes found (DI/BD/SD/FD/DBK/VD/GD) match ZG's known 7-Direktionen government structure closely, giving moderate-to-high confidence; for BE and LU, several codes were judged to be the SAME directorate under an old and a new name (e.g. BE GSI/GEF, BKD/ERZ) and merged into one body — a judgment call, flagged here.",
+   "VS's Bezirksgericht chambers ('BG Sitten / ...', 'BG Entremont / ...', etc.) directly name 9 distinct district courts in the chamber field; each is counted once as its own body (floor), even where the row count for a given district is very low (as little as 1).",
+   "vd_omni's scraper docstring gives an exact 2026-11-08 breakdown by authority (CDAP 21,913, TA 21,887, TF 6,186 [federal, excluded], CCST 272, JI 91, TAF 16 [federal, excluded], TN 11, CF 9, DF 7, TC 4, CE/XX/blank 1 each); CDAP and its predecessor TA (Tribunal administratif, until 2007) are the same institution and counted once; JI/TN/CF/DF/TC/CE are not expanded anywhere found and are kept out of the floor.",
+   "Several items were judged genuinely uncertain and kept OUT of the floor, in best_estimate only, with the reason given in their 'evidence' field: GE's 'OCA' section; NE's ARMP/ARMC/CMPEA/ASLP-ASSLP/ATS and its ~9 ne_jurisprudence_adm département codes beyond Conseil d'État/Chancellerie; SG's Kreisgerichte bundled in the legacy sg_gerichte feed; GL's 'ZG'/'SG' chamber values (n=3-6); TI's possible TRAM/TCA as an organisationally distinct court from the Tribunale d'appello; AR's 'Verwaltungsbehörden' bundled under the bare tag 'Verwaltung'; LU's JGKD/MPUD department codes; AG's Schätzungskommission and SO's Schätzungskommission (both n<10).",
+   "TI's ti_gerichte 'chamber' field in the corpus holds 43 unexplained two-digit numeric codes (not the ICCA/CCR/CARP/... letter abbreviations the scraper docstring lists for TI court authorities), so the Tribunale d'appello's internal camere could not be separated from the stored data; it is counted as one body (matching its registry name), which is almost certainly an undercount of its own internal chamber variety but not of distinct BODIES, since in Ticino civil, criminal, administrative and tax appeals are all chambers of the single Tribunale d'appello.",
+   "A striking coincidence: the cantonal-only floor subtotal (149) is close to bgex's combined cantonal+federal claim of 141; once the ~21 federal authorities/courts this corpus holds (FINMA, WEKO, ElCom, BAZG, BStGer, BVGer, Bundespatentgericht, Militärkassationsgericht, Bundesrat, etc., all excluding the Bundesgericht) are added, the floor rises to 170, and the best estimate — adding items noted as plausible-but-unconfirmed above — to 196.",
+   "Bundesgericht (bger/bge) excluded per task instructions (bgex's '141' figure also excludes it).",
+   "International/supranational bodies excluded as non-Swiss: cjeu, icj, ecthr_chamber/committee/grand_chamber, hudoc_ch, bge_egmr, untb_* (UN treaty bodies), unwgad.",
+   "sav_kantone / sav_international (Schweizerischer Anwaltsverband disciplinary rulings) excluded: SAV is a private professional association, not a government court or authority."
+  ],
+  "rule": "One body = one deciding court or authority (chambers of a court are not separate bodies), Swiss only, Federal Supreme Court excluded; floor = a decision of the body is identifiable in the corpus; arbitral bodies listed separately.",
+  "source": "court/chamber columns of the HuggingFace mirror (voilaj/swiss-caselaw, 1 Dec 2026), scrapers/ and chamber_rules.py"
+ }
+}
