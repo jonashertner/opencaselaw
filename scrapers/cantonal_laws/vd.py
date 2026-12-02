@@ -265,6 +265,11 @@ class VDScraper:
             logger.warning("VD %s (%s): no current version", stub["cote"], stub["id"])
             return None
         html = self._get(f"/api/actes/{cur['htmlId']}/html", accept_json=False).text
+        if "akn-" not in html:
+            # A 200 that is not an act (maintenance or error page) would
+            # otherwise be kept whole as the act's text. Raising counts as an
+            # error, so the run keeps the previous shard.
+            raise ValueError(f"VD {stub.get('cote')}: version {cur['htmlId']} is not an act page")
         articles, full_text = parse_act_html(html)
         title = stub.get("title_full") or stub.get("title") or ""
         return to_row(stub, cur, articles, full_text, title)

@@ -6628,7 +6628,7 @@ def _get_cantonal_conn() -> sqlite3.Connection | None:
             _cantonal_warned = True
         return None
     try:
-        conn = sqlite3.connect(f"file:{CANTONAL_LAWS_DB_PATH}?immutable=1", uri=True, timeout=0.5)
+        conn = sqlite3.connect(f"file:{CANTONAL_LAWS_DB_PATH}?mode=ro&immutable=1", uri=True, timeout=0.5)
         conn.row_factory = sqlite3.Row
         return conn
     except sqlite3.Error as e:

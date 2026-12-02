@@ -245,6 +245,8 @@ class LexWorkScraper:
         else:
             logger.warning(f"{self.canton} {sr}: PDF off-host, not fetched: {url}")
             return "", []
+        if parsed.query:
+            path = f"{path}?{parsed.query}"
         r = self._get(path, accept="application/pdf, */*")
         if not r.content.startswith(b"%PDF"):
             logger.warning(f"{self.canton} {sr}: PDF link did not return a PDF")

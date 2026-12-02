@@ -150,6 +150,22 @@ def test_vd_rows_carry_their_portal_id_and_link(vd_scraper):
     assert row["is_active"] is True and row["articles"]
 
 
+def test_vd_refuses_a_page_that_is_not_an_act(vd_scraper, monkeypatch):
+    """A 200 maintenance page must raise (the run then keeps the previous
+    shard), not become the act's text (review of 2026-12-02)."""
+    stubs = list(vd_scraper.enumerate_laws())
+    real_get = vdmod.VDScraper._get
+
+    def maintenance(self, path, params=None, accept_json=True):
+        if path.endswith("/html"):
+            return _Resp(text="<html><body><h1>Maintenance en cours</h1></body></html>")
+        return real_get(self, path, params, accept_json)
+
+    monkeypatch.setattr(vdmod.VDScraper, "_get", maintenance)
+    with pytest.raises(ValueError, match="not an act page"):
+        vd_scraper.fetch_law(stubs[0])
+
+
 def test_vd_is_registered_as_a_direct_portal():
     assert CANTONAL_LAW_SCRAPERS["VD"] == ("scrapers.cantonal_laws.vd", "VDScraper")
 
