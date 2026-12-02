@@ -43,6 +43,16 @@ def test_be_anwaltsaufsicht_uses_47_param_search():
     assert BEAnwaltsaufsichtScraper.SEARCH_FIELD_COUNT == 21
 
 
+def test_zg_courts_use_47_param_search():
+    # obergericht.zg.ch and verwaltungsgericht.zg.ch upgraded VTPlus overnight
+    # 2026-12-01/02; the 46-param search() now answers //EX (both failed the
+    # 02:13 UTC scrape run), the 47-param one answers //OK.
+    from scrapers.cantonal.zg_gerichte import ZGVerwaltungsgerichtScraper
+    from scrapers.cantonal.zg_obergericht import ZGObergerichtScraper
+    assert ZGObergerichtScraper.SEARCH_FIELD_COUNT == 21
+    assert ZGVerwaltungsgerichtScraper.SEARCH_FIELD_COUNT == 21
+
+
 def test_search_body_param_count_tracks_field_count():
     """The wire payload's param count must follow SEARCH_FIELD_COUNT (5+nf+21)."""
     s = _zsg()

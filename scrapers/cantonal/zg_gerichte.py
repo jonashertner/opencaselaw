@@ -22,3 +22,6 @@ class ZGVerwaltungsgerichtScraper(TribunaBaseScraper):
     COURT_FILTER = "TRI"  # "TRI (Publikation Verwaltungsgericht)"
     LOCALE = "de"
     REQUEST_DELAY = 2.5
+    # The 2026-12-01/02 VTPlus upgrade (GWT permutation 19E753BA… -> 0315D4A0…)
+    # removed the 46-param search(): nf=20 answers //EX, nf=21 answers //OK.
+    SEARCH_FIELD_COUNT = 21
