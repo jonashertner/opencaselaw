@@ -591,21 +591,19 @@ def debates_for_bbl(conn: sqlite3.Connection, keys: list[tuple]) -> dict:
 # --------------------------------------------------------------------------
 
 _HIST_ATTRIBUTION = {
-    "de": ("Quelle: Schweizerisches Bundesarchiv, Digitale Amtsdruckschriften "
-           "(Amtliches Bulletin der Bundesversammlung, digitalisiert durch den Dienst "
-           "für das Amtliche Bulletin). Text aus der Texterkennung (OCR) der Scans, "
-           "nicht korrigiert: massgebend ist das PDF. Nicht Teil der CC0-Widmung "
-           "dieses Projekts."),
+    "de": ("Quelle: Schweizerisches Bundesarchiv, Online-Amtsdruckschriften (Amtliches "
+           "Bulletin der Bundesversammlung, digitalisiert durch den Dienst für das Amtliche "
+           "Bulletin; Open Data, opendata.swiss/de/dataset/ads, freie Nutzung). Text aus "
+           "der Texterkennung (OCR) der Scans, nicht korrigiert: massgebend ist das PDF."),
     "fr": ("Source : Archives fédérales suisses, Publications officielles numérisées "
-           "(Bulletin officiel de l'Assemblée fédérale, numérisé par le Service du "
-           "Bulletin officiel). Texte issu de la reconnaissance optique (OCR) des "
-           "scans, non corrigé : seul le PDF fait foi. Exclu de la dédicace CC0 de ce "
-           "projet."),
-    "it": ("Fonte: Archivio federale svizzero, Pubblicazioni ufficiali digitali "
-           "(Bollettino ufficiale dell'Assemblea federale, digitalizzato dal Servizio "
-           "del Bollettino ufficiale). Testo da riconoscimento ottico (OCR) delle "
-           "scansioni, non corretto: fa fede il PDF. Escluso dalla dedica CC0 di "
-           "questo progetto."),
+           "(Bulletin officiel de l'Assemblée fédérale, numérisé par le Service du Bulletin "
+           "officiel ; données ouvertes, opendata.swiss/fr/dataset/ads, utilisation libre). "
+           "Texte issu de la reconnaissance optique (OCR) des scans, non corrigé : seul le "
+           "PDF fait foi."),
+    "it": ("Fonte: Archivio federale svizzero, Pubblicazioni ufficiali digitali (Bollettino "
+           "ufficiale dell'Assemblea federale, digitalizzato dal Servizio del Bollettino "
+           "ufficiale; open data, opendata.swiss/it/dataset/ads, utilizzo libero). Testo da "
+           "riconoscimento ottico (OCR) delle scansioni, non corretto: fa fede il PDF."),
 }
 HIST_PDF_URL = "https://www.amtsdruckschriften.bar.admin.ch/viewOrigDoc/{id}.pdf?ID={id}"
 HIST_DETAIL_URL = "https://www.amtsdruckschriften.bar.admin.ch/detailView.do?id={id}"

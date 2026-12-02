@@ -101,11 +101,15 @@ class FakePortal:
         if self.lose_session_after is not None and len(self.calls) == self.lose_session_after:
             self.session = False
             return 500, {"content-type": "text/html"}, (_HEAD + "Erreur de l'application").encode()
-        d0 = dt.datetime.strptime(q["daterange_from"], "%d.%m.%Y").date()
-        d1 = dt.datetime.strptime(q["daterange_to"], "%d.%m.%Y").date()
-        hits = [x for x in self.units if d0 <= x["date"] <= d1
-                and (not q.get("fields[3].value") or q["fields[3].value"] == x["council_q"])]
-        capped = len(hits) >= 100
+        if q.get("fields[6].value"):          # reference-number prefix, no dates
+            pre = q["fields[6].value"].rstrip("*")
+            hits = [x for x in self.units if str(x["id"]).startswith(pre)]
+        else:
+            d0 = dt.datetime.strptime(q["daterange_from"], "%d.%m.%Y").date()
+            d1 = dt.datetime.strptime(q["daterange_to"], "%d.%m.%Y").date()
+            hits = [x for x in self.units if x["date"] and d0 <= x["date"] <= d1
+                    and (not q.get("fields[3].value") or q["fields[3].value"] == x["council_q"])]
+        capped = len(hits) > 100            # exactly 100 shows "sur 100"
         hits = hits[:100]
         start = int(q.get("fetchStart", 0))
         count = int(q.get("fetchCount", 25)) if u.path.endswith("export.do") else 25
@@ -637,3 +641,197 @@ def test_cli_fetch_writes_pdfs_and_state(tmp_path):
     assert st == {20030004: "done", 20030005: "not_found"}
     again = ah.run_fetch(root, PoliteFetcher(transport=transport, sleep=lambda s: None))
     assert again["skipped"] == 1 and again["done"] == 0
+
+
+def test_discover_ids_finds_undated_units_and_index_dedupes(tmp_path):
+    # From 1977 the portal's date filter misses the N/S units: they have no
+    # date. Listing by reference-number prefix finds them.
+    dated = _units(2, [dt.date(1985, 3, 5)])
+    undated = [dict(u, id=20013000 + i, date=None) for i, u in enumerate(_units(130, [dt.date(1985, 3, 6)]))]
+    portal = FakePortal(dated + undated)
+    ah.run_discover(tmp_path, [1985], _fetcher(portal))
+    assert len(list(ah.read_index(tmp_path))) == 2
+    res = ah.run_discover_ids(tmp_path, 200000, 200131, _fetcher(portal))
+    assert sum(res["blocks"].values()) == 132
+    ids = [r["id"] for r in ah.read_index(tmp_path)]
+    assert len(ids) == len(set(ids)) == 132          # the two dated ones once, not twice
+    first = next(r for r in ah.read_index(tmp_path) if r["id"] == dated[0]["id"])
+    assert "q_from" in first                         # the date-window row wins
+
+
+def test_counts_exclude_front_matter_and_the_1999_overlap(tmp_path):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "ws1_counts", Path(__file__).resolve().parent.parent / "scripts" / "ws1_parliament_counts.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    rows = [
+        {"id": 1, "title": "Zolltarif", "year": 1925, "council": "NR", "page_from": 10},
+        {"id": 2, "title": "Umschlag", "year": 1925, "council": "NR", "page_from": 0},
+        {"id": 3, "title": "Index", "year": 1925, "category": "Jahres-Inhaltsverzeichnisse/Jahres-Rednerlisten"},
+        {"id": 4, "title": "Budget 2000", "year": 1999, "council": "NR", "page_from": 2400},
+        {"id": 5, "title": "Herbst", "year": 1999, "council": "NR", "page_from": 1900},
+        {"id": 6, "title": "Wahl", "year": 1999, "council": "VB", "page_from": 2690, "q_from": "1999-12-06"},
+    ]
+    for r in rows:
+        r["listed_year"] = r["year"]
+    ah.write_jsonl_atomic(tmp_path / "index" / "1925.jsonl", rows)
+    c = m.ab_index_counts(tmp_path, {"N": 2369, "S": 1009})
+    assert c["entries"] == 2 and c["front_matter_excluded"] == 2
+    assert c["overlap_with_curia_vista_excluded"] == 2
+    assert c["first_year"] == 1925 and c["by_decade"] == {"1920s": 1, "1990s": 1}
+
+
+# ---------------------------------------------------------------- open-data ZIP (ads)
+
+ADS_META = (
+    "Titel,Druckschrifttyp,Jahr,Band,Heft/Dokument,Geschäftsnummer,Datum,Seite von,Seite bis,"
+    "Referenznummer,Ganzes Dokument\n"
+    "Voranschlag des Bundes für 1926. Ermächtigung.,Amtliches Bulletin der Bundesversammlung,"
+    "1926,I,01,2014,08.02.1926,1,9,20030004,(1.2 MB)\n"
+    "Umschlag,Amtliches Bulletin der Bundesversammlung,1985,I,0,,04.02.1985,0,0,20013138,(97.6 KB)\n"
+    "NR 1. Sitzung vom 17.01.1921,Protokolle der Bundesversammlung,1921,25,7,,17.01.1921,1,33,"
+    "100000001,(934.5 KB)\n"
+)
+
+
+def _ads_zip(tmp_path) -> Path:
+    import zipfile
+    p = tmp_path / "ADS.zip"
+    with zipfile.ZipFile(p, "w") as z:
+        z.writestr("ADS_Scraping_Results/metadata_ads.csv", ADS_META)
+        for i in (100000001, 20013138, 20030004):
+            z.writestr(f"ADS_Scraping_Results/{i}/{i}.pdf", b"%PDF-1.4 " + str(i).encode() * 500)
+            z.writestr(f"ADS_Scraping_Results/{i}/{i}.txt", b"ocr text")
+    return p
+
+
+def _local_range_get(path: Path, log: list):
+    data = path.read_bytes()
+
+    def get(url, headers, timeout):
+        a, b = headers["Range"].split("=")[1].split("-")
+        a, b = int(a), min(int(b), len(data) - 1)
+        log.append((a, b))
+        return 206, {"content-range": f"bytes {a}-{b}/{len(data)}"}, data[a:b + 1]
+    return get
+
+
+def test_range_file_reads_a_remote_zip(tmp_path):
+    from search_stack import ads_zip
+    p = _ads_zip(tmp_path)
+    calls: list = []
+    zf, rf = ads_zip.open_remote_zip("https://example.invalid/ADS.zip",
+                                     get=_local_range_get(p, calls), block=256, min_interval=0)
+    assert rf.size == p.stat().st_size
+    assert zf.read("ADS_Scraping_Results/20030004/20030004.pdf").startswith(b"%PDF-1.4 20030004")
+    assert calls and all(b - a < rf.size for a, b in calls)        # never the whole file
+
+
+def test_range_file_refuses_a_server_without_ranges():
+    from search_stack import ads_zip
+    with pytest.raises(OSError):
+        ads_zip.RangeFile("https://example.invalid/x", get=lambda u, h, t: (200, {}, b"whole file"))
+
+
+def test_index_and_fetch_from_the_open_data_zip(tmp_path):
+    from search_stack import ads_zip
+    p = _ads_zip(tmp_path)
+    zf, _ = ads_zip.open_remote_zip("https://example.invalid/ADS.zip",
+                                    get=_local_range_get(p, []), block=256, min_interval=0)
+    root = tmp_path / "ab"
+    res = ah.run_index_ads(root, zf=zf)
+    assert res == {"series": "AB", "units": 2, "first_year": 1926, "last_year": 1985,
+                   "metadata_rows_duplicated": 0, "repaired_from_unit_csv": 0}
+    rows = {r["id"]: r for r in ah.read_index(root)}
+    assert rows[20030004]["date"] == "1926-02-08" and rows[20030004]["business_number"] == "2014"
+    assert rows[20030004]["page_from"] == 1 and rows[20030004]["page_to"] == 9
+    assert 100000001 not in rows                                    # Protokolle: other series
+    out = ah.run_fetch_ads(root, zf=zf)
+    assert out["done"] == 2 and out["not_in_archive"] == 0
+    assert ah.pdf_path(root, 1926, 20030004).read_bytes().startswith(b"%PDF-1.4 20030004")
+    again = ah.run_fetch_ads(root, zf=zf)
+    assert again["done"] == 0 and again["skipped"] == 2
+    swb = ah.run_index_ads(root, zf=zf, series="SWB")
+    assert swb["units"] == 1 and (root / "index_SWB" / "ads.jsonl").exists()
+
+
+def test_parse_pdf_sheet_running_onto_a_second_page(tmp_path):
+    pdf = tmp_path / "20011118.pdf"
+    body = [f"8. Februar 1926\n- {n} -\nText der Seite {n}, lang genug fuer eine Textschicht."
+            for n in (1, 2)]
+    head, tail = SHEET.split("Dieses Dokument")
+    _make_pdf(pdf, body + [head, "Dieses Dokument" + tail], sheet=None)
+    out = ah.parse_pdf(pdf, ocr=None)
+    m = ah.parse_catalogue_sheet(head)
+    assert out["meta"]["ref_no"] == m["ref_no"] == 20030004
+    assert len(out["pages"]) == 2                    # the sheet's second page is not a scan page
+
+
+def test_index_ads_repairs_rows_from_the_unit_csv(tmp_path):
+    # metadata_ads.csv repeats one wrong Referenznummer; the unit's own
+    # CSV names it correctly.
+    import zipfile
+    from search_stack import ads_zip
+    header = ADS_META.splitlines()[0]
+    meta = header + "\n" + "\n".join([
+        "A,Amtliches Bulletin der Bundesversammlung,1972,I,01,,01.03.1972,1,2,20000988,(1 KB)",
+        "B,Amtliches Bulletin der Bundesversammlung,1972,I,01,,02.03.1972,3,4,20000988,(1 KB)",
+        "C,Amtliches Bulletin der Bundesversammlung,1972,I,01,,03.03.1972,5,6,20000990,(1 KB)"]) + "\n"
+    p = tmp_path / "ADS.zip"
+    with zipfile.ZipFile(p, "w") as z:
+        z.writestr("ADS_Scraping_Results/metadata_ads.csv", meta)
+        for i, t, d in ((20000988, "A", "01.03.1972"), (20000989, "B", "02.03.1972"),
+                        (20000990, "C", "03.03.1972")):
+            z.writestr(f"ADS_Scraping_Results/{i}/{i}.pdf", b"%PDF")
+            z.writestr(f"ADS_Scraping_Results/{i}/{i}.csv",
+                       f"{header}\n{t},Amtliches Bulletin der Bundesversammlung,1972,I,01,,{d},1,2,{i},(1 KB)\n")
+    zf, _ = ads_zip.open_remote_zip("https://example.invalid/ADS.zip",
+                                    get=_local_range_get(p, []), block=256, min_interval=0)
+    res = ah.run_index_ads(tmp_path / "ab", zf=zf)
+    assert res["units"] == 3 and res["repaired_from_unit_csv"] == 2
+    rows = {r["id"]: r for r in ah.read_index(tmp_path / "ab")}
+    assert (rows[20000988]["title"], rows[20000989]["title"], rows[20000990]["title"]) == ("A", "B", "C")
+    assert rows[20000989]["date"] == "1972-03-02"
+
+
+def test_series_switches_in_1963():
+    assert [ah.series_for_year(y) for y in (1891, 1962, 1963, 1999, None)] == \
+        ["sten", "sten", "amtl", "amtl", None]
+    assert cv.hist_citation(ah.series_for_year(1962), 1962, "S", 7) == "Sten.Bull. SR 1962 S. 7"
+    assert cv.hist_citation(ah.series_for_year(1963), 1963, "S", 7) == "AB 1963 S 7"
+
+
+def test_other_bundesarchiv_series_load_without_cites(full_snapshot, tmp_path):
+    swb = tmp_path / "pages_SWB.jsonl.gz"
+    _parsed(swb, [{
+        "id": 100000001,
+        "list": {"id": 100000001, "title": "NR 1. Sitzung vom 17.01.1921", "series": "SWB",
+                 "page_from": 1, "page_to": 33, "listed_year": 1921},
+        "meta": {"titles": ["NR 1. Sitzung vom 17.01.1921"], "year": 1921, "volume": "25",
+                 "council": "N", "date_iso": "1921-01-17", "page_from": 1, "page_to": 33},
+        "has_catalogue_sheet": True,
+        "pages": [{"pdf_page": 1, "printed_page": 1, "page_certain": True,
+                   "ocr_source": "bar_text_layer", "text": "Protokoll der Sitzung über die Zolleinnahmen"}]},
+        {"id": 110000416, "list": {"id": 110000416, "title": "Herbstsession 1985", "series": "UEV",
+                                   "listed_year": 1985},
+         "meta": {"titles": ["Herbstsession 1985"], "year": 1985, "date_iso": "1985-09-23"},
+         "has_catalogue_sheet": True,
+         "pages": [{"pdf_page": 1, "printed_page": None, "page_certain": False,
+                    "ocr_source": "bar_text_layer", "text": "Übersicht der Verhandlungen"}]}])
+    hist = tmp_path / "pages.jsonl.gz"
+    _parsed(hist, HIST_RECS)
+    out = tmp_path / "cv.db"
+    stats = build(full_snapshot, out, ["N"], hist=[hist, swb], hist_page_cites=["N"])
+    assert stats["historical"]["debate_units_by_series"] == {
+        "sten": 1, "amtl": 1, "protokolle": 1, "uebersicht": 1}   # a missing range is not front matter
+    conn = cv.open_ro(out)
+    hit = [h for h in cv.search_hist(conn, "Zolleinnahmen") if h["unit_id"] == 100000001][0]
+    assert hit["series"] == "protokolle" and hit["citation_string_de"] is None
+
+
+def test_year_conflict_with_every_neighbour_withholds_cites():
+    from search_stack.build_curia_vista_db import _year_conflicts
+    ids = [(20027575 + k, 1907) for k in range(12)] + [(20027581, 1970)]
+    assert _year_conflicts(ids) == {20027581}
+    assert _year_conflicts([(1, 1907), (2, 1908), (3, 1907)]) == set()   # a volume edge is fine

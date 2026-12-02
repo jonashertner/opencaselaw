@@ -212,27 +212,59 @@ def _collect_business(details: dict, texts: list, r: dict, lang: str) -> None:
             texts.append((bn, r.get("BusinessShortNumber"), lang.lower(), kind, t))
 
 
-def load_historical(conn: sqlite3.Connection, path: Path) -> dict:
-    """Load the parsed Bundesarchiv scans (ab_historical parse output)."""
-    from search_stack.ab_historical import (CURIA_VISTA_START, is_front_matter,
-                                            iter_parsed, masthead_series)
-    units, pages = [], []
+# Bundesarchiv series other than the Bulletin, loaded beside it without
+# cites: the Protokolle der Bundesversammlung (1921-1971, one unit per
+# sitting), the Übersicht der Verhandlungen (1891-1995, one per session)
+# and the Repertorium (1848-1891).
+OTHER_SERIES = {"SWB": "protokolle", "UEV": "uebersicht", "RV": "repertorium"}
+
+
+def _year_conflicts(id_years: list[tuple[int, int | None]], window: int = 6) -> set[int]:
+    """Units whose year is more than one off every neighbour's within
+    ``window`` reference numbers on either side."""
+    rows = sorted((i, y) for i, y in id_years if y)
+    out = set()
+    for k, (i, y) in enumerate(rows):
+        nb = [ny for _, ny in rows[max(0, k - window):k] + rows[k + 1:k + 1 + window]]
+        # at least four neighbours: a sparse listing proves nothing
+        if len(nb) >= 4 and all(abs(ny - y) > 1 for ny in nb):
+            out.add(i)
+    return out
+
+
+def load_historical(conn: sqlite3.Connection, paths) -> dict:
+    """Load the parsed Bundesarchiv scans (ab_historical parse output);
+    ``paths`` is one parse output or several (one per series)."""
+    if isinstance(paths, (str, Path)):
+        paths = [paths]
+    from search_stack.ab_historical import (CURIA_VISTA_START, STEN_UNTIL_YEAR, is_front_matter,
+                                            iter_parsed, masthead_series, series_for_year)
+    units, pages, unit_series = [], [], []
     series_votes: dict[tuple, dict] = {}
     pid = 0
-    for rec in iter_parsed(path):
+    skipped_mismatch = 0
+    for rec in (r for path in paths for r in iter_parsed(Path(path))):
+        if rec.get("ref_mismatch"):
+            skipped_mismatch += 1   # the PDF is another unit's (archive copy defect)
+            continue
         m, lst = rec.get("meta") or {}, rec.get("list") or {}
         titles = m.get("titles") or []
         title_list = lst.get("title")
-        front = is_front_matter(title_list) or (m.get("page_from") in (None, 0) and m.get("page_to") in (None, 0))
+        # Front matter: by title (cover, title page, contents, speakers'
+        # list) or an explicit 0-0 page range. A missing range is not
+        # enough: the Übersicht's later session volumes carry none.
+        front = is_front_matter(title_list) or (m.get("page_from") == 0 and m.get("page_to") == 0) \
+            or (lst.get("page_from") == 0 and lst.get("page_to") == 0)
         year = m.get("year") or lst.get("year")
         council = m.get("council") or {"NR": "N", "SR": "S", "VB": "V", "BV": "V"}.get(lst.get("council") or "")
         date = m.get("date_iso")
         ps = rec.get("pages") or []
-        if ps:
+        if ps and (lst.get("series") or "AB") == "AB":
             sv = masthead_series(ps[0].get("text") or "")
             if sv:
                 series_votes.setdefault((year, m.get("volume")), {}).setdefault(sv, 0)
                 series_votes[(year, m.get("volume"))][sv] += 1
+        unit_series.append(lst.get("series") or "AB")
         units.append([rec["id"], year, m.get("volume") or lst.get("volume"), m.get("session"),
                       council, m.get("sitting"), m.get("business_number") or None, date,
                       m.get("page_from"), m.get("page_to"),
@@ -247,20 +279,27 @@ def load_historical(conn: sqlite3.Connection, path: Path) -> dict:
             pages.append((pid, rec["id"], p.get("pdf_page"),
                           p.get("printed_page") if p.get("page_certain") else None,
                           int(bool(p.get("page_certain"))), p.get("ocr_source"), p["text"]))
-    # Series per volume from the mastheads seen in it; a volume without one
-    # takes the nearest year's.
-    by_year: dict[int, str] = {}
-    for (y, _v), votes in series_votes.items():
-        if y:
-            by_year.setdefault(y, max(votes, key=votes.get))
-    known = sorted(by_year)
-    for u in units:
-        votes = series_votes.get((u[1], u[2]))
-        if votes:
-            u[13] = max(votes, key=votes.get)
-        elif known and u[1]:
-            near = min(known, key=lambda y: abs(y - u[1]))
-            u[13] = by_year[near]
+    # Series (and cite form) by year; mastheads only cross-check the cut.
+    late_sten = sorted({y for (y, _v), votes in series_votes.items()
+                        if y and y > STEN_UNTIL_YEAR and votes.get("sten")})
+    if late_sten:
+        log.warning("Stenographisches Bulletin masthead after %d in %s: check STEN_UNTIL_YEAR",
+                    STEN_UNTIL_YEAR, late_sten[:10])
+    for u, s in zip(units, unit_series):
+        u[13] = OTHER_SERIES.get(s) or series_for_year(u[1])
+    # R1: the year (and so the cite) comes from the archive's metadata. A
+    # Bulletin unit whose year matches none of its reference-number
+    # neighbours (units run in volume order) is mis-filed — 20027581, a
+    # debate of 8 April 1907 filed under 1970 — and gets no cites.
+    year_conflicts = _year_conflicts([(u[0], u[1]) for u, s in zip(units, unit_series) if s == "AB"])
+    if year_conflicts:
+        log.warning("year disagrees with every neighbour, cites withheld: %s", sorted(year_conflicts)[:20])
+        pages = [(pid, uid, pp, None if uid in year_conflicts else pr,
+                  0 if uid in year_conflicts else cert, src, txt)
+                 for pid, uid, pp, pr, cert, src, txt in pages]
+        for u in units:
+            if u[0] in year_conflicts:
+                u[16] = 0
     conn.executemany(f"INSERT INTO hist_units VALUES ({','.join('?' * 18)})", units)
     conn.executemany("INSERT INTO hist_pages VALUES (?,?,?,?,?,?,?)", pages)
     conn.executescript(
@@ -268,12 +307,16 @@ def load_historical(conn: sqlite3.Connection, path: Path) -> dict:
         "content_rowid='hist_page_id', tokenize='unicode61 remove_diacritics 2');"
         "INSERT INTO hist_pages_fts(hist_pages_fts) VALUES('rebuild');")
     conn.commit()
+    by_series = dict(conn.execute(
+        "SELECT series, COUNT(*) FROM hist_units WHERE front_matter = 0 GROUP BY 1").fetchall())
     row = conn.execute(
         "SELECT COUNT(*), SUM(front_matter = 0), MIN(date), MAX(date) FROM hist_units").fetchone()
     return {"units": row[0], "debate_units": row[1], "first_date": row[2], "last_date": row[3],
             "pages": len(pages),
             "pages_certain": sum(1 for p in pages if p[4]),
-            "pages_tesseract": sum(1 for p in pages if p[5] == "tesseract")}
+            "pages_tesseract": sum(1 for p in pages if p[5] == "tesseract"),
+            "skipped_ref_mismatch": skipped_mismatch, "debate_units_by_series": by_series,
+            "year_conflicts_cites_withheld": sorted(year_conflicts)}
 
 
 def build(snapshot: Path, output: Path, page_cites: list[str], golden: Path | None = None,
@@ -533,9 +576,10 @@ def main(argv=None) -> int:
     ap.add_argument("--page-cites", default="",
                     help="comma list of councils (N,S,V) whose page cites are served; empty = none")
     ap.add_argument("--golden", type=Path, help="golden-set result JSON to embed in meta")
-    ap.add_argument("--hist", type=Path, default=None,
-                    help="parsed Amtliches Bulletin 1891-1999 (ab_historical parse output, "
-                         "pages.jsonl.gz); absent = no historical layer")
+    ap.add_argument("--hist", type=Path, nargs="*", default=None,
+                    help="parsed Bundesarchiv series (ab_historical parse outputs: the "
+                         "Bulletin's pages.jsonl.gz, optionally the Protokolle / Übersicht "
+                         "files); missing files are skipped, none = no historical layer")
     ap.add_argument("--hist-page-cites", default="",
                     help="comma list of councils (N,S) whose 1891-1999 scan pages get cites; "
                          "empty = none")
@@ -545,9 +589,10 @@ def main(argv=None) -> int:
     bad = [c for c in councils if c not in ("N", "S", "V")]
     if bad:
         ap.error(f"unknown council(s): {bad}")
-    hist = args.hist if args.hist and args.hist.exists() else None
-    if args.hist and hist is None:
-        log.warning("--hist %s does not exist; building without the historical layer", args.hist)
+    hist = [h for h in (args.hist or []) if h.exists()] or None
+    for h in args.hist or []:
+        if not h.exists():
+            log.warning("--hist %s does not exist; skipped", h)
     hist_councils = [c.strip().upper() for c in args.hist_page_cites.split(",") if c.strip()]
     if any(c not in ("N", "S") for c in hist_councils):
         ap.error("--hist-page-cites takes N and/or S (joint-sitting pages are never cited)")

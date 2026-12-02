@@ -1,5 +1,15 @@
 # Amtliches Bulletin (Curia Vista) — deploy runbook, 2026-11
 
+> **2026-12-02 (WS1, branch `claude/ws1-parliament`):** rebased onto main
+> (5742ec50), tests 39/39, printed check re-run on a fresh build: 188/188
+> pages (N 114, S 74). The branch now also carries the Geschäft spine,
+> per-sitting joint-sitting pages and the 1891–1999 Bundesarchiv layer;
+> read `runbooks/ab_historical_2026-12.md` with this one. The DB built in
+> step 2 must come from this branch (it is ~2.3 GB with the Geschäft texts,
+> not 1.16 GB; the weekly rebuild needs ~2 × that free for `.tmp` and
+> `.stage`). Tool count after deploy: +3 (`search_debates`, `get_debate`,
+> `get_business`).
+
 Branch `claude/curia-vista`. Brings the Federal Assembly's verbatim debate
 transcripts (Amtliches Bulletin, Wintersession 1999 →) into OpenCaseLaw as
 their own sidecar `output/curia_vista.db`, served by `search_debates` /
@@ -16,7 +26,9 @@ Parlamentsdienste: `docs/claude/curia-vista-2026-11-16/letter-parlamentsdienste.
 (not sent).
 
 **Page cites.** "AB yyyy N page" strings are served only for the councils
-listed in `meta.page_cites_councils` (built with `N,S`; V withheld), and never
+listed in `meta.page_cites_councils` (built with `N,S`; V withheld — see
+`runbooks/ab_historical_2026-12.md` §4 for the per-sitting fix and the
+evidence to switch V on), and never
 for the 0.28 % of passages whose text lies between two non-consecutive
 `[PAGE n]` markers (`page_certain = 0`, a missing marker). Evidence:
 `docs/claude/curia-vista-2026-11-16/golden-set.md`. To serve no page cites at

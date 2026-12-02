@@ -8328,12 +8328,16 @@ def search_debates(query: str = "", council: str | None = None,
                         conn, fts, council=council, date_from=date_from, date_to=date_to,
                         business=sn, speaker=speaker, language=language, limit=limit)
             hist: list[dict] = []
-            # The scans carry no speaker or language field and Geschäfte
-            # before 1999 have other numbers: those filters keep them out.
-            if (want_hist and not (speaker or language or shorts or bbl)
+            # The scans carry no speaker or language field: those filters
+            # keep them out. A Geschäftsnummer matches the number on the
+            # archive's catalogue sheet; a bbl cite resolves to Curia Vista
+            # Geschäfte only.
+            if (want_hist and not (speaker or language or bbl)
                     and _curia_vista.has_historical(conn)):
-                hist = _curia_vista.search_hist(conn, fts, council=council, date_from=date_from,
-                                                date_to=date_to, limit=limit)
+                for sn in (shorts or [None]):
+                    hist += _curia_vista.search_hist(conn, fts, council=council,
+                                                     date_from=date_from, date_to=date_to,
+                                                     business=sn, limit=limit)
             # Two indexes, two bm25 scales: alternate, best of each first.
             results = []
             for i in range(max(len(modern), len(hist))):
@@ -15787,7 +15791,11 @@ server = Server(
         + ("the Amtliches Bulletin (verbatim debates of the Nationalrat, "
            "Ständerat and Vereinigte Bundesversammlung since the 1999 "
            "Wintersession, incl. the debates on statutes; Parlamentsdienste, "
-           "not CC0) via search_debates and get_debate — "
+           "not CC0; where loaded also the printed Bulletin 1891-1999 and the "
+           "Protokolle der Bundesversammlung 1921-1971 from the Bundesarchiv "
+           "scans, OCR) via search_debates and get_debate, and every Geschäft "
+           "since 1995 with its Vorstoss text and the Federal Council's answer "
+           "via get_business — "
            if CURIA_VISTA_DB_PATH.exists() else "") +
         "federal administrative practice — Verwaltungspraxis, 13,000+ documents: "
         "BSV Wegleitungen, Kreisschreiben, Rundschreiben and Mitteilungen for "

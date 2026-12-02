@@ -10,7 +10,24 @@ list. The same host and the same polite fetcher serve the historical
 Bundesblatt (``botschaft_historical.py``); the SOCKS tunnel route
 (``BAR_PROXY``) applies here too.
 
-Three stages, each resumable and each its own CLI subcommand:
+Source. The Bundesarchiv publishes the whole portal as open data
+(opendata.swiss dataset ``ads``, terms_open: free use, attribution
+recommended), one ZIP read here by HTTP range (``search_stack/ads_zip.py``):
+
+``index-ads``
+    ``index/ads.jsonl`` from the archive's ``metadata_ads.csv``: every
+    Bulletin unit (46,917, 1891-1999), each with date, volume,
+    Geschäftsnummer and page range.
+
+``fetch-ads``
+    The units' PDFs from the ZIP (contiguous, ~28 GB, minutes at the
+    server's speed), CRC-checked, into ``pdf/<year>/<id>.pdf``.
+
+The portal subcommands below came first and remain as a fallback (e.g. a
+unit the open-data copy lists as missing); they are not needed for a full
+load. Note: the portal's date search misses the Nationalrat and Ständerat
+units after 1976 (no indexed date), so ``discover`` alone is incomplete;
+``discover-ids`` lists by reference number instead.
 
 ``discover``
     Lists every text unit through the portal's advanced search
@@ -61,6 +78,7 @@ import datetime as dt
 import gzip
 import hashlib
 import html
+import io
 import json
 import logging
 import os
@@ -92,7 +110,7 @@ AB_CATEGORIES = (
 )
 # Front and back matter of a volume: listed, fetched, never a debate.
 FRONT_MATTER_TITLES = {
-    "umschlag", "titelblatt", "inhalt", "rednerliste", "inhaltsverzeichnis",
+    "umschlag", "titelblatt", "inhalt", "rednerliste", "inhaltsverzeichnis", "sachregister",
     "couverture", "frontispice", "index", "liste des orateurs", "table des matières",
 }
 
@@ -375,6 +393,64 @@ class Discoverer:
         return sorted(seen.values(), key=lambda r: r["id"])
 
 
+# ── discovery by reference number ──────────────────────────────────────
+#
+# From 1977 on the portal's date filter only finds joint-sitting units: the
+# Nationalrat and Ständerat units carry no publication date the search
+# indexes (the 2026-12-02 date crawl listed 7-36 units a year for 1977-1999
+# against 451-1,045 for 1971-1976, and 28,411 numbers of the Bulletin's
+# reference range 20000001-20046916 were missing in 73 clean gaps). The
+# reference number (t_texteinheit_id) takes a trailing wildcard and needs
+# no date: a six-digit prefix covers 100 numbers, so its list is never
+# capped, and every prefix of the range lists the series completely.
+
+def discover_id_prefix(d: "Discoverer", prefix: str) -> list[dict]:
+    params = [("context", "advanced"), ("searchMode", "advanced"), ("queryType", "pattern"),
+              ("daterange_from", ""), ("daterange_to", ""),
+              ("selectedDruckschrifttypen", d.series),
+              ("fields[2].name", "t_textkategorie_abk"), ("fields[2].value", f"{d.series}_*"),
+              ("fields[6].name", "t_texteinheit_id"), ("fields[6].value", f"{prefix}*")]
+    status, rows, _ = d._query(params)
+    if status is None:
+        if rows:
+            raise FetchStopped(f"result list without a count line (prefix {prefix})")
+        return []
+    if status.capped:
+        raise FetchStopped(f"prefix {prefix}* is capped at 100: use a longer prefix")
+    while len(rows) < status.total:
+        more = d._rest(params, len(rows), status.total - len(rows))
+        if not more:
+            raise FetchStopped(f"paging stalled at {len(rows)}/{status.total} (prefix {prefix})")
+        rows += more
+    for r in rows:
+        r["q_prefix"] = prefix
+    return rows
+
+
+def run_discover_ids(root: Path, first: int, last: int, fetcher: PoliteFetcher,
+                     redo: bool = False, series: str = "AB") -> dict:
+    """List every unit whose reference number starts with a six-digit
+    prefix in [first, last]; one file per thousand numbers
+    (``index/ids_<4 digits>.jsonl``), resumable."""
+    d = Discoverer(fetcher=fetcher, series=series)
+    d.init_session()
+    out_dir = index_dir(root, series)
+    done = {}
+    for block in range(first // 10, last // 10 + 1):
+        out = out_dir / f"ids_{block:05d}.jsonl"
+        if out.exists() and not redo:
+            continue
+        rows: list[dict] = []
+        for prefix in range(max(first, block * 10), min(last, block * 10 + 9) + 1):
+            rows += discover_id_prefix(d, f"{prefix:06d}")
+        for r in rows:
+            r["listed_year"] = r.get("year")
+        write_jsonl_atomic(out, sorted(rows, key=lambda r: r["id"]))
+        done[block] = len(rows)
+        log.info("ids %05dxxx: %d units (%d requests so far)", block, len(rows), d.requests)
+    return {"blocks": done, "requests": d.requests, "session_resets": d.session_resets}
+
+
 def _accepts_expect(fetcher) -> bool:
     import inspect
     try:
@@ -393,11 +469,19 @@ def write_jsonl_atomic(path: Path, rows: Iterable[dict]) -> None:
 
 
 def read_index(root: Path, series: str = "AB") -> Iterator[dict]:
+    """Every listed unit once. The date-window files (``<year>.jsonl``)
+    sort before the reference-number files (``ids_*.jsonl``), so a unit
+    found both ways keeps the row that knows its query window."""
+    seen: set[int] = set()
     for p in sorted(index_dir(root, series).glob("*.jsonl")):
         with open(p, encoding="utf-8") as f:
             for line in f:
                 if line.strip():
-                    yield json.loads(line)
+                    r = json.loads(line)
+                    if r["id"] in seen:
+                        continue
+                    seen.add(r["id"])
+                    yield r
 
 
 def index_dir(root: Path, series: str = "AB") -> Path:
@@ -423,6 +507,160 @@ def run_discover(root: Path, years: Iterable[int], fetcher: PoliteFetcher,
                  time.time() - t0)
     return {"years": done, "requests": d.requests, "capped_leaves": d.capped_leaves,
             "session_resets": d.session_resets}
+
+
+# ── the Bundesarchiv's open-data copy (preferred source) ───────────────
+#
+# opendata.swiss dataset "ads" (Schweizerisches Bundesarchiv, terms_open:
+# free use, commercial included, attribution recommended) is the whole
+# portal as one ZIP: per reference number a folder with <id>.pdf, <id>.csv
+# and <id>.txt, plus metadata_ads.csv. The Bulletin (46,917 units,
+# 20000001-20046916, every one dated) lies contiguously in the archive
+# (bytes 29.85-58.23 GB of 97.3 GB), so reading its members in offset
+# order through 64 MB range blocks fetches each byte once.
+
+ADS_SERIES = {
+    "Amtliches Bulletin der Bundesversammlung": "AB",
+    "Protokolle der Bundesversammlung": "SWB",
+    "Übersicht über die Verhandlungen": "UEV",
+    "Repertorium der Verhandlungen": "RV",
+}
+ADS_PREFIX = "ADS_Scraping_Results/"
+
+
+def ads_rows(metadata_csv: str, series: str = "AB") -> list[dict]:
+    """Index rows from ``metadata_ads.csv`` for one series."""
+    import csv
+    out = []
+    for r in csv.DictReader(io.StringIO(metadata_csv)):
+        if ADS_SERIES.get((r.get("Druckschrifttyp") or "").strip()) != series:
+            continue
+        ref = (r.get("Referenznummer") or "").strip()
+        if not ref.isdigit():
+            continue
+        m = re.match(r"^(\d{1,2})\.(\d{1,2})\.(\d{4})$", (r.get("Datum") or "").strip())
+        date = f"{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}" if m else None
+        year = _int_or_none(r.get("Jahr") or "")
+        out.append({
+            "id": int(ref), "title": (r.get("Titel") or "").strip() or None,
+            "series": series, "year": year, "volume": (r.get("Band") or "").strip() or None,
+            "issue": (r.get("Heft/Dokument") or "").strip() or None,
+            "business_number": (r.get("Geschäftsnummer") or "").strip() or None,
+            "date": date, "q_from": date, "q_to": date,
+            "page_from": _int_or_none(r.get("Seite von") or ""),
+            "page_to": _int_or_none(r.get("Seite bis") or ""),
+            "size": (r.get("Ganzes Dokument") or "").strip("() ") or None,
+            "listed_year": year, "source": "ads",
+        })
+    return sorted(out, key=lambda x: x["id"])
+
+
+def run_index_ads(root: Path, *, url: str | None = None, series: str = "AB", zf=None) -> dict:
+    """Write ``index/ads.jsonl`` (or ``index_<series>/ads.jsonl``) from the
+    archive's own metadata.
+
+    ``metadata_ads.csv`` has a defect (2025-03 release): some rows carry a
+    repeated, wrong Referenznummer (20000988 fifty times), so units such
+    as 20000989-20000998 have no row of their own. Every unit's folder
+    holds its own ``<id>.csv`` with the same columns: ids whose row is
+    duplicated, and ids of the series' range that have a PDF but no row,
+    are read from there."""
+    from search_stack import ads_zip
+    if zf is None:
+        zf, _ = ads_zip.open_remote_zip(url or ads_zip.ADS_URL)
+    text = zf.read(ADS_PREFIX + "metadata_ads.csv").decode("utf-8-sig")
+    rows = ads_rows(text, series)
+    counts: dict[int, int] = {}
+    for r in rows:
+        counts[r["id"]] = counts.get(r["id"], 0) + 1
+    dup = {i for i, n in counts.items() if n > 1}
+    good = {r["id"]: r for r in rows if r["id"] not in dup}
+    other_series = {r["id"] for s in set(ADS_SERIES.values()) - {series}
+                    for r in ads_rows(text, s)}
+    lo, hi = (min(counts), max(counts)) if counts else (0, -1)
+    pdf_ids = set()
+    for info in zf.infolist():
+        m = re.match(re.escape(ADS_PREFIX) + r"(\d+)/(\d+)\.pdf$", info.filename)
+        if m and m.group(1) == m.group(2) and lo <= int(m.group(1)) <= hi:
+            pdf_ids.add(int(m.group(1)))
+    repair = sorted((dup | (pdf_ids - set(good))) - other_series)
+    repaired = []
+    for i in repair:
+        try:
+            own = zf.read(f"{ADS_PREFIX}{i}/{i}.csv").decode("utf-8-sig")
+        except KeyError:
+            continue
+        got = [r for r in ads_rows(own, series) if r["id"] == i]
+        if got:
+            got[0]["metadata_from"] = "unit_csv"
+            good[i] = got[0]
+            repaired.append(i)
+    out = sorted(good.values(), key=lambda x: x["id"])
+    write_jsonl_atomic(index_dir(root, series) / "ads.jsonl", out)
+    return {"series": series, "units": len(out),
+            "first_year": min((r["year"] for r in out if r["year"]), default=None),
+            "last_year": max((r["year"] for r in out if r["year"]), default=None),
+            "metadata_rows_duplicated": len(dup), "repaired_from_unit_csv": len(repaired)}
+
+
+def run_fetch_ads(root: Path, *, url: str | None = None, max_per_run: int = 100000,
+                  years: set[int] | None = None, ids: set[int] | None = None,
+                  zf=None, block: int = 64 << 20, series: str = "AB") -> dict:
+    """Extract the PDFs of the indexed units from the open-data ZIP into
+    ``pdf/<year>/<id>.pdf`` (CRC-checked by zipfile, ``.tmp`` ->
+    ``os.replace``), in archive order; state in ``fetch_state.db``."""
+    from search_stack import ads_zip
+    rf = None
+    if zf is None:
+        zf, rf = ads_zip.open_remote_zip(url or ads_zip.ADS_URL, block=block, max_cached_blocks=3)
+    state = sqlite3.connect(root / "fetch_state.db")
+    state.executescript(FETCH_SCHEMA)
+    done = {r[0] for r in state.execute("SELECT id FROM fetch_state WHERE status = 'done'")}
+    want = {}
+    for row in read_index(root, series):
+        if years and row.get("listed_year") not in years:
+            continue
+        if ids is not None and row["id"] not in ids:
+            continue
+        if row["id"] not in done:
+            want[row["id"]] = row
+    infos = []
+    for info in zf.infolist():
+        m = re.match(re.escape(ADS_PREFIX) + r"(\d+)/(\d+)\.pdf$", info.filename)
+        if m and m.group(1) == m.group(2) and int(m.group(1)) in want:
+            infos.append((int(m.group(1)), info))
+    infos.sort(key=lambda x: x[1].header_offset)
+    stats = {"done": 0, "error": 0, "not_in_archive": len(want) - len(infos),
+             "skipped": sum(1 for r in read_index(root, series) if r["id"] in done)}
+    for n, (doc_id, info) in enumerate(infos):
+        if n >= max_per_run:
+            break
+        row = want[doc_id]
+        try:
+            data = zf.read(info)
+        except (zipfile_error(), OSError) as e:
+            _record(state, row, "error", None, f"{type(e).__name__}: {e}")
+            stats["error"] += 1
+            continue
+        path = pdf_path(root, row.get("listed_year"), doc_id)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".pdf.tmp")
+        tmp.write_bytes(data)
+        os.replace(tmp, path)
+        _record(state, row, "done", data, None)
+        stats["done"] += 1
+        if stats["done"] % 2000 == 0:
+            log.info("%d PDFs extracted (%s)", stats["done"],
+                     f"{rf.bytes / 1e9:.1f} GB, {rf.requests} requests" if rf else "local")
+    state.close()
+    if rf:
+        stats.update({"requests": rf.requests, "gb_transferred": round(rf.bytes / 1e9, 2)})
+    return stats
+
+
+def zipfile_error():
+    import zipfile
+    return zipfile.BadZipFile
 
 
 # ── fetch ───────────────────────────────────────────────────────────────
@@ -667,8 +905,11 @@ def parse_pdf(path: Path, *, ocr: Callable | None = _tesseract) -> dict:
     doc = fitz.open(path)
     texts = [p.get_text() for p in doc]
     sheet_idx = next((i for i in range(len(texts) - 1, -1, -1) if is_catalogue_sheet(texts[i])), None)
-    meta = parse_catalogue_sheet(texts[sheet_idx]) if sheet_idx is not None else {}
-    body_idx = [i for i in range(len(texts)) if i != sheet_idx]
+    # The sheet is appended after the scan and sometimes runs onto a second
+    # page ("Dieses Dokument wurde digitalisiert …"): everything from the
+    # sheet on is the archive's, not the Bulletin's.
+    meta = parse_catalogue_sheet("\n".join(texts[sheet_idx:])) if sheet_idx is not None else {}
+    body_idx = list(range(sheet_idx if sheet_idx is not None else len(texts)))
     pages = []
     body_texts = []
     for i in body_idx:
@@ -710,6 +951,22 @@ def clean_page_text(t: str) -> str:
 
 # ── masthead: which series name a volume carries ────────────────────────
 
+# The series' name, and with it the cite form: "Stenographisches Bulletin"
+# (Sten.Bull. NR 1925 S. 123) through 1962, "Amtliches Bulletin" (AB 1985 N
+# 123) from 1963. Measured on the full load (2026-12-02): every unit whose
+# first page shows the German "Stenographisches Bulletin" masthead is from
+# 1962 or earlier, and from 1963 every volume reads "Amtliches Bulletin".
+# Mastheads alone cannot decide a volume: the early covers also print the
+# French title "Bulletin officiel de l'Assemblée fédérale suisse".
+STEN_UNTIL_YEAR = 1962
+
+
+def series_for_year(year: int | None) -> str | None:
+    if not year:
+        return None
+    return "sten" if year <= STEN_UNTIL_YEAR else "amtl"
+
+
 _MASTHEAD_STEN_RE = re.compile(r"Stenographisches\s+Bulletin|Bulletin\s+st[ée]nographique", re.I)
 _MASTHEAD_AMTL_RE = re.compile(r"Amtliches\s+Bulletin|Bulletin\s+officiel", re.I)
 
@@ -725,36 +982,64 @@ def masthead_series(first_page_text: str) -> str | None:
     return None
 
 
+def _parse_one(args: tuple) -> dict:
+    path, ocr = args
+    return parse_pdf(Path(path), ocr=ocr)
+
+
 def run_parse(root: Path, out_path: Path, *, ocr: Callable | None = _tesseract,
-              ids: set[int] | None = None) -> dict:
+              ids: set[int] | None = None, workers: int = 1, series: str = "AB") -> dict:
     """Parse every fetched PDF into ``out_path`` (JSONL.gz, one text unit
-    per line), written ``.tmp`` -> ``os.replace``."""
-    index = {r["id"]: r for r in read_index(root)}
+    per line, in reference-number order), written ``.tmp`` ->
+    ``os.replace``. ``workers`` > 1 parses in a process pool."""
+    index = {r["id"]: r for r in read_index(root, series)}
     state = sqlite3.connect(root / "fetch_state.db")
-    done = [r[0] for r in state.execute("SELECT id FROM fetch_state WHERE status='done' ORDER BY id")]
+    done = [r[0] for r in state.execute("SELECT id FROM fetch_state WHERE status='done' ORDER BY id")
+            if r[0] in index]
     state.close()
+    jobs = []
+    for doc_id in done:
+        if ids is not None and doc_id not in ids:
+            continue
+        row = index.get(doc_id, {"id": doc_id})
+        path = pdf_path(root, row.get("listed_year"), doc_id)
+        if path.exists():
+            jobs.append((doc_id, row, path))
     stats = {"units": 0, "pages": 0, "pages_certain": 0, "pages_tesseract": 0,
-             "pages_no_text": 0, "no_sheet": 0}
+             "pages_no_text": 0, "no_sheet": 0, "ref_mismatch": 0}
     tmp = out_path.with_suffix(out_path.suffix + ".tmp")
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    with gzip.open(tmp, "wt", encoding="utf-8") as f:
-        for doc_id in done:
-            if ids is not None and doc_id not in ids:
-                continue
-            row = index.get(doc_id, {"id": doc_id})
-            path = pdf_path(root, row.get("listed_year"), doc_id)
-            if not path.exists():
-                continue
-            parsed = parse_pdf(path, ocr=ocr)
-            rec = {"id": doc_id, "list": row, **parsed}
-            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-            stats["units"] += 1
-            stats["no_sheet"] += 0 if parsed["has_catalogue_sheet"] else 1
-            for p in parsed["pages"]:
-                stats["pages"] += 1
-                stats["pages_certain"] += bool(p["page_certain"])
-                stats["pages_tesseract"] += p["ocr_source"] == "tesseract"
-                stats["pages_no_text"] += p["ocr_source"] == "none"
+    args = [(str(p), ocr) for _, _, p in jobs]
+    if workers > 1:
+        from concurrent.futures import ProcessPoolExecutor
+        pool = ProcessPoolExecutor(max_workers=workers)
+        results = pool.map(_parse_one, args, chunksize=16)
+    else:
+        pool = None
+        results = map(_parse_one, args)
+    try:
+        with gzip.open(tmp, "wt", encoding="utf-8") as f:
+            for (doc_id, row, _), parsed in zip(jobs, results):
+                rec = {"id": doc_id, "list": row, **parsed}
+                # The open-data copy once filed a neighbour's PDF under 71
+                # reference numbers; the sheet's own Ref. No tells.
+                ref = (parsed.get("meta") or {}).get("ref_no")
+                if ref and ref != doc_id:
+                    rec["ref_mismatch"] = ref
+                    stats["ref_mismatch"] += 1
+                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                stats["units"] += 1
+                stats["no_sheet"] += 0 if parsed["has_catalogue_sheet"] else 1
+                for p in parsed["pages"]:
+                    stats["pages"] += 1
+                    stats["pages_certain"] += bool(p["page_certain"])
+                    stats["pages_tesseract"] += p["ocr_source"] == "tesseract"
+                    stats["pages_no_text"] += p["ocr_source"] == "none"
+                if stats["units"] % 5000 == 0:
+                    log.info("parsed %d units", stats["units"])
+    finally:
+        if pool:
+            pool.shutdown()
     os.replace(tmp, out_path)
     return stats
 
@@ -802,6 +1087,20 @@ def main(argv: list[str] | None = None) -> int:
     d.add_argument("--series", default="AB", choices=("AB", "UEV", "SWB", "RV"),
                    help="portal series to list (AB = Amtliches Bulletin; the others are "
                         "listed for the counts, not fetched)")
+    di = sub.add_parser("discover-ids", help="list units by reference-number prefix (all years)")
+    di.add_argument("--first", type=int, default=200000, help="first six-digit prefix")
+    di.add_argument("--last", type=int, default=200519, help="last six-digit prefix")
+    di.add_argument("--redo", action="store_true")
+    di.add_argument("--series", default="AB", choices=("AB", "UEV", "SWB", "RV"))
+    ia = sub.add_parser("index-ads", help="index from the Bundesarchiv open-data ZIP's metadata")
+    ia.add_argument("--series", default="AB", choices=sorted(set(ADS_SERIES.values())))
+    ia.add_argument("--url", default=None)
+    fa = sub.add_parser("fetch-ads", help="PDFs from the Bundesarchiv open-data ZIP (range reads)")
+    fa.add_argument("--url", default=None)
+    fa.add_argument("--max-per-run", type=int, default=100000)
+    fa.add_argument("--years", default=None)
+    fa.add_argument("--ids-file", type=Path, default=None)
+    fa.add_argument("--series", default="AB", choices=sorted(set(ADS_SERIES.values())))
     f = sub.add_parser("fetch")
     f.add_argument("--max-per-run", type=int, default=1000)
     f.add_argument("--years", default=None)
@@ -809,7 +1108,9 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("parse")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--no-ocr", action="store_true")
+    p.add_argument("--workers", type=int, default=1)
     p.add_argument("--ids-file", type=Path, default=None)
+    p.add_argument("--series", default="AB", choices=sorted(set(ADS_SERIES.values())))
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     args.root.mkdir(parents=True, exist_ok=True)
@@ -819,7 +1120,7 @@ def main(argv: list[str] | None = None) -> int:
     ids = None
     if getattr(args, "ids_file", None):
         ids = {int(x) for x in args.ids_file.read_text().split() if x.strip().isdigit()}
-    if args.cmd in ("discover", "fetch"):
+    if args.cmd in ("discover", "discover-ids", "fetch"):
         # One stream of requests to the Bundesarchiv per host: the same
         # lock as the historical Bundesblatt backfill.
         from search_stack.botschaft_historical import DEFAULT_LOCK_PATH, BackfillLocked, _RunLock
@@ -829,8 +1130,18 @@ def main(argv: list[str] | None = None) -> int:
         except BackfillLocked as e:
             log.error("not started: %s", e)
             return 3
+    if args.cmd == "index-ads":
+        print(json.dumps(run_index_ads(args.root, url=args.url, series=args.series), indent=1))
+        return 0
+    if args.cmd == "fetch-ads":
+        years = set(_years(args.years)) if args.years else None
+        res = run_fetch_ads(args.root, url=args.url, max_per_run=args.max_per_run,
+                            years=years, ids=ids, series=args.series)
+        print(json.dumps(res, indent=1))
+        return 1 if res["error"] else 0
     if args.cmd == "parse":
-        res = run_parse(args.root, args.out, ocr=None if args.no_ocr else _tesseract, ids=ids)
+        res = run_parse(args.root, args.out, ocr=None if args.no_ocr else _tesseract, ids=ids,
+                        workers=args.workers, series=args.series)
         print(json.dumps(res, indent=1))
         return 0
     return 1
@@ -841,6 +1152,15 @@ def _run_network(args, kw: dict, ids: set[int] | None) -> int:
         try:
             res = run_discover(args.root, _years(args.years), HtmlFetcher(**kw), redo=args.redo,
                                series=args.series)
+        except FetchStopped as e:
+            log.error("stopped: %s", e)
+            return 2
+        print(json.dumps(res, indent=1))
+        return 0
+    if args.cmd == "discover-ids":
+        try:
+            res = run_discover_ids(args.root, args.first, args.last, HtmlFetcher(**kw),
+                                   redo=args.redo, series=args.series)
         except FetchStopped as e:
             log.error("stopped: %s", e)
             return 2

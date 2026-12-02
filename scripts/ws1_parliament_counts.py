@@ -68,7 +68,34 @@ def is_front(row: dict) -> bool:
         or c.startswith("jahresinhalt") or c.startswith("index")
 
 
-def ab_index_counts(root: Path) -> dict:
+_COUNCIL_LIST = {"NR": "N", "SR": "S", "VB": "V", "BV": "V"}
+
+
+def curia_vista_first_pages(db: Path) -> dict:
+    """First printed page Curia Vista holds per council in its first year
+    (1999): a 1999 Bundesarchiv unit starting on or after it is the same
+    debate (the portal lists N/S units after 1976 without a date)."""
+    conn = sqlite3.connect(f"file:{db}?mode=ro&immutable=1", uri=True)
+    try:
+        return {c: p for c, p in conn.execute(
+            "SELECT d.council, MIN(p.page_start) FROM passages p JOIN debates d USING (debate_id) "
+            "WHERE d.ab_year = 1999 AND p.page_certain = 1 GROUP BY d.council")}
+    finally:
+        conn.close()
+
+
+def is_overlap(row: dict, first_pages: dict) -> bool:
+    if (row.get("q_from") or "") >= CURIA_VISTA_START:
+        return True
+    year = row.get("year") or row.get("listed_year")
+    if year != 1999:
+        return False
+    c = _COUNCIL_LIST.get(row.get("council") or "")
+    first = first_pages.get(c)
+    return bool(first and row.get("page_from") and row["page_from"] >= first)
+
+
+def ab_index_counts(root: Path, first_pages: dict | None = None) -> dict:
     by_decade: collections.Counter = collections.Counter()
     by_council: collections.Counter = collections.Counter()
     by_category: collections.Counter = collections.Counter()
@@ -83,7 +110,7 @@ def ab_index_counts(root: Path) -> dict:
         if is_front(r):
             front += 1
             continue
-        if (r.get("q_from") or "") >= CURIA_VISTA_START:
+        if is_overlap(r, first_pages or {}):
             overlap += 1
             continue
         y = r.get("year") or r.get("listed_year")
@@ -145,15 +172,39 @@ def curia_vista_counts(db: Path) -> dict:
             },
         }
         try:
+            ab_only = "series IN ('sten', 'amtl')"
             hist = conn.execute(
                 "SELECT COUNT(*), MIN(date), MAX(date), SUM(n_pages), SUM(n_pages_certain) "
-                "FROM hist_units WHERE front_matter = 0 AND after_curia_vista = 0").fetchone()
+                f"FROM hist_units WHERE front_matter = 0 AND after_curia_vista = 0 AND {ab_only}").fetchone()
+            by_council = dict(conn.execute(
+                "SELECT COALESCE(council, '?'), COUNT(*) FROM hist_units "
+                f"WHERE front_matter = 0 AND after_curia_vista = 0 AND {ab_only} GROUP BY 1").fetchall())
+            by_decade = dict(conn.execute(
+                "SELECT (year / 10) * 10 || 's', COUNT(*) FROM hist_units "
+                f"WHERE front_matter = 0 AND after_curia_vista = 0 AND {ab_only} "
+                "GROUP BY 1 ORDER BY 1").fetchall())
+            by_series = dict(conn.execute(
+                "SELECT series, COUNT(*) FROM hist_units WHERE front_matter = 0 "
+                f"AND after_curia_vista = 0 AND {ab_only} GROUP BY 1").fetchall())
             out["debates_bar_scans_loaded"] = {
-                "unit": "text unit with full text in curia_vista.db",
+                "unit": "text unit (one Geschäft in one council at one sitting) with full text "
+                        "in curia_vista.db, front matter excluded",
                 "entries": hist[0] or 0, "first_date": hist[1], "last_date": hist[2],
+                "by_council": by_council, "by_decade": by_decade, "by_series": by_series,
                 "pages": hist[3] or 0, "pages_with_certain_printed_page": hist[4] or 0,
-                "pages_tesseract": _one(conn, "SELECT COUNT(*) FROM hist_pages WHERE ocr_source = 'tesseract'"),
+                "pages_tesseract": _one(conn, "SELECT COUNT(*) FROM hist_pages p JOIN hist_units u "
+                                              f"USING (unit_id) WHERE p.ocr_source = 'tesseract' AND u.{ab_only}"),
             }
+            other = {r[0]: {"entries": r[1], "first_date": r[2], "last_date": r[3], "pages": r[4]}
+                     for r in conn.execute(
+                         "SELECT series, COUNT(*), MIN(date), MAX(date), SUM(n_pages) FROM hist_units "
+                         "WHERE front_matter = 0 AND series NOT IN ('sten', 'amtl') GROUP BY 1")}
+            if other:
+                out["bundesarchiv_other_series_loaded"] = {
+                    "unit": "Protokolle der Bundesversammlung: one sitting; Übersicht der "
+                            "Verhandlungen: one session volume; Repertorium: one volume "
+                            "(title pages and contents excluded)",
+                    "entries": sum(v["entries"] for v in other.values()), "by_series": other}
         except sqlite3.OperationalError:
             pass
         meta = dict(conn.execute("SELECT key, value FROM meta").fetchall())
@@ -164,13 +215,15 @@ def curia_vista_counts(db: Path) -> dict:
         conn.close()
 
 
-def stats_counts(stats_path: Path) -> dict:
+def stats_counts(stats_path: Path, bbl_distinct_works: int | None = None) -> dict:
     s = json.loads(stats_path.read_text())["interesting_stats"]
     m, c = s["materialien_coverage"], s["consultation_coverage"]
     return {
         "bundesblatt": {
             "unit": "Bundesblatt document (Botschaft, Bericht, Erlassentwurf, …)",
-            "entries_conservative": m["by_language"]["de"],
+            "entries_conservative": bbl_distinct_works or m["by_language"]["de"],
+            "conservative_rule": ("distinct works (Fedlex ELI) over all languages"
+                                  if bbl_distinct_works else "German versions only"),
             "entries_documents": m["total_documents"],
             "by_language": m["by_language"], "by_doc_type": m["by_doc_type"],
             "first_year": m["year_range"]["from"],
@@ -190,41 +243,55 @@ def main(argv=None) -> int:
     ap.add_argument("--curia-vista", type=Path, required=True)
     ap.add_argument("--ab-index", type=Path, required=True, help="ab_historical root (index/*.jsonl)")
     ap.add_argument("--stats", type=Path, required=True, help="docs/stats.json")
+    ap.add_argument("--bbl-distinct-works", type=int, default=None,
+                    help="COUNT(DISTINCT eli_uri) of materialien.db botschaft_documents "
+                         "(read-only on the live DB); default: the German versions")
     ap.add_argument("--out", type=Path)
     args = ap.parse_args(argv)
 
-    st = stats_counts(args.stats)
+    st = stats_counts(args.stats, args.bbl_distinct_works)
     cvc = curia_vista_counts(args.curia_vista)
-    ab = ab_index_counts(args.ab_index)
+    ab = ab_index_counts(args.ab_index, curia_vista_first_pages(args.curia_vista))
+    loaded = cvc.get("debates_bar_scans_loaded")
     lines = {
         "bundesblatt": st["bundesblatt"],
         "vernehmlassungen": st["vernehmlassungen"],
         "curia_vista_geschaefte": cvc["geschaefte"],
         "debates_1999_curia_vista": cvc["debates_curia_vista"],
-        "debates_1891_1999_bar_scans": ab,
+        # Counted: what is loaded with full text. The archive's listing
+        # (index) is reported beside it for completeness.
+        "debates_1891_1999_bundesarchiv": loaded or ab,
+        "debates_1891_1999_listed_by_the_archive": ab,
     }
-    if "debates_bar_scans_loaded" in cvc:
-        lines["debates_1891_1999_full_text_loaded"] = cvc["debates_bar_scans_loaded"]
+    other = cvc.get("bundesarchiv_other_series_loaded")
+    if other:
+        lines["bundesarchiv_parliamentary_series"] = other
+    other_n = other["entries"] if other else 0
+    hist_n = (loaded or ab)["entries"]
     conservative = (st["bundesblatt"]["entries_conservative"]
                     + st["vernehmlassungen"]["entries_conservative"]
                     + cvc["geschaefte"]["entries"] + cvc["debates_curia_vista"]["entries"]
-                    + ab["entries"])
+                    + hist_n + other_n)
     documents = (st["bundesblatt"]["entries_documents"]
                  + st["vernehmlassungen"]["entries_documents"]
                  + cvc["geschaefte"]["entries"] + cvc["debates_curia_vista"]["geschaeft_item_pairs"]
-                 + ab["entries"])
+                 + hist_n + other_n)
     out = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "matex": MATEX,
         "counting_rule": ("One entry per document / procedure / Geschäft / debate item; "
                           "speeches, Vorstoss texts and Federal Council answers are features "
-                          "of an entry, never entries. 'conservative' counts the Bundesblatt "
-                          "in German only and Vernehmlassungen per procedure; 'documents' "
-                          "counts every language version and every consultation document."),
+                          "of an entry, never entries; covers, title pages, contents and speakers' "
+                          "lists are excluded. 'conservative' counts the Bundesblatt once per "
+                          "work (all languages together), Vernehmlassungen per procedure and "
+                          "Curia Vista debates per agenda item; 'documents' counts every "
+                          "language version, every consultation document and every "
+                          "Geschäft-per-sitting item (the Bundesarchiv's own unit). Only what "
+                          "is loaded with full text counts."),
         "date_floors": {
             "bundesblatt": st["bundesblatt"]["first_year"],
             "vernehmlassungen": st["vernehmlassungen"]["first_year"],
-            "debates": ab["first_year"],
+            "debates": ((loaded or {}).get("first_date") or str(ab["first_year"])),
             "geschaefte_spine": cvc["geschaefte"]["first_submission"],
         },
         "lines": lines,
