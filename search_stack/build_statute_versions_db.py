@@ -467,11 +467,30 @@ _OCR_DIGIT_FIXES = ((re.compile(r"(?<=\d)[lI]|[lI](?=\d)"), "1"),
                     (re.compile(r"(?<=\d)O|O(?=\d)"), "0"))
 
 
+# Whole-number words. parse_root strips a leading "Art" from <num>, which
+# cuts "Article premier" to "icle premier" (1,593 French BS articles on the
+# 2 Dec 2026 build: Art. 1 of nearly every French act was unreachable as "1")
+# and "Article unique" / "Articolo unico" to their tails. A lone "l" is the
+# OCR's "1" (47 Italian articles); a lone "I" is left alone: Roman section
+# numbers (I, II, ...) are real.
+_WHOLE_NUM_FIXES = {
+    "icle premier": "1", "article premier": "1", "premier": "1", "l": "1",
+    "icle unique": "Article unique", "icolo unico": "Articolo unico",
+}
+
+
 def repair_ocr_article_numbers(articles: list[dict]) -> None:
     """'2l8ter' -> '218ter', '1O' -> '10': a letter l/I/O touching a digit in
-    an article number is the OCR's misread digit. Numbers only, never text."""
+    an article number is the OCR's misread digit. 'icle premier' -> '1' (see
+    _WHOLE_NUM_FIXES). Numbers only, never text."""
     for a in articles:
         num = a["article_num"]
+        fixed = _WHOLE_NUM_FIXES.get(num.strip().lower())
+        if fixed is not None:
+            if fixed != num:
+                a.setdefault("num_ocr", num)
+            a["article_num"] = fixed
+            continue
         for rx, rep in _OCR_DIGIT_FIXES:
             num = rx.sub(rep, num)
         a["article_num"] = num

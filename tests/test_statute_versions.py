@@ -208,6 +208,20 @@ def test_restart_needs_a_continuing_run_and_ocr_digits_are_repaired():
     assert [a["section"] for a in arts] == [""] * 7 + ["restart_1"] * 3
 
 
+def test_whole_number_words_survive_the_art_prefix_strip():
+    """parse_root strips "Art" from "Article premier": 1,593 French BS acts
+    had their Art. 1 stored as "icle premier" (2 Dec 2026 VPS build)."""
+    arts = [{"article_num": n, "section": ""} for n in
+            ["icle premier", "2", "l", "I", "II", "icle unique", "icolo unico",
+             "Einziger Artikel"]]
+    b.repair_ocr_article_numbers(arts)
+    assert [a["article_num"] for a in arts] == [
+        "1", "2", "1", "I", "II", "Article unique", "Articolo unico",
+        "Einziger Artikel"]
+    assert arts[0]["num_ocr"] == "icle premier"
+    assert "num_ocr" not in arts[3]
+
+
 def test_repair_duplicated_numbers_only_where_a_duplicate_fills_a_gap():
     arts = [{"article_num": n} for n in ["63", "64", "66", "66", "67", "70", "72"]]
     b.repair_duplicated_numbers(arts)
