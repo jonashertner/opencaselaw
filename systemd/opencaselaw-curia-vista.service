@@ -29,17 +29,26 @@ Environment=PYTHONPATH=/opt/caselaw/repo
 # failure resumes the partial snapshot from its .state.json checkpoints.
 # Page cites: councils listed in $CV/page_cites_councils (N,S at deploy;
 # write an empty file to serve none).
+# The Bundesarchiv layer 1891-1999 (runbooks/ab_historical_2026-12.md) is
+# rebuilt into every weekly DB from its parse files in $AB; without --hist
+# the weekly rebuild would drop it. A missing parse file is skipped with a
+# warning. Its page cites follow $CV/hist_page_cites_councils (N,S).
 Environment=CV=/mnt/HC_Volume_104655575/curia_vista
+Environment=AB=/mnt/HC_Volume_104655575/ab_historical
 Environment=CV_DB=/mnt/HC_Volume_104655575/output/curia_vista.db
 ExecStart=/bin/bash -c '\
     set -euo pipefail; \
     prev=$$(readlink -f "$$CV/current"); \
     next="$$CV/snapshot-$$(date -u +%%Y-%%m-%%d)"; \
     if [ "$$next" = "$$prev" ]; then echo "snapshot $$next is already current"; exit 0; fi; \
+    test -s "$$AB/pages.jsonl.gz" || { echo "missing $$AB/pages.jsonl.gz: not rebuilding without the 1891-1999 layer"; exit 1; }; \
     /usr/bin/python3 scripts/curia_vista_snapshot.py --delta-from "$$prev" --out "$$next"; \
     /usr/bin/python3 -m search_stack.build_curia_vista_db --snapshot "$$next" \
         --output "$$CV_DB" --page-cites "$$(cat "$$CV/page_cites_councils")" \
-        --golden "$$CV/golden.json"; \
+        --golden "$$CV/golden.json" \
+        --hist "$$AB/pages.jsonl.gz" "$$AB/pages_SWB.jsonl.gz" \
+               "$$AB/pages_UEV.jsonl.gz" "$$AB/pages_RV.jsonl.gz" \
+        --hist-page-cites "$$(cat "$$CV/hist_page_cites_councils" 2>/dev/null)"; \
     ln -sfn "$$next" "$$CV/current"; \
     ls -d "$$CV"/snapshot-* | sort | head -n -3 | { grep -vxF "$$next" || true; } | xargs -r rm -rf'
 Nice=10

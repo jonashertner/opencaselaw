@@ -92,7 +92,7 @@ curia-vista runbook does) and write the cite switch:
 ssh -i ~/.ssh/caselaw root@46.225.212.40 'echo "N,S" > /mnt/HC_Volume_104655575/curia_vista/hist_page_cites_councils'
 ```
 
-## 3. Weekly unit — proposed ExecStart change (gated, not written)
+## 3. Weekly unit — ExecStart with the layer (written to the unit 2026-12-02)
 
 ```
     /usr/bin/python3 -m search_stack.build_curia_vista_db --snapshot "$$next" \
