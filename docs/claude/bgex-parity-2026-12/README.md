@@ -141,8 +141,9 @@ with the Fraktur model the scraper already uses for image-only scans.
 **Corrections.** `bge_ocr_corrections.jsonl` holds the 126 audited excerpts with errors
 (ours and printed). `scripts/apply_bge_ocr_corrections.py` writes them into the
 `bge_historical` shard: dry run by default, undo file, temp file + `os.replace`. All 126
-were located in the served text exactly once, and only their span changes. Not applied:
-shard edits are Jonas's call (deploy note, item 1).
+were located in the served text exactly once, and only their span changes. Rehearsed on a
+byte-exact copy of the production shard, undo included. Not applied: shard edits are Jonas's
+call (`runbooks/bge_ocr_corrections_2026-12.md`, review sheet `ocr_corrections_review.md`).
 
 ## 4. Arbitral tribunals
 

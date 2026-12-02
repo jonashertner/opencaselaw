@@ -25,9 +25,11 @@ directory). Streaming, temp file + os.replace, DRY RUN by default. Run only when
 opencaselaw-publish, the incremental publish and the scrape are all inactive (the shard
 is the build's input); the next full build serves the corrected text.
 
-Usage:
+Usage (restore undoes an --apply run from its .undo file):
   python3 scripts/apply_bge_ocr_corrections.py output/decisions/bge_historical.jsonl \
       --corrections docs/claude/bgex-parity-2026-12/bge_ocr_corrections.jsonl [--apply]
+  python3 scripts/apply_bge_ocr_corrections.py output/decisions/bge_historical.jsonl \
+      --restore output/decisions/bge_historical.jsonl.ocrfix-<date>.undo [--apply]
 """
 from __future__ import annotations
 
@@ -116,6 +118,60 @@ def correct_row(row: dict, fixes: list[dict]) -> tuple[dict, list[str]]:
     return row, status
 
 
+def _replace_atomically(shard: Path, rewrite) -> Counter:
+    """Stream the shard through rewrite(row) -> row | None into a temp file, then os.replace."""
+    stats: Counter = Counter()
+    fd, tmp = tempfile.mkstemp(prefix=f".{shard.name}.", suffix=".tmp", dir=shard.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as out, shard.open(encoding="utf-8") as src:
+            for line in src:
+                stats["rows"] += 1
+                row = json.loads(line)
+                new = rewrite(row)
+                if new is None:
+                    out.write(line)
+                else:
+                    out.write(json.dumps(new, ensure_ascii=False) + "\n")
+                    stats["restored"] += 1
+        st = shard.stat()
+        os.chmod(tmp, st.st_mode & 0o7777)
+        try:
+            os.chown(tmp, st.st_uid, st.st_gid)
+        except PermissionError:
+            pass
+        os.replace(tmp, shard)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+        raise
+    return stats
+
+
+def restore(shard: Path, undo: Path, apply: bool) -> int:
+    """Undo an --apply run: the old full_text back, the run's stamps gone."""
+    old = {}
+    for line in undo.open(encoding="utf-8"):
+        if line.strip():
+            u = json.loads(line)
+            old.setdefault(u["decision_id"], u["full_text"])  # first = before any run
+    def rewrite(row):
+        if row.get("decision_id") not in old or "ocr_correction" not in row:
+            return None
+        row = {k: v for k, v in row.items() if k != "ocr_correction"}
+        row["full_text"] = old[row["decision_id"]]
+        return row
+    if not apply:
+        hits = 0
+        for line in shard.open(encoding="utf-8"):
+            row = json.loads(line)
+            hits += rewrite(row) is not None
+        print(f"DRY RUN: {hits} rows would be restored from {undo}", file=sys.stderr)
+        return 0
+    stats = _replace_atomically(shard, rewrite)
+    print(f"RESTORED: {dict(stats)}", file=sys.stderr)
+    return 0
+
+
 def shard_id(served_id: str) -> str:
     return "bge_historical_" + served_id[len("bge_"):] if served_id.startswith("bge_") \
         and not served_id.startswith("bge_historical_") else served_id
@@ -124,9 +180,15 @@ def shard_id(served_id: str) -> str:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("shard", type=Path)
-    ap.add_argument("--corrections", type=Path, required=True)
+    ap.add_argument("--corrections", type=Path)
+    ap.add_argument("--restore", type=Path, metavar="UNDO",
+                    help="put back the texts of an .undo file and drop their ocr_correction stamps")
     ap.add_argument("--apply", action="store_true")
     args = ap.parse_args(argv)
+    if (args.corrections is None) == (args.restore is None):
+        ap.error("give exactly one of --corrections and --restore")
+    if args.restore:
+        return restore(args.shard, args.restore, args.apply)
 
     fixes: dict[str, list[dict]] = {}
     for line in args.corrections.open(encoding="utf-8"):
@@ -164,6 +226,12 @@ def main(argv: list[str] | None = None) -> int:
                     out.write(line)
         stats["ids_not_in_shard"] = sum(len(v) for v in fixes.values())
         if args.apply:
+            st = args.shard.stat()
+            os.chmod(tmp, st.st_mode & 0o7777)  # mkstemp makes 0600; keep the shard's mode
+            try:
+                os.chown(tmp, st.st_uid, st.st_gid)
+            except PermissionError:
+                pass
             os.replace(tmp, args.shard)
         else:
             os.unlink(tmp)

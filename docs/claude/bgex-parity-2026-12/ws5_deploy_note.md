@@ -17,7 +17,7 @@ test file, and the reports and count outputs under `docs/claude/bgex-parity-2026
 | `scripts/bgex_parity_ws5_counts.py` | the like-for-like count → `ws5_counts.json` | none |
 | `scripts/bge_historical_holes.py` | printed ruling numbers missing between held rulings, checked in the neighbours' scans → `bge_historical_holes.json` | www.fallrecht.ch (cached) |
 | `scripts/bge_historical_ocr_audit.py` | the OCR audit (sample / score / tesscheck) | www.fallrecht.ch (cached) |
-| `scripts/apply_bge_ocr_corrections.py` | writes proofread excerpts into the `bge_historical` shard | none |
+| `scripts/apply_bge_ocr_corrections.py` | writes proofread excerpts into the `bge_historical` shard (`--restore` undoes it) | none |
 
 ## Re-running the count on production (optional, after the build)
 
@@ -36,38 +36,19 @@ The script refuses to run while `opencaselaw-publish` is active.
 
 ## Shard edit: OCR corrections (needs Jonas's OK)
 
-`docs/claude/bgex-parity-2026-12/bge_ocr_corrections.jsonl` holds every audited excerpt that
-had an error: our text and the proofread printed text. Applying it replaces those excerpts in
-`output/decisions/bge_historical.jsonl` (about 150 words each, nothing else in the row).
-
-Pre-checks (publish, incremental publish and the 01:00 scrape must all be idle):
-
-```bash
-systemctl is-active opencaselaw-publish.service opencaselaw-publish-incremental.service opencaselaw-scrape.service; pgrep -af "bge_historical" || echo "no writer"
-```
-
-Dry run, read the per-row status, then apply:
-
-```bash
-cd /opt/caselaw/repo && python3 scripts/apply_bge_ocr_corrections.py output/decisions/bge_historical.jsonl --corrections docs/claude/bgex-parity-2026-12/bge_ocr_corrections.jsonl
-```
-
-```bash
-cd /opt/caselaw/repo && python3 scripts/apply_bge_ocr_corrections.py output/decisions/bge_historical.jsonl --corrections docs/claude/bgex-parity-2026-12/bge_ocr_corrections.jsonl --apply
-```
-
-**Stop** if the dry run reports `not_located` for more than a handful of rows (the shard text
-differs from the served text more than dehyphenation explains). Undo: the replaced texts are
-in `output/decisions/bge_historical.jsonl.ocrfix-<date>.undo` (JSON lines, not ingested).
-The next full build serves the corrected text.
+Ready to run: `runbooks/bge_ocr_corrections_2026-12.md` (window, pre-checks, dry run, apply,
+verification, spot checks after the build, undo). What changes, excerpt by excerpt:
+`ocr_corrections_review.md`. Rehearsed on a byte-exact copy of the production shard on
+2 Dec 2026: 126 rows corrected, 14,840 untouched rows byte-identical, idempotent, and the
+undo restores the original file byte for byte.
 
 This fixes the audited excerpts only. The audit's point is the measured error rate of the
-whole historical collection; correcting the collection needs a re-OCR (see the report's
-follow-ups), not these excerpts.
+whole historical collection; correcting the collection needs a re-OCR (see the report),
+not these excerpts.
 
 ## Decisions for Jonas
 
-1. **OCR corrections**: apply the excerpt corrections (above), yes or no.
+1. **OCR corrections**: run `runbooks/bge_ocr_corrections_2026-12.md`, yes or no.
 2. **WIPO .ch/.li decisions scraper** (`ws5_arbitral_census.md`): ~270 DCH decisions since
    2010 plus older and .li ones, Swiss law, robots-allowed, self-published by WIPO. Build it?
 3. **CAS**: its archive forbids third-party reproduction without consent. Ask CAS, or leave it.

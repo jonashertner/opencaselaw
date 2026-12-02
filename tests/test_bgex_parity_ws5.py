@@ -235,3 +235,34 @@ def test_reading_order_fault_is_told_apart_from_misreads():
     assert s["word_errors_unordered"] == 0 and s["reading_order_fault"]
     s2 = audit.score_excerpt("eins zwel drei", "eins zwei drei")
     assert s2["word_errors_unordered"] == 1 and not s2["reading_order_fault"]
+
+
+def test_apply_keeps_the_shard_file_mode(tmp_path):
+    shard = tmp_path / "bge_historical.jsonl"
+    row = {"decision_id": "bge_historical_73_I_387", "court": "bge_historical", "full_text": SHARD_TEXT}
+    shard.write_text(json.dumps(row, ensure_ascii=False) + "\n")
+    shard.chmod(0o644)
+    corr = tmp_path / "c.jsonl"
+    corr.write_text(json.dumps({"decision_id": "bge_73_I_387", "eid": "v73_1",
+                                "ours": SERVED, "printed": PRINTED}, ensure_ascii=False) + "\n")
+    assert fix.main([str(shard), "--corrections", str(corr), "--apply"]) == 0
+    assert shard.stat().st_mode & 0o777 == 0o644
+
+
+def test_restore_undoes_an_apply_byte_for_byte(tmp_path):
+    shard = tmp_path / "bge_historical.jsonl"
+    other = {"decision_id": "bge_historical_1_I_3", "court": "bge_historical", "full_text": "x"}
+    row = {"decision_id": "bge_historical_73_I_387", "court": "bge_historical",
+           "full_text": SHARD_TEXT, "text_segment": {"start": 0}}
+    original = json.dumps(other) + "\n" + json.dumps(row, ensure_ascii=False) + "\n"
+    shard.write_text(original)
+    corr = tmp_path / "c.jsonl"
+    corr.write_text(json.dumps({"decision_id": "bge_73_I_387", "eid": "v73_1",
+                                "ours": SERVED, "printed": PRINTED}, ensure_ascii=False) + "\n")
+    fix.main([str(shard), "--corrections", str(corr), "--apply"])
+    assert shard.read_text() != original
+    undo = next(tmp_path.glob("*.undo"))
+    assert fix.main([str(shard), "--restore", str(undo)]) == 0  # dry run
+    assert shard.read_text() != original
+    assert fix.main([str(shard), "--restore", str(undo), "--apply"]) == 0
+    assert shard.read_text() == original
