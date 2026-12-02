@@ -60,6 +60,7 @@ def test_early_print_positives(text):
     "über den Tod des rechtschaffenen Bürgers",
     "Die französische Conjugation : nebst einem Versuche über die Bildungsgesetze der französischen Sprache",
     "Von den Naturgesetzen",
+    "Philippi Melanchthonis iudicium de controversia Coenae Domini",
 ])
 def test_early_print_negatives(text):
     assert not EARLY.search(text), text

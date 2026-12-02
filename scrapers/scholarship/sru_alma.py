@@ -269,6 +269,11 @@ def marc_to_dict(rec: ET.Element, cat: AlmaCatalogue) -> dict | None:
     subtitle = _clean(" ".join(_sub(t[0], "b")))
     if not title:
         return None
+    # volume number / name of a multi-volume work (245 $n, $p): without them
+    # every volume of a commentary carries the same title
+    part = ", ".join(_clean(x) for x in _sub(t[0], "n") + _sub(t[0], "p") if _clean(x))
+    if part:
+        title = f"{title}. {part}"
     full_title = f"{title} : {subtitle}" if subtitle else title
 
     # Persons and bodies responsible for the work — not the publisher or

@@ -261,3 +261,14 @@ def test_poison_record_is_isolated_and_skipped(tmp_path, monkeypatch):
     n = sru_alma.harvest_slice(CAT, s, hi_year=2027, out_file=out, rate_limit=0, fetch=fetch)
     ids = [json.loads(l)["source_record_id"] for l in out.read_text().splitlines()]
     assert n == 29 and "helveticat_law:r13" not in ids and "helveticat_law:r14" in ids
+
+
+def test_volume_number_and_part_name_kept_in_title():
+    rec = ET.fromstring(
+        '<record xmlns="http://www.loc.gov/MARC21/slim"><leader>00000nam a2200000 c 4500</leader>'
+        '<controlfield tag="001">991</controlfield>'
+        '<datafield tag="245" ind1="1" ind2="0"><subfield code="a">Basler Kommentar.</subfield>'
+        '<subfield code="n">Bd. 2,</subfield><subfield code="p">Obligationenrecht II</subfield>'
+        '</datafield></record>')
+    d = sru_alma.marc_to_dict(rec, CAT)
+    assert d["title"] == "Basler Kommentar. Bd. 2, Obligationenrecht II"

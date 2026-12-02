@@ -1,0 +1,234 @@
+{
+  "generated_at": "2026-12-02T13:25:51+00:00",
+  "bgex_literex": {
+    "works": 71185,
+    "oldest_year": 1507,
+    "source": "https://bgex.ch/info/quellen",
+    "as_of": "2026-12-02"
+  },
+  "records": 201052,
+  "works_deduplicated": 162184,
+  "works_by_access": {
+    "full_text": 953,
+    "oa_link": 32570,
+    "catalogue_only": 128661
+  },
+  "records_by_access": {
+    "full_text": 1055,
+    "oa_link": 34190,
+    "catalogue_only": 165807
+  },
+  "merges_by_key": {
+    "doi": 463,
+    "isbn": 23421,
+    "title_year": 14984
+  },
+  "works_in_more_than_one_source": 20126,
+  "oldest_year": 1471,
+  "oldest_works": [
+    {
+      "year": 1471,
+      "title": "[Super prima parte Codicis]",
+      "source": "erara_law",
+      "url": "https://www.e-rara.ch/doi/10.3931/e-rara-140367",
+      "access": "oa_link"
+    },
+    {
+      "year": 1471,
+      "title": "[Super secunda parte Codicis]",
+      "source": "erara_law",
+      "url": "https://www.e-rara.ch/doi/10.3931/e-rara-141173",
+      "access": "oa_link"
+    },
+    {
+      "year": 1473,
+      "title": "[Vocabularius utriusque iuris]",
+      "source": "erara_law",
+      "url": "https://www.e-rara.ch/doi/10.3931/e-rara-19211",
+      "access": "oa_link"
+    },
+    {
+      "year": 1474,
+      "title": "Vocabularius iuris utriusque",
+      "source": "erara_law",
+      "url": "https://www.e-rara.ch/doi/10.3931/e-rara-67628",
+      "access": "oa_link"
+    },
+    {
+      "year": 1475,
+      "title": "[Super prima parte Digesti veteris]",
+      "source": "erara_law",
+      "url": "https://www.e-rara.ch/doi/10.3931/e-rara-141895",
+      "access": "oa_link"
+    },
+    {
+      "year": 1476,
+      "title": "Justiniani Cesaris preclarissimum institutionu[m] op[us]",
+      "source": "erara_law",
+      "url": "https://www.e-rara.ch/doi/10.3931/e-rara-92275",
+      "access": "oa_link"
+    },
+    {
+      "year": 1476,
+      "title": "[Constitutiones]",
+      "source": "erara_law",
+      "url": "https://www.e-rara.ch/doi/10.3931/e-rara-20226",
+      "access": "oa_link"
+    },
+    {
+      "year": 1476,
+      "title": "[Iustiniani Institutiones] : ; [mit der Glossa ordinaria des Franciscus Accursius]",
+      "source": "erara_law",
+      "url": "https://www.e-rara.ch/doi/10.3931/e-rara-16691",
+      "access": "oa_link"
+    },
+    {
+      "year": 1476,
+      "title": "[Liber sextus Decretalium]",
+      "source": "erara_law",
+      "url": "https://www.e-rara.ch/doi/10.3931/e-rara-20227",
+      "access": "oa_link"
+    },
+    {
+      "year": 1476,
+      "title": "[Modus legendi abbreviaturas] : ; Daran: [Processus iudiciarius] ; [Tractatus praesumptionum]",
+      "source": "erara_law",
+      "url": "https://www.e-rara.ch/doi/10.3931/e-rara-136178",
+      "access": "oa_link"
+    },
+    {
+      "year": 1476,
+      "title": "[Modus legendi abbreviaturas] : [cum aliis tractatibus iuridicis]",
+      "source": "erara_law",
+      "url": "https://www.e-rara.ch/doi/10.3931/e-rara-17758",
+      "access": "oa_link"
+    },
+    {
+      "year": 1476,
+      "title": "[Rosenkranzbruderschaft]",
+      "source": "erara_law",
+      "url": "https://www.e-rara.ch/doi/10.3931/e-rara-88802",
+      "access": "oa_link"
+    },
+    {
+      "year": 1478,
+      "title": "Constitutiones",
+      "source": "erara_law",
+      "url": "https://www.e-rara.ch/doi/10.3931/e-rara-60326",
+      "access": "oa_link"
+    },
+    {
+      "year": 1478,
+      "title": "Corpus iuris civilis : Digestum novum",
+      "source": "erara_law",
+      "url": "https://www.e-rara.ch/doi/10.3931/e-rara-61666",
+      "access": "oa_link"
+    },
+    {
+      "year": 1478,
+      "title": "[Iustiniani Institutiones] : ; [mit der Glossa ordinaria des Franciscus Accursius]",
+      "source": "erara_law",
+      "url": "https://www.e-rara.ch/doi/10.3931/e-rara-18038",
+      "access": "oa_link"
+    }
+  ],
+  "works_before_1507": 80,
+  "records_by_source": {
+    "swisscovery_law": 103219,
+    "helveticat_law": 37345,
+    "zora_law": 14184,
+    "boris_law": 7668,
+    "unige_law": 6568,
+    "alexandria_law": 5697,
+    "erara_law": 5577,
+    "edoc_unibas_law": 3308,
+    "zhaw_digitalcollection": 3152,
+    "e_periodica_polsci": 3098,
+    "e_periodica_law": 3041,
+    "libra_unine": 2032,
+    "eth_research_collection": 1832,
+    "e_periodica_pubadmin": 857,
+    "unifr_law": 795,
+    "fhnw_irf": 532,
+    "lory_unilu_law": 305,
+    "sui_generis": 297,
+    "medialex": 285,
+    "eizpublishing": 279,
+    "leges": 210,
+    "ex_ante": 186,
+    "thegoodboard": 140,
+    "shk_kommentar": 109,
+    "anci_ch": 100,
+    "cognitio": 58,
+    "cfs": 52,
+    "leoh": 47,
+    "fernuni_law": 39,
+    "repositorium_ch": 32,
+    "usi_law": 8
+  },
+  "works_only_in_source": {
+    "swisscovery_law": 73019,
+    "helveticat_law": 16025,
+    "zora_law": 11510,
+    "boris_law": 7157,
+    "unige_law": 5418,
+    "alexandria_law": 5155,
+    "erara_law": 5120,
+    "edoc_unibas_law": 3111,
+    "e_periodica_polsci": 3022,
+    "e_periodica_law": 2744,
+    "zhaw_digitalcollection": 2691,
+    "libra_unine": 1800,
+    "eth_research_collection": 1769,
+    "unifr_law": 729,
+    "e_periodica_pubadmin": 723,
+    "fhnw_irf": 521,
+    "medialex": 276,
+    "lory_unilu_law": 206,
+    "leges": 185,
+    "eizpublishing": 176,
+    "sui_generis": 172,
+    "thegoodboard": 140,
+    "ex_ante": 125,
+    "anci_ch": 98,
+    "cfs": 52,
+    "leoh": 43,
+    "fernuni_law": 30,
+    "repositorium_ch": 14,
+    "shk_kommentar": 11,
+    "cognitio": 10,
+    "usi_law": 6
+  },
+  "ahead_of_bgex": {
+    "works": true,
+    "works_margin": 90999,
+    "oldest": true
+  },
+  "counting_rule": "One work per cluster of records sharing a DOI, an ISBN-13, or a normalised title + publication year (title + year + first author for titles under 20 characters or 3 words and for generic titles). Access class of a work = best of its records: full_text (text held by OpenCaseLaw) > oa_link (free online copy at the source) > catalogue_only (bibliographic record only). Years outside 1400..next year are treated as unknown.",
+  "inputs": {
+    "shards": "production output/legal_scholarship/*.jsonl as of 2026-11-29 (54,567 records, rsync 2026-12-02) + the five new sources harvested live on 2026-12-02 with this branch's code",
+    "new_sources_harvested": {
+      "helveticat_law": "37,345 of 37,346 announced (one record Alma cannot serve, skipped)",
+      "swisscovery_law": "103,219 of 103,221 announced",
+      "erara_law": "5,577 law prints selected from all 47,956 records of e-rara set 'ch'",
+      "lory_unilu_law": "305",
+      "fernuni_law": "39"
+    },
+    "not_in_shards": "onlinekommentar (399) + openlegalcommentary (600) rows are re-exported into the served DB from ok_commentaries.db at build time, so they are not in this count. Production was mid-build on 2026-12-02 and its DB was not read. They add 999 works with full text; the deploy-time run with --db includes them."
+  },
+  "full_text_note": "works_by_access.full_text counts text present in the shards. The served DB re-applies bulk-fetched texts from output/scholarship_fulltext_cache.db at build time (9,168 full-text publications on 2026-05-28), so the deploy-time --db run reports several thousand more full-text works, moved out of oa_link.",
+  "scenario_catalogue_sources_not_counted": {
+    "description": "the same count without helveticat_law and swisscovery_law, i.e. what the served DB holds while build_legal_scholarship.SERVE_CATALOGUE_SOURCES is off",
+    "records": 60488,
+    "works_deduplicated": 58309,
+    "works_by_access": {
+      "full_text": 953,
+      "oa_link": 29454,
+      "catalogue_only": 27902
+    },
+    "oldest_year": 1471,
+    "plus_commentaries_not_in_shards": 999,
+    "ahead_of_bgex_works": false
+  },
+  "known_undercount": "Catalogue titles were harvested before the mapper kept MARC 245 $n/$p (volume number / part name), so volumes of one multi-volume work that share title and year merge into one work. The count is low by that amount, never high."
+}

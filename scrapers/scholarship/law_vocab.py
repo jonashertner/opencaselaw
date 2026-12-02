@@ -45,7 +45,8 @@ _LA = (
     r"|\bnovell(?:ae|arum)\b|\binstitution(?:es|um)\s+(?:i|j)ustin\w*"
     r"|\bleg(?:es|um|ibus)\b|\bconsuetudin(?:es|um)\b|\bfeud(?:a|orum|alis|is)\b"
     r"|\bconstitution(?:es|um)\b|\bstatut(?:a|orum|is)\b|\bprocessus\s+iudic\w*"
-    r"|\biudici(?:um|arius|aria|orum|alis)\b|\bjudici(?:um|arius|aria|orum|alis)\b"
+    # not bare "iudicium": "Melanchthonis iudicium de controversia" is an opinion
+    r"|\b(?:i|j)udici(?:arius|aria|orum|alis)\b"
     r"|\bbartol(?:us|i)\b|\bbaldus\b|\baccursi\w*"
 )
 

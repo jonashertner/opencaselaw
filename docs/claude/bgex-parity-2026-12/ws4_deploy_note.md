@@ -1,0 +1,120 @@
+# WS4 — Literature: deploy note (for Jonas)
+
+Branch `claude/jolly-volhard-bffd40`, not pushed. Counts in
+`ws4_counts.json`, census in `ws4_sources.md`, spot check in
+`ws4_spotcheck.md`.
+
+## Result (2 Dec 2026, `ws4_counts.json`)
+
+| | Works (deduplicated) | Oldest |
+|---|---|---|
+| BGEx LiterEx | 71,185 | 1507 |
+| Ours, everything harvested | **162,184** (full text 953 in shards*, OA link 32,570, catalogue only 128,661) | **1471** (Bartolus, *Super prima parte Codicis*, Basel; e-rara) — 80 works before 1507 |
+| Ours, catalogues not served (switch off) | 58,309 + 999 commentaries ≈ 59,300 | 1471 |
+
+\* the served DB adds ~9k full texts from its cache at build time.
+
+So the oldest-work lead holds with or without the catalogues; **the lead in
+works holds only if the Helveticat and swisscovery records are counted, and
+like-for-like with BGEx, served** — decision 1 below. Of the 162,184 works,
+89,044 exist only in a catalogue (swisscovery 73,019, Helveticat 16,025).
+
+## What the branch changes
+
+| File | Change | Gate |
+|---|---|---|
+| `scrapers/scholarship/sru_alma.py` (new) | Alma SRU harvester for Helveticat and swisscovery: year slices under the 10,000-hit cap, each slice saved on completion, resumable, catalogue-only records | — |
+| `scrapers/scholarship/{helveticat_law,swisscovery_law}.py` (new) | adapters for `harvest_all` | — |
+| `scrapers/scholarship/law_vocab.py` (new) | word-bounded law vocabularies for e-rara (two tiers) and unclassified repositories | — |
+| `scrapers/scholarship/works.py` (new) | work identity (DOI / ISBN / title + year) and access class | — |
+| `scrapers/scholarship/sources.py` | five sources: `erara_law`, `lory_unilu_law`, `fernuni_law`, `helveticat_law`, `swisscovery_law`; new fields `match_regex`, `title_regex`, `catalogue_only` | material scraper addition |
+| `scrapers/scholarship/oai_pmh.py` | regex filters (`match_regex` anywhere, `title_regex` in titles); link choice: SONAR landing page instead of the dead n2t.net ARK, DOI link when a record has no URL | material scraper change; also fixes 8 served USI links |
+| `scrapers/scholarship/{incremental,harvest_all}.py` | pass the regexes through; give custom adapters a wall-clock deadline (`OCL_SCHOLARSHIP_CHILD_DEADLINE`) so the SRU adapter stops a minute before the kill | — |
+| `search_stack/build_legal_scholarship.py` | writes `isbn` (the column existed, nothing filled it); holds catalogue-only shards back unless `SERVE_CATALOGUE_SOURCES = True` (default **False**) | build behaviour, no schema change |
+| `mcp_server.py` | catalogue records labelled "Catalogue record only … no text held here" in `search_scholarship` / `get_scholarship`; the `list_scholarship_sources` notice no longer says "all open-access" once catalogue sources are served | serving text only; inert while the switch is off |
+| `scripts/scholarship_ws4_counts.py`, `scripts/scholarship_ws4_spotcheck.py` (new) | the like-for-like count; the live spot check | — |
+
+**`publish.py` is not changed.** Step 2h already runs every active source
+through `harvest_all` under its budget, so no step-2h edit is needed. If you
+want the backfill inside the pipeline instead of by hand (below), that is a
+step-2h change and comes to you first.
+
+## Decisions for you
+
+1. **Serve the catalogue records?** With the switch off (default) the
+   Helveticat and swisscovery records are harvested and counted but not in
+   `legal_scholarship.db`. Switched on, `search_scholarship` returns them
+   (labelled, linking the library record), and the served total grows by
+   the catalogue records. That is what BGEx's LiterEx does; it also means
+   most scholarship hits for a common term become catalogue entries without
+   text. Option between: serve them but rank them after records with text.
+2. **swisscovery licence.** SLSP publishes no licence for its catalogue
+   metadata. Helveticat's is clear (NB open-data policy). Before serving
+   swisscovery records publicly, ask SLSP; the count can cite them either
+   way, as BGEx does.
+3. **UNIL / BFH / SUPSI.** Their repositories refuse harvesters (bot
+   challenge, firewall, no OAI). A short request to each library would open
+   them; drafts on request.
+
+## Deploy (when you OK it)
+
+Code path as usual: push, then `git merge --ff-only` on the VPS.
+Then the first harvests, by hand, outside the publish window (all polite,
+1 request/s; times measured locally on 2 Dec):
+
+```bash
+cd /opt/caselaw/repo && python3 -m scrapers.scholarship.harvest_all --only helveticat_law --budget-seconds 0
+```
+
+```bash
+cd /opt/caselaw/repo && python3 -m scrapers.scholarship.harvest_all --only swisscovery_law --budget-seconds 0
+```
+
+```bash
+cd /opt/caselaw/repo && python3 -m scrapers.scholarship.harvest_all --only erara_law --budget-seconds 0
+```
+
+```bash
+cd /opt/caselaw/repo && python3 -m scrapers.scholarship.harvest_all --only lory_unilu_law --budget-seconds 0 && python3 -m scrapers.scholarship.harvest_all --only fernuni_law --budget-seconds 0
+```
+
+Approximate times: Helveticat ~40 min, swisscovery ~2 h, e-rara ~1 h
+(10 records per OAI page), LORY + UniDistance 1 min. Without the hand
+backfill the weekly step 2h gets there on its own, over several Sundays:
+the SRU sources keep each finished slice, e-rara resumes from its window
+stack.
+
+Weekly cost afterwards: the catalogues refresh their two most recent years
+monthly and older years twice a year, so on most Sundays they cost seconds;
+e-rara and the two repositories run incrementally like the other OAI
+sources.
+
+Afterwards, on the VPS, once the Sunday build has run:
+
+```bash
+cd /opt/caselaw/repo && python3 scripts/scholarship_ws4_counts.py --db output/legal_scholarship.db --jsonl-dir output/legal_scholarship --out docs/claude/bgex-parity-2026-12/ws4_counts.json
+```
+
+(`--jsonl-dir` adds the catalogue shards while they are not served; the
+count dedupes a record that is both in the DB and in a shard.)
+
+## Checks done here
+
+- `make test` green (see the commit message for the count); new offline
+  tests: `test_scholarship_sru_alma.py`, `test_scholarship_works_count.py`,
+  `test_scholarship_law_vocab.py`, `test_scholarship_catalogue_serving.py`,
+  `test_oai_identifier_links.py`.
+- Live harvests of every new source into a scratch directory, the count
+  over production's 54,567 shard records plus the new shards, and a spot
+  check of random records against their sources.
+
+## Follow-ups (not in this branch)
+
+- `oai_pmh` maps DSpace "bookPart"/"Book Section" to `pub_type='book'`
+  (the `book` test runs before `bookpart`), so the served type counts mix
+  chapters into books. Affects existing sources.
+- ArODES (HES-SO) and OST: business-law titles worth a title-only filter.
+- e-rara's descriptions name the Basel law faculty for most disputations;
+  the 17th–19th c. sets hold more legal prints than the title vocabulary
+  finds. A second pass on mods `relatedItem` or GND subjects could raise
+  recall.

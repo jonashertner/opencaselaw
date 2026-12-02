@@ -773,7 +773,7 @@ SOURCES: list[ScholarshipSource] = [
         notes="Set 'ch' = Schweizer Drucke (47,956 records, 1470s–20th c.). "
               "No subject classification in oai_dc or mods, so law is selected "
               "by vocabulary (law_vocab.py): Latin legal-faculty terms "
-              "anywhere, the broad vocabulary in main titles only. 5,601 of "
+              "anywhere, the broad vocabulary in main titles only. 5,577 of "
               "47,956 on 2026-12-02; 50/50 legal works in a random sample. "
               "10 records per page: a full walk takes ~47 min.",
         windowed=True,
