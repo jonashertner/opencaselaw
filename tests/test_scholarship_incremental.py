@@ -161,13 +161,53 @@ def test_http_422_carrying_norecordsmatch_is_an_empty_window(serve, tmp_path):
 
 def test_http_4xx_without_oai_body_is_still_a_failure(serve, tmp_path):
     def handler(q):
-        return urllib.error.HTTPError("https://fake/oai", 403, "Forbidden",
+        return urllib.error.HTTPError("https://fake/oai", 404, "Not Found",
                                       {}, io.BytesIO(b"<html>no</html>"))
     srv = serve(handler)
     s = oai_pmh.harvest("https://fake/oai", "src", output_dir=tmp_path,
                         from_date="2020-01-01", until_date="2020-01-02")
-    assert s["aborted"] is True
+    assert s["aborted"] is True and s["refused"] is None
     assert len(srv.listrecords()) == oai_pmh._FETCH_RETRIES
+
+
+def _refusal(code):
+    def handler(q):
+        return urllib.error.HTTPError("https://fake/oai", code, "Refused",
+                                      {}, io.BytesIO(b"<html>no</html>"))
+    return handler
+
+
+@pytest.mark.parametrize("code", [401, 403, 429])
+def test_refusal_stops_the_source_after_one_request(serve, tmp_path, code):
+    """e-rara 2026-12-02: a 403 was retried, then the window bisected and
+    every half retried again: 1,100 requests into a refusal in 2.5 h."""
+    shard = tmp_path / "src.jsonl"
+    _write_shard(shard, ["a", "b", "c"])
+    srv = serve(_refusal(code))
+    s = oai_pmh.harvest("https://fake/oai", "src", output_dir=tmp_path,
+                        windowed=True, from_date="2000-01-01",
+                        until_date="2020-01-02", subject_filter=["law"])
+    assert len(srv.listrecords()) == 1
+    assert s["aborted"] is True and s["refused"].startswith(f"HTTP {code}")
+    assert s["gaps"] == [] and s["replaced"] is False
+    assert [r["source_record_id"] for r in _rows(shard)] == ["a", "b", "c"]
+
+
+def test_refusal_pauses_an_incremental_full_with_its_windows(serve, tmp_path):
+    srv = serve(_refusal(403))
+    s = incremental.harvest_source(_src(), output_dir=tmp_path, now=NOW)
+    assert len(srv.listrecords()) == 1
+    assert s["pending"] is True and s["refused"] == "HTTP 403 Refused"
+    assert s["gaps"] == []
+    st = _state(tmp_path)
+    assert st["pending"]["gaps"] == []
+    queued = len(st["pending"]["stack"])
+    assert queued >= 1
+    # the next run resumes the same windows, again with a single request
+    srv2 = serve(_refusal(403))
+    s2 = incremental.harvest_source(_src(), output_dir=tmp_path, now=NOW)
+    assert len(srv2.listrecords()) == 1 and s2["pending"] is True
+    assert len(_state(tmp_path)["pending"]["stack"]) == queued
 
 
 # ── incremental merge ───────────────────────────────────────────────────

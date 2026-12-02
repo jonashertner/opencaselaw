@@ -347,6 +347,18 @@ class DeadlineReached(Exception):
     """The caller's time budget ran out before the next request."""
 
 
+# A host that answers 401/403/429 without an OAI-PMH body is refusing us, not
+# failing: retrying, bisecting the window and walking every half only sends
+# hundreds more requests into the refusal. e-rara.ch, 2026-12-02: it refuses
+# the VPS outright (403 even on its home page) and the backfill sent 1,100
+# requests into it in 2.5 h, one bisected window after another.
+_REFUSAL_CODES = frozenset({401, 403, 429})
+
+
+class HostRefused(Exception):
+    """The server refused the request (401/403/429, no OAI-PMH body)."""
+
+
 def _oai_error_body(e: urllib.error.HTTPError) -> bytes | None:
     """The body of a 4xx that carries an OAI-PMH <error>, else None.
 
@@ -394,6 +406,8 @@ def _fetch_with_retry(url: str, *, user_agent: str, timeout: int,
             body = _oai_error_body(e)
             if body is not None:
                 return body
+            if e.code in _REFUSAL_CODES:
+                raise HostRefused(f"HTTP {e.code} {e.reason}") from e
             last = e
         except Exception as e:                      # noqa: BLE001
             last = e
@@ -569,6 +583,7 @@ class _Walk:
         self.aborted = False
         self.hit_cap = False
         self.interrupted = False
+        self.refused: str | None = None
         # Windows that could not be harvested after day-atomic retries. Each
         # entry: {"window", "reason", "declared", "scanned"} — scanned is the
         # LAST attempt's count (attempts re-scan already-written records, so a
@@ -644,7 +659,7 @@ class _Walk:
                                         timeout=self.fetch_timeout,
                                         source=source, page=self.pages,
                                         deadline=self.deadline)
-            except DeadlineReached:
+            except (DeadlineReached, HostRefused):
                 raise
             except Exception as e:                  # noqa: BLE001
                 log.error("OAI fetch failed after %d retries (%s, page %d): %s",
@@ -790,6 +805,18 @@ class _Walk:
                 log.info("%s: time budget reached — %d window(s) left, "
                          "resuming at [%s..%s] next run", source,
                          len(self.stack), window[0] or "*", window[1] or "*")
+                break
+            except HostRefused as e:
+                # Stop the source at once and keep the window: the next run
+                # resumes here with one request. `aborted` keeps a one-shot
+                # harvest() from installing a short file over a good one.
+                self.stack.append(window)
+                self.interrupted = True
+                self.aborted = True
+                self.refused = str(e)
+                log.error("%s: the server refused the request (%s) — "
+                          "stopping this source, %d window(s) kept for the "
+                          "next run", source, e, len(self.stack))
                 break
             if self.checkpoint is not None:
                 self.checkpoint(self)
@@ -973,6 +1000,7 @@ def harvest(
         "deleted_records": walk.deleted,
         "windows": walk.windows_done,
         "aborted": aborted,
+        "refused": walk.refused,
         "gaps": gaps,
         "replaced": replaced,
         "elapsed_seconds": round(elapsed, 1),

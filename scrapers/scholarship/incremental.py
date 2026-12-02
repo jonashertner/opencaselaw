@@ -374,7 +374,7 @@ def harvest_source(
         state["last_run"] = _iso(now)
         save_state(output_dir, key, state)
         summary.update(pending=True, windows_left=len(pending["stack"]),
-                       install=result,
+                       refused=walk.refused, install=result,
                        elapsed_seconds=round(time.monotonic() - started, 1))
         log.info("%s: %s paused with %d window(s) left; progress merged: %s",
                  key, op, len(pending["stack"]), result)
