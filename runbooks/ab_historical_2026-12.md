@@ -227,3 +227,16 @@ needs the exemption (as on 10-27); remove that line from `.env.publish`
 after the build logs the `ch_vb … rows, exempt` swap. Backup:
 `output/decisions/es_ch_vb.jsonl.bak-pre-ab-drop` (rollback = copy back +
 exemption). The 10-30 restore script is not needed again.
+
+## Deployed 2 Dec 2026 (20:11–20:16 UTC)
+
+Staged DB `curia_vista.db.incoming` (quick_check ok, 54,815 historical units,
+350,775 debates) moved into place on the volume; `output/curia_vista.db`
+symlink, `current -> snapshot-2026-11-16`, `page_cites_councils` and
+`hist_page_cites_councils` = `N,S`; rolling restart on 0b957d01 (8/8
+healthy); `opencaselaw-curia-vista.timer` enabled (first run Sun 6 Dec
+01:00 UTC). Checked live: `search_debates` Kartellrenten (2002 debate +
+1995 scan page "AB 1995 N 1210"), `get_business` 91.1039,
+`get_debate(unit_id=20030004)` ("Sten.Bull. NR 1926 S. 1–9").
+§9 (`ch_vb` AB drop + swap-gate exemption) NOT run yet: it needs the next
+build watched to remove the exemption line.

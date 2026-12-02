@@ -63,7 +63,7 @@ peak. Root (18 GB free) gets nothing but the symlink. Details:
 ```bash
 systemctl is-active opencaselaw-publish.service   # must not be active/activating
 cd /opt/caselaw/repo
-.venv/bin/python -m search_stack.build_statute_versions_db \
+/usr/bin/python3 -m search_stack.build_statute_versions_db \
   --output /mnt/HC_Volume_104655575/output/statute_versions.db \
   --cache-dir /mnt/HC_Volume_104655575/ws2/statute_versions_cache \
   --bs-dir /mnt/HC_Volume_104655575/ws2/bar_ogd --workers 4
@@ -95,7 +95,7 @@ Adding a timer is a unit change: proposed here, not installed.
 
 ```bash
 export SWISS_CASELAW_DIR=/opt/caselaw/repo/output
-.venv/bin/python scripts/ws2_counts.py --versions-db output/statute_versions.db --out /tmp/ws2_counts.json
+/usr/bin/python3 scripts/ws2_counts.py --versions-db output/statute_versions.db --out /tmp/ws2_counts.json
 curl -s 'https://mcp.opencaselaw.ch/api/laws/ZGB?article=41&as_of=1950-06-01' | jq '.text_source, .ocr, .bs_source.file'
 # expect "bar_bs_1948_ocr", true, "BS_1947_06_1.xml"
 curl -s 'https://mcp.opencaselaw.ch/api/laws/ZGB?article=41&as_of=2015-06-01' | jq '.text_source'
@@ -108,3 +108,15 @@ Then `make smoke` and `scripts/tool_surface_check.py`.
 
 Remove the symlink (the read side then behaves exactly as before), or
 `os.replace` the `.prev` file back.
+
+## Deployed 2 Dec 2026 (20:15–20:21 UTC)
+
+Built on the VPS with `/usr/bin/python3` (no `.venv` there) as transient
+unit `ocl-ws2-build` (6 min, 909 MB): 43,985 editions, 1,609,914 articles,
+same counts as the Mac build. Symlink created. Live: ZGB 41 as of
+1950-06-01 → `bar_bs_1948_ocr`, `ocr: true`, `BS_1947_06_1.xml`; as of
+2015-06-01 → `fedlex_pdf` (unchanged). `ws2_counts_vps.json` holds the VPS
+count. A query of that build found Art. 1 of 1,593 French BS acts stored
+as "icle premier" (parse_root strips "Art" from "Article premier") and 47
+Italian ones as "l"; fixed in f9c1e91e and the DB rebuilt with it (see
+below).

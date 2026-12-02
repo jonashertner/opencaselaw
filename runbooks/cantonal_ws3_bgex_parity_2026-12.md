@@ -119,3 +119,18 @@ only when LexFind returns nothing. LexFind holds 901 VD acts, the mirror
 2,755; a VD search therefore never shows the 1,859 minor acts, nor the
 second-language LexWork rows LexFind lacks. Merging mirror-only acts into
 cantonal search results is a serving change; it needs Jonas's call.
+
+## Deployed 2 Dec 2026 (20:12–20:20 UTC)
+
+Instead of step 4 (a 5 h unit run the same day as the 07:00 monthly run),
+the 24 shards scraped and spot-checked on 2 Dec were installed into
+`cantonal_laws_direct/` (each ≥ the morning shard; backups
+`cantonal_laws.db.bak-20261202` and `cantonal_laws_direct.bak-20261202`)
+and the DB was built directly (`ocl-ws3-build`, 21 s, atomic swap):
+21,875 laws, 469,707 articles. Drop-in installed (`TimeoutStartUSec=8h`,
+no `--canton VD`). Counts (`ws3_counts.json`) identical to the rehearsal:
+federal 5,548, cantonal 18,330, total 23,878 vs 23,646, no canton behind.
+Live: VD 101.01 and BS 170.110 answer (LexFind first); VD 642.00.290621.1,
+an acte mineur LexFind lacks, comes from the mirror with its notice.
+These shards predate the category fix and the VD non-act check:
+categories of non-German LexWork rows fill in with the 2 Jan run.
