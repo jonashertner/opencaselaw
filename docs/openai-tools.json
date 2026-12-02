@@ -958,7 +958,7 @@
       "type": "function",
       "function": {
         "name": "search_scholarship",
-        "description": "Full-text search across Swiss open-access legal scholarship: OA journal articles (sui generis et al.), OA legal commentaries (OnlineKommentar, OpenLegalCommentary), dissertations and theses from Swiss university repositories, and federal legal-policy reports. Returns ranked results with snippets, authors, DOI, and direct links. Filters by source, publication type, language, and year range.",
+        "description": "Use this tool for open-access SCHOLARSHIP (Lehre): OA journal articles (sui generis et al.), OA legal commentaries (OnlineKommentar, OpenLegalCommentary — this tool SUBSUMES search_commentaries), dissertations and theses from Swiss university repositories, federal legal-policy reports and Swiss legal prints since 1471 (e-rara facsimiles). Also finds Swiss legal books by their library-catalogue record (source='helveticat_law' / 'swisscovery_law'): bibliographic data only, no text, each marked 'Catalogue record only'. Returns ranked results with snippets, authors, DOI, and direct links. Filters by source, publication type, language, and year range. Sort by relevance or year; an author filter may be used on its own (no query) for a bibliographic browse, e.g. all works by a given author, newest first.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -1013,7 +1013,7 @@
       "type": "function",
       "function": {
         "name": "get_scholarship",
-        "description": "Fetch a single OA legal publication (article, dissertation, commentary, etc.) by its pub_id. Returns full metadata + abstract + full text if available + cross-citations to statutes and decisions.",
+        "description": "Fetch a single legal publication (article, dissertation, commentary, catalogue record, etc.) by its pub_id. Returns full metadata + abstract + full text if available + cross-citations to statutes and decisions.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -1084,7 +1084,7 @@
       "type": "function",
       "function": {
         "name": "list_scholarship_sources",
-        "description": "List the open-access legal scholarship sources currently indexed, with publication counts by source, type, and language. Use this to discover what corpora are available before searching.",
+        "description": "List the legal scholarship sources currently indexed (open-access repositories and journals, plus library catalogues whose records carry no text), with publication counts by source, type, and language. Use this to discover what corpora are available before searching.",
         "parameters": {
           "type": "object",
           "properties": {}

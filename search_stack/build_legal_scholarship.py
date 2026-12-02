@@ -52,12 +52,10 @@ DEFAULT_OK_DB = REPO_ROOT / "output" / "ok_commentaries.db"
 DEFAULT_FULLTEXT_CACHE = REPO_ROOT / "output" / "scholarship_fulltext_cache.db"
 
 # Library-catalogue shards (Helveticat, swisscovery: bibliographic records,
-# no text) are harvested weekly and counted by
-# scripts/scholarship_ws4_counts.py, but stay out of the served DB until this
-# is switched on: they would turn search_scholarship from an open-access text
-# index into one where most hits are catalogue entries. Jonas decides
-# (docs/claude/bgex-parity-2026-12/ws4_deploy_note.md).
-SERVE_CATALOGUE_SOURCES = False
+# no text). Served, labelled "Catalogue record only" in every scholarship
+# answer (Jonas, 2026-12-02). Off keeps them harvested and counted
+# (scripts/scholarship_ws4_counts.py) but out of the served DB.
+SERVE_CATALOGUE_SOURCES = True
 
 SCHEMA_SQL = """
 CREATE TABLE IF NOT EXISTS publications (

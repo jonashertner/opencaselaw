@@ -10,13 +10,13 @@ Branch `claude/jolly-volhard-bffd40`, not pushed. Counts in
 |---|---|---|
 | BGEx LiterEx | 71,185 | 1507 |
 | Ours, everything harvested | **162,184** (full text 953 in shards*, OA link 32,570, catalogue only 128,661) | **1471** (Bartolus, *Super prima parte Codicis*, Basel; e-rara) — 80 works before 1507 |
-| Ours, catalogues not served (switch off) | 58,309 + 999 commentaries ≈ 59,300 | 1471 |
+| Ours, catalogues not counted | 58,309 + 999 commentaries ≈ 59,300 | 1471 |
 
 \* the served DB adds ~9k full texts from its cache at build time.
 
-So the oldest-work lead holds with or without the catalogues; **the lead in
-works holds only if the Helveticat and swisscovery records are counted, and
-like-for-like with BGEx, served** — decision 1 below. Of the 162,184 works,
+The oldest-work lead holds with or without the catalogues; the lead in works
+rests on the Helveticat and swisscovery records, which are therefore served
+(decision 1, taken 2 Dec). Of the 162,184 works,
 89,044 exist only in a catalogue (swisscovery 73,019, Helveticat 16,025).
 
 ## What the branch changes
@@ -30,8 +30,8 @@ like-for-like with BGEx, served** — decision 1 below. Of the 162,184 works,
 | `scrapers/scholarship/sources.py` | five sources: `erara_law`, `lory_unilu_law`, `fernuni_law`, `helveticat_law`, `swisscovery_law`; new fields `match_regex`, `title_regex`, `catalogue_only` | material scraper addition |
 | `scrapers/scholarship/oai_pmh.py` | regex filters (`match_regex` anywhere, `title_regex` in titles); link choice: SONAR landing page instead of the dead n2t.net ARK, DOI link when a record has no URL | material scraper change; also fixes 8 served USI links |
 | `scrapers/scholarship/{incremental,harvest_all}.py` | pass the regexes through; give custom adapters a wall-clock deadline (`OCL_SCHOLARSHIP_CHILD_DEADLINE`) so the SRU adapter stops a minute before the kill | — |
-| `search_stack/build_legal_scholarship.py` | writes `isbn` (the column existed, nothing filled it); holds catalogue-only shards back unless `SERVE_CATALOGUE_SOURCES = True` (default **False**) | build behaviour, no schema change |
-| `mcp_server.py` | catalogue records labelled "Catalogue record only … no text held here" in `search_scholarship` / `get_scholarship`; the `list_scholarship_sources` notice no longer says "all open-access" once catalogue sources are served | serving text only; inert while the switch is off |
+| `search_stack/build_legal_scholarship.py` | writes `isbn` (the column existed, nothing filled it); serves catalogue-only shards while `SERVE_CATALOGUE_SOURCES` is on (**on**, per your decision of 2 Dec) | build behaviour, no schema change |
+| `mcp_server.py` | catalogue records labelled "Catalogue record only … no text held here" in `search_scholarship` / `get_scholarship`; the `list_scholarship_sources` notice no longer says "all open-access" once catalogue sources are served | serving text and the tool descriptions (also `docs/openai-tools.json`) |
 | `scripts/scholarship_ws4_counts.py`, `scripts/scholarship_ws4_spotcheck.py` (new) | the like-for-like count; the live spot check | — |
 
 **`publish.py` is not changed.** Step 2h already runs every active source
@@ -41,17 +41,23 @@ step-2h change and comes to you first.
 
 ## Decisions for you
 
-1. **Serve the catalogue records?** With the switch off (default) the
-   Helveticat and swisscovery records are harvested and counted but not in
-   `legal_scholarship.db`. Switched on, `search_scholarship` returns them
-   (labelled, linking the library record), and the served total grows by
-   the catalogue records. That is what BGEx's LiterEx does; it also means
-   most scholarship hits for a common term become catalogue entries without
-   text. Option between: serve them but rank them after records with text.
+1. **Serve the catalogue records — decided 2 Dec: serve, labelled.** The
+   switch is on. After the first Sunday build with the backfilled shards,
+   `search_scholarship` returns catalogue records next to the open-access
+   texts, each marked "Catalogue record only … no text held here" with its
+   library link. Measured on a local build from production's shards plus the
+   new ones (201,052 rows): the DB grows by ~0.4 GB (262 → 676 MB without
+   the full-text cache), and **catalogue records take the top of the
+   ranking**. For "Mietrecht Kündigung" and "Verantwortlichkeit
+   Verwaltungsrat" all of the first 7–8 hits were catalogue records: a short
+   book title that matches the query outscores an article on BM25. Ranking
+   catalogue records after records with an online copy or text is a small
+   change in `search_scholarship` (offered as the next step).
 2. **swisscovery licence.** SLSP publishes no licence for its catalogue
-   metadata. Helveticat's is clear (NB open-data policy). Before serving
-   swisscovery records publicly, ask SLSP; the count can cite them either
-   way, as BGEx does.
+   metadata. Helveticat's is clear (NB open-data policy). Bibliographic facts
+   are not protected by Swiss copyright and Switzerland has no database
+   right, but SLSP should still be asked; the swisscovery records can be
+   held back by deactivating the source if they object.
 3. **UNIL / BFH / SUPSI.** Their repositories refuse harvesters (bot
    challenge, firewall, no OAI). A short request to each library would open
    them; drafts on request.
@@ -95,8 +101,8 @@ Afterwards, on the VPS, once the Sunday build has run:
 cd /opt/caselaw/repo && python3 scripts/scholarship_ws4_counts.py --db output/legal_scholarship.db --jsonl-dir output/legal_scholarship --out docs/claude/bgex-parity-2026-12/ws4_counts.json
 ```
 
-(`--jsonl-dir` adds the catalogue shards while they are not served; the
-count dedupes a record that is both in the DB and in a shard.)
+(`--jsonl-dir` is harmless with the catalogues served: a record in both the
+DB and a shard is counted once.)
 
 ## Checks done here
 

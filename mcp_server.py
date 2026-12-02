@@ -15524,7 +15524,9 @@ server = Server(
         "Bulletin 1982–1999 and the Amtliche Sammlung, which are not rulings: their dates are "
         "unreliable, all are tagged language=de though many are French or Italian, and they cite "
         "as 'Bundesverwaltung <docket>', "
-        "51,000+ open-access scholarship records from 27 Swiss legal sources "
+        "legal scholarship: open-access literature from 30 Swiss sources and Swiss "
+        "legal prints since 1471, plus 140,000+ library-catalogue records of Swiss "
+        "legal publications (bibliographic data only) "
         "(thousands with full-text — see find_scholarship_citing_decision and "
         "find_scholarship_citing_statute for the bidirectional bridge), "
         "structured federal decisions (Sachverhalt/Erwägungen/Dispositiv), "
@@ -33160,8 +33162,12 @@ def _list_tools() -> list[Tool]:
                 "OA journal articles (sui generis et al.), OA legal commentaries "
                 "(OnlineKommentar, OpenLegalCommentary — this tool SUBSUMES "
                 "search_commentaries), dissertations and theses "
-                "from Swiss university repositories, and federal legal-policy "
-                "reports. Returns ranked results with snippets, authors, DOI, "
+                "from Swiss university repositories, federal legal-policy "
+                "reports and Swiss legal prints since 1471 (e-rara facsimiles). "
+                "Also finds Swiss legal books by their library-catalogue record "
+                "(source='helveticat_law' / 'swisscovery_law'): bibliographic "
+                "data only, no text, each marked 'Catalogue record only'. "
+                "Returns ranked results with snippets, authors, DOI, "
                 "and direct links. Filters by source, publication type, language, "
                 "and year range. Sort by relevance or year; an author filter "
                 "may be used on its own (no query) for a bibliographic browse, "
@@ -33200,8 +33206,8 @@ def _list_tools() -> list[Tool]:
             name="get_scholarship",
             title="Get scholarship record",
             description=(
-                "Fetch a single OA legal publication (article, dissertation, "
-                "commentary, etc.) by its pub_id. Returns full metadata + "
+                "Fetch a single legal publication (article, dissertation, "
+                "commentary, catalogue record, etc.) by its pub_id. Returns full metadata + "
                 "abstract + full text if available + cross-citations to "
                 "statutes and decisions."
             ),
@@ -33272,8 +33278,9 @@ def _list_tools() -> list[Tool]:
             name="list_scholarship_sources",
             title="List scholarship sources",
             description=(
-                "List the open-access legal scholarship sources currently "
-                "indexed, with publication counts by source, type, and language. "
+                "List the legal scholarship sources currently indexed (open-access "
+                "repositories and journals, plus library catalogues whose records "
+                "carry no text), with publication counts by source, type, and language. "
                 "Use this to discover what corpora are available before searching."
             ),
             inputSchema={"type": "object", "properties": {}},

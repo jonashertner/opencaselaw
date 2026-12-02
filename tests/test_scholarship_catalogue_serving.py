@@ -1,5 +1,5 @@
-"""Catalogue-only scholarship sources: held back from the served DB until the
-switch is on, and labelled as catalogue records whenever they are served.
+"""Catalogue-only scholarship sources: served (Jonas, 2026-12-02), labelled as
+catalogue records wherever they appear, and held back when the switch is off.
 Offline; builds into tmp_path."""
 from __future__ import annotations
 
@@ -49,7 +49,11 @@ def _build(tmp_path, monkeypatch, serve: bool):
     return summary, rows
 
 
-def test_builder_holds_catalogue_back_by_default(tmp_path, monkeypatch):
+def test_catalogue_records_are_served_by_default():
+    assert bls.SERVE_CATALOGUE_SOURCES is True
+
+
+def test_builder_holds_catalogue_back_when_switched_off(tmp_path, monkeypatch):
     summary, rows = _build(tmp_path, monkeypatch, serve=False)
     assert [r[0] for r in rows] == ["zora_law"]
     assert summary["catalogue_held_back"] == ["helveticat_law"]
