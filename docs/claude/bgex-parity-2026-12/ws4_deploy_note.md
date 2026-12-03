@@ -125,3 +125,26 @@ DB and a shard is counted once.)
   the 17th–19th c. sets hold more legal prints than the title vocabulary
   finds. A second pass on mods `relatedItem` or GND subjects could raise
   recall.
+
+## e-rara: harvested from the Mac (2–3 Dec 2026)
+
+e-rara refuses the VPS: timeouts, then 403 even on `Identify`. On 2 Dec the
+backfill there was stopped. Since 588fb185 the harvester stops a source on
+its first 401/403/429 instead of bisecting. The same harvest therefore ran
+from the Mac
+(`harvest_all --only erara_law --budget-seconds 0`, 23:16–01:22 UTC,
+4,807 pages, 17 windows after the 504 on the full range, outcome clean, no
+gaps): 5,577 records, the same `source_record_id`s and titles as the WS4
+scratch harvest; 5,574 Public Domain Mark, 3 CC BY-SA 4.0; oldest 1471, 86
+records dated before 1507.
+
+Installed 3 Dec 01:24 UTC into `output/legal_scholarship/` on the VPS
+(root, 644, SHA-256 checked: shard `8051525b…`, state `69ed4b93…`). The
+pending state with the bisected stack, together with the empty `.partial`,
+is kept in `/mnt/HC_Volume_104655575/ws4_erara_vps_state_20261202/`. The
+records are served after the next Sunday build.
+
+From the VPS, the weekly incremental of `erara_law` will be refused and stop
+after one request. The shard stays as it is. New e-rara prints and the
+quarterly full (`next_full_after` 2027-03-02) need the Mac run again, or
+an allowlisting by e-rara.
