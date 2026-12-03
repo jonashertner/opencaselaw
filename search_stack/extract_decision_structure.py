@@ -93,6 +93,11 @@ DISPOSITIV_PATTERNS = {
         # on a line of its own, often OCR-damaged ("Le Tribunal fMeral
         # prononce:", "Le Tribunal lederal prononce:", BGE 45 II 527).
         (r"^[ \t]*Le\s+Tribunal(?:\s+\S+){1,2}\s+prononce\s*:?[ \t]*$", "last_fr_line_prononce"),
+        # The same line with the verb lost to the scan ("Le Tribunal federal
+        # P~'ol1()nt'e :", BGE 45 II 155, report 2026-12-03), taken only where
+        # an order "1", "1°" or its OCR "10" opens the next line.
+        (r"^[ \t]*Le\s+Tribunal\s+f\S{3,9}\s+[Pp]\S{4,14}\s*:[ \t]*$(?=\s*\n[ \t]*(?:1[0°º]?|I\.?)[ \t]+\S)",
+         "last_fr_line_prononce_ocr"),
     ],
     "it": [
         (r"Per\s+questi\s+motivi,?\s+il\s+Tribunale\s+(?:federale|militare\s+di\s+cassazione|amministrativo\s+federale|penale\s+federale)\s+pronuncia\s*:?", "ranked_it_TF"),
@@ -116,8 +121,8 @@ DISPOSITIV_PATTERNS = {
 
 # Dispositiv headings taken at their last occurrence in the text (see the
 # patterns above).
-_LAST_MATCH_LABELS = {"last_de_line_erkennt", "last_fr_line_prononce", "last_it_line_pronuncia",
-                      "last_it_line_dichiara"}
+_LAST_MATCH_LABELS = {"last_de_line_erkennt", "last_fr_line_prononce", "last_fr_line_prononce_ocr",
+                      "last_it_line_pronuncia", "last_it_line_dichiara"}
 
 ERWAEGUNGEN_PATTERNS = {
     "de": [
@@ -334,7 +339,8 @@ def _int_to_roman(n: int) -> str:
 # The OCR of the printed BGE reads the ordinals "1°", "2°" as "10", "20"
 # (BGE 44 II 348: "10 La questione", "20 A proposito"; its Erwägungen were
 # lost and "Il Tribunale federale" became "E. 11"). Historical volumes only.
-_OCR_ORDINAL_RE = re.compile(r"(?m)^[ \t]*([1-9])[0°º][ \t]+(?=[A-ZÄÖÜÉÈÀ«\"(])")
+# The scan may also set the degree sign apart ("1 ° La competence", BGE 13 I 378).
+_OCR_ORDINAL_RE = re.compile(r"(?m)^[ \t]*([1-9])(?:[0°º]|[ \t][°º])[ \t]+(?=[A-ZÄÖÜÉÈÀ«\"(])")
 # Nor, where no-break spaces are read as heading spaces, a range of days
 # ("8.\u00a0bis\u00a016.\u00a0Januar\u00a02019: 9 Tage", St. Gallen).
 _RANGE_AFTER = re.compile(r"(?:bis|au|al)\s+\d", re.IGNORECASE)
@@ -619,11 +625,57 @@ def _roman_tops(text: str, bounds: list[int]) -> list[tuple[int, int, str]]:
     return run if len(run) >= 2 else []
 
 
+# What opens the reasoning in the printed volumes, OCR-damaged as it may be
+# ("considi!rant en droit", "con.~iderant en droit", "Premessi in fatto ed in
+# diritto i seguenti ragionamenti", "Au fond:", "Sul merito:").
+_ORDINAL_INTRO = re.compile(
+    r"consid|en\s+d\s?roit|ragionament|in\s+diritto|considerand|au\s+fond|"
+    r"(?:sul|nel)\s+merito|erw[äa]g|in\s+rechtlicher", re.IGNORECASE)
+_MONTH_AFTER = re.compile(
+    r"(?:janv|f[ée]vr|mars|avril|mai\b|juin|juil|ao[uû]t|sept|oct|nov|d[ée]c|"
+    r"genn|febb|marzo|aprile|maggio|giugno|luglio|agosto|sett|ott|dic|"
+    r"Jan|Feb|M[äa]rz|April|Mai\b|Juni|Juli|Aug|Okt|Dez)", re.IGNORECASE)
+# Ordinal Erwägungen hold reasoning: a run whose items are all shorter is the
+# orders of a Dispositiv the block ran into (report 2026-12-03, BGE 45 II 155:
+# "10 La requete des parties ... est ecartee.", 76 and 99 chars). Single items
+# may be short ("1° Omissis.", BGE 44 II 348's E. 1 of 192 chars).
+_ORDINAL_MIN_PARAGRAPH = 200
+# Items that open "Que ...", "Qu'...", "Che ...", "Sia ..." are what a party
+# asked for ("1 ° Que la Compagnie ... doit lui fournir un passage", BGE 7 I 264).
+_CONCLUSION_ITEM = re.compile(r"(?:Que\b|Qu['’]|Che\b|Sia\b)")
+
+
 def _ordinal_tops(text: str, bounds: list[int]) -> list[tuple[int, int, str]]:
+    """The ordinals 1°, 2°, ... (OCR "10", "20") as Erwägungen. The run must
+    begin where the reasoning begins: at the start of the block or within the
+    three lines after an opener such as "considérant en droit" or
+    "ragionamenti". Otherwise the 1° opens the orders of a Dispositiv the block
+    ran into, the conclusions a party asked for ("conclut a ce qu'il lui plaise
+    prononcer : 10 Que ...") or a list ("ses ouvrages d'art ci-apres enumeres :
+    1° Le pont ..."). Report 2026-12-03, BGE 45 II 155: its Dispositiv items
+    displaced the real E. 1 and E. 2."""
     limit = bounds[0] if bounds else len(text)
     found = [(m.start(), m.end(), int(m.group(1)), m.group(1))
-             for m in _OCR_ORDINAL_RE.finditer(text, 0, limit)]
-    return _sequence_from(found)
+             for m in _OCR_ORDINAL_RE.finditer(text, 0, limit)
+             if not _MONTH_AFTER.match(text, m.end())]
+    for i, (start, _, value, _) in enumerate(found):
+        if value != 1:
+            continue
+        before = text[:start]
+        if re.sub(r"[\s:;.,\-\u2013\u2014]", "", before):   # not just the heading's colon
+            lines = [ln for ln in before[-400:].split("\n") if ln.strip()][-3:]
+            if not _ORDINAL_INTRO.search(" ".join(lines)):
+                continue
+        run = _sequence_from(found[i:])
+        if len(run) < 2:
+            continue
+        starts = [s for s, _, _ in run] + [limit]
+        if max(starts[k + 1] - starts[k] for k in range(len(run))) < _ORDINAL_MIN_PARAGRAPH:
+            continue
+        if 2 * sum(bool(_CONCLUSION_ITEM.match(text, e)) for _, e, _ in run) >= len(run):
+            continue
+        return run
+    return []
 
 
 def parse_erwaegungen_paragraphs(erw_text: str, ruling_bounds: bool = False,
@@ -776,9 +828,18 @@ def _find_erwaegungen(text: str, lang: str) -> tuple[int | None, int | None, str
     return start, end, label
 
 
-def _split_dispositiv_orders(disp_text: str) -> list[str]:
+def _split_dispositiv_orders(disp_text: str, ordinals: bool = False) -> list[str]:
+    """``ordinals`` (historical BGE): orders numbered 1°, 2° (OCR "10", "20")
+    are split too, where no "1." numbering is found."""
     items = []
     matches = list(re.finditer(r"(?:^|\n)\s*(\d+)\.\s+", disp_text))
+    if not matches and ordinals:
+        found = [(m.start(), m.end(), int(m.group(1)), m.group(1))
+                 for m in _OCR_ORDINAL_RE.finditer(disp_text)]
+        run = _sequence_from(found)
+        if len(run) >= 2:
+            bounds = [s for s, _, _ in run] + [len(disp_text)]
+            return [disp_text[e:bounds[k + 1]].strip() for k, (_, e, _) in enumerate(run)]
     if not matches:
         return [disp_text.strip()] if disp_text.strip() else []
     for i, m in enumerate(matches):
@@ -900,7 +961,7 @@ def extract(full_text: str, language: str = "de", decision_id: str = "") -> Deci
         body = MKG_TRAILER_RE.sub("", body).strip()
         out.dispositiv = body
         out.dispositiv_method = disp_method
-        out.dispositiv_orders = _split_dispositiv_orders(body)
+        out.dispositiv_orders = _split_dispositiv_orders(body, ordinals=historical is not None)
     else:
         m = DISPOSITIV_FALLBACK_RE.search(text)
         if m:

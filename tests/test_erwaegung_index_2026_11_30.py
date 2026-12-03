@@ -227,7 +227,13 @@ def test_ocr_ordinals_in_a_printed_volume():
             "A. -\nIl 23 giugno 1916 il prof. Angelo P. dettava il suo testamento.\n"
             "Considerando in diritio : \n"
             "10 La questione da decidersi e quella di sapere se il testamento sia valido.\n"
-            "20 A proposito dell'art. 506 giova osservare che il testamento orale e eccezionale.\n"
+            # E. 2 at a real paragraph's length: a run of short items is a
+            # Dispositiv's orders (report 2026-12-03, BGE 45 II 155).
+            "20 A proposito dell'art. 506 giova osservare : \n"
+            "11 testamento orale eostituisce una forma speelale \ne straordinaria di disposizione di "
+            "ultima volonta, ehe \nnon e ammissibile se non nei easi tessativamente eontemplati dalla legge. "
+            "Chi intende prevalersi di un testamento fatto in questa forma, deve quindi dimostrare, "
+            "anzitutto, ehe essa era Ieeita.\n"
             "11 Tribunale federale pronuncia : \nL'appello e accolto.\n")
     s = extract(text, "it", "bge_44_II_348")
     assert _nums(s) == ["1", "2"]
