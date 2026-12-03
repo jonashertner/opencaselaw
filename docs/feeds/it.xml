@@ -5,9 +5,25 @@
     <link>https://opencaselaw.ch/feeds/it.xml</link>
     <description>Latest published Swiss court decisions in Italiano.</description>
     <language>de-CH</language>
-    <lastBuildDate>Wed, 02 Dec 2026 22:16:38 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 13:18:21 +0000</lastBuildDate>
     <generator>OpenCaseLaw publish.py</generator>
     <atom:link href="https://opencaselaw.ch/feeds/it.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Bundesverwaltungsgericht D-2422/2026 vom 2026-11-23</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_D-2422_2026</link>
+      <description>Asilo (non entrata nel merito) ed allontanamento (paese terzo sicuro - art. 31a cpv. 1 lett. a LAsi)</description>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:D-2422.2026</guid>
+      <category>bvger</category>
+    </item>
+    <item>
+      <title>Bundesverwaltungsgericht D-500/2025 vom 2026-11-20</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_D-500_2025</link>
+      <description>Asilo ed allontanamento</description>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:D-500.2025</guid>
+      <category>bvger</category>
+    </item>
     <item>
       <title>Bundesgericht 5D_45/2026 vom 2026-11-19</title>
       <link>https://mcp.opencaselaw.ch/entscheid/bger_5D_45_2026</link>
@@ -37,6 +53,14 @@ A.A.…</description>
       <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="false">ECLI:CH:BGer:2026:5D_45.2026</guid>
       <category>bger</category>
+    </item>
+    <item>
+      <title>Bundesverwaltungsgericht A-5078/2021 vom 2026-06-18</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_A-5078_2021</link>
+      <description>Dogane</description>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:A-5078.2021</guid>
+      <category>bvger</category>
     </item>
     <item>
       <title>Bundesverwaltungsgericht C-4178/2026 vom 2026-11-20</title>
@@ -1072,68 +1096,6 @@ Raffaele Guffi, Ivano Ranzanici
 redattore:…</description>
       <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="false">ti_gerichte_32.2025.134</guid>
-      <category>ti_gerichte</category>
-    </item>
-    <item>
-      <title>Bundesstrafgericht SK.2026.35 vom 2026-09-28</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bstger_SK.2026.35</link>
-      <description>Minaccia (art. 180 CP); Violenza o minaccia contro le autorità e funzionari (art. 285 CP) / Istanza per l'ottenimento di una misura (Art. 374 segg. CPP)</description>
-      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BStGer:2026:SK.2026.35</guid>
-      <category>bstger</category>
-    </item>
-    <item>
-      <title>ti_gerichte 12.2026.59 vom 2026-09-10</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/ti_gerichte_12.2026.59</link>
-      <description>Incarto n. 12.2026.59/60
-
-Lugano
-
-10 settembre 2026
-
-In nome della Repubblica e Cantone Ticino
-
-La seconda Camera civile del Tribunale d'appello
-
-composta del giudice:
-
-Fiscalini, presidente,
-
-cancelliere:
-
-DAndrea
-
-sedente per statuire nella causa …</description>
-      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ti_gerichte_12.2026.59</guid>
-      <category>ti_gerichte</category>
-    </item>
-    <item>
-      <title>ti_gerichte 14.2025.252 vom 2026-09-08</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/ti_gerichte_14.2025.252</link>
-      <description>Incarto n. 14.2025.252
-
-Lugano
-
-8 settembre 2026
-
-In nome della Repubblica e Cantone Ticino
-
-La Camera di esecuzione e fallimenti del Tribunale dappello
-
-composta dei giudici:
-
-Bellotti, presidente,
-
-Jaques e Grisanti
-
-cancelliera:
-
-Jurissevich
-
-sta…</description>
-      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ti_gerichte_14.2025.252</guid>
       <category>ti_gerichte</category>
     </item>
   </channel>
