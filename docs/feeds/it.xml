@@ -5,9 +5,17 @@
     <link>https://opencaselaw.ch/feeds/it.xml</link>
     <description>Latest published Swiss court decisions in Italiano.</description>
     <language>de-CH</language>
-    <lastBuildDate>Thu, 03 Dec 2026 13:18:21 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 14:51:03 +0000</lastBuildDate>
     <generator>OpenCaseLaw publish.py</generator>
     <atom:link href="https://opencaselaw.ch/feeds/it.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Bundesverwaltungsgericht D-4517/2024 vom 2026-07-15</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_D-4517_2024</link>
+      <description>Asilo ed allontanamento</description>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:D-4517.2024</guid>
+      <category>bvger</category>
+    </item>
     <item>
       <title>Bundesverwaltungsgericht D-2422/2026 vom 2026-11-23</title>
       <link>https://mcp.opencaselaw.ch/entscheid/bvger_D-2422_2026</link>
@@ -1069,34 +1077,6 @@ Cancelliera Ieronimo Perroud.…</description>
       <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="false">ECLI:CH:BGer:2026:2C_14.2026</guid>
       <category>bger</category>
-    </item>
-    <item>
-      <title>ti_gerichte 32.2025.134 vom 2026-10-05</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/ti_gerichte_32.2025.134</link>
-      <description>Raccomandata
-
-Incarto n. 32.2025.134
-
-cs
-
-Lugano
-
-5 ottobre 2026
-
-In nome della Repubblica e Cantone Ticino
-
-Il Tribunale cantonale delle assicurazioni
-
-composto dei giudici:
-
-Daniele Cattaneo, presidente,
-
-Raffaele Guffi, Ivano Ranzanici
-
-redattore:…</description>
-      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ti_gerichte_32.2025.134</guid>
-      <category>ti_gerichte</category>
     </item>
   </channel>
 </rss>
