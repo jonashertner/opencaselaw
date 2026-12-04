@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="5eTv5mgNKw8M8vENzS4KPG4aJKYm_zKZJhL3TbQpOGs">
 <title>Swiss court decisions — OpenCaseLaw</title>
-<meta name="description" content="The largest open dataset of Swiss court decisions from all federal courts and 26 cantons — plus direct access to 5,516 federal laws and 15,722 cantonal enactments.">
+<meta name="description" content="The largest open dataset of Swiss court decisions from all federal courts and 26 cantons — plus direct access to 5,500+ federal laws and 18,800+ cantonal enactments.">
 <meta name="author" content="Jonas Hertner">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c0c0d" media="(prefers-color-scheme: dark)">
@@ -20,7 +20,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://opencaselaw.ch/entscheide/en/">
 <meta property="og:title" content="Swiss court decisions — OpenCaseLaw">
-<meta property="og:description" content="The largest open dataset of Swiss court decisions from all federal courts and 26 cantons — plus direct access to 5,516 federal laws and 15,722 cantonal enactments.">
+<meta property="og:description" content="The largest open dataset of Swiss court decisions from all federal courts and 26 cantons — plus direct access to 5,500+ federal laws and 18,800+ cantonal enactments.">
 <meta property="og:image" content="https://opencaselaw.ch/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -33,7 +33,7 @@
 <meta property="og:locale:alternate" content="rm_CH">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Swiss court decisions — OpenCaseLaw">
-<meta name="twitter:description" content="The largest open dataset of Swiss court decisions from all federal courts and 26 cantons — plus direct access to 5,516 federal laws and 15,722 cantonal enactments.">
+<meta name="twitter:description" content="The largest open dataset of Swiss court decisions from all federal courts and 26 cantons — plus direct access to 5,500+ federal laws and 18,800+ cantonal enactments.">
 <meta name="twitter:image" content="https://opencaselaw.ch/og-image.png">
 <meta name="twitter:image:alt" content="OpenCaseLaw.ch — Swiss Court Decisions Open Dataset">
 <script type="application/ld+json">
@@ -43,7 +43,7 @@
     "@type": "Dataset",
     "name": "Swiss Case Law Open Dataset",
     "alternateName": "OpenCaseLaw",
-    "description": "OpenCaseLaw publishes 1,040,000+ Swiss federal, cantonal, and regulatory decisions with full text, structured metadata, and 9.65 million extracted case-citation references (8.09 M resolved). Updated daily. Searchable via MCP.",
+    "description": "OpenCaseLaw publishes 1,040,000+ Swiss federal, cantonal, and regulatory decisions with full text, structured metadata, and ~9.9 million resolved case-citation references. Updated daily. Searchable via MCP.",
     "url": "https://opencaselaw.ch/entscheide/",
     "license": "https://creativecommons.org/publicdomain/zero/1.0/",
     "isAccessibleForFree": true,
@@ -333,7 +333,7 @@
     <div class="wrap">
       <p class="page-kicker"><b data-t="kicker">Browse · Decisions</b></p>
       <h1 class="page-h1" data-t="h1">Swiss court decisions</h1>
-      <p class="page-lead" data-t="subtitle">The largest open dataset of Swiss court decisions from all federal courts and 26 cantons — plus direct access to 5,516 federal laws and 15,722 cantonal enactments. Search instantly with AI or download the full dataset.</p>
+      <p class="page-lead" data-t="subtitle">The largest open dataset of Swiss court decisions from all federal courts and 26 cantons — plus direct access to 5,500+ federal laws and 18,800+ cantonal enactments. Search instantly with AI or download the full dataset.</p>
     </div>
   </section>
 
@@ -362,7 +362,7 @@
         <h3 data-t="leg_title">Federal &amp; Cantonal Legislation</h3>
         <span class="leg-badge" data-t="leg_badge">via MCP</span>
       </div>
-      <p data-t="leg_desc">Fedlex SPARQL endpoint mirrored monthly and indexed in SQLite (FTS5): 5,516 federal laws, ~133,468 articles in DE/FR/IT, full amendment history. Cantonal legislation locally mirrored from LexFind (~30,000 acts, monthly refresh, live API as fallback). Article lookup in &lt;1 ms.</p>
+      <p data-t="leg_desc">Fedlex SPARQL endpoint mirrored monthly and indexed in SQLite (FTS5): 5,500+ federal laws, 134,223 articles per language version, full amendment history. Cantonal legislation mirrored from 23 direct cantonal portals plus LexFind (18,800+ acts, 469,000+ articles, monthly refresh). Article lookup in &lt;1 ms.</p>
       <div class="leg-examples">
         <div class="leg-ex">
           <span class="leg-ex-label" data-t="leg_ex_label_law">Federal law (local)</span>
@@ -398,31 +398,10 @@
               <div class="setup-path-label"><span class="rec" data-t="access_remote_label">Remote (recommended)</span></div>
               <div class="setup-steps"><span data-t="access_remote_desc">Instant, always current. No download needed.</span></div>
               <div class="setup-steps" style="margin-top:10px">
-                <strong data-t="access_setup_desktop">Claude Desktop</strong><br>
-                <span style="color:var(--t2);font-size:12px">Settings → Connectors → Add →</span><br>
+                <strong data-t="access_endpoint_label">Endpoint</strong><br>
                 <code>https://mcp.opencaselaw.ch</code>
               </div>
-              <div class="setup-steps" style="margin-top:10px">
-                <strong data-t="access_setup_code">Claude Code</strong>
-                <code>claude mcp add swiss-caselaw \
-  --transport sse \
-  https://mcp.opencaselaw.ch</code>
-              </div>
-              <div class="setup-steps" style="margin-top:10px">
-                <strong>ChatGPT</strong> <span style="color:var(--t2);font-size:12px">(Pro/Team/Enterprise)</span><br>
-                <span style="color:var(--t2);font-size:12px" data-t="access_chatgpt_steps">Settings → Apps → Advanced settings → enable Developer mode → Create app → name "Swiss Caselaw", paste URL below, auth: None. In chat: + → Developer mode → select app.</span><br>
-                <code>https://mcp.opencaselaw.ch/sse</code>
-              </div>
-              <div class="setup-steps" style="margin-top:10px">
-                <strong>Gemini CLI</strong>
-                <code>// ~/.gemini/settings.json
-{ "mcpServers": {
-    "swiss-caselaw": {
-      "url": "https://mcp.opencaselaw.ch"
-    }
-}}</code>
-              </div>
-              <div class="plan-note" data-t="access_plan_note">Claude: Pro, Max, Team, or Enterprise (Desktop) / any plan (Code). ChatGPT: Plus, Pro, Team, Enterprise, or Edu. Gemini CLI: free.</div>
+              <div class="plan-note" data-t="access_plan_note">Claude: every plan, including Free. ChatGPT: full MCP on Business, Enterprise and Edu; Pro is read/fetch only. Gemini CLI: free. Step-by-step per client: <a href="/mcp/">opencaselaw.ch/mcp/</a>.</div>
             </div>
             <div class="setup-path">
               <div class="setup-path-label" data-t="access_local_label">Local (offline)</div>
@@ -439,7 +418,7 @@
             <ul class="prompt-list">
               <li data-t="cap_search">Search decisions in natural language — by keyword, topic, statute, or legal concept</li>
               <li data-t="cap_lookup">Look up any decision by docket number — with full text and metadata</li>
-              <li data-t="cap_laws">Retrieve the current text of 5,516 federal laws (~133,468 articles, DE/FR/IT) — and search 15,722 cantonal enactments</li>
+              <li data-t="cap_laws">Retrieve the current text of 5,500+ federal laws (134,223 articles per language version) — and search 18,800+ cantonal enactments</li>
               <li data-t="cap_stats">View statistics and coverage across all federal and cantonal courts</li>
               <li data-t="cap_leading">Find leading cases for any law or legal area, ranked by citation count</li>
               <li data-t="cap_citations">Trace citation networks — see what a decision cites and what cites it</li>
@@ -607,7 +586,7 @@ OCL.init({
     de:{
       kicker:'Stöbern · Entscheide',
       h1:'Schweizer Gerichtsentscheide',
-      subtitle:'Der grösste offene Datensatz Schweizer Gerichtsentscheide aller Bundesgerichte und 26 Kantone — plus direkter Zugriff auf ~5’000 Bundesgesetze und 26’000+ kantonale Erlasse. Sofort mit KI durchsuchen oder den gesamten Datensatz herunterladen.',
+      subtitle:'Der grösste offene Datensatz Schweizer Gerichtsentscheide aller Bundesgerichte und 26 Kantone — plus direkter Zugriff auf ~5’500 Bundesgesetze und 18’800+ kantonale Erlasse. Sofort mit KI durchsuchen oder den gesamten Datensatz herunterladen.',
       loading:'Laden', kpi_decisions:'Entscheide', kpi_courts:'Gerichte',
       federal:'Bund', cantonal:'Kantone', cantons:'Kantone', access:'Datenzugang', browse:'Durchsuchen',
       th_court:'Gericht', th_canton:'Kanton', th_decisions:'Entscheide', th_updated:'Neue Daten', th_languages:'Sprachen',
@@ -621,23 +600,20 @@ OCL.init({
       access_webui_desc:'Lokale Chat-Oberfläche — Fragen in natürlicher Sprache stellen, Antworten mit zitierten Entscheiden erhalten. Läuft lokal mit Claude, OpenAI, Gemini oder lokalen Modellen via Ollama (kein API-Schlüssel nötig).',
       access_featured_title:'Mit KI durchsuchen',
       access_featured_desc:'Über 1’040’000+ Schweizer Gerichtsentscheide in natürlicher Sprache durchsuchen. Relevante Urteile finden, Zitationen zwischen Entscheiden nachverfolgen, Rechtsprechungstrends analysieren und Recherche-Notizen erstellen.',
-      access_setup_desktop:'Claude Desktop',
-      access_setup_code:'Claude Code',
-      access_remote_label:'Remote (empfohlen)', access_local_label:'Lokal (offline)',
+      access_remote_label:'Remote (empfohlen)', access_local_label:'Lokal (offline)', access_endpoint_label:'Endpunkt',
       access_remote_desc:'Sofort verfügbar, immer aktuell. Kein Download nötig.',
       access_local_desc:'Volle Kontrolle, offline verfügbar. ~65 GB Speicher, 30–60 Min. Einrichtung.',
-      access_chatgpt_steps:'Settings → Apps → Advanced settings → Developer mode aktivieren → Create app → Name \"Swiss Caselaw\", URL unten einfügen, Auth: None. Im Chat: + → Developer mode → App wählen. Empfohlen mit GPT-5.3 (GPT-5.4 unterstützt MCP-Tool-Aufrufe derzeit nicht).',
-      access_plan_note:'Claude: Pro, Max, Team oder Enterprise (Desktop) / jeder Plan (Code). ChatGPT: Plus, Pro, Team, Enterprise oder Edu. Gemini CLI: kostenlos.',
+      access_plan_note:'Claude: jeder Plan, auch Free. ChatGPT: volles MCP auf Business, Enterprise und Edu; Pro nur mit Lese-/Fetch-Rechten. Gemini CLI: kostenlos. Schritt-für-Schritt pro Client: <a href="/mcp/">opencaselaw.ch/mcp/</a>.',
       access_local_note:'Kompatibel mit jedem MCP-Client. Lokaler Modus enthält Datenbank-Update-Tools.',
       access_local_clone:'Klonen → installieren → mit beliebigem MCP-Client registrieren',
       access_local_setup:'Vollständige Einrichtung →',
       examples_heading:'Was nach der Verbindung möglich ist:',
       cap_search:'Entscheide in natürlicher Sprache suchen — nach Stichwort, Thema, Gesetzesartikel oder Rechtskonzept',
       cap_lookup:'Jeden Entscheid per Dossiernummer abrufen — mit Volltext und Metadaten',
-      cap_laws:'Aktuellen Text von ~5’000 Bundesgesetzen (125’000+ Artikel, DE/FR/IT) direkt abrufen — und 26’000+ kantonale Erlasse durchsuchen',
+      cap_laws:'Aktuellen Text von ~5’500 Bundesgesetzen (134’223 Artikel pro Sprachversion) direkt abrufen — und 18’800+ kantonale Erlasse durchsuchen',
       leg_title:'Bundes- und kantonale Gesetze',
       leg_badge:'per MCP',
-      leg_desc:'Fedlex-SPARQL-Endpunkt monatlich gespiegelt und in SQLite (FTS5) indexiert: ~5’000 Bundesgesetze, 125’000+ Artikel in DE/FR/IT, vollständige Änderungshistorie. Kantonale Gesetzgebung lokal gespiegelt aus LexFind (~30’000 Erlasse, monatlich refreshed, Live-API als Fallback). Artikel-Lookup in <1 ms.',
+      leg_desc:'Fedlex-SPARQL-Endpunkt monatlich gespiegelt und in SQLite (FTS5) indexiert: ~5’500 Bundesgesetze, 134’223 Artikel pro Sprachversion, vollständige Änderungshistorie. Kantonale Gesetzgebung aus 23 Kantonsportalen direkt plus LexFind gespiegelt (18’800+ Erlasse, 469’000+ Artikel, monatlich refreshed). Artikel-Lookup in <1 ms.',
       leg_ex_label_law:'Bundesgesetz (lokal)',
       leg_ex_label_cantonal:'Kantonal (Portale + LexFind)',
       leg_ex_label_browse:'Aktuelle Änderungen',
@@ -652,7 +628,7 @@ OCL.init({
     fr:{
       kicker:'Parcourir · décisions',
       h1:'Décisions judiciaires suisses',
-      subtitle:'Le plus grand jeu de données ouvert de décisions judiciaires suisses de tous les tribunaux fédéraux et 26 cantons — plus l’accès direct à ~5 000 lois fédérales et 15 722 actes cantonaux. Recherchez instantanément avec l’IA ou téléchargez le jeu de données complet.',
+      subtitle:'Le plus grand jeu de données ouvert de décisions judiciaires suisses de tous les tribunaux fédéraux et 26 cantons — plus l’accès direct à ~5 500 lois fédérales et 18 800+ actes cantonaux. Recherchez instantanément avec l’IA ou téléchargez le jeu de données complet.',
       loading:'Chargement', kpi_decisions:'Décisions', kpi_courts:'Tribunaux',
       federal:'Fédéral', cantonal:'Cantons', cantons:'Cantons', access:'Accès aux données', browse:'Parcourir',
       th_court:'Tribunal', th_canton:'Canton', th_decisions:'Décisions', th_updated:'Nouvelles données', th_languages:'Langues',
@@ -665,24 +641,21 @@ OCL.init({
       quick_download:'Télécharger',
       access_webui_desc:'Interface de chat locale — posez des questions en langage naturel, obtenez des réponses avec des décisions citées. Fonctionne sur votre machine avec Claude, OpenAI, Gemini ou des modèles locaux via Ollama (sans clé API).',
       access_featured_title:'Recherche avec IA',
-      access_featured_desc:'Recherchez plus de 965 000 décisions judiciaires suisses en langage naturel. Trouvez les arrêts pertinents, tracez les citations entre décisions, analysez les tendances jurisprudentielles et rédigez des notes de recherche.',
-      access_setup_desktop:'Claude Desktop',
-      access_setup_code:'Claude Code',
-      access_remote_label:'Distant (recommandé)', access_local_label:'Local (hors ligne)',
+      access_featured_desc:'Recherchez plus de 1 040 000 décisions judiciaires suisses en langage naturel. Trouvez les arrêts pertinents, tracez les citations entre décisions, analysez les tendances jurisprudentielles et rédigez des notes de recherche.',
+      access_remote_label:'Distant (recommandé)', access_local_label:'Local (hors ligne)', access_endpoint_label:'Point de terminaison',
       access_remote_desc:'Instantané, toujours à jour. Aucun téléchargement nécessaire.',
       access_local_desc:'Contrôle total, fonctionne hors ligne. ~65 Go, 30–60 min d’installation.',
-      access_chatgpt_steps:'Settings → Apps → Advanced settings → activer Developer mode → Create app → nom \"Swiss Caselaw\", coller l’URL ci-dessous, auth : None. Dans le chat : + → Developer mode → choisir l’app.',
-      access_plan_note:'Claude : Pro, Max, Team ou Enterprise (Desktop) / tout plan (Code). ChatGPT : Plus, Pro, Team, Enterprise ou Edu. Gemini CLI : gratuit.',
+      access_plan_note:'Claude : tout plan, y compris Free. ChatGPT : MCP complet sur Business, Enterprise et Edu ; Pro en lecture/fetch seulement. Gemini CLI : gratuit. Étapes détaillées par client : <a href="/mcp/">opencaselaw.ch/mcp/</a>.',
       access_local_note:'Compatible avec tout client MCP. Le mode local inclut les outils de mise à jour de la base de données.',
       access_local_clone:'Cloner → installer → enregistrer avec un client MCP',
       access_local_setup:'Guide d\'installation complet →',
       examples_heading:'Ce qui est possible après connexion :',
       cap_search:'Rechercher des décisions en langage naturel — par mot-clé, sujet, article de loi ou concept juridique',
       cap_lookup:'Consulter toute décision par numéro de dossier — avec texte intégral et métadonnées',
-      cap_laws:'Consulter le texte actuel de ~5 000 lois fédérales (125 000+ articles, DE/FR/IT) — et rechercher 15 722 textes cantonaux',
+      cap_laws:'Consulter le texte actuel de ~5 500 lois fédérales (134 223 articles par version linguistique) — et rechercher 18 800+ textes cantonaux',
       leg_title:'Législation fédérale et cantonale',
       leg_badge:'via MCP',
-      leg_desc:'Endpoint SPARQL Fedlex mis en miroir chaque mois et indexé en SQLite (FTS5) : ~5 000 lois fédérales, 125 000+ articles en DE/FR/IT, historique complet des amendements. Législation cantonale via l\'agrégateur LexFind avec cache hiérarchique (recherche 24 h, résolution RS 30 jours). Consultation d\'article en <1 ms.',
+      leg_desc:'Endpoint SPARQL Fedlex mis en miroir chaque mois et indexé en SQLite (FTS5) : ~5 500 lois fédérales, 134 223 articles par version linguistique, historique complet des amendements. Législation cantonale mise en miroir depuis 23 portails cantonaux directs plus l\'agrégateur LexFind (18 800+ actes, 469 000+ articles, actualisation mensuelle). Consultation d\'article en <1 ms.',
       leg_ex_label_law:'Loi fédérale (local)',
       leg_ex_label_cantonal:'Cantonal (Portale + LexFind)',
       leg_ex_label_browse:'Modifications récentes',
@@ -697,7 +670,7 @@ OCL.init({
     it:{
       kicker:'Sfoglia · decisioni',
       h1:'Decisioni giudiziarie svizzere',
-      subtitle:'Il più grande dataset aperto di decisioni giudiziarie svizzere di tutti i tribunali federali e 26 cantoni — più l’accesso diretto a ~5’000 leggi federali e 26’000+ atti cantonali. Cerca istantaneamente con l’IA o scarica il dataset completo.',
+      subtitle:'Il più grande dataset aperto di decisioni giudiziarie svizzere di tutti i tribunali federali e 26 cantoni — più l’accesso diretto a ~5’500 leggi federali e 18’800+ atti cantonali. Cerca istantaneamente con l’IA o scarica il dataset completo.',
       loading:'Caricamento', kpi_decisions:'Decisioni', kpi_courts:'Tribunali',
       federal:'Federale', cantonal:'Cantoni', cantons:'Cantoni', access:'Accesso ai dati', browse:'Sfoglia',
       th_court:'Tribunale', th_canton:'Cantone', th_decisions:'Decisioni', th_updated:'Nuovi dati', th_languages:'Lingue',
@@ -711,23 +684,20 @@ OCL.init({
       access_webui_desc:'Interfaccia chat locale — fai domande in linguaggio naturale, ottieni risposte con decisioni citate. Funziona sulla tua macchina con Claude, OpenAI, Gemini o modelli locali via Ollama (senza chiave API).',
       access_featured_title:'Ricerca con IA',
       access_featured_desc:'Cerca oltre 1’040’000+ decisioni giudiziarie svizzere in linguaggio naturale. Trova sentenze pertinenti, traccia le citazioni tra decisioni, analizza le tendenze giurisprudenziali e redigi note di ricerca.',
-      access_setup_desktop:'Claude Desktop',
-      access_setup_code:'Claude Code',
-      access_remote_label:'Remoto (consigliato)', access_local_label:'Locale (offline)',
+      access_remote_label:'Remoto (consigliato)', access_local_label:'Locale (offline)', access_endpoint_label:'Endpoint',
       access_remote_desc:'Istantaneo, sempre aggiornato. Nessun download necessario.',
       access_local_desc:'Controllo completo, funziona offline. ~65 GB, 30–60 min di installazione.',
-      access_chatgpt_steps:'Settings → Apps → Advanced settings → attivare Developer mode → Create app → nome \"Swiss Caselaw\", incollare l’URL sotto, auth: None. Nella chat: + → Developer mode → scegliere l’app.',
-      access_plan_note:'Claude: Pro, Max, Team o Enterprise (Desktop) / qualsiasi piano (Code). ChatGPT: Plus, Pro, Team, Enterprise o Edu. Gemini CLI: gratuito.',
+      access_plan_note:'Claude: qualsiasi piano, anche Free. ChatGPT: MCP completo su Business, Enterprise ed Edu; Pro solo lettura/fetch. Gemini CLI: gratuito. Passaggi dettagliati per client: <a href="/mcp/">opencaselaw.ch/mcp/</a>.',
       access_local_note:'Compatibile con qualsiasi client MCP. La modalità locale include strumenti di aggiornamento del database.',
       access_local_clone:'Clonare → installare → registrare con un client MCP',
       access_local_setup:'Guida all\'installazione completa →',
       examples_heading:'Cosa è possibile dopo la connessione:',
       cap_search:'Cercare decisioni in linguaggio naturale — per parola chiave, tema, articolo di legge o concetto giuridico',
       cap_lookup:'Consultare qualsiasi decisione per numero di dossier — con testo integrale e metadati',
-      cap_laws:'Consultare il testo attuale di ~5’000 leggi federali (125’000+ articoli, DE/FR/IT) — e cercare 26’000+ atti cantonali',
+      cap_laws:'Consultare il testo attuale di ~5’500 leggi federali (134’223 articoli per versione linguistica) — e cercare 18’800+ atti cantonali',
       leg_title:'Legislazione federale e cantonale',
       leg_badge:'tramite MCP',
-      leg_desc:'Endpoint SPARQL Fedlex specchiato ogni mese e indicizzato in SQLite (FTS5): ~5’000 leggi federali, 125’000+ articoli in DE/FR/IT, cronologia completa delle modifiche. Legislazione cantonale in mirror locale da LexFind (~30’000 atti, aggiornati ogni mese, API live come fallback). Lookup di articolo in <1 ms.',
+      leg_desc:'Endpoint SPARQL Fedlex specchiato ogni mese e indicizzato in SQLite (FTS5): ~5’500 leggi federali, 134’223 articoli per versione linguistica, cronologia completa delle modifiche. Legislazione cantonale specchiata da 23 portali cantonali diretti più l\'aggregatore LexFind (18’800+ atti, 469’000+ articoli, aggiornati ogni mese). Lookup di articolo in <1 ms.',
       leg_ex_label_law:'Legge federale (locale)',
       leg_ex_label_cantonal:'Cantonale (Portali + LexFind)',
       leg_ex_label_browse:'Modifiche recenti',
@@ -742,7 +712,7 @@ OCL.init({
     rm:{
       kicker:'Sfegliar · decisiuns',
       h1:'Decisiuns giudizialas svizras',
-      subtitle:'Il pli grond set da datas avert da decisiuns giudizialas svizras da tut las dretgiras federalas e 26 chantuns. Tschertgar directamain cun AI u telechargiar il set da datas cumplain.',
+      subtitle:'Il pli grond set da datas avert da decisiuns giudizialas svizras da tut las dretgiras federalas e 26 chantuns — plus access direct a ~5’500 leschas federalas e 18’800+ acts chantunals. Tschertgar directamain cun AI u telechargiar il set da datas cumplain.',
       loading:'Chargiar', kpi_decisions:'Decisiuns', kpi_courts:'Dretgiras',
       federal:'Federal', cantonal:'Chantuns', cantons:'Chantuns', access:'Access a las datas', browse:'Navigar',
       th_court:'Dretgira', th_canton:'Chantun', th_decisions:'Decisiuns', th_updated:'Datas novas', th_languages:'Linguas',
@@ -756,23 +726,20 @@ OCL.init({
       access_webui_desc:'Interfatscha da chat locala — far dumondas en lingua natirala, obtegnir respostas cun decisiuns citadas. Funcziuna sin tes computer cun Claude, OpenAI, Gemini u models locals via Ollama (senza clav API).',
       access_featured_title:'Tschertgar cun AI',
       access_featured_desc:'Tschertgar sur 1’040’000+ decisiuns giudizialas svizras en lingua natirala. Chattar sentenziuns relevantas, persequitar citaziuns tranter decisiuns, analisar tendenzas giurisprudenzialas e rediger notizias da perscrutaziun.',
-      access_setup_desktop:'Claude Desktop',
-      access_setup_code:'Claude Code',
-      access_remote_label:'Remote (recumandà)', access_local_label:'Local (offline)',
+      access_remote_label:'Remote (recumandà)', access_local_label:'Local (offline)', access_endpoint_label:'Endpoint',
       access_remote_desc:'Direct disponibel, adina actual. Nagin download necessari.',
       access_local_desc:'Controlla cumplaina, funcziuna offline. ~65 GB, 30–60 min installaziun.',
-      access_chatgpt_steps:'Settings → Apps → Advanced settings → activar Developer mode → Create app → num \"Swiss Caselaw\", collar l’URL sutvart, auth: None. En il chat: + → Developer mode → tscherner l’app.',
-      access_plan_note:'Claude: Pro, Max, Team u Enterprise (Desktop) / mintga plan (Code). ChatGPT: Plus, Pro, Team, Enterprise u Edu. Gemini CLI: gratuit.',
+      access_plan_note:'Claude: mintga plan, era Free. ChatGPT: MCP cumplain sin Business, Enterprise ed Edu; Pro mo cun dretgs da lectura/fetch. Gemini CLI: gratuit. Pass per pass per client: <a href="/mcp/">opencaselaw.ch/mcp/</a>.',
       access_local_note:'Cumpatibl cun mintga client MCP. Il modus local cuntegna utensils per actualisar la banca da datas.',
       access_local_clone:'Clonar → installar → registrar cun in client MCP',
       access_local_setup:'Guida d\'installaziun cumplaina →',
       examples_heading:'Tge ch\'è pussaivel suenter la connexiun:',
       cap_search:'Tschertgar decisiuns en lingua natirala — tenor plaid-clav, tema, artitgel da lescha u concept giuridic',
       cap_lookup:'Retscherchar mintga decisiun per numer da dossier — cun text cumplain e metadatas',
-      cap_laws:'Consultar il text actual da ~5’000 leschas federalas (125’000+ artitgels, DE/FR/IT) — e tschertgar 26’000+ actas chantunalas',
+      cap_laws:'Consultar il text actual da ~5’500 leschas federalas (134’223 artitgels per versiun linguistica) — e tschertgar 18’800+ actas chantunalas',
       leg_title:'Leschas federalas e chantunalas',
       leg_badge:'via MCP',
-      leg_desc:'Endpoint SPARQL da Fedlex spieglà mintga mais ed indexà en SQLite (FTS5): ~5’000 leschas federalas, 125’000+ artitgels en DE/FR/IT, cronologia cumpletta da midadas. Legislaziun chantunala via l\'aggregatur LexFind cun cache stratifitgà (tschertga 24 h, resoluziun SR 30 dis). Lookup d\'artitgels en <1 ms.',
+      leg_desc:'Endpoint SPARQL da Fedlex spieglà mintga mais ed indexà en SQLite (FTS5): ~5’500 leschas federalas, 134’223 artitgels per versiun linguistica, cronologia cumpletta da midadas. Legislaziun chantunala spieglada da 23 portals chantunals directs plus l\'aggregatur LexFind (18’800+ acts, 469’000+ artitgels, actualisà mintga mais). Lookup d\'artitgels en <1 ms.',
       leg_ex_label_law:'Lescha federala (local)',
       leg_ex_label_cantonal:'Chantunal (LexFind)',
       leg_ex_label_browse:'Midadas recentas',
@@ -787,7 +754,7 @@ OCL.init({
     en:{
       kicker:'Browse · Decisions',
       h1:'Swiss court decisions',
-      subtitle:'The largest open dataset of Swiss court decisions from all federal courts and 26 cantons — plus direct access to 5,516 federal laws and 15,722 cantonal enactments. Search instantly with AI or download the full dataset.',
+      subtitle:'The largest open dataset of Swiss court decisions from all federal courts and 26 cantons — plus direct access to 5,500+ federal laws and 18,800+ cantonal enactments. Search instantly with AI or download the full dataset.',
       loading:'Loading', kpi_decisions:'Decisions', kpi_courts:'Courts',
       federal:'Federal', cantonal:'Cantonal', cantons:'Cantons', access:'Access the Data', browse:'Browse',
       th_court:'Court', th_canton:'Canton', th_decisions:'Decisions', th_updated:'New Data', th_languages:'Languages',
@@ -801,23 +768,20 @@ OCL.init({
       access_webui_desc:'Local chat interface — ask questions in natural language, get answers with cited decisions. Runs on your machine with Claude, OpenAI, Gemini, or local models via Ollama (no API key needed).',
       access_featured_title:'Search with AI',
       access_featured_desc:'Search over 1,040,000 Swiss court decisions in natural language. Find relevant cases, trace citations between decisions, analyze legal trends, and draft research memos.',
-      access_setup_desktop:'Claude Desktop',
-      access_setup_code:'Claude Code',
-      access_remote_label:'Remote (recommended)', access_local_label:'Local (offline)',
+      access_remote_label:'Remote (recommended)', access_local_label:'Local (offline)', access_endpoint_label:'Endpoint',
       access_remote_desc:'Instant, always current. No download needed.',
       access_local_desc:'Full control, works offline. ~65 GB disk, 30–60 min setup.',
-      access_chatgpt_steps:'Settings → Apps → Advanced settings → enable Developer mode → Create app → name \"Swiss Caselaw\", paste URL below, auth: None. In chat: + → Developer mode → select app.',
-      access_plan_note:'Claude: Pro, Max, Team, or Enterprise (Desktop) / any plan (Code). ChatGPT: Plus, Pro, Team, Enterprise, or Edu. Gemini CLI: free.',
+      access_plan_note:'Claude: every plan, including Free. ChatGPT: full MCP on Business, Enterprise and Edu; Pro is read/fetch only. Gemini CLI: free. Step-by-step per client: <a href="/mcp/">opencaselaw.ch/mcp/</a>.',
       access_local_note:'Works with any MCP client. Local mode includes database update tools.',
       access_local_clone:'Clone → install → register with any MCP client',
       access_local_setup:'Full setup guide →',
       examples_heading:'What you can do after connecting:',
       cap_search:'Search decisions in natural language — by keyword, topic, statute, or legal concept',
       cap_lookup:'Look up any decision by docket number — with full text and metadata',
-      cap_laws:'Retrieve the current text of 5,516 federal laws (~133,468 articles, DE/FR/IT) — and search 15,722 cantonal enactments',
+      cap_laws:'Retrieve the current text of 5,500+ federal laws (134,223 articles per language version) — and search 18,800+ cantonal enactments',
       leg_title:'Federal & Cantonal Legislation',
       leg_badge:'via MCP',
-      leg_desc:'Fedlex SPARQL endpoint mirrored monthly and indexed in SQLite (FTS5): 5,516 federal laws, ~133,468 articles in DE/FR/IT, full amendment history. Cantonal legislation locally mirrored from LexFind (~30,000 acts, monthly refresh, live API as fallback). Article lookup in <1 ms.',
+      leg_desc:'Fedlex SPARQL endpoint mirrored monthly and indexed in SQLite (FTS5): 5,500+ federal laws, 134,223 articles per language version, full amendment history. Cantonal legislation mirrored from 23 direct cantonal portals plus LexFind (18,800+ acts, 469,000+ articles, monthly refresh). Article lookup in <1 ms.',
       leg_ex_label_law:'Federal law (local)',
       leg_ex_label_cantonal:'Cantonal (Portale + LexFind)',
       leg_ex_label_browse:'Recent amendments',

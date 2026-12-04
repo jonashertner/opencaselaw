@@ -37,7 +37,7 @@ configs:
 
 **1,040,000+ published decision records (900,000+ unique decisions) from Swiss federal, cantonal, and regulatory bodies.**
 
-*Figures as of 2026-07-24 — refreshed daily; live counts at [opencaselaw.ch](https://opencaselaw.ch).*
+*Figures as of 2026-12-03 — refreshed daily; live counts at [opencaselaw.ch](https://opencaselaw.ch).*
 
 Full text, structured metadata, extracted case-citation references, and daily updates. The dataset contains German, French, and Italian decisions; the export schema also reserves `rm` for Romansh.
 
@@ -50,21 +50,21 @@ Full text, structured metadata, extracted case-citation references, and daily up
 
 ## Dataset Summary
 
-The largest open collection of Swiss court decisions: 1,040,000+ decision records from 137 federal, cantonal, regulatory, and international courts, scraped from official publication channels. These records represent 900,000+ unique decisions: the Romandie portals (GE, VD) and a few others publish one ruling under two identifiers (procedure number + decision number), so ~141,000 rows are cross-identifier duplicate representations, which we retain and link rather than delete. New decisions are added every night.
+The largest open collection of Swiss court decisions: 1,040,000+ decision records from 137 federal, cantonal, regulatory, and international courts, scraped from official publication channels. These records represent 900,000+ unique decisions: the Romandie portals (GE, VD) and a few others publish one ruling under two identifiers (procedure number + decision number), so 129,654 rows are cross-identifier duplicate representations, which we retain and link rather than delete. New decisions are added every night.
 
 - **20+ federal courts and bodies**: BGer, BVGer, BStGer, BPatGer, BGE, FINMA, WEKO, EDÖB, MKG (Militärkassationsgericht), VPB/JAAC series (1987–2017), Sports Tribunal, and more
-- **~20,400 archived official pages under `ch_vb`**: Bundesblatt, Amtliches Bulletin 1982–1999 and Amtliche Sammlung pages, counted in the record totals above. They are not rulings and are a separate set from the 2,502 VPB/JAAC rows in the same file: their dates are unreliable, all are tagged `language=de` though many are French or Italian, and they cite as "Bundesverwaltung &lt;docket&gt;"
-- **80+ cantonal courts** across all 26 cantons
-- **ECHR/EGMR**: 847 Swiss-respondent judgments (HUDOC) + every ECtHR Chamber and Grand Chamber judgment of importance 1–3 against any respondent state (8,275 judgments, French or English). Not part of this CC0 dedication — see the note below.
-- **Current decision languages**: German (463,012; 46.7%), French (446,869; 45.1%), Italian (81,796; 8.2%); the export schema also reserves `rm`, and `en` for the ECtHR judgments whose only authoritative text is English (those rows are excluded from this export)
+- **15,836 archived official rows under `ch_vb`**: 2,502 VPB/JAAC rulings (1987–2017) plus 13,334 restored Bundesblatt and Amtliche Sammlung pages, counted in the record totals above. The pages are not rulings; their dates are unreliable, all are tagged `language=de` though many are French or Italian, and they cite as "Bundesverwaltung &lt;docket&gt;". The Amtliches Bulletin pages were removed from `ch_vb` on 2026-12-02 — those verbatim debates are now served live via `search_debates` / `get_debate`, not as bulk Parquet.
+- **104 cantonal courts** across all 26 cantons
+- **ECHR/EGMR**: 9,699 ECtHR judgments in total — every Chamber and Grand Chamber judgment of importance 1–3 against any respondent state, French or English — of which 1,540 have Switzerland as respondent (BGE-published EGMR translations plus HUDOC Switzerland-tagged judgments). Not part of this CC0 dedication — see the note below.
+- **Current decision languages**: French (487,228; 46.7%), German (471,496; 45.2%), Italian (83,694; 8.0%); the export schema also reserves `rm`, and `en` for the ECtHR judgments whose only authoritative text is English (those rows are excluded from this export)
 - **Temporal range**: 1875–present (BGE historical vol. 1 from 1875)
-- **10 million extracted case-citation references** (9.65 million resolved, with confidence scores)
-- **12.4 million statute-decision links** in `graph/statute_references.parquet` (e.g., which decisions cite Art. 41 OR)
+- **10 million extracted case-citation references** (~9.9 million resolved, with confidence scores)
+- **~12.5 million statute-decision links** in `graph/statute_references.parquet` (e.g., which decisions cite Art. 41 OR)
 - **34 structured fields** per decision in Parquet; 27 in the FTS5 search index
 
 **What this Parquet dataset contains:** the decisions corpus (`data/`), the citation and statute-reference graph (`graph/`), and structured decision sections (`structure/`). `structure/` is refreshed only when its export fits the nightly build's time budget, so it can lag `data/` by days; the live sidecar behind the MCP tools is always current.
 
-**Not included as bulk Parquet — served live via the [MCP API](https://mcp.opencaselaw.ch) and [dashboard](https://opencaselaw.ch):** the full **law texts** and **legislative materials**. These are queried in real time (`get_law`, `search_laws`, `get_legislation`, `get_materialien`) and sourced from Fedlex SPARQL (5,546 federal laws / ~134,400 articles in each of DE/FR/IT), direct cantonal-portal scraping with LexFind fallback (16,400 cantonal laws / 381,725 articles), and verbatim federal Materialien: the Bundesblatt documents (Federal Council Botschaften, Berichte and Stellungnahmen, parliamentary committee reports, Erlassentwürfe; complete against Fedlex since 1999, 1850–1999 being added from the Federal Archives scans) and the federal Vernehmlassungen (every Fedlex consultation since 1993 with its Erläuternde Berichte, Vorlagen, Ergebnisberichte and Stellungnahmen, plus the FOJ legislative projects), alongside references for ~33,000 statute articles, digests for BV and BGFA, and Amtliches-Bulletin debate transcripts for the BV. The statute-decision *links* above are included in the download; the article *texts* are not.
+**Not included as bulk Parquet — served live via the [MCP API](https://mcp.opencaselaw.ch) and [dashboard](https://opencaselaw.ch):** the full **law texts** and **legislative materials**. These are queried in real time (`get_law`, `search_laws`, `get_legislation`, `get_materialien`) and sourced from Fedlex SPARQL (5,548 federal laws / 134,223 articles in each of DE/FR/IT), direct cantonal-portal scraping with LexFind fallback (18,806 cantonal laws / 469,707 articles), and verbatim federal Materialien: the Bundesblatt documents (Federal Council Botschaften, Berichte and Stellungnahmen, parliamentary committee reports, Erlassentwürfe; complete against Fedlex since 1999, 1850–1999 being added from the Federal Archives scans) and the federal Vernehmlassungen (every Fedlex consultation since 1993 with its Erläuternde Berichte, Vorlagen, Ergebnisberichte and Stellungnahmen, plus the FOJ legislative projects), alongside references for ~33,000 statute articles, digests for BV and BGFA, and Amtliches-Bulletin debate transcripts for the BV. The statute-decision *links* above are included in the download; the article *texts* are not.
 
 ## Quick Start
 
@@ -126,21 +126,22 @@ curl "https://datasets-server.huggingface.co/info?dataset=voilaj/swiss-caselaw"
 
 ### Full-text search via MCP
 
-Connect the dataset to Claude, ChatGPT, Cursor, Gemini, Grok, or any MCP client for natural-language search over all 1,040,000+ decisions, statute lookup, citation graph traversal, legislative history, and more. The MCP server exposes **44 tools total — 42 in remote (public) mode**; the 2 local-only `update_database` / `check_update_status` tools are hidden when REMOTE_MODE=True. Tools include verbatim head-note retrieval (`get_regeste`), structured Erwägung-paragraph access (`get_erwaegung`), full decision-structure decomposition (`get_decision_structure`), and a closed-corpus citation-integrity toolkit (`cite`, `check_claim_support`, `attest_response`) that audits every reference, statute, quotation, decision date, and — opt-in — proposition-grounding before an answer ships. The architecture defends against the two empirically-measured legal-LLM failure classes: **hallucination** (Dahl, Magesh, Suzgun & Ho, *Large Legal Fictions*, Journal of Legal Analysis 16(1) 2024 — 58–88 % of legal queries to general-purpose LLMs produced fabricated authority, range across ChatGPT-4 to Llama-2; the follow-up Magesh et al. *Hallucination-Free?* study, Journal of Empirical Legal Studies 22 (2025), measured 17–33 % on commercial legal-RAG tools) and **reasoning error** (Butler & Butler, *Legal RAG Bench*, arXiv:2603.01710, 2026 — citation real, source retrieved, proposition unsupported).
+Connect the dataset to Claude, ChatGPT, Cursor, Gemini, Grok, or any MCP client for natural-language search over all 1,040,000+ decisions, statute lookup, citation graph traversal, legislative history, and more. The MCP server exposes **47 tools total — 45 in remote (public) mode**; the 2 local-only `update_database` / `check_update_status` tools are hidden when REMOTE_MODE=True. Tools include verbatim head-note retrieval (`get_regeste`), structured Erwägung-paragraph access (`get_erwaegung`), full decision-structure decomposition (`get_decision_structure`), and a closed-corpus citation-integrity toolkit (`cite`, `check_claim_support`, `attest_response`) that audits every reference, statute, quotation, decision date, and — opt-in — proposition-grounding before an answer ships. The architecture defends against the two empirically-measured legal-LLM failure classes: **hallucination** (Dahl, Magesh, Suzgun & Ho, *Large Legal Fictions*, Journal of Legal Analysis 16(1) 2024 — 58–88 % of legal queries to general-purpose LLMs produced fabricated authority, range across ChatGPT-4 to Llama-2; the follow-up Magesh et al. *Hallucination-Free?* study, Journal of Empirical Legal Studies 22 (2025), measured 17–33 % on commercial legal-RAG tools) and **reasoning error** (Butler & Butler, *Legal RAG Bench*, arXiv:2603.01710, 2026 — citation real, source retrieved, proposition unsupported).
 
 **Remote (no download needed):**
 
 ```bash
 # Claude Code
-claude mcp add swiss-caselaw --transport sse https://mcp.opencaselaw.ch
+claude mcp add --transport http swiss-caselaw https://mcp.opencaselaw.ch
 
-# Claude Desktop: Settings → Connectors → Add custom connector → https://mcp.opencaselaw.ch
+# Claude (web/desktop/mobile): Customize → Connectors → Add custom connector → https://mcp.opencaselaw.ch
 
-# ChatGPT: Settings → Apps → Developer mode → Create app → https://mcp.opencaselaw.ch/sse (auth: None)
-# Recommended with GPT-5.3
+# ChatGPT: Plugins → + → Add custom MCP server → https://mcp.opencaselaw.ch (auth: None)
 
-# Gemini CLI: add to ~/.gemini/settings.json
-# { "mcpServers": { "swiss-caselaw": { "url": "https://mcp.opencaselaw.ch" } } }
+# Gemini CLI
+gemini mcp add -s user --transport http swiss-caselaw https://mcp.opencaselaw.ch
+# or manually, in ~/.gemini/settings.json:
+# { "mcpServers": { "swiss-caselaw": { "httpUrl": "https://mcp.opencaselaw.ch" } } }
 ```
 
 Search results include enriched metadata: court name (human-readable), court level, legal area, statute articles cited, citation count, and leading-case flag.
@@ -170,22 +171,22 @@ This snapshot is intended for local MCP/server bootstrap tools that want to avoi
 | Metric | Value |
 |--------|-------|
 | Total decision records | 1,040,000+ (live count, updated daily) |
-| Unique decisions | 900,000+ (after cross-identifier linkage; ~141,000 records are duplicate representations, retained and linked) |
+| Unique decisions | 900,000+ (after cross-identifier linkage; 129,654 records are duplicate representations, retained and linked) |
 | Courts | 137 |
 | Temporal range | 1875–present |
 | Average decision length | 22,775 characters |
 | Full text coverage | 100% |
-| Regeste (headnote) coverage | 38.7% |
-| Case-citation references | 9.65 million resolved (10 million extracted) |
-| Statute-decision links | 12.4 million |
-| Federal laws indexed | 5,546 (403,181 articles total / ~134,400 per DE/FR/IT) |
-| Cantonal laws indexed | 16,400 (381,725 articles, direct-scraped + LexFind) |
+| Regeste (headnote) coverage | 37.5% |
+| Case-citation references | ~9.9 million resolved (10 million extracted) |
+| Statute-decision links | ~12.5 million |
+| Federal laws indexed | 5,548 (134,223 articles per DE/FR/IT) |
+| Cantonal laws indexed | 18,806 (469,707 articles, direct-scraped + LexFind) |
 | Laws with Botschaft refs | 2,615 (33,465 articles) |
-| Verbatim Bundesblatt Materialien | 28,100+ documents (DE/FR/IT) / ~2.88M paragraphs; 14,600+ Botschaften plus Berichte, Stellungnahmen, committee reports, Erlassentwürfe; 28,100+ article links |
-| Vernehmlassungen | 2,694 procedures since 1993 / 10,296 documents verbatim (Erläuternde Berichte, Vorlagen, Ergebnisberichte, Stellungnahmen — the latter on Fedlex systematically since 2016) |
+| Verbatim Bundesblatt Materialien | 43,000+ documents (DE/FR/IT) / ~5.5M paragraphs; Botschaften plus Berichte, Stellungnahmen, committee reports, Erlassentwürfe; 33,423 article links |
+| Vernehmlassungen | 2,702 procedures since 1993 / 10,610 documents verbatim (Erläuternde Berichte, Vorlagen, Ergebnisberichte, Stellungnahmen — the latter on Fedlex systematically since 2016) |
 | Legislation texts searchable | 33,000+ (federal + cantonal + intercantonal) |
-| Scholarly commentaries | 1,100+ (OnlineKommentar.ch + OpenLegalCommentary.ch) |
-| MCP tools | 44 total (42 remote in public mode + 2 local-only) |
+| Scholarly commentaries | 1,700+ (OnlineKommentar.ch + OpenLegalCommentary.ch) |
+| MCP tools | 47 total (45 remote in public mode + 2 local-only) |
 
 > Rows from *Federal laws indexed* downward (laws, Bundesblatt Materialien, Vernehmlassungen, legislation texts, commentaries) are **platform figures served live via the MCP API**, not contents of this Parquet download. The Parquet dataset comprises `data/` (decisions), `graph/` (citations + statute-decision links), and `structure/`.
 
@@ -193,11 +194,11 @@ This snapshot is intended for local MCP/server bootstrap tools that want to avoi
 
 | Language | Count | Share |
 |----------|-------|-------|
-| German (de) | 463,012 | 46.7% |
-| French (fr) | 446,869 | 45.1% |
-| Italian (it) | 81,796 | 8.2% |
+| French (fr) | 487,228 | 46.7% |
+| German (de) | 471,496 | 45.2% |
+| Italian (it) | 83,694 | 8.0% |
 
-**Reference graph:** 9.65 million resolved citation edges (10 million extracted) and 12.4 million statute-to-decision links. The most-cited decision is BGE 125 V 351 with 85,108 incoming citations.
+**Reference graph:** ~9.9 million resolved citation edges (10 million extracted) and ~12.5 million statute-to-decision links. The most-cited decision is BGE 125 V 351 with 109,072 incoming citations.
 
 **Search benchmark (frozen offline baseline):** `benchmarks/search_benchmark_2026-03-19_offline_full.json` records a 100-query run against a 1,078,177-row local `decisions.db`, with MRR@10 = 0.4697, Recall@10 = 0.4958, nDCG@10 = 0.5250, and Hit@1 = 0.33. This is a reproducible offline baseline, not a fully provisioned hosted-system score.
 
@@ -276,48 +277,47 @@ Full 34-field Parquet export schema: [`export_parquet.py`](https://github.com/jo
 
 ## Court Coverage
 
-### Federal Courts (20)
+### Federal Courts
 
 | Court | Code | Decisions | Period |
 |-------|------|-----------|--------|
-| Federal Supreme Court (BGer) | `bger` | ~174,000 | 1996–present |
-| Federal Administrative Court (BVGer) | `bvger` | ~91,500 | 2007–present |
-| BGE Leading Cases | `bge` | ~21,200 | 1954–present |
-| BGE Historical (vol. 1–79) | `bge_historical` | ~14,600 | 1875–1953 |
+| Federal Supreme Court (BGer) | `bger` | 195,053 | 1996–present |
+| Federal Administrative Court (BVGer) | `bvger` | 95,536 | 2007–present |
+| BGE Leading Cases (incl. historical vol. 1–79) | `bge` | 35,882 | 1875–present |
 | Federal Admin. Practice (VPB/JAAC) | `ch_vb` | 2,502 | 1987–2017 |
-| Bundesblatt, Amtliches Bulletin and Amtliche Sammlung pages (not rulings, see Dataset Summary) | `ch_vb` | ~20,400 | mixed |
-| Federal Criminal Court (BStGer) | `bstger` | ~11,400 | 2004–present |
-| EDÖB (Data Protection) | `edoeb` | ~1,800 | 1994–present |
+| Bundesblatt and Amtliche Sammlung pages (not rulings, see Dataset Summary) | `ch_vb` | 13,334 | mixed |
+| Federal Criminal Court (BStGer) | `bstger` | 11,954 | 2004–present |
+| EDÖB (Data Protection) | `edoeb` | 1,836 | 1992–present |
 | FINMA | `finma` | ~405 | 2008–present |
-| Militärkassationsgericht (MKG) | `mkg` | 1,244 | 1915–2025 |
-| Federal Patent Court (BPatGer) | `bpatger` | ~189 | 2012–present |
-| Competition Commission (WEKO) | `weko` | ~256 | 2009–present |
-| Sports Tribunal | `ta_sst` | ~49 | 2024–present |
+| Militärkassationsgericht (MKG) | `mkg` | 1,247 | 1915–2025 |
+| Federal Patent Court (BPatGer) | `bpatger` | 204 | 2012–present |
+| Competition Commission (WEKO) | `weko` | 299 | 2009–present |
+| Sports Tribunal | `ta_sst` | 121 | 2024–present |
 
 > **Not included: European Court of Human Rights decisions.** The corpus behind
-> `mcp.opencaselaw.ch` also carries ~9,600 ECtHR decisions (`ecthr_chamber`,
-> `ecthr_committee`, `ecthr_grand_chamber`, `hudoc_ch`, `bge_egmr`). That text is
+> `mcp.opencaselaw.ch` also carries 9,699 ECtHR decisions in total (`ecthr_chamber`,
+> `ecthr_committee`, `ecthr_grand_chamber`, `hudoc_ch`, `bge_egmr`), of which 1,540
+> have Switzerland as respondent. That text is
 > © ECHR-CEDH, reproduced from HUDOC under the Court's own reuse terms
 > (<https://www.echr.coe.int/copyright-and-disclaimer>), and is therefore **not
 > part of this CC0 dedication** — CC0 is a rights waiver, and these are not our
 > rights to waive. The material remains freely searchable and retrievable through
 > the public API and MCP server, with attribution.
 
-### Cantonal Courts (26 cantons, 110 courts)
+### Cantonal Courts (26 cantons, 104 courts)
 
 | Canton | Courts | Decisions | Period |
 |--------|--------|-----------|--------|
-| Genève (GE) | 1 | ~167,000 | 1993–present |
-| Vaud (VD) | 3 | ~155,000 | 1984–present |
-| Zürich (ZH) | 21 | ~81,000 | 1980–present |
-| Ticino (TI) | 1 | ~59,000 | 1995–present |
-| Bern (BE) | 6 | ~20,000 | 2002–present |
-| Basel-Landschaft (BL) | 1 | ~17,000 | 2000–present |
-| Graubünden (GR) | 1 | ~14,400 | 2002–present |
-| Fribourg (FR) | 1 | ~14,100 | 2007–present |
-| St. Gallen (SG) | 7 | ~13,100 | 2001–present |
-| Aargau (AG) | 17 | ~11,800 | 1993–present |
-| Basel-Stadt (BS) | 3 | ~10,100 | 2001–present |
+| Vaud (VD) | 3 | 180,014 | 1969–present |
+| Genève (GE) | 2 | 172,184 | 1908–present |
+| Zürich (ZH) | 23 | 87,225 | 1935–present |
+| Ticino (TI) | 1 | 60,796 | 1922–present |
+| Bern (BE) | 8 | 22,190 | 1962–present |
+| Basel-Landschaft (BL) | 1 | 17,766 | 1980–present |
+| Graubünden (GR) | 1 | 15,301 | 1992–present |
+| St. Gallen (SG) | 8 | 15,100 | 1951–present |
+| Fribourg (FR) | 2 | 14,926 | 2009–present |
+| Aargau (AG) | 18 | 13,624 | 1923–present |
 
 All 26 cantons covered: AG, AI, AR, BE, BL, BS, FR, GE, GL, GR, JU, LU, NE, NW, OW, SG, SH, SO, SZ, TG, TI, UR, VD, VS, ZG, ZH.
 
@@ -329,7 +329,7 @@ Live per-court statistics: **[Dashboard](https://opencaselaw.ch)**
 
 **Federal legislation** — Fedlex SPARQL endpoint (Bundeskanzlei). Mirrored monthly into `statutes.db`; covers every consolidated federal act in DE/FR/IT.
 
-**Cantonal legislation** — dual-source pipeline. **23 cantons** are scraped directly from their official Gesetzessammlungen (LexWork, SIL, ZH OpenData and TI Raccolta delle Leggi — the same publishing systems the cantons themselves operate), parsed natively for clean article-level data. **JU, SZ and VD**, and the ZH acts its portal does not publish, come from PDF extraction via [LexFind.ch](https://www.lexfind.ch). Combined into `cantonal_laws.db` (16,400 laws / 381,725 articles) and federated with `statutes.db` via SQLite FTS5. The live LexFind API also serves as a real-time fallback for SR numbers not yet in the local mirror, and as the discovery catalog for the broader `search_legislation` tool which spans 33,000+ legislation texts including ordinances and intercantonal agreements.
+**Cantonal legislation** — dual-source pipeline. **23 cantons** are scraped directly from their official Gesetzessammlungen (LexWork, SIL, ZH OpenData and TI Raccolta delle Leggi — the same publishing systems the cantons themselves operate), parsed natively for clean article-level data. **JU, SZ and VD**, and the ZH acts its portal does not publish, come from PDF extraction via [LexFind.ch](https://www.lexfind.ch). Combined into `cantonal_laws.db` (18,806 laws / 469,707 articles) and federated with `statutes.db` via SQLite FTS5. The live LexFind API also serves as a real-time fallback for SR numbers not yet in the local mirror, and as the discovery catalog for the broader `search_legislation` tool which spans 33,000+ legislation texts including ordinances and intercantonal agreements.
 
 Decisions appearing in multiple sources are deduplicated by `decision_id` (a deterministic hash of court code + normalized docket number). The version with the longest full text is kept.
 
@@ -364,11 +364,11 @@ See the governance policy for source withdrawals, re-anonymization, and verified
   year={2026},
   url={https://huggingface.co/datasets/voilaj/swiss-caselaw},
   note={1,040,000+ Swiss federal, cantonal, and regulatory decision records (900,000+ unique) with full text,
-        structured metadata, 9.65M resolved citation edges, 12.4M statute links,
-        5,546 federal laws, 16,400 cantonal laws,
-        and legislative history (28,100+ verbatim Bundesblatt documents,
-        2,694 Vernehmlassungen with 10,296 documents).
-        Searchable via 44 MCP tools (42 remote in public mode + 2 local-only) from Claude, ChatGPT, Cursor, Gemini, Grok, or any MCP/function-calling client. Updated daily.}
+        structured metadata, ~9.9M resolved citation edges, ~12.5M statute links,
+        5,548 federal laws, 18,806 cantonal laws,
+        and legislative history (43,000+ verbatim Bundesblatt documents,
+        2,702 Vernehmlassungen with 10,610 documents).
+        Searchable via 47 MCP tools (45 remote in public mode + 2 local-only) from Claude, ChatGPT, Cursor, Gemini, Grok, or any MCP/function-calling client. Updated daily.}
 }
 ```
 

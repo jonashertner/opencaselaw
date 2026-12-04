@@ -24,13 +24,13 @@ Open Swiss case law and legislation for legal research and AI.
 {
   "mcpServers": {
     "opencaselaw": {
-      "url": "https://mcp.opencaselaw.ch/mcp"
+      "url": "https://mcp.opencaselaw.ch"
     }
   }
 }
 ```
 
-No sign-up, no API key, read-only. 42 tools; setup guides for individual
+No sign-up, no API key, read-only. 45 tools; setup guides for individual
 clients are at [opencaselaw.ch/mcp](https://opencaselaw.ch/mcp/).
 
 Using Anthropic's [Claude for Legal plugin](https://github.com/anthropics/knowledge-work-plugins)?
@@ -97,9 +97,9 @@ curl -sG https://mcp.opencaselaw.ch/api/decisions \
 | Resource | Coverage |
 |---|---|
 | Court decisions | 1,040,000+ records, 137 court and source collections, 1875–today |
-| Languages | German, French, Italian (plus English, for the ECtHR judgments whose only authoritative text is English) |
-| Legislation | 5,546 federal laws, 16,400 cantonal laws (all 26 cantons) |
-| Citation graph | ~10M resolved decision-to-decision edges, 12.4M statute references |
+| Languages | French, German, Italian (plus English, for the ECtHR judgments whose only authoritative text is English) |
+| Legislation | 5,548 federal laws, 18,806 cantonal laws (all 26 cantons) |
+| Citation graph | ~9.9M resolved decision-to-decision edges, ~12.5M statute references |
 | Interpretive layers | Federal Council dispatches, commentaries, open-access scholarship, federal administrative practice |
 | Access | Web, MCP, REST, research CLI, daily CC0 Parquet |
 | Licensing | CC0 data, MIT code (ECtHR texts © ECHR-CEDH, see the data card) |
@@ -144,41 +144,41 @@ has been reproduced, fixed and pinned with a regression test. See
 
 Swiss legal research today is **fragmented across paywalls, inaccessible to language models, and prohibitively expensive** for the people who need it most — law students, independent researchers, and anyone outside the major firms. Commercial databases (Weblaw, Swisslex, Legalis) charge hundreds of francs per month and still don't expose a clean API. LLMs hallucinate statute text because they have no authoritative source. Small cantons publish decisions in PDF archives nobody indexes.
 
-OpenCaseLaw fixes this. **Every published Swiss court decision, every federal and cantonal law, the resolved citation graph between them, and 44 MCP tools (42 remote in public mode + 2 local-only) that let any modern LLM act as a Swiss legal research assistant — all free, all open, all refreshed automatically.**
+OpenCaseLaw fixes this. **Every published Swiss court decision, every federal and cantonal law, the resolved citation graph between them, and 47 MCP tools (45 remote in public mode + 2 local-only) that let any modern LLM act as a Swiss legal research assistant — all free, all open, all refreshed automatically.**
 
 ## What you get
 
 **Case law** — 1,040,000+ decision records (900,000+ unique decisions; cross-identifier duplicates retained and linked, never deleted) from 1875 to today across **137 courts**, full text + structured metadata, covering:
 - All 7 federal courts (BGer, BVGer, BStGer, BPatGer, BGE, BGE historical, BGE-EGMR)
-- Federal military court (Militärkassationsgericht / MKG, 1,244 decisions 1915–2025)
+- Federal military court (Militärkassationsgericht / MKG, 1,247 decisions 1915–2025)
 - All 26 cantonal court systems (first, second, and third instance)
 - Regulatory decisions (FINMA, ComCo, FDPIC, IndepBC, ElCom, PostCom, ComCom)
-- **ECHR/EGMR**: the Swiss-respondent material (487 BGE-published EGMR translations, 847 HUDOC Switzerland-tagged) plus every ECtHR Chamber and Grand Chamber judgment of importance 1–3 against any of the 46 respondent states — 8,275 judgments, in French where the Court published a French text and English otherwise. Importance 4 (low-importance and repetitive, which is the entire Committee docket) and admissibility decisions are out of scope.
-- Three official languages: German 463,012 (46.7%), French 446,869 (45.1%), Italian 81,796 (8.2%); schema reserves `rm` for Romansh
+- **ECHR/EGMR**: 9,699 ECtHR judgments in total — every Chamber and Grand Chamber judgment of importance 1–3 against any of the 46 respondent states, in French where the Court published a French text and English otherwise — of which 1,540 have Switzerland as respondent (BGE-published EGMR translations plus HUDOC Switzerland-tagged judgments). Importance 4 (low-importance and repetitive, which is the entire Committee docket) and admissibility decisions are out of scope.
+- Three official languages: French 487,228 (46.7%), German 471,496 (45.2%), Italian 83,694 (8.0%); schema reserves `rm` for Romansh
 - Deduplicated via docket normalisation + content-length-aware merge
-- Updated daily; BGer decisions available within ~15 minutes of court publication
+- Updated nightly via a full rebuild with atomic swap; BGer decisions are typically searchable within 1–2 hours of court publication
 
 **Legislation** — every Swiss law, federal and cantonal, locally mirrored with article-level indexing:
-- 5,546 federal laws / ~134,400 articles in each of DE/FR/IT from the Fedlex SPARQL endpoint
-- 16,400 cantonal laws / 381,725 articles from all 26 cantons, direct-scraped from 23 of them (LexWork covers 19, SIL covers 2, ZH OpenData covers ZH, TI~RL covers TI); LexFind PDFs supply JU, SZ and VD and the ZH acts its portal does not publish
+- 5,548 federal laws / 134,223 articles in each of DE/FR/IT from the Fedlex SPARQL endpoint
+- 18,806 cantonal laws / 469,707 articles from all 26 cantons, direct-scraped from 23 of them (LexWork covers 19, SIL covers 2, ZH OpenData covers ZH, TI~RL covers TI); LexFind PDFs supply JU, SZ and VD and the ZH acts its portal does not publish
 - Unified SQLite FTS5 search federates both corpora; sub-millisecond article lookup
 - Monthly refresh on the 2nd of each month (the day after laws enter into force)
-- 12.4 M resolved links from decisions to individual statute articles
+- ~12.5 M resolved links from decisions to individual statute articles
 
 **Citation graph** — the **only public large-scale citation graph of the Swiss legal system**:
-- 9.65 M resolved decision-to-decision citation edges (10 M extracted) with confidence scores
-- 12.4 M decision-to-statute links resolved against the current consolidated text
+- ~9.9 M resolved decision-to-decision citation edges (10 M extracted) with confidence scores
+- ~12.5 M decision-to-statute links resolved against the current consolidated text
 - Bidirectional lookup, appeal-chain resolution (Instanzenzug), leading-case ranking by citation authority
-- Powers `find_leading_cases`, `find_citations`, `find_appeal_chain`, `analyze_legal_trend` (top: BGE 125 V 351 with 85,108 incoming citations)
+- Powers `find_leading_cases`, `find_citations`, `find_appeal_chain`, `analyze_legal_trend` (top: BGE 125 V 351 with 109,072 incoming citations)
 
-**44 MCP tools (42 remote in public mode + 2 local-only)** — specialised research tools that run in your LLM of choice:
+**47 MCP tools (45 remote in public mode + 2 local-only)** — specialised research tools that run in your LLM of choice:
 - Natural-language decision search (BM25 + synonym expansion + Haiku reranking, **MRR@10 = 0.647** on a 100-query golden set)
 - Leading-case discovery, citation networks, appeal chains, jurisprudence evolution
 - Federal + cantonal law article lookup, full-text search across both — with **colloquial→legal vocabulary expansion** (searching "Vaterschaftsurlaub" finds the statute even though it says "Urlaub des andern Elternteils") and **cross-language cantonal search** (German query finds French/Italian cantonal laws)
 - Doctrine overviews (statute + authority-ranked BGEs + timeline + Botschaft reference)
-- **Legislative history (Materialien)** — 83,958 Botschaft amendment references across 9,139 BBl publications and 33,465 distinct (statute, article) pairs; **verbatim Bundesblatt Materialien** (28,100+ documents in DE/FR/IT, ~2.88M paragraphs: Federal Council Botschaften, Berichte and Stellungnahmen des Bundesrates, parliamentary committee reports, Erlassentwürfe; complete against Fedlex since 1999, 1850–1999 being added from the Federal Archives scans; 28,100+ links to the statute articles they concern) and **every federal Vernehmlassung on Fedlex since 1993** (2,694 procedures with the FOJ legislative projects; 10,296 documents verbatim: Erläuternde Berichte, Vorlagen, Ergebnisberichte, Stellungnahmen — the latter on Fedlex systematically since 2016) accessible via `search_botschaft` (topical FTS5 across the verbatim corpus, filter by `doc_type`), `get_materialien` (the documents and consultations Fedlex links to a law, with the Erläuternder-Bericht passages on an article), `get_article_purpose` (verbatim Botschaft text for a specific article), and `get_article_history` (chronological timeline composing statute + Botschaft + leading cases + commentary); per-article digests (legislative intent, key arguments, design choices, rejected alternatives) for BV and BGFA; parliamentary debate transcripts for the BV. **Full verbatim ingest to ~25K Botschaften via Fedlex SPARQL discovery is scaling.**
+- **Legislative history (Materialien)** — 83,958 Botschaft amendment references across 9,139 BBl publications and 33,465 distinct (statute, article) pairs; **verbatim Bundesblatt Materialien** (43,000+ documents in DE/FR/IT, ~5.5M paragraphs: Federal Council Botschaften, Berichte and Stellungnahmen des Bundesrates, parliamentary committee reports, Erlassentwürfe; complete against Fedlex since 1999, 1850–1999 being added from the Federal Archives scans; 33,423 links to the statute articles they concern) and **every federal Vernehmlassung on Fedlex since 1993** (2,702 procedures with the FOJ legislative projects; 10,610 documents verbatim: Erläuternde Berichte, Vorlagen, Ergebnisberichte, Stellungnahmen — the latter on Fedlex systematically since 2016) accessible via `search_botschaft` (topical FTS5 across the verbatim corpus, filter by `doc_type`), `get_materialien` (the documents and consultations Fedlex links to a law, with the Erläuternder-Bericht passages on an article), `get_article_purpose` (verbatim Botschaft text for a specific article), and `get_article_history` (chronological timeline composing statute + Botschaft + leading cases + commentary); per-article digests (legislative intent, key arguments, design choices, rejected alternatives) for BV and BGFA; parliamentary debate transcripts for the BV. **Full verbatim ingest to ~25K Botschaften via Fedlex SPARQL discovery is scaling.**
 - **Decision-structure access** — `get_decision_structure` (Sachverhalt + Erwägungen + Dispositiv + Regeste split), `get_erwaegung` (verbatim Schweizer-citation Einheit, e.g. `get_erwaegung("BGE 136 III 513", "2.3")`), `get_regeste` (official BGer/BVGer/BStGer head-note)
-- Scholarly commentary lookup from OnlineKommentar.ch + OpenLegalCommentary.ch (1,131 commentaries)
+- Scholarly commentary lookup from OnlineKommentar.ch + OpenLegalCommentary.ch (1,700+ commentaries)
 - **Fallbearbeitung exam questions** generated from real BGE fact patterns, with hidden analysis for practice
 - Draft mock decisions from fact patterns (research-only tool for grounding LLM outputs)
 - Structured case briefs (regeste, Sachverhalt, Erwägungen, Dispositiv, cited statutes, authority)
@@ -188,14 +188,14 @@ OpenCaseLaw fixes this. **Every published Swiss court decision, every federal an
 *For LLM users, researchers and developers:*
 - Remote MCP server at `mcp.opencaselaw.ch` (SSE + Streamable HTTP) — 30-second setup in any MCP client (Claude, ChatGPT, Cursor, Gemini, Windsurf)
 - [OpenAI-compatible tool definitions](docs/openai-tools.json) for Grok/xAI and any function-calling LLM API
-- Local MCP server — full offline capability, all 44 tools (the 2 local-only update tools are available offline), ~65 GB disk
+- Local MCP server — full offline capability, all 47 tools (the 2 local-only update tools are available offline), ~65 GB disk
 - [Lightweight research CLI](docs/research-cli.md) — JSON/JSONL, batch input, saved evidence bundles and citation resolution; `pipx install opencaselaw-cli`; source in `clients/python/`
 - REST API with [interactive documentation](https://mcp.opencaselaw.ch/api/docs) (Swagger UI + OpenAPI spec)
 - Bulk Parquet download via the [HuggingFace dataset](https://huggingface.co/datasets/voilaj/swiss-caselaw) (~7 GB)
 - Live dashboard + browsing UI at [opencaselaw.ch](https://opencaselaw.ch)
 
 *For legal practitioners drafting documents — curated practitioner surface:*
-- [**Word add-in**](https://word.opencaselaw.ch/install.html) — Search decisions and insert **correctly-formatted Swiss legal citations** directly in Word (no copy-paste). Click an Erwägung to insert it with the correct sub-citation; click a law § to insert that alinea. Free **Audit** scans the whole document for fabricated citations and bad pinpoints (deterministic, no LLM). **Pro tier** (Stripe-billed, CHF 5/month, 25 AI calls/day shared, always-on client-side PII redaction — pattern-based, scope and limits at [word.opencaselaw.ch/privacy.html](https://word.opencaselaw.ch/privacy.html)) adds four AI tools: **Verify** (single citation vs. full-text decision), **Strengthen** (paragraph x-ray with leading-case suggestions ranked by citation-graph centrality + commentary excerpts), **Find Support** (locate decisions that back an unsupported statement, scored 0–100), and **Reflect** (literary mirror on the whole document — one canonical work that frames the same human dilemma + one reflective question). Exposes ~8 of the 44 MCP tools (42 remote in public mode + 2 local-only) through the REST API, tuned for the write-your-brief workflow.
+- [**Word add-in**](https://word.opencaselaw.ch/install.html) — Search decisions and insert **correctly-formatted Swiss legal citations** directly in Word (no copy-paste). Click an Erwägung to insert it with the correct sub-citation; click a law § to insert that alinea. Free **Audit** scans the whole document for fabricated citations and bad pinpoints (deterministic, no LLM), and stays free. The **Pro** AI tools — **Verify**, **Strengthen**, **Find Support**, and **Reflect** — are discontinued: checkout closed 2026-11-26, and existing subscriptions run through the end of their paid period (the last ends 2026-12-23). Exposes a subset of the 45 remote MCP tools (47 including the 2 local-only) through the REST API, tuned for the write-your-brief workflow.
 
 **Performance you can defend in a paper**:
 
@@ -203,9 +203,9 @@ OpenCaseLaw fixes this. **Every published Swiss court decision, every federal an
 |---|---|
 | Decision search quality | MRR@10 = 0.647 (online) / 0.470 (offline reproducible) · **+102 %** over baseline |
 | Article lookup latency | < 1 ms (local FTS5) |
-| BGer publication → searchable | ~15 min (was 24 h pre-poller) |
-| Daily full-text rebuild | ~5 h, zero downtime (atomic swap) |
-| Citation-to-decision resolution | 9.65 M edges resolved (10 M extracted) |
+| BGer publication → searchable | typically 1–2 h (was 24 h pre-poller) |
+| Full-text rebuild | nightly, zero downtime (atomic swap) |
+| Citation-to-decision resolution | ~9.9 M edges resolved (10 M extracted) |
 
 ---
 
@@ -219,12 +219,12 @@ There are eight ways to use it, depending on what you need:
 
 | Method | For whom | What you get |
 |--------|----------|-------------|
-| [**Search with AI**](#1-search-with-ai) | Everyone | Natural-language search in Claude, ChatGPT, Cursor, or Gemini — instant access, no download, full 24-tool surface |
+| [**Search with AI**](#1-search-with-ai) | Everyone | Natural-language search in Claude, ChatGPT, Cursor, or Gemini — instant access, no download, full 45-tool surface |
 | [**Citation Analysis**](#citation-graph-tools) | Legal scholars, researchers | Leading cases, citation networks, appeal chains, jurisprudence trends over time |
-| [**Statute Lookup**](#statute-lookup-tools) | Legal professionals | Full article text from 5,546 federal laws and 16,400 cantonal laws, federated FTS5, sub-millisecond lookup |
+| [**Statute Lookup**](#statute-lookup-tools) | Legal professionals | Full article text from 5,548 federal laws and 18,806 cantonal laws, federated FTS5, sub-millisecond lookup |
 | [**Legislation Search**](#legislation-tools) | Legal professionals | LexFind-backed discovery search with `fetch_top_n_texts` for single-call natural-language workflows |
 | [**Education tools**](#education-tools) | Law students, instructors | Structured case briefs, doctrine timelines, real-BGE exam questions with hidden analysis |
-| [**Word Add-in**](https://word.opencaselaw.ch/install.html) | Legal practitioners writing briefs | Insert formatted Swiss citations into Word · click Erwägung / § to insert with correct sub-reference · free **Audit** (5-rail citation check) · **Pro** (CHF 5/mo, 25 AI calls/day): **Verify** (citation vs. full text) · **Strengthen** (paragraph x-ray + leading-case suggestions) · **Find Support** (decisions backing a statement) · **Reflect** (literary mirror) — curated ~8-tool subset |
+| [**Word Add-in**](https://word.opencaselaw.ch/install.html) | Legal practitioners writing briefs | Insert formatted Swiss citations into Word · click Erwägung / § to insert with correct sub-reference · free **Audit** (5-rail citation check). The **Pro** AI tools (Verify, Strengthen, Find Support, Reflect) are discontinued — checkout closed, existing subscriptions run through their paid period |
 | [**REST API / Download**](#2-download-the-dataset) | Developers, data scientists, NLP researchers | Research REST API, bulk Parquet download via HuggingFace (~7 GB) |
 | [**Web UI**](https://opencaselaw.ch) | Everyone | Live dashboard with corpus stats, daily delta, top movers, multilingual browsing |
 
@@ -234,7 +234,7 @@ There are eight ways to use it, depending on what you need:
 
 ## 1. Search with AI
 
-The dataset comes with an [MCP server](https://modelcontextprotocol.io) whose exact tool surface is deployment-dependent. Local deployments expose all 44 tools; remote mode omits the 2 local-only update tools (`update_database`, `check_update_status`) for 42 remote tools. You ask a question in natural language; the tool runs a full-text search and returns matching decisions with snippets.
+The dataset comes with an [MCP server](https://modelcontextprotocol.io) whose exact tool surface is deployment-dependent. Local deployments expose all 47 tools; remote mode omits the 2 local-only update tools (`update_database`, `check_update_status`) for 45 remote tools. You ask a question in natural language; the tool runs a full-text search and returns matching decisions with snippets.
 
 ### Remote vs. local
 
@@ -242,7 +242,7 @@ The dataset comes with an [MCP server](https://modelcontextprotocol.io) whose ex
 |---|---|---|
 | **Setup** | 30 seconds | 30–60 minutes |
 | **Disk** | None | ~65 GB |
-| **Tools** | 38 (no local update tools) | 40, including `update_database` and `check_update_status` |
+| **Tools** | 45 (no local update tools) | 47, including `update_database` and `check_update_status` |
 | **Freshness** | Nightly (automatic) | Manual |
 | **Offline** | No | Yes |
 | **Requires** | Claude, ChatGPT, or Gemini CLI (see plans below) | Any MCP client |
@@ -255,66 +255,50 @@ Connect directly to the hosted MCP server — no data download, no local databas
 
 > **What the hosted server records.** Your queries are logged: tool, parameters **including the query text**, timestamp, client class and a rotating session identifier, and query text is kept indefinitely in an access-restricted private research archive used to improve search and train our own models. **No IP address is stored with a query**, there is no account or login, and the session identifier changes with every connection. Full details, in five languages: **[Privacy notice](https://opencaselaw.ch/datenschutz/)**. If your queries are confidential — or you are sending them on behalf of clients — use Option B below and run the corpus locally, where nothing leaves your machine.
 
-**Claude.ai / Claude Desktop** (easiest):
+**Claude (web, desktop, mobile)** (easiest):
 
-1. Open **Settings** → **Connectors**
+1. Open **Customize** → **Connectors**
 2. Click **"Add custom connector"**
-3. Paste `https://mcp.opencaselaw.ch`
+3. Name it `opencaselaw`, paste `https://mcp.opencaselaw.ch`
 4. Click **Add**
 
-Same steps in the browser (claude.ai) and the desktop app. No Node.js, no config files, no downloads.
+Direct link: [claude.ai/customize/connectors](https://claude.ai/customize/connectors). Same steps in the browser and the desktop app; once added on web or desktop it also appears in the mobile apps. No Node.js, no config files, no downloads.
 
-> Available on Pro, Max, Team, and Enterprise plans. For the free plan, use Claude Code or the [manual JSON config](#alternative-manual-json-config-if-custom-connectors-arent-available).
+> Available on every plan. The Free plan allows one custom connector. On Team/Enterprise, an Owner enables custom connectors first under Organization settings → Connectors → Add → Custom → Web.
 
 **Claude Code:**
 
 ```bash
-claude mcp add swiss-caselaw --transport sse https://mcp.opencaselaw.ch
+claude mcp add --transport http swiss-caselaw https://mcp.opencaselaw.ch
 ```
-
-<details>
-<summary>Alternative: manual JSON config (if custom connectors aren't available)</summary>
-
-Add to `claude_desktop_config.json` ([Node.js](https://nodejs.org) required):
-
-```json
-{
-  "mcpServers": {
-    "swiss-caselaw": {
-      "command": "npx",
-      "args": ["-y", "mcp-remote", "https://mcp.opencaselaw.ch"]
-    }
-  }
-}
-```
-
-Restart Claude Desktop after saving.
-
-</details>
 
 **ChatGPT:**
 
-1. Open **Settings** → **Apps** → **Advanced settings** → enable **Developer mode**
-2. Click **Create app** → name it `Swiss Caselaw`, paste `https://mcp.opencaselaw.ch/sse`, auth: None
-3. In any chat: click **+** → **Developer mode** → select **Swiss Caselaw**
+1. **Plugins** → **"+"** → **"Add custom MCP server"**
+2. Name it `Swiss Caselaw`; under Connection, paste `https://mcp.opencaselaw.ch`; Authentication: **None**
+3. Tick **"I understand and want to continue"** → **"Create as a plugin"**
 
-> Available on Plus, Pro, Team, Enterprise, and Edu plans. Recommended with GPT-5.3 (GPT-5.4 does not currently support MCP tool invocation).
+> Full MCP on Business, Enterprise and Edu plans (an admin may need to allow it); Pro can connect custom MCP servers with read/fetch permissions. All OpenCaseLaw tools are read-only.
 
 **Gemini CLI:**
 
-Add to `~/.gemini/settings.json`:
+```bash
+gemini mcp add -s user --transport http swiss-caselaw https://mcp.opencaselaw.ch
+```
+
+Or manually, add to `~/.gemini/settings.json`:
 
 ```json
 {
   "mcpServers": {
     "swiss-caselaw": {
-      "url": "https://mcp.opencaselaw.ch"
+      "httpUrl": "https://mcp.opencaselaw.ch"
     }
   }
 }
 ```
 
-Restart Gemini CLI after saving. No account plan required — Gemini CLI is free.
+No account plan required — Gemini CLI is free. (`httpUrl` means Streamable HTTP; `url` means the deprecated SSE transport. There is no `type` key. Without `-s user` the CLI command writes to the current project's `.gemini/settings.json` instead of your user settings.)
 
 **Google ADK (Agent Development Kit):**
 
@@ -322,20 +306,14 @@ Build a Gemini-powered agent with access to all tools:
 
 ```python
 from google.adk.agents import LlmAgent
-from google.adk.tools import MCPToolset
-from mcp.client.sse import SseConnectionParams
+from google.adk.tools.mcp_tool import McpToolset
+from google.adk.tools.mcp_tool.mcp_session_manager import StreamableHTTPConnectionParams
 
 agent = LlmAgent(
-    model="gemini-3.1-pro",
+    model="gemini-3.8-flash",
     name="swiss_law_agent",
     instruction="You are a Swiss legal research assistant.",
-    tools=[
-        MCPToolset(
-            connection_params=SseConnectionParams(
-                url="https://mcp.opencaselaw.ch/sse",
-            ),
-        ),
-    ],
+    tools=[McpToolset(connection_params=StreamableHTTPConnectionParams(url="https://mcp.opencaselaw.ch"))],
 )
 ```
 
@@ -513,7 +491,7 @@ All data stays on your machine. No API calls are made during search — the MCP 
 
 - **`decisions_fts`** — an FTS5 virtual table that mirrors 7 text columns from `decisions`: `court`, `canton`, `docket_number`, `language`, `title`, `regeste`, and `full_text`. FTS5 builds an inverted index over these columns, enabling sub-second full-text search across 1M+ decisions. The tokenizer is `unicode61 remove_diacritics 2`, which handles accented characters across German, French, Italian, and Romansh. Insert/update/delete triggers keep the FTS index in sync with the main table automatically.
 
-**Why ~58 GB.** The full text of 962K+ court decisions averages ~15 KB per decision. The FTS5 inverted index adds overhead for every unique token, its position, and the column it appears in. This is a known trade-off: FTS5 indexes over large text corpora are substantially larger than the source data, but they enable instant ranked search without external infrastructure.
+**Why ~58 GB.** The full text of 900,000+ unique court decisions averages ~15 KB per decision. The FTS5 inverted index adds overhead for every unique token, its position, and the column it appears in. This is a known trade-off: FTS5 indexes over large text corpora are substantially larger than the source data, but they enable instant ranked search without external infrastructure.
 
 **Search pipeline.** When you search, the server:
 
@@ -625,7 +603,7 @@ The AI calls the MCP tools automatically — you see the search results inline a
 
 ### Citation graph tools
 
-Four tools expose the **reference graph**: 9.65 million resolved decision-to-decision citation edges (10 million extracted) and 12.4 million statute references. These require the graph database (`output/reference_graph.db`); if it's not available, the tools return a message instead of failing.
+Four tools expose the **reference graph**: ~9.9 million resolved decision-to-decision citation edges (10 million extracted) and ~12.5 million statute references. These require the graph database (`output/reference_graph.db`); if it's not available, the tools return a message instead of failing.
 
 **`find_citations`** — Given a decision, show its outgoing citations (what it references) and incoming citations (what references it). Each resolved citation includes the target decision's metadata and a confidence score. Unresolved references (e.g., older decisions not in the dataset) appear with their raw reference text.
 
@@ -685,8 +663,8 @@ Parameters: `query` (optional text), `law_code` + `article` (optional statute), 
 
 Two tools provide direct access to **Swiss law text** from the local mirror, covering both federal and cantonal jurisdictions with article-level FTS5 indexing and sub-millisecond lookup:
 
-- **Federal:** 5,546 laws / ~134,400 articles in each of DE/FR/IT from the [Fedlex](https://www.fedlex.admin.ch) SPARQL endpoint, mirrored monthly into `statutes.db`. Covers every consolidated federal act in German, French, and Italian.
-- **Cantonal:** 16,400 laws / 381,725 articles in `cantonal_laws.db`, sourced via two layers:
+- **Federal:** 5,548 laws / 134,223 articles in each of DE/FR/IT from the [Fedlex](https://www.fedlex.admin.ch) SPARQL endpoint, mirrored monthly into `statutes.db`. Covers every consolidated federal act in German, French, and Italian.
+- **Cantonal:** 18,806 laws / 469,707 articles in `cantonal_laws.db`, sourced via two layers:
   - **Direct portal scraping (primary)** — 23 cantons whose official Gesetzessammlungen are published via the LexWork, SIL, ZH OpenData, or TI Raccolta delle Leggi platforms (AG, AI, AR, BE, BL, BS, FR, GE, GL, GR, LU, NE, NW, OW, SG, SH, SO, TG, TI, UR, VS, ZG, ZH). The HTML is parsed natively — no PDF extraction, no OCR — yielding clean article-level data.
   - **LexFind PDF fallback** — refreshed monthly for JU, SZ and VD, which have no direct scraper, and for the ZH acts its portal does not publish. PDFs from [LexFind.ch](https://www.lexfind.ch) are extracted with PyMuPDF and segmented into articles. Bilingual secondary-language passes for BE / FR / VS / GR.
   - Combined and federated via SQLite FTS5 with the federal table.
@@ -872,7 +850,7 @@ from datasets import load_dataset
 # Load a single court (~170k decisions, ~800 MB)
 bger = load_dataset("voilaj/swiss-caselaw", data_files="data/bger.parquet")
 
-# Load all courts (~900K decisions, ~6.5 GB download)
+# Load all courts (~1M decisions, ~7 GB download)
 ds = load_dataset("voilaj/swiss-caselaw", data_files="data/*.parquet")
 ```
 
@@ -1033,7 +1011,7 @@ Then install at least one LLM provider SDK:
 
 ```bash
 pip install anthropic        # for Claude
-pip install openai           # for OpenAI / GPT-4o / local models via Ollama
+pip install openai           # for OpenAI / GPT / local models via Ollama
 pip install google-genai     # for Google Gemini
 ```
 
@@ -1161,41 +1139,43 @@ Full 34-field Parquet export schema: [`export_parquet.py`](export_parquet.py)
 
 | Court | Code | Decisions | Period | Source |
 |-------|------|-----------|--------|--------|
-| Federal Supreme Court (BGer) | `bger` | ~173,000 | 1996–present | bger.ch |
-| BGE Leading Cases | `bge` | ~45,000 | 1954–present | bger.ch CLIR |
-| Federal Administrative Court (BVGer) | `bvger` | ~91,000 | 2007–present | bvger.ch |
+| Federal Supreme Court (BGer) | `bger` | 195,053 | 1996–present | bger.ch |
+| BGE Leading Cases (incl. historical vol. 1–79) | `bge` | 35,882 | 1875–present | bger.ch CLIR |
+| Federal Administrative Court (BVGer) | `bvger` | 95,536 | 2007–present | bvger.ch |
 | Federal Admin. Practice (VPB/JAAC) | `ch_vb` | 2,502 | 1987–2017 | amtsdruckschriften.bar.admin.ch (Bundesarchiv; frozen, the series ended 2018) |
-| Bundesblatt, Amtliches Bulletin and Amtliche Sammlung pages (not rulings: dates unreliable, all tagged `language=de` though many are French or Italian, cited as "Bundesverwaltung &lt;docket&gt;") | `ch_vb` | ~20,400 | mixed | same archive (frozen; restored 2026-10-31) |
-| Federal Criminal Court (BStGer) | `bstger` | ~11,000 | 2004–present | bstger.weblaw.ch |
-| EDÖB (Data Protection) | `edoeb` | ~1,200 | 1994–present | edoeb.admin.ch |
+| Bundesblatt and Amtliche Sammlung pages (not rulings: dates unreliable, all tagged `language=de` though many are French or Italian, cited as "Bundesverwaltung &lt;docket&gt;") | `ch_vb` | ~13,334 | mixed | same archive (frozen; the Amtliches Bulletin pages were removed on 2026-12-02 — those verbatim debates are now served via `search_debates` / `get_debate`) |
+| Federal Criminal Court (BStGer) | `bstger` | 11,954 | 2004–present | bstger.weblaw.ch |
+| EDÖB (Data Protection) | `edoeb` | 1,836 | 1992–present | edoeb.admin.ch |
 | FINMA | `finma` | ~1,200 | 2008–2024 | finma.ch |
-| ECHR (Swiss cases, BGer-published) | `bge_egmr` | ~475 | 1974–present | bger.ch CLIR |
-| ECHR Switzerland (HUDOC) | `hudoc_ch` | 834 | 1959–present | HUDOC API |
-| ECtHR Chamber judgments | `ecthr_chamber` | 7,761 | 1960–present (FR or EN) | HUDOC API |
-| ECtHR Grand Chamber | `ecthr_grand_chamber` | 514 | 1960–present (FR or EN) | HUDOC API |
+| ECHR (Swiss cases, BGer-published) | `bge_egmr` | 494 | 1979–present | bger.ch CLIR |
+| ECHR Switzerland (HUDOC) | `hudoc_ch` | 860 | 1979–present | HUDOC API |
+| ECtHR Chamber judgments | `ecthr_chamber` | 7,828 | 1960–present (FR or EN) | HUDOC API |
+| ECtHR Grand Chamber | `ecthr_grand_chamber` | 517 | 1960–present (FR or EN) | HUDOC API |
 | ECtHR Committee judgments | `ecthr_committee` | 0 — importance 4, out of scope | | HUDOC API |
-| Militärkassationsgericht (MKG) | `mkg` | 1,244 | 1915–2025 | oa.admin.ch + alexandria.ch |
-| Federal Patent Court (BPatGer) | `bpatger` | ~190 | 2012–present | bpatger.ch |
-| Competition Commission (WEKO) | `weko` | ~120 | 2009–present | weko.admin.ch |
-| Sports Tribunal | `ta_sst` | ~50 | 2024–present | ta-sst.ch |
-| Federal Council | `ch_bundesrat` | ~15 | 2012–present | bj.admin.ch |
+| Militärkassationsgericht (MKG) | `mkg` | 1,247 | 1915–2025 | oa.admin.ch + alexandria.ch |
+| Federal Patent Court (BPatGer) | `bpatger` | 204 | 2012–present | bpatger.ch |
+| Competition Commission (WEKO) | `weko` | 299 | 2009–present | weko.admin.ch |
+| Sports Tribunal | `ta_sst` | 121 | 2024–present | ta-sst.ch |
+| Federal Council | `ch_bundesrat` | 19 | 2012–present | bj.admin.ch |
+
+The federal + ECtHR rows above total 9,699 ECtHR judgments, of which 1,540 have Switzerland as respondent.
 
 ### Cantonal courts
 
-77 courts across all 26 cantons. The largest cantonal collections:
+104 courts across all 26 cantons. The largest cantonal collections:
 
 | Canton | Courts | Decisions | Period |
 |--------|--------|-----------|--------|
-| Vaud (VD) | 3 | ~155,000 | 1984–present |
-| Zürich (ZH) | 20 | ~126,000 | 1980–present |
-| Genève (GE) | 1 | ~116,000 | 1993–present |
-| Ticino (TI) | 1 | ~58,000 | 1995–present |
-| St. Gallen (SG) | 7 | ~35,000 | 2001–present |
-| Graubünden (GR) | 1 | ~29,000 | 2002–present |
-| Basel-Landschaft (BL) | 1 | ~26,000 | 2000–present |
-| Bern (BE) | 6 | ~26,000 | 2002–present |
-| Aargau (AG) | 18 | ~21,000 | 1993–present |
-| Basel-Stadt (BS) | 3 | ~19,000 | 2001–present |
+| Vaud (VD) | 3 | 180,014 | 1969–present |
+| Genève (GE) | 2 | 172,184 | 1908–present |
+| Zürich (ZH) | 23 | 87,225 | 1935–present |
+| Ticino (TI) | 1 | 60,796 | 1922–present |
+| Bern (BE) | 8 | 22,190 | 1962–present |
+| Basel-Landschaft (BL) | 1 | 17,766 | 1980–present |
+| Graubünden (GR) | 1 | 15,301 | 1992–present |
+| St. Gallen (SG) | 8 | 15,100 | 1951–present |
+| Fribourg (FR) | 2 | 14,926 | 2009–present |
+| Aargau (AG) | 18 | 13,624 | 1923–present |
 
 All 26 cantons covered: AG, AI, AR, BE, BL, BS, FR, GE, GL, GR, JU, LU, NE, NW, OW, SG, SH, SO, SZ, TG, TI, UR, VD, VS, ZG, ZH.
 

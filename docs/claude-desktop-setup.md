@@ -10,66 +10,75 @@ There are two options: **remote** (no download, instant access) or **local** (of
 
 Connect to the hosted server. No data download, no Python, no 65 GB disk usage.
 
-### Claude Desktop / claude.ai
+### Claude (web, desktop, mobile)
 
-**Plan required:** Pro, Max, Team, or Enterprise.
+**Plan required:** every plan. The Free plan allows one custom connector. On Team/Enterprise, an Owner enables custom connectors first under Organization settings → Connectors → Add → Custom → Web.
 
-1. Open **Settings** → **Connectors**
+1. Open **Customize** → **Connectors**
 2. Click **"Add custom connector"**
-3. Paste `https://mcp.opencaselaw.ch`
+3. Name it `opencaselaw`, paste `https://mcp.opencaselaw.ch`
 4. Click **Add**
 
-Same steps in the browser (claude.ai) and the desktop app. No Node.js, no config files.
+Direct link: [claude.ai/customize/connectors](https://claude.ai/customize/connectors). Same steps in the browser (claude.ai) and the desktop app; once added on web or desktop it also appears in the mobile apps. No Node.js, no config files.
 
 ### Claude Code
 
 Any plan. One command:
 
 ```bash
-claude mcp add swiss-caselaw --transport sse https://mcp.opencaselaw.ch
+claude mcp add --transport http swiss-caselaw https://mcp.opencaselaw.ch
 ```
 
 ### ChatGPT
 
-Custom remote MCP servers connect through ChatGPT's **Developer mode** (full MCP connector support, currently in beta). This exposes opencaselaw's full tool surface (`search_decisions`, `get_decision`, `get_law`, …) in a normal chat.
+Custom remote MCP servers connect through ChatGPT's **Plugins** flow. This exposes opencaselaw's full tool surface (`search_decisions`, `get_decision`, `get_law`, …) in a normal chat.
 
-**Plan required:** Plus, Pro, Business, Enterprise, or Education (web only). On Enterprise/Education an admin/owner must turn Developer mode on for the workspace first.
+**Plan required:** full MCP on Business, Enterprise and Edu (an admin may need to allow it); Pro can connect custom MCP servers with read/fetch permissions. Web only. Plus is not mentioned by OpenAI's own documentation.
 
 **One-time setup:**
 
-1. Open **Settings** → **Apps & Connectors** → **Advanced settings** → enable **Developer mode**
-2. Back on **Apps & Connectors**, click **Create** (next to Advanced settings)
-3. Enter name: `Swiss Caselaw`
-4. Paste MCP server URL: `https://mcp.opencaselaw.ch`
-5. Set authentication to **No authentication** → click **Create**
+1. Open **Plugins** → **"+"** → **"Add custom MCP server"**
+2. Name it `Swiss Caselaw`; under Connection, paste the MCP server URL: `https://mcp.opencaselaw.ch`
+3. Set Authentication to **None**
+4. Tick **"I understand and want to continue"** → **"Create as a plugin"**
 
-The new connector appears under **Drafts**; open it to see the tools pulled from the server, and use **Refresh** there if the tool list ever changes.
+You don't need to turn on Developer mode first — that older path (Settings → Apps → Advanced settings → Developer mode → Create) is now OpenAI's "legacy custom app configuration" and is no longer the documented route.
 
-**To use in a chat:** click the **+** button → **Developer mode** → select **Swiss Caselaw**. ChatGPT shows a confirmation prompt before any write action — opencaselaw is read-only, so all of its tools are safe to allow.
+**To use in a chat:** click the **+** button → select **Swiss Caselaw**. ChatGPT shows a confirmation prompt before any write action — opencaselaw is read-only, so all of its tools are safe to allow.
 
-> **Which ChatGPT models can use it:** custom connectors work with the **Instant** and **Thinking** models (incl. Thinking High / "extended"). They do **not** work with **Pro** models — OpenAI does not pass custom connectors/actions to the Pro models (or the o-series). So if the connector "disappears" or is never called, check the model picker: switch from **Pro** to **Thinking** for heavy reasoning over Swiss law with the connector attached. This is an OpenAI platform limitation, not an opencaselaw one.
+> **Transport:** the URL above serves both Streamable HTTP and legacy SSE; ChatGPT connects over Streamable HTTP. No API key — the server is public.
 
-> **Transport:** ChatGPT supports both SSE and Streamable HTTP; the URL above serves SSE and connects directly. No API key — the server is public.
-
-> **ChatGPT Deep Research is supported.** The server exposes the two read-only tools deep research requires — `search` (query → ranked `{id, title, url}` results) and `fetch` (id → full decision text) — alongside the richer `search_decisions` / `get_decision` that regular chats use. Add the connector the same way (Developer mode, above), then select it as a source in a Deep Research prompt. (Deep research only calls `search`/`fetch`; in a normal chat ChatGPT uses the full tool set.)
+> **ChatGPT Deep Research is supported.** The server exposes the two read-only tools deep research requires — `search` (query → ranked `{id, title, url}` results) and `fetch` (id → full decision text) — alongside the richer `search_decisions` / `get_decision` that regular chats use. Add the connector the same way (above), then select it as a source in a Deep Research prompt. Search/fetch tools are no longer required by ChatGPT; the server still offers them for deep research and company-knowledge use cases. (Deep research only calls `search`/`fetch`; in a normal chat ChatGPT uses the full tool set.)
 
 ### Gemini CLI
 
 Free, no account plan required.
 
-Add to `~/.gemini/settings.json`:
+```bash
+gemini mcp add -s user --transport http swiss-caselaw https://mcp.opencaselaw.ch
+```
+
+Or manually, add to `~/.gemini/settings.json`:
 
 ```json
 {
   "mcpServers": {
     "swiss-caselaw": {
-      "url": "https://mcp.opencaselaw.ch"
+      "httpUrl": "https://mcp.opencaselaw.ch"
     }
   }
 }
 ```
 
-Restart Gemini CLI after saving.
+Restart Gemini CLI after saving. In Gemini CLI, `httpUrl` means Streamable HTTP and `url` means the deprecated SSE transport — there is no `type` key. Without `-s user` the `gemini mcp add` command writes to the current project's `.gemini/settings.json` rather than your user settings.
+
+### Gemini Enterprise
+
+An admin adds it in the Gemini Enterprise console: **Apps** → *[the app]* → **Connected data stores** → **New data store** → **Custom MCP Server**. Streamable HTTP only.
+
+### Gemini app (gemini.google.com)
+
+Custom MCP servers are in a limited rollout (US, English, personal Google AI Pro/Ultra accounts) and are **not** available in Switzerland. Use Gemini CLI instead.
 
 ### Google ADK (Agent Development Kit)
 
@@ -81,20 +90,14 @@ pip install google-adk mcp
 
 ```python
 from google.adk.agents import LlmAgent
-from google.adk.tools import MCPToolset
-from mcp.client.sse import SseConnectionParams
+from google.adk.tools.mcp_tool import McpToolset
+from google.adk.tools.mcp_tool.mcp_session_manager import StreamableHTTPConnectionParams
 
 agent = LlmAgent(
-    model="gemini-3.1-pro",
+    model="gemini-3.8-flash",
     name="swiss_law_agent",
     instruction="You are a Swiss legal research assistant.",
-    tools=[
-        MCPToolset(
-            connection_params=SseConnectionParams(
-                url="https://mcp.opencaselaw.ch/sse",
-            ),
-        ),
-    ],
+    tools=[McpToolset(connection_params=StreamableHTTPConnectionParams(url="https://mcp.opencaselaw.ch"))],
 )
 ```
 
@@ -102,36 +105,38 @@ The agent auto-discovers the tools exposed by that deployment (`search_decisions
 
 ### Google Gen AI SDK
 
-Use MCP tools directly with the Gemini API without the full ADK framework:
+Use MCP tools directly with the Gemini API without the full ADK framework. MCP sessions are passed as tools (experimental) rather than via a dedicated `McpTool` type:
 
 ```bash
 pip install google-genai mcp
 ```
 
 ```python
+import asyncio
 from google import genai
-from google.genai import types
-from mcp.client.sse import SseClientTransport
+from mcp import ClientSession
+from mcp.client.streamable_http import streamablehttp_client
 
-client = genai.Client()
-tools = types.Tool(mcp_tool=types.McpTool(
-    server=types.McpToolServer(
-        url="https://mcp.opencaselaw.ch/sse",
-    ),
-))
+async def main():
+    client = genai.Client()  # reads GEMINI_API_KEY
+    async with streamablehttp_client("https://mcp.opencaselaw.ch") as (read, write, _):
+        async with ClientSession(read, write) as session:
+            await session.initialize()
+            response = await client.aio.models.generate_content(
+                model="gemini-3.8-flash",
+                contents="Find leading BGer decisions on Art. 41 OR",
+                config=genai.types.GenerateContentConfig(tools=[session]),
+            )
+            print(response.text)
 
-response = client.models.generate_content(
-    model="gemini-3.1-pro",
-    contents="What are the leading cases on Art. 8 EMRK?",
-    config=types.GenerateContentConfig(tools=[tools]),
-)
+asyncio.run(main())
 ```
 
 The SDK handles tool discovery and execution automatically. See the [Gen AI SDK docs](https://googleapis.github.io/python-genai/) for details.
 
 ### Other MCP clients
 
-The server uses the SSE (Server-Sent Events) transport at `https://mcp.opencaselaw.ch`. Any MCP client that supports remote SSE servers can connect using this URL. No authentication required.
+The server answers Streamable HTTP (recommended) and legacy SSE on the root URL `https://mcp.opencaselaw.ch` (also on `/mcp` and `/sse`). Any MCP client that supports one of these transports can connect using the root URL. No authentication required.
 
 ### Verify it works
 
@@ -142,31 +147,6 @@ After connecting, try asking:
 You should see search results with matched decisions, snippets, and metadata.
 
 > The `update_database` and `check_update_status` tools are not available on the remote server — the dataset is updated automatically every night.
-
-<details>
-<summary>Alternative: manual JSON config for Claude Desktop (if custom connectors aren't available on your plan)</summary>
-
-Requires [Node.js 18+](https://nodejs.org).
-
-Add to your `claude_desktop_config.json`:
-
-- **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
-- **Windows**: `%APPDATA%\Claude\claude_desktop_config.json`
-
-```json
-{
-  "mcpServers": {
-    "swiss-caselaw": {
-      "command": "npx",
-      "args": ["-y", "mcp-remote", "https://mcp.opencaselaw.ch"]
-    }
-  }
-}
-```
-
-Restart Claude Desktop after saving.
-
-</details>
 
 ### Works with the Claude for Legal plugin
 
@@ -427,7 +407,7 @@ Once connected, just ask questions in natural language. Examples:
 | *"Search for BVGer asylum cases involving Eritrea"* | Searches Federal Administrative Court asylum decisions |
 | *"Look up BGE 133 I 106"* | Fetches that specific leading case with full text |
 | *"Find decisions citing Art. 8 BV"* | Searches for decisions that reference this constitutional article |
-| *"How many decisions does each court have?"* | Shows statistics across all 89 courts |
+| *"How many decisions does each court have?"* | Shows statistics across all 137 courts |
 | *"Draft a legal analysis of whether X constitutes Y"* | Builds a research outline grounded in actual case law |
 | *"Get a case brief for BGE 133 III 121"* | Structured brief: Sachverhalt, key Erwägungen, statutes, authority, related cases |
 | *"Explain the doctrine of Art. 41 OR"* | Statute text + authority-ranked BGEs + doctrine timeline |
@@ -467,27 +447,33 @@ Returns a real BGE fact pattern adapted as a Fallbearbeitung scenario. The appli
 
 ### Available tools
 
-| Tool | What it does |
-|------|-------------|
-| `search_decisions` | Full-text search with filters (court, canton, language, date range) |
-| `get_decision` | Fetch one decision by docket number (e.g., `6B_1234/2025`) or ID |
-| `list_courts` | List all 89 courts with decision counts and date ranges |
-| `get_statistics` | Aggregate statistics by court, canton, or year |
-| `find_citations` | Show what a decision cites and what cites it |
-| `find_appeal_chain` | Trace the appeal chain (Instanzenzug) across court levels |
-| `find_leading_cases` | Find the most-cited decisions for a topic or statute |
-| `analyze_legal_trend` | Year-by-year decision counts for a statute or topic |
-| `draft_mock_decision` | Legal research outline grounded in case law and statutes |
-| `get_case_brief` | Structured case brief: Sachverhalt, key Erwägungen, statutes, authority, related cases |
-| `get_doctrine` | Statute text + authority-ranked BGEs + doctrine timeline for any statute or concept |
-| `generate_exam_question` | Real BGE fact pattern as Fallbearbeitung exercise with hidden analysis |
-| `get_law` | Look up a Swiss federal law by SR number or abbreviation |
-| `search_laws` | Full-text search across Swiss federal law articles |
-| `search_legislation` | Search 30,000+ Swiss legislative texts (federal + all 26 cantons) via LexFind.ch |
-| `get_legislation` | Get details for a specific law by LexFind ID or SR number |
-| `browse_legislation_changes` | Browse recent legislation changes for a canton or federal level |
-| `update_database` | Download the latest data from HuggingFace *(local only)* |
-| `check_update_status` | Check progress of a running database update *(local only)* |
+45 tools on the remote server, 47 in local mode (the 2 marked *local only* below). Grouped by purpose:
+
+**Decisions & search** — `search`, `fetch` (the two deep-research/company-knowledge tools), `search_decisions`, `get_decision`, `get_decisions`, `list_courts` (all 137 courts, with decision counts and date ranges), `get_statistics`
+
+**Citations & precedent** — `find_citations`, `find_appeal_chain`, `find_leading_cases`, `analyze_legal_trend`
+
+**Decision structure & verbatim text** — `get_decision_structure`, `get_erwaegung`, `find_relevant_erwaegung`, `get_regeste`
+
+**Citation-integrity toolkit** — `check_claim_support`, `attest_response`, `cite`
+
+**Education & drafting** — `draft_mock_decision`, `get_case_brief`, `get_doctrine`, `generate_exam_question`
+
+**Statutes** — `get_law`, `search_laws`
+
+**Commentaries** — `get_commentary`, `search_commentaries`
+
+**Open-access scholarship** — `search_scholarship`, `get_scholarship`, `find_scholarship_citing_statute`, `find_scholarship_citing_decision`, `list_scholarship_sources`, `get_scholarship_full_text`
+
+**Legislative history (Materialien)** — `get_materialien`, `search_materialien`, `get_article_purpose`, `get_article_history`, `search_botschaft`
+
+**Parliament** — `search_debates`, `get_debate` (verbatim Amtliches Bulletin debates), `get_business` (every Geschäft since 1995 with its Vorstoss text and the Federal Council's answer)
+
+**Legislation discovery (LexFind-backed)** — `search_legislation`, `get_legislation`, `browse_legislation_changes`
+
+**Federal administrative practice** — `search_practice`, `get_practice`
+
+**Local only** — `update_database` (download the latest data from HuggingFace), `check_update_status` (check progress of a running database update)
 
 ---
 

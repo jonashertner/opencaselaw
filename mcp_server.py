@@ -58,7 +58,7 @@ Tools exposed:
     get_statistics    — Aggregate statistics by court, canton, year,
                         language.
     find_citations    — Show what a decision cites and what cites it.
-                        Uses the reference graph (9.65M citation edges).
+                        Uses the reference graph (~9.9M citation edges).
     find_leading_cases — Find most-cited decisions for a topic or statute.
     analyze_legal_trend — Year-by-year decision counts for jurisprudence
                         evolution analysis.
@@ -15999,18 +15999,18 @@ server = Server(
     version=SERVER_VERSION,
     instructions=(
         "Swiss legal research platform: 1,040,000+ published decisions from "
-        "federal + cantonal courts, ~9,600 European Court of Human Rights "
+        "federal + cantonal courts, ~9,700 European Court of Human Rights "
         "judgments — the Swiss-respondent material (BGE-published EGMR "
         "translations, HUDOC.CH) plus every ECtHR Chamber and Grand Chamber "
         "judgment of importance 1-3 against any of the 46 respondent states, "
         "in French or English, "
-        "5,546 federal laws (Fedlex SPARQL), 16,400 cantonal laws (direct "
+        "5,548 federal laws (Fedlex SPARQL), 18,800 cantonal laws (direct "
         "portal scraping for 23 cantons + LexFind for JU, SZ, VD and ZH's gaps), "
-        "1,100+ scholarly commentaries, verbatim federal Materialien — "
-        "28,100+ Bundesblatt documents (Federal Council Botschaften, Berichte "
+        "1,700+ scholarly commentaries, verbatim federal Materialien — "
+        "43,000+ Bundesblatt documents (Federal Council Botschaften, Berichte "
         "and Stellungnahmen, parliamentary committee reports, Erlassentwürfe; "
-        "complete since 1999, 1850-1999 being added; ~2.88M paragraphs) and "
-        "2,694 Vernehmlassungen since 1993 with 10,296 documents (Erläuternde "
+        "complete since 1999, 1850-1999 being added; ~5.5M paragraphs) and "
+        "2,702 Vernehmlassungen since 1993 with 10,610 documents (Erläuternde "
         "Berichte, Vorlagen, Ergebnisberichte, Stellungnahmen), via "
         "search_botschaft and get_materialien — "
         + ("the Amtliches Bulletin (verbatim debates of the Nationalrat, "
@@ -16022,7 +16022,7 @@ server = Server(
            "since 1995 with its Vorstoss text and the Federal Council's answer "
            "via get_business — "
            if CURIA_VISTA_DB_PATH.exists() else "") +
-        "federal administrative practice — Verwaltungspraxis, 13,000+ documents: "
+        "federal administrative practice — Verwaltungspraxis, 19,000+ documents: "
         "BSV Wegleitungen, Kreisschreiben, Rundschreiben and Mitteilungen for "
         "AHV/IV/EL/EO/FamZ/BVG (every retained version, DE/FR/IT), "
         "OAK BV Weisungen and Mitteilungen for BVG supervision (every version, with Informationsschreiben and Anhörungsentwürfe, DE/FR/IT), "
@@ -16067,17 +16067,17 @@ server = Server(
         "General Comments and General Recommendations (source='un_gc', FR/EN) — via "
         "search_practice / get_practice, plus, under court='ch_vb', two separate sets: the VPB/JAAC "
         "series 1987–2017 (2,502 rulings and legal opinions of the federal administration, full "
-        "text, cited as VPB <number>) and ~20,400 archived pages of the Bundesblatt, the Amtliches "
-        "Bulletin 1982–1999 and the Amtliche Sammlung, which are not rulings: their dates are "
+        "text, cited as VPB <number>) and 13,334 restored archived pages of the Bundesblatt and "
+        "the Amtliche Sammlung, which are not rulings: their dates are "
         "unreliable, all are tagged language=de though many are French or Italian, and they cite "
         "as 'Bundesverwaltung <docket>', "
-        "legal scholarship: open-access literature from 30 Swiss sources and Swiss "
+        "legal scholarship: open-access literature from 28 Swiss sources and Swiss "
         "legal prints since 1471, plus 140,000+ library-catalogue records of Swiss "
         "legal publications (bibliographic data only) "
         "(thousands with full-text — see find_scholarship_citing_decision and "
         "find_scholarship_citing_statute for the bidirectional bridge), "
         "structured federal decisions (Sachverhalt/Erwägungen/Dispositiv), "
-        "and the citation graph (9.65M resolved decision-to-decision edges from "
+        "and the citation graph (~9.9M resolved decision-to-decision edges from "
         "10M extracted citations). Updated daily. "
         "Languages: DE, FR, IT — tools handle cross-language matching "
         "automatically.\n\n"
@@ -16377,10 +16377,10 @@ server = Server(
         "published a French text, otherwise English. Low-importance / "
         "repetitive judgments (importance 4, which is the whole Committee "
         "docket) and admissibility decisions are out of scope.\n"
-        "  - bge_egmr           — Swiss BGE-published translations (487, since 1969)\n"
-        "  - hudoc_ch           — HUDOC cases tagged Switzerland (847)\n"
-        "  - ecthr_chamber      — ECtHR Chamber judgments (~7,760)\n"
-        "  - ecthr_grand_chamber — Grand Chamber (~514, the highest authority)\n"
+        "  - bge_egmr           — Swiss BGE-published translations (494, since 1969)\n"
+        "  - hudoc_ch           — HUDOC cases tagged Switzerland (860)\n"
+        "  - ecthr_chamber      — ECtHR Chamber judgments (~7,828)\n"
+        "  - ecthr_grand_chamber — Grand Chamber (~517, the highest authority)\n"
         "  - ecthr_committee    — EMPTY. The Committee decides repetitive\n"
         "      cases and every one of its judgments is importance 4, so none\n"
         "      is in scope. Do not filter on it; use ecthr_chamber.\n"
@@ -32292,7 +32292,7 @@ def _list_tools() -> list[Tool]:
             description=(
                 "Use this tool to find COURT DECISIONS (Rechtsprechung): "
                 "1,040,000+ Swiss federal and cantonal decisions plus "
-                "~2,800 ECtHR decisions concerning Switzerland. Full-text "
+                "9,700 ECtHR judgments, 1,540 of them concerning Switzerland. Full-text "
                 "search with keywords, phrases (in quotes), Boolean "
                 "operators (AND, OR, NOT), prefix matching (word*), docket "
                 "lookup (6B_1234/2025) and column-scoped search "
@@ -32602,7 +32602,7 @@ def _list_tools() -> list[Tool]:
             outputSchema=_research_output_schema("find_citations"),
             description=(
                 "Given a decision_id, show what it cites and what cites it. "
-                "Uses the reference graph database with 9.65M citation edges. "
+                "Uses the reference graph database with ~9.9M citation edges. "
                 "Returns resolved citations with confidence scores and unresolved references."
             ),
             inputSchema={
@@ -34258,7 +34258,7 @@ def _list_tools() -> list[Tool]:
             name="search_practice",
             title="Search administrative practice",
             description=(
-                "Use this tool for ADMINISTRATIVE PRACTICE (Verwaltungspraxis): Wegleitungen, Kreisschreiben, Weisungen, Rundschreiben, Empfehlungen — agency guidance, not court decisions. 13,000+ documents. Social insurance: BSV, OAK BV, BAG, SECO (ArG, AVIG). Tax and finance: ESTV, FINMA, MROS, SIF. Company law and competition: WEKO, UEK, RAB, EHRA, Stiftungsaufsicht. Asylum: SEM. Environment: BAFU. SchKG: BJ + cantons. Criminal law: WOSTA, SSK-CPS, cantonal prosecutors, BA, BJ Rechtshilfe, concordats, NKVF. Land register and tenancy: EGBA, cantonal land registers, BWO tenancy decisions. Cantonal documents: canton=. UN: recommendations to Switzerland (un_uhri), General Comments (un_gc). Returns ranked excerpts; superseded versions collapse to the newest, for past conduct pass include_superseded=true. NOT covered: cantonal Sozialhilfe/SKOS, Prämienverbilligung — say so. UN complaint decisions: search_decisions(court='untb_*'). VPB/JAAC 1987–2017: search_decisions(court='ch_vb')."
+                "Use this tool for ADMINISTRATIVE PRACTICE (Verwaltungspraxis): Wegleitungen, Kreisschreiben, Weisungen, Rundschreiben, Empfehlungen — agency guidance, not court decisions. 19,000+ documents. Social insurance: BSV, OAK BV, BAG, SECO (ArG, AVIG). Tax and finance: ESTV, FINMA, MROS, SIF. Company law and competition: WEKO, UEK, RAB, EHRA, Stiftungsaufsicht. Asylum: SEM. Environment: BAFU. SchKG: BJ + cantons. Criminal law: WOSTA, SSK-CPS, cantonal prosecutors, BA, BJ Rechtshilfe, concordats, NKVF. Land register and tenancy: EGBA, cantonal land registers, BWO tenancy decisions. Cantonal documents: canton=. UN: recommendations to Switzerland (un_uhri), General Comments (un_gc). Returns ranked excerpts; superseded versions collapse to the newest, for past conduct pass include_superseded=true. NOT covered: cantonal Sozialhilfe/SKOS, Prämienverbilligung — say so. UN complaint decisions: search_decisions(court='untb_*'). VPB/JAAC 1987–2017: search_decisions(court='ch_vb')."
             ),
             inputSchema={
                 "type": "object",
@@ -37591,7 +37591,7 @@ setInterval(load, 30000);
         description=(
             "Swiss court decisions, statutes, commentaries, scholarship, and citation graph. "
             "1,040,000+ published decisions from Swiss federal, cantonal, and regulatory bodies, "
-            "5,546 federal laws, 16,400 cantonal acts, 1,100+ commentaries, 51,000+ OA scholarship records."
+            "5,548 federal laws, 18,800 cantonal acts, 1,700+ commentaries, 55,000+ scholarship records."
         ),
         version="1.0.0",
         docs_url="/docs",
@@ -39072,7 +39072,7 @@ setInterval(load, 30000);
 
     @rest_api.get("/citations/{decision_id}", tags=["Citation Graph"],
                   summary="Find citations for a decision",
-                  description="Show what a decision cites and what cites it. Uses the reference graph with 9.65M citation edges.")
+                  description="Show what a decision cites and what cites it. Uses the reference graph with ~9.9M citation edges.")
     async def api_find_citations(
         decision_id: str = PathParam(description="Decision ID (e.g., bger_6B_1_2025)"),
         direction: str = Query("both", description="Citation direction: both, outgoing, or incoming"),
