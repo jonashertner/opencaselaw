@@ -152,12 +152,13 @@ def _call_proposer(prompt: str) -> dict | None:
         import anthropic
         client = anthropic.Anthropic()
         response = client.messages.create(
-            model="claude-sonnet-4-20250514",
-            max_tokens=4000,
+            model="claude-opus-5-5",
+            max_tokens=16000,
             system=PROPOSER_SYSTEM,
             messages=[{"role": "user", "content": prompt}],
         )
-        text = response.content[0].text
+        # Read text blocks by type: current models can open with a thinking block.
+        text = "".join(b.text for b in response.content if b.type == "text")
 
         # Extract JSON from response
         import re

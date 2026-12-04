@@ -14,7 +14,7 @@ class AnthropicProvider(ProviderBase):
     def __init__(self):
         import anthropic
         self.client = anthropic.AsyncAnthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"))
-        self.model = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-5-20250929")
+        self.model = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-4-6")
 
     async def chat(
         self,

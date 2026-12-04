@@ -12,7 +12,7 @@ class OpenAIProvider(ProviderBase):
     def __init__(self):
         from openai import AsyncOpenAI
         self.client = AsyncOpenAI(api_key=os.environ.get("OPENAI_API_KEY"))
-        self.model = os.environ.get("OPENAI_MODEL", "gpt-4o")
+        self.model = os.environ.get("OPENAI_MODEL", "gpt-6.2-sol")
 
     async def chat(
         self,
