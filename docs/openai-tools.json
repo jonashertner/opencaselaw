@@ -1,68 +1,118 @@
 {
-  "_comment": "OpenAI-compatible tool definitions for OpenCaseLaw.ch. Use with any LLM API that supports function calling (xAI/Grok, OpenAI, Ollama, etc.). Auto-generated from _list_tools() in mcp_server.py — do not edit by hand. The REST API base is https://mcp.opencaselaw.ch/api — map each function name to the corresponding endpoint listed in _endpoint_mapping. Tools with endpoint = null are MCP-only and require a Streamable-HTTP / SSE MCP client.",
+  "_comment": "OpenAI-compatible tool definitions for OpenCaseLaw.ch. Use with any LLM API that supports function calling (xAI/Grok, OpenAI, Ollama, etc.). Generated from _list_tools() in mcp_server.py by scripts/build_openai_tools.py; do not edit by hand. The REST API base is https://mcp.opencaselaw.ch/api. Every tool can be called with POST /tool/{name} and a JSON object of its arguments; _endpoint_mapping lists the dedicated route where one exists.",
   "_api_base": "https://mcp.opencaselaw.ch/api",
-  "_tool_count": 39,
+  "_tool_count": 45,
   "_remote_mode_hidden": [
     "check_update_status",
     "update_database"
   ],
   "_endpoint_mapping": {
+    "search": "POST /tool/search",
+    "fetch": "POST /tool/fetch",
     "search_decisions": "GET /decisions",
     "get_decision": "GET /decisions/{decision_id}",
-    "get_case_brief": "GET /case-brief/{case}",
+    "get_decisions": "POST /tool/get_decisions",
     "list_courts": "GET /courts",
     "get_statistics": "GET /statistics",
-    "find_leading_cases": "GET /leading-cases",
-    "get_doctrine": "GET /doctrine",
     "find_citations": "GET /citations/{decision_id}",
     "find_appeal_chain": "GET /appeal-chain/{decision_id}",
+    "find_leading_cases": "GET /leading-cases",
     "analyze_legal_trend": "GET /trends",
-    "get_law": "GET /laws/{abbreviation}",
-    "search_laws": "GET /laws/search",
-    "search_legislation": "GET /legislation/search",
-    "get_legislation": "GET /legislation/{lexfind_id}",
-    "browse_legislation_changes": "GET /legislation/changes",
-    "get_commentary": "GET /commentaries/{abbreviation}",
-    "search_commentaries": "GET /commentaries/search",
-    "get_materialien": "GET /materialien/{law_code}",
-    "search_materialien": "GET /materialien",
-    "generate_exam_question": "GET /exam-question",
     "draft_mock_decision": "POST /mock-decision",
+    "get_case_brief": "GET /case-brief/{case}",
     "get_decision_structure": "GET /structure/{decision_id}",
     "get_erwaegung": "GET /erwaegung/{decision_id}/{e_number}",
     "find_relevant_erwaegung": "GET /relevant-erwaegung/{decision_id}",
-    "get_regeste": "GET /regeste/{decision_id}",
     "get_article_purpose": "GET /article-purpose/{sr_number}/{article}",
-    "get_article_history": "GET /article-history/{sr_number}/{article}",
     "search_botschaft": "GET /search-botschaft",
-    "cite": "GET /cite",
-    "attest_response": "POST /attest",
+    "get_article_history": "GET /article-history/{sr_number}/{article}",
+    "get_regeste": "GET /regeste/{decision_id}",
     "check_claim_support": "POST /verify-claim",
+    "attest_response": "POST /attest",
+    "cite": "GET /cite",
+    "get_doctrine": "GET /doctrine",
+    "generate_exam_question": "GET /exam-question",
+    "get_law": "GET /laws/{abbreviation}",
+    "search_laws": "GET /laws/search",
+    "get_commentary": "GET /commentaries/{abbreviation}",
+    "search_commentaries": "GET /commentaries/search",
     "search_scholarship": "GET /scholarship/search",
     "get_scholarship": "GET /scholarship/{pub_id}",
-    "list_scholarship_sources": "GET /scholarship/sources",
     "find_scholarship_citing_statute": "GET /scholarship/cited-by-statute",
     "find_scholarship_citing_decision": "GET /scholarship/cited-by-decision",
+    "list_scholarship_sources": "GET /scholarship/sources",
     "get_scholarship_full_text": "GET /scholarship-fulltext",
-    "search_practice": null,
-    "get_practice": null
+    "get_materialien": "GET /materialien/{law_code}",
+    "search_materialien": "GET /materialien",
+    "search_debates": "GET /debates",
+    "get_debate": "GET /debates/{debate_id}",
+    "get_business": "GET /business/{business}",
+    "search_legislation": "GET /legislation/search",
+    "get_legislation": "GET /legislation/{lexfind_id}",
+    "browse_legislation_changes": "GET /legislation/changes",
+    "search_practice": "POST /tool/search_practice",
+    "get_practice": "POST /tool/get_practice"
   },
   "tools": [
     {
       "type": "function",
       "function": {
-        "name": "search_decisions",
-        "description": "Search Swiss court decisions AND European Court of Human Rights decisions concerning Switzerland (~2,800 ECHR docs across bge_egmr, hudoc_ch, ecthr_chamber, ecthr_committee, ecthr_grand_chamber) using full-text search. Supports keywords, phrases (in quotes), Boolean operators (AND, OR, NOT), and prefix matching (word*). Filter by court, canton, language, date range, and chamber. Also handles docket number lookup (e.g., 6B_1234/2025) and column-scoped search (regeste:keyword, full_text:keyword). Returns relevance-ranked results enriched with:\n- court_name (human-readable), court_level, legal_area\n- statutes: relevant statute articles (e.g. Art. 41 OR)\n- citation_count: how many decisions cite this one\n- cited_by_results: how many other results cite this one\n- is_leading_case: true for highly-cited authoritative decisions\nUse offset for pagination through large result sets.\n\nTo find the MOST RECENT decisions: omit the query (or set it empty) and use sort='date_desc' with optional court/canton filters. Example: query='', court='bger', sort='date_desc', limit=5. The newest decision dates trail today by weeks or months because courts publish after they decide; that is the courts' lag, not this corpus's, which is updated daily.",
+        "name": "search",
+        "description": "Minimal search tool following the deep-research search/fetch convention. Returns a ranked list of Swiss court decisions matching a query, each as {id, title, url, snippet}. Pair with `fetch` to retrieve a decision's full text by id. General (non-deep-research) clients should prefer `search_decisions`, which exposes filters (court, canton, date, language) and richer metadata. Relevance-ranked, so not the way to the newest rulings: use search_decisions with sort='date_desc' or published_from, and expect the newest decision dates to trail today, since courts publish weeks to months after deciding.",
         "parameters": {
           "type": "object",
           "properties": {
             "query": {
               "type": "string",
-              "description": "Search query. Examples:\n- Simple: Mietrecht Kündigung\n- Phrase: \"Treu und Glauben\"\n- Boolean: Arbeitsrecht AND Kündigung NOT Probezeit\n- Prefix: Verfassung*\n- By docket: 6B_1234/2025\n- By article: \"Art. 8 BV\"\n- Column: regeste:Mietrecht AND full_text:Kündigung"
+              "description": "Natural-language or keyword query."
+            },
+            "limit": {
+              "type": "integer",
+              "description": "Max results (default 10, max 50).",
+              "default": 10
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "fetch",
+        "description": "Minimal fetch tool following the deep-research search/fetch convention. Fetches one Swiss decision's full text by id, returning {id, title, text, url, metadata}. The id comes from a `search` result (a decision_id like bger_6B_1234_2025; a docket number or BGE reference also resolves). General clients should prefer `get_decision`.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Decision id from a search result (decision_id, docket, or BGE reference)."
+            }
+          },
+          "required": [
+            "id"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "search_decisions",
+        "description": "Use this tool to find COURT DECISIONS (Rechtsprechung): 1,040,000+ Swiss federal and cantonal decisions plus 9,700 ECtHR judgments, 1,540 of them concerning Switzerland. Full-text search with keywords, phrases (in quotes), Boolean operators (AND, OR, NOT), prefix matching (word*), docket lookup (6B_1234/2025) and column-scoped search (regeste:keyword). Filter by court, canton, language, date range, chamber. Results are relevance-ranked and enriched with citation counts, statute references and is_leading_case. Use offset to page. Newest decision dates: empty query + sort='date_desc' + court filter; they trail today by weeks or months because courts publish after they decide, which is the courts' lag, not this corpus's. Newly PUBLISHED decisions (alerts): published_from + sort='published_desc'. Not for statutes (search_laws), commentary (search_scholarship), or administrative guidance (search_practice).",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "maxLength": 4000,
+              "description": "Search query. Best results: 3-8 precise terms, one search per legal issue — never paste document text. Max 4,000 chars; input over 500 chars is auto-condensed to its citations + key terms. Examples:\n- Simple: Mietrecht Kündigung\n- Phrase: \"Treu und Glauben\"\n- Boolean: Arbeitsrecht AND Kündigung NOT Probezeit\n- Prefix: Verfassung*\n- By docket: 6B_1234/2025\n- By article: \"Art. 8 BV\"\n- Column: regeste:Mietrecht AND full_text:Kündigung"
             },
             "court": {
               "type": "string",
-              "description": "Filter by court code. Federal: bger, bge, bvger, bstger, bpatger, mkg. European Court of Human Rights (Switzerland): bge_egmr (BGE-published DE translations), hudoc_ch (HUDOC Switzerland-tagged), ecthr_chamber, ecthr_grand_chamber, ecthr_committee. Cantonal: zh_obergericht, be_verwaltungsgericht, etc."
+              "description": "Filter by court code. Federal: bger, bge, bvger, bstger, bpatger, mkg. European Court of Human Rights: bge_egmr (BGE-published DE translations, Swiss cases), hudoc_ch (HUDOC Switzerland-tagged), ecthr_chamber and ecthr_grand_chamber (all respondent states, importance 1-3, FR or EN). ecthr_committee is empty by design — the Committee's docket is entirely importance 4. UN treaty bodies (decisions on individual communications, all States, FR or EN): untb_ccpr, untb_cat, untb_cerd, untb_cedaw, untb_crc, untb_crpd, untb_cescr, untb_ced; unwgad = Working Group on Arbitrary Detention opinions (2010-); canton='CH' for cases against Switzerland. Court of Justice of the EU: cjeu (judgments on the EU acts Swiss courts follow — Brussels/Lugano, Dublin/Schengen, free movement and social security, air passengers, VAT, data protection; German text, FR/IT keywords). International Court of Justice: icj (judgments, advisory opinions, substantive orders; FR, else EN). Cantonal: zh_obergericht, be_verwaltungsgericht, etc."
             },
             "canton": {
               "type": "string",
@@ -70,12 +120,13 @@
             },
             "language": {
               "type": "string",
-              "description": "OPTIONAL filter. Restricts results to ONE language. Omit (recommended default) to search across all languages — Swiss federal decisions are issued in DE, FR, or IT depending on the case, so a language filter silently excludes valid hits in the other two. Set ONLY when the user explicitly asks for a single-language result; do NOT auto-apply based on the conversation's language.",
+              "description": "OPTIONAL filter. Restricts results to ONE language. Omit (recommended default) to search across all languages — Swiss federal decisions are issued in DE, FR, or IT depending on the case, so a language filter silently excludes valid hits in the other two. Set ONLY when the user explicitly asks for a single-language result; do NOT auto-apply based on the conversation's language. 'en' reaches ECtHR, UN and ICJ texts whose only authoritative text is English, and SIX Exchange Regulation sanction decisions (court='six_ser'), many published only in English — no Swiss court publishes in English.",
               "enum": [
                 "de",
                 "fr",
                 "it",
-                "rm"
+                "rm",
+                "en"
               ]
             },
             "date_from": {
@@ -132,7 +183,7 @@
             },
             "include_pinpoint": {
               "type": "boolean",
-              "description": "Attach a pinpoint Erwägung citation to the top results when a confident match exists (BM25 over the per-decision Erwägungen FTS5 index, gap-confidence ≥ medium). Defaults true; set false to skip the per-result lookup (saves ~30–150 ms on the top 5 results).",
+              "description": "Attach a pinpoint Erwägung citation to the top results when a confident match exists (BM25 over the per-decision Erwägungen FTS5 index, gap-confidence ≥ medium). Defaults true; set false to skip the per-result lookup (typically saves 0.2-2 s on the top 5 results; more for long or statute-heavy queries).",
               "default": true
             }
           },
@@ -160,6 +211,40 @@
           },
           "required": [
             "decision_id"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_decisions",
+        "description": "Use this tool to fetch SEVERAL decisions at once (1-10 ids) instead of calling get_decision repeatedly. Same data per decision — canonical citation strings, Markdown link, Regeste, metadata — in ONE call. Prefer this whenever you are about to read more than one decision from a search result: it is the difference between one tool call and ten, which matters because clients cap tool calls per turn. full_text defaults to FALSE here (unlike get_decision) because ten full judgments exceed connector response limits; set it true only for a short id list, and each text is excerpted with the cut disclosed. Ids not found are reported individually — the rest of the batch still returns.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "decision_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "maxItems": 10,
+              "description": "Decision ids, docket numbers or BGE references (e.g. ['bge_BGE_140_III_86', '6B_1234/2025'])."
+            },
+            "full_text": {
+              "type": "boolean",
+              "default": false,
+              "description": "Include an excerpt of each decision's full text (default false — Regeste + metadata only)."
+            },
+            "max_chars_per_decision": {
+              "type": "integer",
+              "default": 20000,
+              "description": "Per-decision text cap when full_text is true (default 20,000; total response stays under connector limits)."
+            }
+          },
+          "required": [
+            "decision_ids"
           ]
         }
       }
@@ -203,7 +288,7 @@
       "type": "function",
       "function": {
         "name": "find_citations",
-        "description": "Given a decision_id, show what it cites and what cites it. Uses the reference graph database with 9.86M citation edges. Returns resolved citations with confidence scores and unresolved references.",
+        "description": "Given a decision_id, show what it cites and what cites it. Uses the reference graph database with ~9.9M citation edges. Returns resolved citations with confidence scores and unresolved references.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -228,8 +313,13 @@
             },
             "limit": {
               "type": "integer",
-              "description": "Max citations per direction (default 50, max 200)",
+              "description": "Max citations per direction per page (default 50, max 200)",
               "default": 50
+            },
+            "offset": {
+              "type": "integer",
+              "description": "Pagination offset per direction (default 0). The response reports *_total and *_has_more; when has_more is true, re-query with offset=next_offset to retrieve the rest (heavily-cited leading decisions exceed the 200-per-page cap).",
+              "default": 0
             }
           },
           "required": [
@@ -266,7 +356,7 @@
       "type": "function",
       "function": {
         "name": "find_leading_cases",
-        "description": "Find the most-cited decisions for a topic or statute. Authority ranking based on citation graph, so recent decisions rank low (not yet cited); for the newest use search_decisions(sort='date_desc'). Filter by statute (law_code + article), topic query, court, and date range. Top-3 results auto-attach a `pinpoint` field {e_number, matched_sentence, confidence, url, score, source} anchoring the most-relevant Erwägung — see system instructions U3 for how to surface it. Each result also carries citation_string_{de,fr,it} + canonical_url + is_leading_case + citation_count for ready-to-quote Swiss-format citations.",
+        "description": "Find the most-cited decisions for a topic or statute. Authority ranking based on citation graph, so recent decisions rank low (not yet cited); for the newest use search_decisions(sort='date_desc'). A free-text topic ranks decisions whose regeste carries the query terms first (`regeste_match`: share of terms found, null without a regeste). Filter by statute (law_code + article), topic query, court, and date range. Top-3 results auto-attach a `pinpoint` field {e_number, matched_sentence, confidence, url, score, source} anchoring the most-relevant Erwägung (surface it as 'E. <e_number>' when confidence is high or medium). Each result also carries citation_string_{de,fr,it} + canonical_url + is_leading_case + citation_count for ready-to-quote Swiss-format citations. A statute reference inside `query` (\"Art. 29 BV\") is used as the statute filter. When the query excludes every candidate, the page is relaxed to ranked OR and flagged `filters_relaxed: true` with a `note` — nearest neighbours, not on-point authority.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -477,7 +567,7 @@
       "type": "function",
       "function": {
         "name": "get_erwaegung",
-        "description": "Verbatim text of ONE numbered Erwägung — the citable unit in Swiss practice (e.g. 'BGE 140 III 86 E. 2.3'). Use when the user already gave an e_number. If only a claim was given (no e_number): use find_relevant_erwaegung — never guess. Returns text + sibling Erwägung numbers. e_number: '1', '2.3', '5.2.1', …",
+        "description": "Verbatim text of ONE numbered Erwägung — the citable unit in Swiss practice (e.g. 'BGE 136 III 513 E. 2.3'). Use when the user already gave an e_number. If only a claim was given (no e_number): use find_relevant_erwaegung — never guess. Returns text + sibling Erwägung numbers; a parent (E. 2.2) includes its sub-Erwägungen in order, each also under `parts`. e_number: '1', '4.1', '5.2.1', …",
         "parameters": {
           "type": "object",
           "properties": {
@@ -530,7 +620,7 @@
       "type": "function",
       "function": {
         "name": "get_article_purpose",
-        "description": "Return verbatim text from the Federal Council Botschaft (or Erläuterungsbericht) explaining the legislative purpose of a specific article. Joins the verbatim Botschaft corpus (post-2003 BBl publications, Akoma Ntoso XML where available, PDF fallback otherwise) with the article-Botschaft link table. Returns one entry per source — original Botschaft + any amendment Botschaften. All paragraphs are verbatim text the LLM can quote with `bbl_citation, S. {page}` references. USE THIS when the user asks 'what was the purpose of Art. X' or 'what did Parliament intend' or 'why does Art. X exist'. Coverage is rolling — empty `sources` means the verbatim corpus hasn't ingested that article's Botschaft yet; fall back to get_doctrine for the digest layer.",
+        "description": "Return verbatim text from the Federal Council Botschaft (or Erläuterungsbericht) explaining the legislative purpose of a specific article. Joins the verbatim Botschaft corpus (post-2003 BBl publications, Akoma Ntoso XML where available, PDF fallback otherwise) with the article-Botschaft link table. Returns one entry per source — original Botschaft + any amendment Botschaften. All paragraphs are verbatim text to quote with `bbl_citation, S. {printed_page}`; printed_page null = cite without a pinpoint. Draft statute text comes apart in `draft_texts` and is not an explanation. USE THIS when the user asks 'what was the purpose of Art. X' or 'what did Parliament intend' or 'why does Art. X exist'. Coverage is rolling — empty `sources` means the verbatim corpus hasn't ingested that article's Botschaft yet; fall back to get_doctrine for the digest layer.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -569,7 +659,7 @@
       "type": "function",
       "function": {
         "name": "search_botschaft",
-        "description": "Full-text search across the verbatim Federal Council Botschaft corpus. Where get_article_purpose answers 'why does Art. X exist?', this tool answers 'show me every Botschaft passage about TOPIC X'. Useful when the caller doesn't know which SR/article to ask for — e.g. starting from a concept like 'Vaterschaftsurlaub' or 'Klimaschutz'. Returns ranked passages (FTS5 BM25) with bbl_citation, page, section path, and an article anchor where the parser could identify one. Quote verbatim; every snippet has a stable Fedlex ELI URI.",
+        "description": "Retrieve and quote the VERBATIM text of federal Materialien: Federal Council Botschaften, Berichte and Stellungnahmen des Bundesrates, parliamentary committee reports, Erlassentwürfe — and the Vernehmlassung documents: Erläuternde Berichte, Vorlagen, Ergebnisberichte, Stellungnahmen (2,500+ procedures from Fedlex). Each hit is tagged `doc_type`; filter with doc_type, default all. Bundesblatt hits come in `results` (bbl_citation, title, publication_date from Fedlex where available — `publication_date_source` says whether it is Fedlex's date or only the BBl year — page, section, article anchor); Vernehmlassung passages come in `vernehmlassung_results` (or in `results` when doc_type is a Vernehmlassung type), with the whole paragraph `text`, PDF page, procedure title, dates, office and Fedlex ELI link. Use it when starting from a concept rather than an SR/article (get_article_purpose answers 'why does Art. X exist?'). Quote verbatim. No paragraph with every term: ranked OR, flagged `filters_relaxed`.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -594,6 +684,25 @@
               "type": "integer",
               "description": "Latest publication year of the source Botschaft (inclusive)."
             },
+            "doc_type": {
+              "type": "string",
+              "enum": [
+                "botschaft",
+                "bericht_bundesrat",
+                "stellungnahme_bundesrat",
+                "bericht_kommission",
+                "erlassentwurf",
+                "vorentwurf_erlass",
+                "vernehmlassung_eroeffnung",
+                "erlaeuternder_bericht",
+                "vernehmlassungsvorlage",
+                "ergebnisbericht",
+                "stellungnahmen",
+                "synoptische_tabelle",
+                "vernehmlassung_diverses"
+              ],
+              "description": "OPTIONAL Fedlex document type. botschaft = Botschaft des Bundesrates (Message / Messaggio); bericht_bundesrat = Bericht des Bundesrates; stellungnahme_bundesrat = Stellungnahme des Bundesrates (Avis / Parere); bericht_kommission = Bericht parlamentarische Kommission; erlassentwurf = Erlassentwurf (draft act, 2021+); vorentwurf_erlass = Vorentwurf; vernehmlassung_eroeffnung = Eröffnung des Vernehmlassungsverfahrens. Vernehmlassung documents: erlaeuternder_bericht, vernehmlassungsvorlage, ergebnisbericht, stellungnahmen, synoptische_tabelle, vernehmlassung_diverses. Leave unset to search every type; each hit carries doc_type and Fedlex's doc_type_label in its own language."
+            },
             "limit": {
               "type": "integer",
               "default": 20,
@@ -610,7 +719,7 @@
       "type": "function",
       "function": {
         "name": "get_article_history",
-        "description": "Chronological story of a single statute article: current text + every linked Botschaft (enacted + amendments) + leading court interpretations + doctrinal commentary, all ordered by date. Combines statutes.db, materialien.db, reference_graph.db, and ok_commentaries.db into one timeline. USE THIS when the user asks 'how did Art. X evolve' or 'what's the full picture on Art. X' — a single call returns the legislative + judicial + doctrinal arc.",
+        "description": "Chronological story of a single statute article: current text + each earlier text of the article (Fedlex editions with XML, and the 1948 Bereinigte Sammlung as OCR) + every linked Botschaft (enacted + amendments) + leading court interpretations + doctrinal commentary, all ordered by date. Combines statutes.db, materialien.db, reference_graph.db, and ok_commentaries.db into one timeline. USE THIS when the user asks 'how did Art. X evolve' or 'what's the full picture on Art. X' — a single call returns the legislative + judicial + doctrinal arc.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -695,7 +804,7 @@
       "type": "function",
       "function": {
         "name": "attest_response",
-        "description": "MANDATORY FINAL-STEP AUDIT covering up to FIVE hallucination classes: (1) case citations — verifies every BGE/BGer/BVGer/BStGer/BPatGer/MKGE/ATF/TF/TAF/TPF/TFB/ATMC/STMC reference exists in the corpus and any pinpoint (E. X.Y / consid. X.Y) resolves to a real Erwägung; (2) statute citations — verifies every Art. X LAW reference resolves in statutes.db (law abbreviation known, article number present); (3) direct quotations — verifies every \"…\"-quoted substring (≥30 chars) appears verbatim in a regeste / Erwägung / full text of one of the cited sources (decisions or statutes); (4) decision dates — verifies any 'vom DD.MM.YYYY' adjacent to a citation matches the stored decision date; (5) GROUNDING (opt-in via audit_grounding=true) — for each verified citation, the claim sentence immediately preceding it is sent to an independent Sonnet judge alongside the cited Erwägung / Regeste, which decides whether the source supports, contradicts, or is unrelated to the claim. Closes the 'reasoning error' class from Butler & Butler, 'Legal RAG Bench' (Isaacus, 2026): the citation is real and the source was retrieved, but the proposition is not actually supported. Costs one Sonnet call (~3 s) regardless of citation count.\n\nReturns the draft annotated with ✓ or ⚠️ per case citation plus a structured `issues` list with category labels and suggestions. CALL THIS BEFORE emitting your final answer whenever your response contains ≥1 case citation, statute reference, or direct quotation. SET audit_grounding=true for any answer with ≥2 citations or where a wrong proposition would mislead a Swiss lawyer. If ok=false, fix each flagged issue before sending; if ok=true, send `linked_text` verbatim to the user.",
+        "description": "MANDATORY FINAL-STEP AUDIT of your draft answer. Checks five hallucination classes: (1) every case citation (BGE/BGer/BVGer/BStGer/BPatGer/MKGE, FR/IT forms) exists and any pinpoint (E. X.Y) resolves to a real Erwägung; (2) every 'Art. X LAW' statute reference resolves; (3) quoted passages (60-400 chars) near a citation or statute reference are verbatim in that source (DE/FR/IT; audit_quotes, on by default); (4) decision dates adjacent to citations match the stored dates; (5) with audit_grounding=true, an LLM judge checks that each cited source supports the preceding claim (one call, ~3 s). Returns the annotated draft, an issues list and a `ledger` (denominator per check). It certifies the draft's own citations, quotations and statute references; it does not certify that no relevant authority is missing. CALL THIS BEFORE emitting any answer with a case citation, statute reference or quotation; set audit_grounding=true for 2+ citations. If ok=false, fix each issue; if ok=true, send linked_text verbatim.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -706,6 +815,11 @@
             "audit_grounding": {
               "type": "boolean",
               "description": "When true, additionally runs the LLM-judge grounding rail: for each verified case citation in the draft, the preceding claim sentence is checked against the cited Erwägung / Regeste / text by an independent Sonnet judge. Catches the 'reasoning error' class (real citation, unsupported proposition). Adds ~3 s and one Sonnet call (~$0.005). Set to true for any answer with ≥2 citations or where a wrong proposition would mislead a Swiss lawyer."
+            },
+            "audit_quotes": {
+              "type": "boolean",
+              "default": true,
+              "description": "Verifies that every quoted passage (60-400 chars) within ~250 chars of a case citation or an 'Art. X LAW' reference appears verbatim in the cited decision or in that statute article (DE/FR/IT). On by default since 2026-09-05 (0.0 % false positives measured on 3,964 statute paragraphs after the footnote fix). Pass false when the draft quotes material that is not a decision or a statute (party submissions, witness statements, contracts) to keep those quotes out of the audit."
             }
           },
           "required": [
@@ -718,7 +832,7 @@
       "type": "function",
       "function": {
         "name": "cite",
-        "description": "Get the canonical Swiss citation string for a decision reference. CALL THIS BEFORE writing any case citation in your response. Returns ready-to-embed citation_string (DE/FR/IT variants plus a canonical URL) and a verbatim rule_statement. If the reference doesn't exist, returns exists=false plus close_matches for typo-correction — DO NOT guess or construct citations yourself; if you get exists=false, either re-query with a close match or skip the citation entirely. Accepts any Swiss reference form: decision_id (bger_4A_747_2012), BGE reference (BGE 140 III 86), or docket number (4A_747/2012). Optional pinpoint ('2.3') generates the Erwägung-anchored citation and URL.",
+        "description": "Get the canonical Swiss citation string for a decision reference. CALL THIS BEFORE writing any case citation in your response. Returns ready-to-embed citation_string (DE/FR/IT variants plus a canonical URL) and a verbatim rule_statement. If the reference doesn't exist, returns exists=false plus close_matches for typo-correction — DO NOT guess or construct citations yourself; if you get exists=false, either re-query with a close match or skip the citation entirely. Accepts any Swiss reference form: decision_id (bger_4A_747_2012), BGE reference (BGE 140 III 86), or docket number (4A_747/2012). Optional pinpoint ('2.3') generates the Erwägung-anchored citation and URL. A pinpoint the decision does not contain returns pinpoint_valid=false plus the UNPINPOINTED citation_string — never re-append the rejected pinpoint to it.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -795,7 +909,7 @@
       "type": "function",
       "function": {
         "name": "get_law",
-        "description": "AUTHORITATIVE LOOKUP for the current text of any Swiss law article — federal OR cantonal. Served from two local mirrors:\n  • Federal (canton='CH', default): Fedlex mirror — core codes (OR, ZGB, StGB, StPO, ZPO, BV, SchKG, BGG/LTF, DBG, IPRG, AIG, BVG, KVG, AsylG, BGFA and dozens more), all three official languages (DE/FR/IT).\n  • Cantonal: LexFind mirror — every cantonal statute and ordinance from all 26 cantons (ZH, BE, LU, UR, SZ, OW, NW, GL, ZG, FR, SO, BS, BL, SH, AR, AI, SG, GR, AG, TG, TI, VD, VS, NE, GE, JU), in each canton's publication language.\nBoth jurisdictions return the same shape (title, articles with heading + text, article_count, canton, level). Use this BEFORE relying on training-data recall — Swiss statute text changes frequently and LLMs routinely hallucinate article content. Examples: get_law(abbreviation='BV', article='8'); get_law(sr_number='220', article='41'); get_law(canton='ZH', sr_number='554.5', article='1') for Art. 1 of the Zurich Hundegesetz.",
+        "description": "AUTHORITATIVE LOOKUP for the text of any Swiss law article — federal OR cantonal. Federal (canton='CH', default): Fedlex mirror, all federal acts (OR, ZGB, StGB, ZPO, StPO, BV, SchKG, BGG, DBG, KVG …) in DE/FR/IT; names match in any language, case, dots or spaces (Cst, OPP2), treaties by common name (IPBPR, KRK, CISG) and former names (OG → BGG; as_of gives the old edition). Cantonal: live from LexFind, all 26 cantons, canton's language; `mirror_notice` marks an older local copy (say so), `lookup_failed` means unchecked, not absent. Name it 'ZH/StG' or pass canton. Use this BEFORE relying on training-data recall — statute text changes often and LLMs hallucinate article content. With as_of: the Fedlex edition in force on that date (snapshot_date, link); always tell the user the edition date. PDF-only editions carry `text_status` 'heading_only'/'empty' = no article text; say so and give the Fedlex link. Examples: get_law(abbreviation='BV', article='8'); get_law(canton='ZH', sr_number='554.5', article='1').",
         "parameters": {
           "type": "object",
           "properties": {
@@ -809,7 +923,7 @@
             },
             "abbreviation": {
               "type": "string",
-              "description": "Law abbreviation (federal only for now: 'BV', 'OR', 'ZGB', 'StGB', 'BGG', etc.). Cantonal laws rarely have canonical abbreviations — use sr_number or discover via search_laws first."
+              "description": "Law abbreviation in DE, FR or IT ('BV'/'Cst'/'Cost', 'OR'/'CO', 'ZGB'/'CC', 'StGB'/'CP', 'BGG'/'LTF', 'OPP 2'), a treaty's common name ('EMRK', 'IPBPR', 'KRK', 'LugÜ', 'CISG') or a former name ('OG', 'AuG', 'aStGB' — served as the current act with a note). Case, dots and spaces do not matter. Cantonal: 'ZH/StG' or 'StG/ZH' (the canton is part of the name; many cantonal acts have no abbreviation — use sr_number or search_laws)."
             },
             "article": {
               "type": "string",
@@ -832,7 +946,8 @@
             },
             "as_of": {
               "type": "string",
-              "description": "ISO date (e.g. '2020-01-01') to retrieve a HISTORICAL version of the law from Fedlex. Use this to see what a provision said before it was amended. XML versions available from ~2021; older versions may only have PDF. Federal laws only."
+              "pattern": "^(\\d{4}-\\d{2}-\\d{2}|\\d{1,2}\\.\\d{1,2}\\.\\d{4})$",
+              "description": "Past date, ISO 'YYYY-MM-DD' (or Swiss 'DD.MM.YYYY'), to retrieve the HISTORICAL edition of a federal law in force on that date. The response names the edition (snapshot_date), the act's title and in-force window and links the Fedlex edition; always report the edition date to the user. Federal laws only (rejected for cantons). Fedlex publishes machine-readable text for most acts only for editions of the 2010s and later; an older edition returns an error naming the formats Fedlex has for it."
             }
           }
         }
@@ -842,13 +957,13 @@
       "type": "function",
       "function": {
         "name": "search_laws",
-        "description": "UNIFIED full-text search across every Swiss statute article indexed locally — federal (Fedlex mirror) AND cantonal (LexFind mirror across all 26 cantons). BM25-ranked per corpus, merged by interleaving so each response surfaces both jurisdictions. Returns ranked snippets with article number, heading, law title, canton, and level ('federal' | 'cantonal'). Use this as the DEFAULT entry point when the user asks about any Swiss legal topic and you don't know which law or which jurisdiction applies. Filter with canton='ZH' (etc.) for cantonal-only, or jurisdiction='federal'/'cantonal' for explicit scoping. Examples: search_laws(query='Verjährung') — find statute-of-limitations provisions in federal + cantonal laws; search_laws(query='Hundehaltung', canton='ZH') — ZH dog-keeping rules; search_laws(query='Mietrecht', jurisdiction='federal') — federal-only tenancy law.",
+        "description": "Use this tool to find STATUTE ARTICLES by topic — federal (Fedlex mirror) AND cantonal (all 26 cantons; LexFind with canton=, else a local copy), interleaved. Not for whole laws by name (search_legislation) or court decisions (search_decisions). BM25-ranked per corpus, merged by interleaving so each response surfaces both jurisdictions. Returns ranked snippets with article number, heading, law title, canton, and level ('federal' | 'cantonal'). Use this as the DEFAULT entry point when the user asks about any Swiss legal topic and you don't know which law or which jurisdiction applies. Filter with canton='ZH' (etc.) for cantonal-only, or jurisdiction='federal'/'cantonal' for explicit scoping. Examples: search_laws(query='Verjährung') — find statute-of-limitations provisions in federal + cantonal laws; search_laws(query='Hundehaltung', canton='ZH') — ZH dog-keeping rules; search_laws(query='Mietrecht', jurisdiction='federal') — federal-only tenancy law.",
         "parameters": {
           "type": "object",
           "properties": {
             "query": {
               "type": "string",
-              "description": "Search query (supports FTS5 syntax: quotes for phrases, OR/AND for boolean, wildcards with *)."
+              "description": "Search query. Explicit syntax is supported and operators must be UPPERCASE: 'Miete OR Pacht', 'Kündigung AND Frist' (AND with an absent term returns 0), '\"exakte Wortfolge\"' for phrases, 'Verfahr*' for prefixes. Lowercase or/and are treated as ordinary words."
             },
             "sr_number": {
               "type": "string",
@@ -893,7 +1008,7 @@
       "type": "function",
       "function": {
         "name": "get_commentary",
-        "description": "Look up a scholarly legal commentary from OnlineKommentar.ch (CC-BY-4.0) for a Swiss federal law article. Without article: lists available commentaries for that law. With article: returns the full commentary text, authors, and citation. Covers 19 Swiss laws including BV, OR, ZGB, StGB, StPO, ZPO, DSG, SchKG, and more. Cantonal: the Kommentar zur Schaffhauser Verwaltungsrechtspflege (Meyer/Herrmann/Bilger, 2021; CC BY-SA text) for the Schaffhausen VRG (SHR 172.200) and JG (SHR 173.200), article by article with margin numbers — pass canton='SH' and abbreviation 'VRG' or 'JG' (or 'SH/VRG').",
+        "description": "Look up a commentary on a Swiss federal law article: OnlineKommentar.ch (CC-BY-4.0; BV, OR, ZGB, StGB, StPO, ZPO, DSG, SchKG and more) and, for the BV, OpenLegalCommentary.ch (CC BY-SA 4.0; AI-generated, de/fr/it), which yields to OnlineKommentar where both exist. Without article: lists available commentaries. With article: full text, authors, citation. Cantonal: the Kommentar zur Schaffhauser Verwaltungsrechtspflege (Meyer/Herrmann/Bilger, 2021; CC BY-SA text) for the Schaffhausen VRG (SHR 172.200) and JG (SHR 173.200), article by article with margin numbers — pass canton='SH' and abbreviation 'VRG' or 'JG' (or 'SH/VRG'). Where no commentary exists (most provisions: the corpus holds only the open-access OnlineKommentar.ch / OpenLegalCommentary.ch commentaries) the answer is flagged `found: false` / `no_commentary: true` and lists what the corpus holds on the provision instead — `leading_cases`, a `doctrine` excerpt, `scholarship_citing_statute` — none of which is commentary.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -926,7 +1041,7 @@
       "type": "function",
       "function": {
         "name": "search_commentaries",
-        "description": "Full-text search across all OnlineKommentar.ch legal commentaries. Searches commentary text, titles, and article numbers. Returns ranked results with snippets, authors, and links. Useful for finding doctrinal discussion of a legal concept across multiple laws.",
+        "description": "Use this tool ONLY for article-anchored commentary — doctrinal discussion tied to a specific statute article: OnlineKommentar.ch / OpenLegalCommentary.ch (federal law) and the Kommentar zur Schaffhauser Verwaltungsrechtspflege (Schaffhausen VRG and JG; abbreviation 'VRG SH' / 'JG SH'). For the full OA scholarship corpus (which includes all of these) use search_scholarship. Searches commentary text, titles, and article numbers. Returns ranked results with snippets, authors, links and each hit's source. Useful for finding doctrinal discussion of a legal concept across multiple laws.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -936,7 +1051,7 @@
             },
             "abbreviation": {
               "type": "string",
-              "description": "Filter by law abbreviation (e.g., 'OR', 'StGB')."
+              "description": "Filter by law abbreviation (e.g., 'OR', 'StGB'; 'VRG SH' or 'JG SH' for the Schaffhausen commentary)."
             },
             "language": {
               "type": "string",
@@ -1114,7 +1229,7 @@
       "type": "function",
       "function": {
         "name": "get_materialien",
-        "description": "Look up Materialien for a Swiss federal law article: Botschaft (legislative intent, key arguments, design choices, rejected alternatives) + parliamentary modifications. COVERAGE TODAY: per-article digests for BV (128 articles) and BGFA (39 articles) only; for every other law the response includes BBl/AS publication-locator refs (`amendment_refs` field) but `sources=[]`. Full per-article digested expansion to all federal laws is in active build — for now, treat empty `sources` as 'no digested Materialien yet' and surface the BBl reference to the user instead of claiming the law has no legislative history.",
+        "description": "Look up Materialien for a Swiss federal law article. Returns: `sources` = per-article digests of legislative intent (BV and BGFA only); `botschaft_documents` = the Bundesblatt documents that concern the article (Botschaften, Berichte, Stellungnahmen, committee reports, Erlassentwürfe; tagged `doc_type`, with BBl citation, title, publication_date from Fedlex where available — `publication_date_source` 'bbl_year' means only the year — and Fedlex link); `vernehmlassungen` = the consultation procedures Fedlex links to the act, each with its Erläuternder Bericht, Vorlage, Ergebnisbericht and Stellungnahmen (with an article: the Erläuternder-Bericht passages on it); `amendment_refs` = the AS/BBl locators from the statute's footnotes. Empty `sources` means no digest, NOT that the law has no legislative history. Full text: search_botschaft. Nothing keyed to a provision: flagged `found: false` and lists `leading_cases`, a `doctrine` excerpt and `scholarship_citing_statute` instead — none of it legislative history.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -1125,6 +1240,19 @@
             "article": {
               "type": "string",
               "description": "Article number (e.g., '1', '8', '10a'). Omit to get all articles."
+            },
+            "doc_type": {
+              "type": "string",
+              "enum": [
+                "botschaft",
+                "bericht_bundesrat",
+                "stellungnahme_bundesrat",
+                "bericht_kommission",
+                "erlassentwurf",
+                "vorentwurf_erlass",
+                "vernehmlassung_eroeffnung"
+              ],
+              "description": "OPTIONAL: restrict `botschaft_documents` to one Fedlex document type (botschaft, bericht_bundesrat, stellungnahme_bundesrat, bericht_kommission, erlassentwurf, vorentwurf_erlass, vernehmlassung_eroeffnung). Default: all."
             }
           },
           "required": [
@@ -1137,7 +1265,7 @@
       "type": "function",
       "function": {
         "name": "search_materialien",
-        "description": "Full-text search across digested Materialien (legislative intent, key arguments, design choices, general context). COVERAGE TODAY: BV + BGFA digests + BV parliamentary debate transcripts only. Full per-article digested expansion to every federal law is in active build.",
+        "description": "Use this tool for DIGESTED legislative history — per-article intent summaries and key arguments, not verbatim text. COVERAGE IS NARROW: BV and BGFA digests (167 articles) plus BV debate transcripts, and nothing else. For any other law this returns 0 hits, which means 'outside this index', not 'no materials exist'. Each hit names its source message (bbl_ref, title, publication_date from Fedlex where available, with `publication_date_source`). Prefer search_botschaft, which covers all 14,600+ Federal Council messages plus Berichte, Stellungnahmen, committee reports, Erlassentwürfe and the Vernehmlassung documents (Erläuternde Berichte, Ergebnisberichte) verbatim (filter by doc_type), or get_materialien(law_code) for the documents linked to one statute.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -1148,6 +1276,19 @@
             "law_code": {
               "type": "string",
               "description": "Filter by law abbreviation (e.g., 'BGFA')."
+            },
+            "doc_type": {
+              "type": "string",
+              "enum": [
+                "botschaft",
+                "bericht_bundesrat",
+                "stellungnahme_bundesrat",
+                "bericht_kommission",
+                "erlassentwurf",
+                "vorentwurf_erlass",
+                "vernehmlassung_eroeffnung"
+              ],
+              "description": "Accepted for symmetry with search_botschaft / get_materialien, but a NO-OP here: the curated digest carries no Fedlex document type, so the filter does not narrow results (echoed back as doc_type_filter). To filter by type, call search_botschaft with doc_type."
             },
             "limit": {
               "type": "integer",
@@ -1164,8 +1305,135 @@
     {
       "type": "function",
       "function": {
+        "name": "search_debates",
+        "description": "Use this tool for what was SAID in the Federal Assembly: full-text search over the verbatim Wortprotokolle of the Amtliches Bulletin (Nationalrat N, Ständerat S, Vereinigte Bundesversammlung V) from the 1999 Wintersession on, including the debates on statutes, and — where loaded — over the printed Bulletin 1891-1999 (Bundesarchiv scans, OCR, `source: bar_scan`, cites 'Sten.Bull. NR 1925 S. 123' / 'AB 1985 N 123' from the printed page). One hit per speech (per scanned item before 1999), with speaker, date, Geschäft(e) and a snippet; `citation_string_de/fr/it` is the official cite of the matched passage (\"AB 2000 N 123\" / \"BO 2000 CN 123\" / \"BU 2000 CN 123\") and is null where page numbers are not verified — then cite by speaker, council and date. Filter by `business` (Geschäftsnummer, e.g. '99.018'; without a query this lists the Geschäft's debates), `bbl` (a Botschaft's BBl cite), council, dates, speaker. Snippets are fragments: quote only from get_debate. Not CC0: keep the `attribution` line (Parlamentsdienste, download date) with any use. scope='vorstoesse' searches instead the texts of Geschäfte since 1995: submitted Motion/Postulat/Interpellation/Anfrage texts, their reasons and the Federal Council's answers (read them with get_business).",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Search terms (FTS5; phrases in quotes)."
+            },
+            "council": {
+              "type": "string",
+              "enum": [
+                "N",
+                "S",
+                "V"
+              ],
+              "description": "N Nationalrat, S Ständerat, V Vereinigte Bundesversammlung."
+            },
+            "business": {
+              "type": "string",
+              "description": "Geschäftsnummer, e.g. '99.018'."
+            },
+            "bbl": {
+              "type": "string",
+              "description": "Bundesblatt cite of the Botschaft, e.g. 'BBl 1999 9561'."
+            },
+            "speaker": {
+              "type": "string",
+              "description": "Speaker name (substring)."
+            },
+            "date_from": {
+              "type": "string",
+              "description": "YYYY-MM-DD"
+            },
+            "date_to": {
+              "type": "string",
+              "description": "YYYY-MM-DD"
+            },
+            "language": {
+              "type": "string",
+              "enum": [
+                "de",
+                "fr",
+                "it"
+              ],
+              "description": "Language the speech was given in (texts are not translated)."
+            },
+            "limit": {
+              "type": "integer",
+              "default": 10,
+              "description": "1-50"
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "debates",
+                "vorstoesse"
+              ],
+              "description": "debates (default) or vorstoesse (Vorstoss texts and Federal Council answers)."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_debate",
+        "description": "Fetch one speech from the Amtliches Bulletin verbatim, split into passages, each with its page and official cite (`citation_string_de/fr/it`, null where pages are not verified). Pass `debate_id` or `passage_id` from search_debates, or `business` (Geschäftsnummer) for every debate block on a Geschäft in print order with the Botschaft's BBl references. The passage `text` is the only quotable wording. Not CC0: keep the `attribution` line. For a 1891-1999 hit (source bar_scan) pass `unit_id`: the scanned item page by page, each page with its printed-page cite (null where uncertain); the text is uncorrected OCR — say so when quoting it.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "debate_id": {
+              "type": "integer",
+              "description": "From search_debates."
+            },
+            "passage_id": {
+              "type": "integer",
+              "description": "From search_debates; marks that passage."
+            },
+            "business": {
+              "type": "string",
+              "description": "Geschäftsnummer, e.g. '99.018'."
+            },
+            "unit_id": {
+              "type": "integer",
+              "description": "1891-1999 scanned item, from search_debates."
+            },
+            "hist_page_id": {
+              "type": "integer",
+              "description": "1891-1999 scanned page, from search_debates; marks that page."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "get_business",
+        "description": "Fetch one Geschäft of the Federal Assembly by its Geschäftsnummer (e.g. '91.1039', '24.4312'; every Geschäft since the 1995 Wintersession): type, author, council, status, the submitted text of a Motion/Postulat/Interpellation/Anfrage, its reasons, the Federal Council's answer or proposal (verbatim, DE/FR/IT), related Geschäfte, the Botschaft's BBl references and the Amtliches Bulletin debates per council with their cites. Not CC0: keep the `attribution` line (Parlamentsdienste, download date).",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "business": {
+              "type": "string",
+              "description": "Geschäftsnummer, e.g. '91.1039'."
+            },
+            "language": {
+              "type": "string",
+              "enum": [
+                "de",
+                "fr",
+                "it"
+              ],
+              "description": "Only this language's texts (default: all three)."
+            }
+          },
+          "required": [
+            "business"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
         "name": "search_legislation",
-        "description": "NATURAL-LANGUAGE SEARCH across all Swiss legislation — 33,000+ federal and cantonal legislative texts from LexFind.ch, covering all 26 cantons (ZH, BE, LU, UR, SZ, OW, NW, GL, ZG, FR, SO, BS, BL, SH, AR, AI, SG, GR, AG, TG, TI, VD, VS, NE, GE, JU) and the federal level, in German/French/Italian. Use this as the ENTRY POINT whenever the user asks about cantonal laws, municipal regulations, or federal ordinances outside the core Fedlex mirror (e.g., 'Hundegesetz im Kanton Bern', 'loi sur les épidémies Vaud', 'Baugesetz Zürich'). SINGLE-CALL MODE: set fetch_top_n_texts=1..3 and the top results are returned with the parsed full text + article list of the law itself — no follow-up get_legislation call needed. Ideal for 'what does cantonal law X say about Y' questions. For core federal codes (OR, ZGB, StGB, BV, StPO, ZPO, SchKG, BGG, DBG, IPRG, AIG, BVG, KVG etc.), prefer get_law / search_laws — they are instant and cover all three languages.",
+        "description": "Use this tool to find WHOLE LAWS by name or subject — 33,000+ federal and cantonal enactments from LexFind.ch; the entry point for cantonal questions ('Hundegesetz Bern', 'loi sur l'énergie Vaud'). Not for article-level topic search (search_laws) or the core federal codes (get_law is instant there). All 26 cantons + federal, DE/FR/IT. Also the entry point for municipal regulations and federal ordinances outside the core Fedlex mirror. SINGLE-CALL MODE: set fetch_top_n_texts=1..3 and the top results are returned with the parsed full text + article list of the law itself — no follow-up get_legislation call needed. Ideal for 'what does cantonal law X say about Y' questions. For core federal codes (OR, ZGB, StGB, BV, StPO, ZPO, SchKG, BGG, DBG, IPRG, AIG, BVG, KVG etc.), prefer get_law / search_laws — they are instant and cover all three languages.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -1223,11 +1491,11 @@
           "properties": {
             "lexfind_id": {
               "type": "integer",
-              "description": "LexFind ID of the law (from search_legislation results)."
+              "description": "LexFind ID of the law (from search_legislation results). Positive integer; omit it when unknown rather than passing 0."
             },
             "systematic_number": {
               "type": "string",
-              "description": "SR/systematic number (e.g., '220' for OR, '210' for ZGB). Used when lexfind_id not available."
+              "description": "SR/systematic number (e.g., '220' for OR, '210' for ZGB). Used when lexfind_id not available. One of lexfind_id or systematic_number is required."
             },
             "canton": {
               "type": "string",
@@ -1283,34 +1551,190 @@
       "type": "function",
       "function": {
         "name": "search_practice",
-        "description": "Full-text search across Swiss FEDERAL administrative practice (Verwaltungspraxis): Kreisschreiben, Rundschreiben, Weisungen, Vollzugshilfen, Handbücher. These are NOT court decisions — they are the binding interpretive guidance issued by federal agencies (ESTV for tax, SEM for migration/asylum/citizenship, BAFU for environment, ARE for spatial planning, EPA for federal personnel law, SSK for inter-cantonal tax coordination). Returns ranked excerpts with the source authority, document number, date, and PDF URL. Essential complement to case-law search whenever the question involves administrative-law practice.",
+        "description": "Use this tool for ADMINISTRATIVE PRACTICE (Verwaltungspraxis): Wegleitungen, Kreisschreiben, Weisungen, Rundschreiben, Empfehlungen — agency guidance, not court decisions. 19,000+ documents. Social insurance: BSV, OAK BV, BAG, SECO (ArG, AVIG). Tax and finance: ESTV, FINMA, MROS, SIF. Company law and competition: WEKO, UEK, RAB, EHRA, Stiftungsaufsicht. Asylum: SEM. Environment: BAFU. SchKG: BJ + cantons. Criminal law: WOSTA, SSK-CPS, cantonal prosecutors, BA, BJ Rechtshilfe, concordats, NKVF. Land register and tenancy: EGBA, cantonal land registers, BWO tenancy decisions. Cantonal documents: canton=. UN: recommendations to Switzerland (un_uhri), General Comments (un_gc). Returns ranked excerpts; superseded versions collapse to the newest, for past conduct pass include_superseded=true. NOT covered: cantonal Sozialhilfe/SKOS, Prämienverbilligung — say so. UN complaint decisions: search_decisions(court='untb_*'). VPB/JAAC 1987–2017: search_decisions(court='ch_vb').",
         "parameters": {
           "type": "object",
           "properties": {
             "query": {
               "type": "string",
-              "description": "Search query (FTS5 syntax: quotes for phrases, OR for alternatives, NEAR/N for proximity)."
+              "description": "Search query (FTS5 syntax: quotes for phrases, OR for alternatives, NEAR(term1 term2, N) for proximity)."
             },
             "source": {
               "type": "string",
-              "description": "Filter by source key: estv_ks, ssk_ks, sem_weisungen, bafu_vollzug, are_vollzug, epa_personalrecht."
+              "enum": [
+                "finma_rs",
+                "seco_arg",
+                "bafu_vollzug",
+                "estv_ks",
+                "estv_mwst",
+                "sem_weisungen",
+                "bsv_weisungen",
+                "seco_alv",
+                "bag_kvg",
+                "sem_handbuch_asyl",
+                "bj_schkg",
+                "schkg_kantone",
+                "weko_bekanntmachungen",
+                "oak_bv",
+                "un_uhri",
+                "un_gc",
+                "un_ch_translations",
+                "unhcr_country",
+                "uek_rs",
+                "rab_rs",
+                "ehra",
+                "finma_aufsicht",
+                "stiftungsaufsicht",
+                "hr_kantone",
+                "mros",
+                "estv_aia",
+                "sif",
+                "bankingombudsman",
+                "strafverfolgung",
+                "bj_rechtshilfe",
+                "strafvollzug",
+                "nkvf",
+                "bwo_mietrecht",
+                "egba",
+                "grundbuch_kantone"
+              ],
+              "description": "Filter by source key. finma_rs (1,133), seco_arg (1,102), bafu_vollzug (297), estv_ks (285), estv_mwst (153), sem_weisungen (92), bsv_weisungen (BSV Wegleitungen/Kreisschreiben/Rundschreiben/Mitteilungen, every retained version, 6,083, DE/FR/IT), seco_alv (AVIG-Praxis ALE/KAE/SWE/RVEI/IE/AMM + thematic Weisungen, 54, DE/FR/IT), bag_kvg (KVG Kreisschreiben, 38, DE/FR), sem_handbuch_asyl (Handbuch Asyl und Rückkehr, 92 articles, DE/FR), bj_schkg (BJ Oberaufsicht SchKG: Weisungen, Informationen an die kantonalen Aufsichtsbehörden Nr. 1-24, model forms, the 2015 forms consultation, SchKG reports, plus cantonal and historical federal Kreisschreiben incl. older Existenzminimum-Richtlinien, DE/FR/IT), schkg_kantone (current publications of the cantonal SchKG supervisory authorities — Kreisschreiben/circulaires/circolari, Weisungen, the Existenzminimum guideline in force per canton, earlier editions via include_superseded — plus the KBKS national guidelines; authority = canton code or KBKS, DE/FR/IT), weko_bekanntmachungen (WEKO Bekanntmachungen + Erläuterungen, current and superseded versions, DE/FR/IT), oak_bv (OAK BV Weisungen W and Mitteilungen M, every version, Informationsschreiben/FAQ, Anhörungsentwürfe, DE/FR/IT), un_uhri (UN treaty-body, UPR and special-procedure recommendations and concerns addressed to Switzerland, from OHCHR's Universal Human Rights Index: one row per paragraph, ~3,350, EN/FR only — query in English or French; doc_number like 'CAT/C/CHE/CO/8, para. 9'; rows titled '[UHRI summary …]' are UHRI digests of pre-2012 reports, not the UN's words), un_gc (General Comments and General Recommendations of every UN treaty body — CCPR, CESCR, CAT, CERD, CEDAW, CRC, CRPD, CED, CMW, SPT — ~214 documents, FR and EN, doc_number = UN symbol, e.g. 'CAT/C/GC/4'; old ones under OHCHR's INT/ symbols), un_ch_translations (the federal offices' German translations of UN concluding observations on Switzerland — CAT 2010, CCPR 2009/2017, CESCR 2019, CERD 2021, CEDAW 2003/2022, CRC 2015/2021, SPT 2019; CRPD 2022 in Italian — not authoritative, doc_number = the UN symbol as in un_uhri), unhcr_country (UNHCR country guidance — International Protection Considerations, Eligibility Guidelines, Guidance Notes, Positions on Returns — every edition, EN plus UNHCR's DE/FR versions, for Afghanistan, Eritrea, Syria, Iraq, Sudan, Sri Lanka, Venezuela, Libya, Myanmar, Nigeria; one doc_number per country, so include_superseded gives the edition in force at the time), uek_rs (Übernahmekommission: UEK-Rundschreiben Nr. 1-5 with every revision, the repealed Rundschreiben and Mitteilungen, consultation drafts, the conflict-of-interest Richtlinie, Tätigkeitsberichte 2009-; DE/FR/IT/EN where translated; its rulings are search_decisions(court='uek')), rab_rs (Revisionsaufsichtsbehörde: RAB-RS 1/2007-1/2022, every version, Aufsichtsmitteilung 1-2022, Tätigkeits-/Geschäftsberichte; DE/FR/IT/EN), ehra (Eidg. Amt für das Handelsregister: Praxismitteilungen 1/2008- with Beilagen, Weisungen and Mitteilungen to the cantonal registers — Firmenrecht, FusG-Mustertexte, Sacheinlage; DE/FR/IT), finma_aufsicht (FINMA-Aufsichtsmitteilungen 2017- and the older FINMA-Mitteilungen incl. withdrawn ones, every language; plus doc_type rechtsprechung = the Bulletin 'Ausgewählte Verfügungen' 2010-2017, anonymised FINMA rulings in their original language; the Enforcementberichte 2014-2018; the annual reports 2008- (with the 2008 reports of EBK, BPV and Kst GwG); the licensing Wegleitungen, FAQ and Faktenblätter; DE/FR/IT/EN as published), stiftungsaufsicht (foundation supervision: ESA FAQ — one row per question, DE/FR/IT — model statutes and compensation regulations, annual reviews; BBSA Rundschreiben 2013- and Merkblätter, DE/FR; BSABB Merkblätter, model deeds, checklists, a 2019 legal opinion), hr_kantone (cantonal commercial registers: GE Notes aux notaires 2016-, VD note on its LFAIE practice, BE Merkblätter per legal form DE/FR; authority = canton code), mros (MROS money-laundering reporting office: annual reports 2015-, typologies, guides, sanctions alerts, sectoral risk assessments; DE/FR/IT/EN), estv_aia (ESTV: AIA/CRS and CbCR Wegleitungen, AIA FAQ, FATCA guidance; DE/FR/IT, EN where published), sif (SIF: national risk assessment reports on money laundering and terrorist financing 2017-2024, AIA explanatory notes), bankingombudsman (Swiss Banking Ombudsman: annual reports 2013-, case examples (doc_type rechtsprechung), position papers, press releases; DE/FR/IT/EN; private body, texts are the foundation's), strafverfolgung (prosecution guidance: the ZH Oberstaatsanwaltschaft's WOSTA, Weisungen für das Vorverfahren, one row per chapter 'WOSTA Ziff. 1-17', every edition kept, and its Strafmassempfehlungen incl. Umweltkriminalität; the SSK-CPS (Schweizerische Staatsanwälte-Konferenz) Empfehlungen on sentencing for SVG and BetmG offences, Landesverweisung, Rechtshilfe, VOSTRA, häusliche Gewalt and more, DE/FR; the VS Ministère public's directives and Reglemente, DE/FR; the AG Staatsanwaltschaft's Weisungen and Strafbefehlsempfehlungen; the BE Generalstaatsanwaltschaft's Weisungen and Richtlinien (DE/FR); the Procureur général's directives of VD, FR (FR/DE) and GE incl. annexes; the Bundesanwaltschaft's Tätigkeitsberichte 2006- and its supervisory authority AB-BA's Tätigkeitsberichte 2011- and inspection reports (DE/FR/IT); authority = ZH / SSK-CPS / VS / AG / BE / VD / FR / GE / BA / AB-BA), bj_rechtshilfe (BJ, international mutual legal assistance in criminal matters: the Wegleitung 'Die internationale Rechtshilfe in Strafsachen' (10th ed. 2025; English 9th ed. 2009) and the Wegleitung Schweiz-Italien, Rundschreiben Nr. 1-7, Infomails, the checklists for foreign requests and for their review, the Merkblätter on stellvertretende Strafverfolgung, prisoner transfer and asset recovery, Auslieferung fact sheets and procedure explainers in DE/FR/IT and seven further languages, the Muster-Ersuchen, Tätigkeitsberichte 2015-2024 and the yearly statistics, DE/FR/IT), strafvollzug (penal-enforcement concordats: the Concordat latin's concordat texts, règlements, décisions, directives and recommandations for its adult, juvenile, police and other sub-concordats (CLDJP, FR/DE/IT) and the Nordwest- und Innerschweizer and Ostschweizer concordats' Vollzugsplan/-bericht templates, RIPOL annexes, Merkblätter and annual reports 2010- (NWI-OSK, DE), and the NWI/OSK Erlasssammlung: Konkordatsvereinbarungen, Reglemente, Tarife, Richtlinien (Ausgang/Urlaub, AEX/WAEX, Arbeitsentgelt, Vollzugsplanung, bedingte Entlassung ...), Merkblätter and Standards, doc_number 'NWI-OSK Erlass IV.16'; authority = CLDJP / NWI-OSK), nkvf (National Commission for the Prevention of Torture: visit reports on prisons, police custody, psychiatric and care institutions and federal asylum centres, 2010-, nearly always with the visited authority's response in the same document (doc_type visit_report); the Tätigkeitsberichte 2010-, commissioned Gutachten and factsheets; the NKVF's own Stellungnahmen to Parliament, the Federal Council and UN bodies (doc_type stellungnahme); DE/FR/IT), bwo_mietrecht (BWO Mitteilungen zum Mietrecht, Bände 1-64: cantonal tenancy-court decisions selected by the Federal Housing Office, one row per decision extract with court, date and docket in the title, doc_type rechtsprechung, in the deciding court's language (DE/FR/IT); 'Auszug N' is the order within the Band, not its printed number — cite the court and date; the earliest Bände come as one row per issue, doc_type mitteilung), egba (Eidg. Amt für Grundbuch- und Bodenrecht: Weisungen and Erläuterungen on the Grundbuchverordnung incl. the eGRIS data model and interface, land-register inspection reports, the Lex Koller Wegleitung für die Grundbuchämter and the Brexit Informationsschreiben, the Art. 79 BGBB register and BGBB reports, ship-register forms; DE/FR/IT), grundbuch_kantone (cantonal land-register practice: the ZH Notariate's Grundbuch handbook (~100 pages: Stockwerkeigentum, Schuldbrief, Grundpfandrechte, Dienstbarkeiten, Lex Koller), Merkblätter and the Dienstanweisung zur Notariatsgebührenverordnung; the BS Grundbuch-Newsletter für Notariate Nr. 1-17 (2013-); the BE Handbuch für die Grundbuchämter incl. Weisungen, one row per chapter, DE/FR; the AG Weisung betreffend die Grundbuchführung, Kreisschreiben and Merkblätter; the GE Office du registre foncier's directives (cédules hypothécaires, servitudes, mises en communication) and guides; the VS Service du registre foncier's notes to notaries; the AR Kreisschreiben, the GR Richtlinie on AVGBS data exchange and the LU Grundbuchamt's Weisungen page; authority = canton code)."
             },
             "issuing_authority": {
               "type": "string",
-              "description": "Filter by authority: ESTV, SSK, SEM, BAFU, ARE, EPA."
+              "enum": [
+                "FINMA",
+                "SECO",
+                "ESTV",
+                "BAFU",
+                "SEM",
+                "BSV",
+                "BAG",
+                "BJ",
+                "WEKO",
+                "OAK BV",
+                "UN-UPR",
+                "UN-CRC",
+                "UN-CEDAW",
+                "UN-SPT",
+                "UN-CAT",
+                "UN-CESCR",
+                "UN-CERD",
+                "UN-CCPR",
+                "UN-CRPD",
+                "UN-CED",
+                "UN-CMW",
+                "UN-SPECIAL PROCEDURES",
+                "UNHCR",
+                "UEK",
+                "RAB",
+                "EHRA",
+                "ESA",
+                "BBSA",
+                "BSABB",
+                "MROS",
+                "SIF",
+                "Bankenombudsman",
+                "SSK-CPS",
+                "CLDJP",
+                "NWI-OSK",
+                "NKVF",
+                "BWO",
+                "EGBA",
+                "BA",
+                "AB-BA"
+              ],
+              "description": "Filter by authority. FINMA (1,133), SECO (Arbeitsgesetz 1,102 + AVIG-Praxis), ESTV (438), BAFU (297), SEM (Weisungen 92 + Handbuch), BSV (6,083, social insurance practice), BAG (38), BJ (debt enforcement), WEKO (Bekanntmachungen/Erläuterungen under the KG), OAK BV (BVG supervision: Weisungen, Mitteilungen). UEK (Takeover Board), RAB (audit oversight), EHRA (federal commercial register office), ESA (federal foundation supervision), BBSA / BSABB (foundation supervisors of Bern and of both Basel), MROS (money-laundering reporting office), SIF (State Secretariat for International Finance), Bankenombudsman (Swiss Banking Ombudsman). SSK-CPS (Swiss conference of public prosecutors), CLDJP / NWI-OSK (penal-enforcement concordats: Concordat latin; Nordwest- und Innerschweiz + Ostschweiz), NKVF (National Commission for the Prevention of Torture), BWO (Federal Housing Office, tenancy decisions), EGBA (federal land-register office), BA (Office of the Attorney General, annual reports), AB-BA (its supervisory authority: annual and inspection reports). Cantonal prosecutors and land registers are filed under their canton code: use canton=. UN-* = the UN body that addressed the recommendation to Switzerland: UN-UPR (~1,450, Universal Periodic Review), UN-CAT (Committee against Torture), UN-CCPR (Human Rights Committee), UN-CESCR, UN-CERD, UN-CEDAW, UN-CRC, UN-CRPD, UN-CED, UN-SPT (Subcommittee on Prevention of Torture), UN-SPECIAL PROCEDURES (special rapporteurs, working groups)."
+            },
+            "canton": {
+              "type": "string",
+              "enum": [
+                "ZH",
+                "BE",
+                "LU",
+                "UR",
+                "SZ",
+                "OW",
+                "NW",
+                "GL",
+                "ZG",
+                "FR",
+                "SO",
+                "BS",
+                "BL",
+                "SH",
+                "AR",
+                "AI",
+                "SG",
+                "GR",
+                "AG",
+                "TG",
+                "TI",
+                "VD",
+                "VS",
+                "NE",
+                "GE",
+                "JU",
+                "KBKS"
+              ],
+              "description": "Restrict to one canton's documents: its SchKG supervisory authority's circulars and Existenzminimum guideline (schkg_kantone, older copies in bj_schkg); for GE, VD and BE, its commercial register's practice notes (hr_kantone); for ZH, BE, VS, VD, FR, GE and AG, its public prosecutor's Weisungen and Empfehlungen (strafverfolgung); for ZH, BS, BE, AG, GE, VS, AR, GR and LU, its land-register practice (grundbuch_kantone). KBKS = the national conference of enforcement officials."
             },
             "doc_type": {
               "type": "string",
-              "description": "Filter by document type: kreisschreiben, weisung, rundschreiben, vollzugshilfe, handbuch, merkblatt."
+              "enum": [
+                "wegleitung",
+                "rundschreiben",
+                "vollzugshilfe",
+                "kreisschreiben",
+                "rundschreiben_anhang",
+                "mwst_branchen_info",
+                "mwst_info",
+                "weisung",
+                "handbuch",
+                "mitteilung",
+                "nachtrag",
+                "rechtsprechung",
+                "richtlinie",
+                "weisung_anhang",
+                "konkordat",
+                "erlass",
+                "bekanntmachung",
+                "erlaeuterung",
+                "entwurf",
+                "concluding_observations",
+                "upr_recommendation",
+                "visit_report",
+                "general_comment",
+                "general_recommendation",
+                "country_guidance",
+                "formular",
+                "bericht",
+                "merkblatt",
+                "faq",
+                "empfehlung",
+                "stellungnahme"
+              ],
+              "description": "Filter by document type. wegleitung (SECO ArG 1,102 + BSV WEL/RWL…), rundschreiben (FINMA 1,017 + BSV/SEM), vollzugshilfe (297), kreisschreiben (ESTV 285 + BSV/BAG/BJ), rundschreiben_anhang (132 — FINMA circular annexes), mwst_branchen_info (84), weisung (SEM/SECO-ALV/BJ/BSV), mwst_info (69), handbuch (SEM Handbuch Asyl), mitteilung (BSV Mitteilungen an die Ausgleichskassen), nachtrag (BSV Nachträge), rechtsprechung (BSV AHI-Praxis digests), richtlinie (BJ, WEKO Richtlinien), weisung_anhang (BJ; OAK BV Informationsschreiben/FAQ), konkordat / erlass (BJ SchKG page), bekanntmachung / erlaeuterung (WEKO), entwurf (OAK BV Anhörungen: drafts, not in force), concluding_observations (UN treaty bodies), upr_recommendation (UN UPR), visit_report (UN SPT + special procedures), general_comment / general_recommendation (UN treaty bodies, un_gc), country_guidance (UNHCR), formular (BJ SchKG model forms; model statutes and deeds), bericht (BJ SchKG reports and studies; UEK/RAB/ESA annual reports), merkblatt (foundation supervisors, BE commercial register), faq (ESA FAQ), empfehlung (SSK-CPS and ZH prosecutors' recommendations incl. Strafmassempfehlungen; concordat recommandations), stellungnahme (the NKVF's submissions to Parliament, the Federal Council and UN bodies); visit_report also holds the NKVF visit reports, rechtsprechung the BWO tenancy decision extracts."
+            },
+            "include_superseded": {
+              "type": "boolean",
+              "default": false,
+              "description": "Return every retained version of a document (FINMA, BSV) instead of collapsing to the newest, and include repealed or archived documents (aufgehoben, hinfällig, BSV Archiv), which are left out by default. Set for point-in-time questions."
             },
             "language": {
               "type": "string",
-              "description": "OPTIONAL filter (de/fr/it). Omit (recommended default) to search across all languages. Set ONLY when the user explicitly asks for one-language results."
+              "description": "OPTIONAL filter (de/fr/it; en for UN and some FINMA documents). Omit (recommended default) to search across all languages. Set ONLY when the user explicitly asks for one-language results."
             },
             "limit": {
               "type": "integer",
               "description": "Maximum results (1-50, default 10).",
               "default": 10
+            },
+            "offset": {
+              "type": "integer",
+              "description": "Skip this many ranked results, for the next page (use next_offset from the previous call).",
+              "default": 0,
+              "minimum": 0
             }
           },
           "required": [
@@ -1323,7 +1747,7 @@
       "type": "function",
       "function": {
         "name": "get_practice",
-        "description": "Retrieve a single federal administrative-practice document by its doc_id (e.g. 'estv_ks_ks_nr_28', 'sem_weisungen_weisungen-aug-d'). Returns the body text, title, date, issuing authority, and PDF URL. Long documents (circulars run to 140 pages) come in parts of 50,000 characters: when has_more is true, call again with offset=next_offset. Use search_practice first to discover the doc_id.",
+        "description": "Retrieve a single federal administrative-practice document by its doc_id (e.g. 'estv_ks_ks_nr_28', 'sem_weisungen_weisungen-aug-d', 'bsv_weisungen_6930_v20_de', 'seco_alv_avig_ale_de', 'un_uhri_3f3a9db7-5e9a-416f-ad28-8c8f97a8322c_en'). Returns the body text, title, date, issuing authority, and PDF URL. Long documents (circulars run to 140 pages) come in parts of 50,000 characters: when has_more is true, call again with offset=next_offset. Use search_practice first to discover the doc_id.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -1333,11 +1757,16 @@
             },
             "offset": {
               "type": "integer",
-              "description": "Character offset into the body text to start from (default 0); use next_offset from the previous part."
+              "description": "Character offset into the body text to start from (default 0); use next_offset from the previous part.",
+              "default": 0,
+              "minimum": 0
             },
             "max_chars": {
               "type": "integer",
-              "description": "Characters of body text per part (default 50,000, max 150,000)."
+              "description": "Characters of body text per part (default 50,000, max 150,000).",
+              "default": 50000,
+              "minimum": 1000,
+              "maximum": 150000
             }
           },
           "required": [
