@@ -62,7 +62,13 @@ def build_replacements(stats: dict) -> list[tuple[str, str, re.Pattern, str]]:
     laws = int(stats["corpus"]["federal_laws"]) + int(stats["corpus"]["cantonal_laws"])
     cites = int(stats["corpus"]["citation_edges"])
     courts = int(stats["court_count"])
-    delta = int((stats.get("delta") or {}).get("total") or 0)
+    # "new today" counts decisions added: the per-court increases
+    # (delta.by_court holds only courts that grew). delta.total nets removals
+    # in, so a clean-up night (2026-12-02: -7,080 ch_vb rows) read "-6914 new".
+    _d = stats.get("delta") or {}
+    _by_court = _d.get("by_court") or {}
+    delta = (sum(max(int(v), 0) for v in _by_court.values()) if _by_court
+             else max(int(_d.get("total") or 0), 0))
     gen_date = str(stats["generated_at"])[:10]
 
     # ECtHR strand — summed from by_court exactly as the hydration JS does,
@@ -122,10 +128,9 @@ def build_replacements(stats: dict) -> list[tuple[str, str, re.Pattern, str]]:
     else:
         print(f"WARNING: implausible scholarship_publications {schol} — "
               f"leaving #f-scholarship, syncing the rest", file=sys.stderr)
-    # "new today" carries its own sign (+229, −2409, bare 0); the sign sits in
-    # front of the span, so the pattern takes the whole .d-n box. A fixed "+"
-    # in the markup read "+-2409" on the night of a clean-up.
-    sign = "+" if delta > 0 else "\u2212" if delta < 0 else ""
+    # "new today" is never negative (see delta above): "+166" or a bare 0. The
+    # sign sits in front of the span, so the pattern takes the whole .d-n box.
+    sign = "+" if delta > 0 else ""
     rows.append(("d-today", f'{sign}<span id="d-today">{abs(delta)}',
                  re.compile(r'(class="d-n[^"]*"[^>]*>)[^<]*(<span id="d-today">)[^<]*(</)'),
                  rf"\g<1>{sign}\g<2>{abs(delta)}\g<3>"))

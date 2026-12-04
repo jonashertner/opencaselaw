@@ -168,11 +168,12 @@ def _with_delta(n: int) -> dict:
 
 
 def test_new_today_carries_one_sign_never_plus_minus(tmp_path):
-    """A clean-up night has a negative delta; the fixed "+" in the markup read "+-2409"."""
+    """A clean-up night has a negative delta; the fixed "+" in the markup read "+-2409".
+    Since 2026-12-04 "new today" counts additions only, so it shows a bare 0, never a minus."""
     proc, out = run(tmp_path, stats=_with_delta(-2409))
     assert proc.returncode == 0, proc.stderr
-    assert '>−<span id="d-today">2409</span>' in out
-    assert "+<span" not in out and "-2409" not in out.split('id="d-today"')[1][:20]
+    assert 'tnum"><span id="d-today">0</span>' in out
+    assert "+<span" not in out and "2409" not in out.split('id="d-today"')[1][:20]
 
     proc, out = run(tmp_path, stats=_with_delta(229))
     assert '>+<span id="d-today">229</span>' in out
@@ -188,3 +189,24 @@ def test_check_mode_sees_a_stale_sign(tmp_path):
     assert proc.returncode == 0, proc.stdout
     proc, _ = run(tmp_path, "--check", html=synced, stats=_with_delta(5))
     assert proc.returncode == 1
+
+
+def test_new_today_counts_additions_not_net_change(tmp_path):
+    # 2026-12-03: a clean-up dropped 7,080 ch_vb rows while 166 decisions
+    # arrived; delta.total was -6914 and the page read "-6914 new today".
+    # by_court holds only courts that grew, so its sum is what was added.
+    stats = dict(FIXTURE_STATS, delta={"total": -6914,
+                                       "by_court": {"bger": 33, "ge_gerichte": 133}})
+    proc, out = run(tmp_path, stats=stats)
+    assert proc.returncode == 0, proc.stderr
+    assert '<b id="trust-delta">166</b>' in out
+    assert '+<span id="d-today">166</span>' in out
+    assert "6914" not in out
+
+
+def test_new_today_is_zero_not_negative_without_by_court(tmp_path):
+    stats = dict(FIXTURE_STATS, delta={"total": -2409})
+    proc, out = run(tmp_path, stats=stats)
+    assert proc.returncode == 0, proc.stderr
+    assert '<b id="trust-delta">0</b>' in out
+    assert "2409" not in out
