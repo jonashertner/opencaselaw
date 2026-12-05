@@ -160,7 +160,7 @@ OpenCaseLaw fixes this. **Every published Swiss court decision, every federal an
 
 **Legislation** — every Swiss law, federal and cantonal, locally mirrored with article-level indexing:
 - 5,548 federal laws / 134,223 articles in each of DE/FR/IT from the Fedlex SPARQL endpoint
-- 18,806 cantonal laws / 469,707 articles from all 26 cantons, direct-scraped from 23 of them (LexWork covers 19, SIL covers 2, ZH OpenData covers ZH, TI~RL covers TI); LexFind PDFs supply JU, SZ and VD and the ZH acts its portal does not publish
+- 18,806 cantonal laws / 469,707 articles from all 26 cantons, direct-scraped from 24 of them (LexWork covers 19, SIL covers 2, ZH OpenData covers ZH, TI~RL covers TI, the BLV portal covers VD); LexFind PDFs supply JU and SZ and the ZH acts its portal does not publish
 - Unified SQLite FTS5 search federates both corpora; sub-millisecond article lookup
 - Monthly refresh on the 2nd of each month (the day after laws enter into force)
 - ~12.5 M resolved links from decisions to individual statute articles
@@ -529,13 +529,16 @@ Available on both remote and local unless noted.
 | `get_case_brief` | Structured brief for any case — regeste, key Erwägungen, cited statutes, and citation authority |
 | `get_doctrine` | Statute article or legal concept → ranked leading cases + doctrine timeline |
 | `generate_exam_question` | Legal topic → real BGE fact pattern with hidden analysis for Fallbearbeitung practice |
-| `get_law` | Look up a federal or cantonal Swiss law by SR number / abbreviation + optional canton. Returns full article text from the local mirror (Fedlex for federal; cantonal_laws.db for cantonal — direct portal scrape for 23 cantons, LexFind PDF extraction for JU, SZ, VD and ZH's gaps) |
+| `get_law` | Look up a federal or cantonal Swiss law by SR number / abbreviation + optional canton. Returns full article text from the local mirror (Fedlex for federal; cantonal_laws.db for cantonal — direct portal scrape for 24 cantons, LexFind PDF extraction for JU, SZ and ZH's gaps) |
 | `search_laws` | Unified federal + cantonal FTS5 search with BM25 rank interleaving. Filter by `canton=` for a specific jurisdiction, or `jurisdiction='federal'` / `'cantonal'` |
 | `get_commentary` | Scholarly commentary for a specific federal law article from OnlineKommentar.ch (CC-BY-4.0) |
 | `search_commentaries` | Full-text search across 362 legal commentaries from OnlineKommentar.ch across 19 federal laws |
 | `search_legislation` | LexFind-backed discovery search across federal + cantonal legislation. `fetch_top_n_texts=N` enriches the top N results with full article text in a single call |
 | `get_legislation` | Full metadata + article text for any federal or cantonal law. Local-first (statutes.db → cantonal_laws.db → LexFind API fallback) |
 | `browse_legislation_changes` | Recent-changes feed per canton or federal level (live LexFind API, no local mirror) |
+| `search_debates` | Full-text search over the Amtliches Bulletin: verbatim Nationalrat/Ständerat/Vereinigte Bundesversammlung debates since the 1999 Wintersession, plus the printed Bulletin 1891–1999 (Bundesarchiv scans, OCR). Filter by Geschäft, Botschaft (BBl), council, speaker, dates; `scope='vorstoesse'` searches Vorstoss texts and Federal Council answers. Not CC0 (Parlamentsdienste) *(remote)* |
+| `get_debate` | Full verbatim text of one debate or scanned Bulletin item, with its official cite (AB / Sten.Bull.) *(remote)* |
+| `get_business` | One parliamentary Geschäft since 1995: Vorstoss text, reasons, the Federal Council's answer and its debates *(remote)* |
 | `update_database` | Re-download latest Parquet files from HuggingFace and rebuild the local database *(local only)* |
 | `check_update_status` | Check progress of a running database update *(local only)* |
 
@@ -665,8 +668,8 @@ Two tools provide direct access to **Swiss law text** from the local mirror, cov
 
 - **Federal:** 5,548 laws / 134,223 articles in each of DE/FR/IT from the [Fedlex](https://www.fedlex.admin.ch) SPARQL endpoint, mirrored monthly into `statutes.db`. Covers every consolidated federal act in German, French, and Italian.
 - **Cantonal:** 18,806 laws / 469,707 articles in `cantonal_laws.db`, sourced via two layers:
-  - **Direct portal scraping (primary)** — 23 cantons whose official Gesetzessammlungen are published via the LexWork, SIL, ZH OpenData, or TI Raccolta delle Leggi platforms (AG, AI, AR, BE, BL, BS, FR, GE, GL, GR, LU, NE, NW, OW, SG, SH, SO, TG, TI, UR, VS, ZG, ZH). The HTML is parsed natively — no PDF extraction, no OCR — yielding clean article-level data.
-  - **LexFind PDF fallback** — refreshed monthly for JU, SZ and VD, which have no direct scraper, and for the ZH acts its portal does not publish. PDFs from [LexFind.ch](https://www.lexfind.ch) are extracted with PyMuPDF and segmented into articles. Bilingual secondary-language passes for BE / FR / VS / GR.
+  - **Direct portal scraping (primary)** — 24 cantons whose official Gesetzessammlungen are published via the LexWork, SIL, ZH OpenData, TI Raccolta delle Leggi or Vaud BLV platforms (AG, AI, AR, BE, BL, BS, FR, GE, GL, GR, LU, NE, NW, OW, SG, SH, SO, TG, TI, UR, VD, VS, ZG, ZH). The HTML is parsed natively — no PDF extraction, no OCR — yielding clean article-level data.
+  - **LexFind PDF fallback** — refreshed monthly for JU and SZ, which have no direct scraper, and for the ZH acts its portal does not publish. PDFs from [LexFind.ch](https://www.lexfind.ch) are extracted with PyMuPDF and segmented into articles. Bilingual secondary-language passes for BE / FR / VS / GR.
   - Combined and federated via SQLite FTS5 with the federal table.
 
 **`get_law`** — Look up any Swiss law (federal or cantonal) by SR number or abbreviation, optionally fetching a specific article with full text.

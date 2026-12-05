@@ -16005,7 +16005,7 @@ server = Server(
         "judgment of importance 1-3 against any of the 46 respondent states, "
         "in French or English, "
         "5,548 federal laws (Fedlex SPARQL), 18,800 cantonal laws (direct "
-        "portal scraping for 23 cantons + LexFind for JU, SZ, VD and ZH's gaps), "
+        "portal scraping for 24 cantons + LexFind for JU, SZ and ZH's gaps), "
         "1,700+ scholarly commentaries, verbatim federal Materialien — "
         "43,000+ Bundesblatt documents (Federal Council Botschaften, Berichte "
         "and Stellungnahmen, parliamentary committee reports, Erlassentwürfe; "

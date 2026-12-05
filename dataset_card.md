@@ -228,7 +228,7 @@ This snapshot is intended for local MCP/server bootstrap tools that want to avoi
 
 **Quality control**: content hashing (MD5 of full text) detects duplicate text; stub removal discards entries with fewer than 10 characters in both full text and regeste; text length validation flags suspicious entries.
 
-**Pipeline**: scrapers run daily at 01:00 UTC; the publish pipeline starts at 03:30 UTC and rebuilds the FTS5 index, the reference graph, the Parquet export, and uploads to HuggingFace. Every run is a full rebuild with atomic swap (zero-downtime); a typical run takes 4–6 h. The "Notable" landing-page factoids refresh weekly on Sunday at 04:30 UTC; tunnel-dependent cantonal scrapers (JU, NE) retry at 10:00 UTC after the local SOCKS reverse-tunnel comes back up.
+**Pipeline**: scrapers run daily at 01:00 UTC; the publish pipeline starts at 03:30 UTC and rebuilds the FTS5 index, the reference graph, the Parquet export, and uploads to HuggingFace. Every run is a full rebuild with atomic swap (zero-downtime); a typical run takes 15–22 h (median ~18 h); the live index keeps serving the previous build until the swap. The "Notable" landing-page factoids refresh weekly on Sunday at 04:30 UTC; tunnel-dependent cantonal scrapers (JU, NE) retry at 10:00 UTC after the local SOCKS reverse-tunnel comes back up.
 
 ## Schema
 
@@ -329,7 +329,7 @@ Live per-court statistics: **[Dashboard](https://opencaselaw.ch)**
 
 **Federal legislation** — Fedlex SPARQL endpoint (Bundeskanzlei). Mirrored monthly into `statutes.db`; covers every consolidated federal act in DE/FR/IT.
 
-**Cantonal legislation** — dual-source pipeline. **23 cantons** are scraped directly from their official Gesetzessammlungen (LexWork, SIL, ZH OpenData and TI Raccolta delle Leggi — the same publishing systems the cantons themselves operate), parsed natively for clean article-level data. **JU, SZ and VD**, and the ZH acts its portal does not publish, come from PDF extraction via [LexFind.ch](https://www.lexfind.ch). Combined into `cantonal_laws.db` (18,806 laws / 469,707 articles) and federated with `statutes.db` via SQLite FTS5. The live LexFind API also serves as a real-time fallback for SR numbers not yet in the local mirror, and as the discovery catalog for the broader `search_legislation` tool which spans 33,000+ legislation texts including ordinances and intercantonal agreements.
+**Cantonal legislation** — dual-source pipeline. **24 cantons** are scraped directly from their official Gesetzessammlungen (LexWork, SIL, ZH OpenData, TI Raccolta delle Leggi and the Vaud BLV — the same publishing systems the cantons themselves operate), parsed natively for clean article-level data. **JU and SZ**, and the ZH acts its portal does not publish, come from PDF extraction via [LexFind.ch](https://www.lexfind.ch). Combined into `cantonal_laws.db` (18,806 laws / 469,707 articles) and federated with `statutes.db` via SQLite FTS5. The live LexFind API also serves as a real-time fallback for SR numbers not yet in the local mirror, and as the discovery catalog for the broader `search_legislation` tool which spans 33,000+ legislation texts including ordinances and intercantonal agreements.
 
 Decisions appearing in multiple sources are deduplicated by `decision_id` (a deterministic hash of court code + normalized docket number). The version with the longest full text is kept.
 

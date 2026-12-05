@@ -77,8 +77,8 @@ many are French or Italian, cited as `Bundesverwaltung <docket>`. Never write ~2
 | Federal articles | 134,223 per language version (DE/FR/IT) | live (Fedlex; grows; `stats.json::corpus.federal_law_articles`) | all |
 | Cantonal laws | 18,806 | `cantonal_laws.db` (`stats.json::corpus.cantonal_laws`) | all |
 | Cantonal articles | 469,707 | same (`stats.json::corpus.cantonal_law_articles`) | all |
-| Direct portal coverage | **23 cantons** (LexWork 19 + SIL 2 + ZH 1 + TI 1) | `cantonal_laws.db.laws.text_source` | paper §3, README, methodology |
-| LexFind PDF supplements | **4 cantons**: JU, SZ, VD whole, ZH for the acts its portal lacks | same | same |
+| Direct portal coverage | **24 cantons** (LexWork 19 + SIL 2 + ZH 1 + TI 1 + VD BLV 1, since 2026-12-02) | `cantonal_laws.db.laws.text_source` | paper §3, README, methodology |
+| LexFind PDF supplements | **3 cantons**: JU, SZ whole, ZH for the acts its portal lacks (VD left LexFind 2026-12-02) | same | same |
 | Top provision | BGG/LTF Art. 100, 205,725 decisions | `top_statutes_canonical.json` | paper §4 |
 
 ### Materialien
