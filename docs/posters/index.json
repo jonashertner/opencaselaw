@@ -2,6 +2,44 @@
  "schema": "opencaselaw.posters.v1",
  "weeks": [
   {
+   "week": "2026-W49",
+   "from": "2026-11-27",
+   "to": "2026-12-03",
+   "added": 923,
+   "posters": [
+    {
+     "lang": "de",
+     "design": "parnassum",
+     "file": "2026-w49/de-parnassum.webp",
+     "caption": "Woche 49 in der Schweizer Rechtsprechung: 923 neue Entscheide."
+    },
+    {
+     "lang": "fr",
+     "design": "novembre",
+     "file": "2026-w49/fr-novembre.webp",
+     "caption": "Semaine 49 de la jurisprudence suisse : 923 nouvelles décisions."
+    },
+    {
+     "lang": "it",
+     "design": "ceresio",
+     "file": "2026-w49/it-ceresio.webp",
+     "caption": "Settimana 49 della giurisprudenza svizzera: 923 nuove decisioni."
+    },
+    {
+     "lang": "rm",
+     "design": "zillis",
+     "file": "2026-w49/rm-zillis.webp",
+     "caption": "Emna 49: 923 novas decisiuns."
+    },
+    {
+     "lang": "en",
+     "design": "thunersee",
+     "file": "2026-w49/en-thunersee.webp",
+     "caption": "Week 49 in Swiss case law: 923 new decisions."
+    }
+   ]
+  },
+  {
    "week": "2026-W48",
    "from": "2026-11-20",
    "to": "2026-11-26",
