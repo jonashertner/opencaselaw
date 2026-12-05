@@ -333,3 +333,23 @@ def test_seed_then_fetch_skips_recovered_ruling(tmp_path):
     sc = scraper_with("bvger", tmp_path, {b}, pairs)
     assert sc._stub_filter(stub("bvger", SECOND)) is None
     assert sc._stub_filter(stub("bvger", FIRST)) is None
+
+
+def test_held_urls_take_page_and_pdf_without_scheme_or_slash(tmp_path):
+    shard = tmp_path / "bpatger.jsonl"
+    shard.write_text(
+        json.dumps({"decision_id": "bpatger_O2012_025", "court": "bpatger",
+                    "docket_number": "O2012_025", "decision_date": "2008-05-13",
+                    "source_url": "https://www.bundespatentgericht.ch/rechtsprechung/entscheidanzeige/13/",
+                    "pdf_url": "https://www.bundespatentgericht.ch/fileadmin/entscheide/O2012_025.pdf"}) + "\n"
+        + json.dumps({"decision_id": "bpatger_S2023_004__S2023_005", "court": "bpatger",
+                      "docket_number": "S2023_004, S2023_005", "decision_date": "2023-10-18",
+                      "source_url": "https://www.bundespatentgericht.ch/fileadmin/entscheide/S2023_004und005.pdf"}) + "\n",
+        encoding="utf-8")
+    held = bf.held_urls([shard])
+    # the court's page for a row stored under a wrong date is still held
+    assert bf.url_key("http://www.bundespatentgericht.ch/rechtsprechung/entscheidanzeige/13") in held
+    assert bf.url_key("https://www.bundespatentgericht.ch/fileadmin/entscheide/O2012_025.pdf") in held
+    # an entscheidsuche copy holds only the PDF: the page that links it is held through it
+    assert bf.url_key("https://www.bundespatentgericht.ch/fileadmin/entscheide/S2023_004und005.pdf") in held
+    assert bf.url_key("https://www.bundespatentgericht.ch/rechtsprechung/entscheidanzeige/14/") not in held

@@ -191,3 +191,45 @@ def test_bl_slug_confirmed_by_head_corrects_and_its_stub_follows(tmp_path):
     _run("bl_gerichte", [w, e], "--apply")
     assert [r["decision_date"] for r in _rows(w)] == ["2018-01-25", "2018-02-08"]
     assert _rows(e)[0]["decision_date"] == "2018-01-25"
+
+
+def _bp(did, docket, d, source_url, pdf_url=None):
+    return {"decision_id": did, "court": "bpatger", "docket_number": docket, "decision_date": d,
+            "full_text": "Bundespatentgericht Urteil " * 5, "source_url": source_url,
+            "pdf_url": pdf_url, "scraped_at": "2026-02-16T09:00:00"}
+
+
+def test_bpatger_portal_page_and_linked_pdf_correct_dates(tmp_path):
+    page = "https://www.bundespatentgericht.ch/rechtsprechung/entscheidanzeige/"
+    pdf = "https://www.bundespatentgericht.ch/fileadmin/entscheide/"
+    direct = _write(tmp_path / "bpatger.jsonl", [
+        # held four years before the court existed; the page says 2012-07-16
+        _bp("bpatger_O2012_025", "O2012_025", "2008-05-13", page + "13/", pdf + "O2012_025.pdf"),
+        _bp("bpatger_O2012_022", "O2012_022", "2013-01-16", page + "12/"),   # agrees
+        _bp("bpatger_O2099_001", "O2099_001", "2026-01-01", page + "999/"),  # not on the portal
+    ])
+    es = _write(tmp_path / "es_bpatger.jsonl", [
+        # the entscheidsuche copy holds only the PDF the page links
+        _bp("bpatger_D2015_035", "D2015_035", "2015-10-01", pdf + "D2015_035_Verfuegung_160209.pdf"),
+        # a PDF two pages link with different dates names no date
+        _bp("bpatger_S2012_001", "S2012_001", "2012-01-01", pdf + "S2012_001.pdf"),
+    ])
+    with pytest.raises(SystemExit, match="evidence"):
+        _run("bpatger", [direct, es])
+    ev = _write(tmp_path / "ev.json", [
+        {"url": page + "13/", "docket": "O2012_025", "date": "2012-07-16", "pdf_url": pdf + "O2012_025.pdf"},
+        {"url": page + "12/", "docket": "O2012_022", "date": "2013-01-16", "pdf_url": None},
+        {"url": "http://www.bundespatentgericht.ch/rechtsprechung/entscheidanzeige/78",
+         "docket": "D2015_035", "date": "2016-02-09", "pdf_url": pdf + "D2015_035_Verfuegung_160209.pdf"},
+        {"url": page + "30/", "docket": "S2012_001", "date": "2012-03-01", "pdf_url": pdf + "S2012_001.pdf"},
+        {"url": page + "31/", "docket": "S2012_001", "date": "2012-04-27", "pdf_url": pdf + "S2012_001.pdf"},
+    ])
+    rep = _run("bpatger", [direct, es], "--evidence", str(ev), "--apply")
+    assert rep["bpatger.jsonl"]["outcome:bpatger_portal_page:corrected"] == 1
+    assert rep["bpatger.jsonl"]["outcome:bpatger_portal_page:agrees"] == 1
+    assert rep["es_bpatger.jsonl"]["outcome:bpatger_portal_pdf:corrected"] == 1
+    d, e = _rows(direct), _rows(es)
+    assert d[0]["decision_date"] == "2012-07-16" and d[0]["date_repair"]["from"] == "2008-05-13"
+    assert d[2]["decision_date"] == "2026-01-01"
+    assert e[0]["decision_date"] == "2016-02-09"
+    assert e[1]["decision_date"] == "2012-01-01"

@@ -55,6 +55,7 @@ RE_ID = re.compile(r'"decision_id"\s*:\s*"([^"]+)"')
 RE_COURT = re.compile(r'"court"\s*:\s*"([^"]+)"')
 RE_DOCKET = re.compile(r'"docket_number"\s*:\s*"([^"]+)"')
 RE_DATE = re.compile(r'"decision_date"\s*:\s*"(\d{4}-\d{2}-\d{2})')
+RE_URL = re.compile(r'"(?:source_url|pdf_url)"\s*:\s*"([^"]+)"')
 HEAD = 8192   # the fields sit at the start of every row
 
 
@@ -65,6 +66,29 @@ def _fields(line: str):
         m = rx.search(head) or rx.search(line)
         out.append(m.group(1) if m else None)
     return tuple(out)
+
+
+def url_key(url: str | None) -> str:
+    """http/https and a trailing slash do not make another document."""
+    return re.sub(r"^https?://", "", str(url or "").strip()).rstrip("/")
+
+
+def held_urls(shards: list[Path]) -> set[str]:
+    """Every page and PDF URL the corpus already holds for the court.
+
+    A held row whose stored date is wrong passes the (docket, date) filter:
+    BPatGer O2012_025 was held as 2008-05-13, so the court's 2012-07-16 for
+    the same page looked like a second ruling (dry run 2026-12-05: 7 of 35).
+    The URL is the document's identity here; a ruling we hold under it is
+    not fetched again."""
+    out: set[str] = set()
+    for src in shards:
+        with open(src, encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                found = RE_URL.findall(line[:HEAD]) or RE_URL.findall(line)
+                out.update(url_key(u) for u in found if u)
+    out.discard("")
+    return out
 
 
 def make_scraper(court: str, state_dir: Path):
@@ -231,7 +255,8 @@ def main() -> int:
         return 0
 
     from run_scraper import serialize_decision
-    appended = skipped = 0
+    held = held_urls(shards)
+    appended = skipped = duplicates = 0
     with open(shards[0], "a", encoding="utf-8") as out:
         for s in seconds:
             if appended >= args.max:
@@ -243,13 +268,21 @@ def main() -> int:
                 # an unheld docket (plain id) — not this script's job.
                 skipped += 1
                 continue
+            same = [u for u in (dec.source_url, dec.pdf_url) if u and url_key(u) in held]
+            if same:
+                duplicates += 1
+                print(f"    {dec.docket_number} {dec.decision_date}: already held as "
+                      f"{same[0]} (stored under another date) — not appended")
+                continue
             out.write(serialize_decision(dec) + "\n")
             out.flush()
             scraper.state.mark_scraped(dec.decision_id)   # after durable write
             appended += 1
+            held.update(url_key(u) for u in (dec.source_url, dec.pdf_url) if u)
             print(f"    {dec.docket_number} {dec.decision_date} → {dec.decision_id} "
                   f"({len(dec.full_text or '')} chars)")
-    print(f"[{court}] appended {appended} rulings to {shards[0]} ({skipped} skipped); "
+    print(f"[{court}] appended {appended} rulings to {shards[0]} ({skipped} skipped, "
+          f"{duplicates} already held under another date); "
           "they reach decisions.db with the next nightly build")
     return 0
 

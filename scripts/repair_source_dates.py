@@ -22,6 +22,9 @@ get the same date from the same document:
   bl_gerichte   the date of the baselland.ch slug, the Steuergericht trailer
                 "Entscheid Nr. 61/2003 vom 4.7.2003", the KG head
   be_zivilstraf the letterhead "Bern, 5. Februar 2026" (head and signature)
+  bpatger       the Entscheiddatum of the court's own detail page, matched by
+                the row's page URL or by the PDF the page links (--evidence,
+                scripts/fetch_bpatger_portal_dates.py)
 
 A rule either only FILLS (replaces an empty date, a 1 January, a portal
 sentinel or the scrape day) or may also CORRECT a stored date: only where the
@@ -53,6 +56,7 @@ import argparse
 import json
 import os
 import random
+import re
 import sys
 import time
 from collections import Counter, defaultdict
@@ -65,7 +69,7 @@ sys.path.insert(0, str(REPO))
 import source_dates as sd
 
 COURTS = ("bge_egmr", "gr_gerichte", "ti_gerichte", "ar_gerichte", "ur_gerichte",
-          "nw_gerichte", "bl_gerichte", "be_zivilstraf")
+          "nw_gerichte", "bl_gerichte", "be_zivilstraf", "bpatger")
 # base_tribuna read each row's own record from 2e46549d (2026-09-27); rows
 # scraped before then may carry another row's date (scripts/restore_tribuna_dates.py).
 TRIBUNA_FIX = "2026-09-28"
@@ -78,7 +82,7 @@ FILL, CORRECT = "fill", "correct"
 # a Regierungsrat decision of 28.11.1960).
 IDENTIFIER_RULES = {"egmr_docket", "ar_gvp_filename", "gr_yearbook_trailer",
                     "gr_yearbook_twin_pdf", "ti_portal_data_decisione", "bl_slug",
-                    "bl_slug_and_head"}
+                    "bl_slug_and_head", "bpatger_portal_page", "bpatger_portal_pdf"}
 
 
 def _stored(rec: dict) -> str | None:
@@ -105,6 +109,8 @@ class Context:
         self.twin_moves: dict[tuple, str] = {}
         self.gr_trailer_by_pdf: dict[str, set] = defaultdict(set)
         self.ti_evidence: dict[str, dict] = {}
+        self.portal_by_page: dict[str, str] = {}
+        self.portal_by_pdf: dict[str, str] = {}
         if court == "gr_gerichte":
             for rec in _iter_records(shards):
                 if rec.get("court") != court or not sd.GR_YEARBOOK.match(str(rec.get("docket_number") or "")):
@@ -120,6 +126,27 @@ class Context:
                 for line in fh:
                     e = json.loads(line)
                     self.ti_evidence[e["decision_id"]] = e
+        if court == "bpatger":
+            if evidence is None:
+                raise SystemExit("bpatger needs --evidence (scripts/fetch_bpatger_portal_dates.py)")
+            pdf_dates: dict[str, set] = defaultdict(set)
+            with open(evidence, encoding="utf-8") as fh:
+                for line in fh:
+                    e = json.loads(line)
+                    if not e.get("date"):
+                        continue
+                    self.portal_by_page[_url_key(e["url"])] = e["date"]
+                    if e.get("pdf_url"):
+                        pdf_dates[_url_key(e["pdf_url"])].add(e["date"])
+            # A PDF linked from two pages with different dates names no date.
+            self.portal_by_pdf = {k: next(iter(v)) for k, v in pdf_dates.items() if len(v) == 1}
+
+
+def _url_key(url: str | None) -> str:
+    """http/https and a trailing slash do not make another page."""
+    u = str(url or "").strip()
+    u = re.sub(r"^https?://", "", u)
+    return u.rstrip("/")
 
 
 def _iter_records(shards: list[Path]):
@@ -172,6 +199,18 @@ def rule(rec: dict, ctx: Context) -> tuple[str | None, str, str]:
         if not e:
             return None, "ti_no_evidence", FILL
         return e.get("data_decisione"), "ti_portal_data_decisione", FILL
+
+    if court == "bpatger":
+        # The court's own detail page: the row's page, else the page that
+        # links the row's PDF (the entscheidsuche copies hold only the PDF).
+        page = ctx.portal_by_page.get(_url_key(rec.get("source_url")))
+        if page:
+            return page, "bpatger_portal_page", CORRECT
+        for u in (rec.get("pdf_url"), rec.get("source_url")):
+            d = ctx.portal_by_pdf.get(_url_key(u))
+            if d:
+                return d, "bpatger_portal_pdf", CORRECT
+        return None, "bpatger_not_on_portal", FILL
 
     if court == "ar_gerichte":
         if sd.is_ar_gvp(url):
@@ -494,7 +533,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--court", required=True, choices=COURTS)
     ap.add_argument("shards", nargs="+", type=Path, help="the court's direct and es_ shards")
-    ap.add_argument("--evidence", type=Path, help="ti_gerichte: refetched portal dates (jsonl)")
+    ap.add_argument("--evidence", type=Path,
+                    help="ti_gerichte, bpatger: refetched portal dates (jsonl)")
     ap.add_argument("--apply", action="store_true", help="write (default: dry run)")
     ap.add_argument("--simulate", action="store_true", help="replay the build's dedup before/after")
     ap.add_argument("--examples", type=int, default=0, help="print this many changed rows")
