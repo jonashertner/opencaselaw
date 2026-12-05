@@ -30103,6 +30103,76 @@ def _legislation_hits_structured(result: dict, lang: str = "de") -> dict:
     }
 
 
+def _legislation_detail_structured(result: dict, lang: str = "de") -> dict:
+    """Machine-readable metadata payload for get_legislation (matches search_legislation hit fields).
+
+    Leaves full_text and articles out of structuredContent so the MCP wire does not carry the full
+    law text twice alongside the Markdown response; REST /api/tool/get_legislation still receives
+    the complete dict via _text_and_payload.
+    """
+    if result.get("error"):
+        payload: dict = {"error": result["error"]}
+        if result.get("lookup_failed"):
+            payload["lookup_failed"] = True
+        return payload
+
+    result_lang = result.get("language") or lang or "de"
+    entity = result.get("entity")
+    canton = None if entity in ("CH", None, "") else entity
+    level = "federal" if canton is None else "cantonal"
+    cv = result.get("current_version") or {}
+    title = result.get("title") or cv.get("title")
+    sr = result.get("systematic_number") or ""
+
+    urls = result.get("urls") or {}
+    original_url = None
+    for code in (result_lang, "de", "fr", "it", *sorted(urls)):
+        info = urls.get(code)
+        if isinstance(info, dict) and info.get("original_url"):
+            original_url = info["original_url"]
+            break
+
+    if level == "federal":
+        src_url = _fedlex_url(sr, None, result_lang)
+        src_label = "Fedlex"
+    else:
+        src_url = _lexfind_url(result.get("lexfind_id"), result_lang) or original_url
+        src_label = (
+            "Lokale Kopie" if result.get("source") == "cantonal_local" else "LexFind"
+        )
+
+    payload = {
+        "level": level,
+        "canton": canton,
+        "entity": entity,
+        "entity_name": result.get("entity_name"),
+        "title": title,
+        "systematic_number": sr,
+        "language": result_lang,
+        "is_active": result.get("is_active", True),
+        "reference": _build_law_reference({
+            "systematic_number": sr,
+            "title": title,
+            "canton": canton,
+        }),
+        "url": original_url or src_url,
+        "lexfind_id": result.get("lexfind_id"),
+        "source_url": src_url,
+        "source_label": src_label,
+        "source": result.get("source"),
+        "article_count": result.get("article_count", len(result.get("articles") or [])),
+    }
+    for key in ("abbreviation", "consolidation_date", "mirror_notice"):
+        if result.get(key):
+            payload[key] = result[key]
+    for key in ("category", "active_since", "inactive_since"):
+        if cv.get(key):
+            payload[key] = cv[key]
+    if urls:
+        payload["urls"] = urls
+    return payload
+
+
 def _format_get_law_response(result: dict) -> str:
     if result.get("error"):
         # A miss that names what the corpus does have (cantonal acts under
@@ -34212,6 +34282,28 @@ def _list_tools() -> list[Tool]:
                         },
                     },
                 },
+                outputSchema={
+                    # Same permissive legacy contract as search_legislation:
+                    # structuredContent on every path via _legislation_detail_structured.
+                    "type": "object",
+                    "additionalProperties": True,
+                    "properties": {
+                        "level": {"type": "string"},
+                        "canton": {"type": ["string", "null"]},
+                        "entity": {"type": ["string", "null"]},
+                        "entity_name": {"type": ["string", "null"]},
+                        "title": {"type": ["string", "null"]},
+                        "systematic_number": {"type": "string"},
+                        "language": {"type": "string"},
+                        "is_active": {"type": "boolean"},
+                        "reference": {"type": "string"},
+                        "url": {"type": ["string", "null"]},
+                        "lexfind_id": {"type": ["integer", "null"]},
+                        "source_url": {"type": ["string", "null"]},
+                        "source_label": {"type": "string"},
+                        "article_count": {"type": "integer"},
+                    },
+                },
             ),
             Tool(
                 annotations=_READ_ONLY,
@@ -36571,7 +36663,9 @@ async def _handle_call_tool_inner(name: str, arguments: dict) -> list[TextConten
                 include_versions=arguments.get("include_versions", False),
                 language=arguments.get("language", "de"),
             )
-            return _text_and_payload(result, _format_get_legislation_response(result))
+            _text = _with_open_access_note(_format_get_legislation_response(result))
+            _text_and_payload(result, _text)
+            return ([TextContent(type="text", text=_text)], _legislation_detail_structured(result, arguments.get("language") or "de"))
 
         elif name == "browse_legislation_changes":
             # language=None → 3-way fan-out + merge (see search_legislation).
