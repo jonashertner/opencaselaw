@@ -104,3 +104,15 @@ def test_ur_head_date_rescue():
 def test_ur_head_date_rejects_sentinel_in_header():
     txt = "Beschluss vom 01.01.1905 (Platzhalter)"
     assert ur._parse_head_date(txt) is None
+
+
+def test_sh_fetch_decision_dates_a_headnote_by_its_own_trailer():
+    # Headnote-only entry (no PDF): the trailer under it is the court's date;
+    # the earlier "vom" of a cited ruling and the publication date are not.
+    stub = {"decision_id": "sh_gerichte_Nr. 60_2024_33", "docket_number": "Nr. 60/2024/33",
+            "publication_date": date(2025, 7, 10), "title": "Submission",
+            "post_content": ("<p>Vgl. Urteil vom 3. März 2020.</p><p>Ein Angebot … "
+                             "auszuschliessen (E. 2.1).</p><p>OGE 60/2024/33 vom 27. Juni 2025</p>"),
+            "pdf_uuid": "", "url": "https://obergerichtsentscheide.sh.ch/x"}
+    dec = sh.SHGerichteScraper.fetch_decision(object(), stub)
+    assert dec.decision_date == date(2025, 6, 27)

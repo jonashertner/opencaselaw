@@ -22,6 +22,17 @@ get the same date from the same document:
   bl_gerichte   the date of the baselland.ch slug, the Steuergericht trailer
                 "Entscheid Nr. 61/2003 vom 4.7.2003", the KG head
   be_zivilstraf the letterhead "Bern, 5. Februar 2026" (head and signature)
+  sh_gerichte   the trailer "OGE 60/2024/33 vom 27. Juni 2025" under the row's own
+                docket, else the one its entscheidsuche twin carries (the direct rows
+                were dated with the portal's publication date); a placeholder date
+                takes the twin's header date
+  sh_obergericht the own trailer; a "(publiziert)" header dates the 2021 portal import,
+                so such a copy takes its direct twin's own date
+  bstger        old rows linked as bstger.weblaw.ch/pdf/20130321_RR_2011_8_a.pdf: the
+                date the court's own database gives the ruling filed under that PDF
+                (--evidence, scripts/fetch_bstger_court_records.py). Not the date in
+                the file name: SK.2015.44 ("Urteil vom 30. September 2016 und 30.
+                März 2017") is filed as 20170330_SK_2015_44.pdf and dated 2016-09-30
   bpatger       the Entscheiddatum of the court's own detail page, matched by
                 the row's page URL or by the PDF the page links (--evidence,
                 scripts/fetch_bpatger_portal_dates.py)
@@ -69,7 +80,9 @@ sys.path.insert(0, str(REPO))
 import source_dates as sd
 
 COURTS = ("bge_egmr", "gr_gerichte", "ti_gerichte", "ar_gerichte", "ur_gerichte",
-          "nw_gerichte", "bl_gerichte", "be_zivilstraf", "bpatger")
+          "nw_gerichte", "bl_gerichte", "be_zivilstraf", "bpatger",
+          "sh_gerichte", "sh_obergericht", "bstger")
+SH_COURTS = ("sh_gerichte", "sh_obergericht")
 # base_tribuna read each row's own record from 2e46549d (2026-09-27); rows
 # scraped before then may carry another row's date (scripts/restore_tribuna_dates.py).
 TRIBUNA_FIX = "2026-09-28"
@@ -82,7 +95,8 @@ FILL, CORRECT = "fill", "correct"
 # a Regierungsrat decision of 28.11.1960).
 IDENTIFIER_RULES = {"egmr_docket", "ar_gvp_filename", "gr_yearbook_trailer",
                     "gr_yearbook_twin_pdf", "ti_portal_data_decisione", "bl_slug",
-                    "bl_slug_and_head", "bpatger_portal_page", "bpatger_portal_pdf"}
+                    "bl_slug_and_head", "bpatger_portal_page", "bpatger_portal_pdf", "sh_pdf_evidence",
+                    "bstger_court_database"}
 
 
 def _stored(rec: dict) -> str | None:
@@ -111,6 +125,33 @@ class Context:
         self.ti_evidence: dict[str, dict] = {}
         self.portal_by_page: dict[str, str] = {}
         self.portal_by_pdf: dict[str, str] = {}
+        self.bstger_by_file: dict[str, str] = {}
+        # SH: every row of both SH codes by its first docket (the direct and
+        # the entscheidsuche copy of one ruling sit under different codes).
+        self.sh_by_docket: dict[str, list[dict]] = defaultdict(list)
+        self.sh_evidence: dict[str, str] = {}
+        if court in SH_COURTS:
+            # Optional: dates read off the court's own PDF where neither stored
+            # copy states one ({"docket": "10/2000/5", "date": "2000-08-18",
+            # "source": "<pdf url>: Urteil des Obergerichts Nr. 10/2000/5 vom ..."}).
+            if evidence is not None:
+                with open(evidence, encoding="utf-8") as fh:
+                    for line in fh:
+                        e = json.loads(line)
+                        key = sd._sh_first_docket(e.get("docket"))
+                        if key and e.get("date"):
+                            self.sh_evidence[key] = e["date"]
+            for rec in _iter_records(shards):
+                if rec.get("court") not in SH_COURTS:
+                    continue
+                key = sd._sh_first_docket(rec.get("docket_number"))
+                if key:
+                    self.sh_by_docket[key].append({
+                        "court": rec.get("court"), "date": _stored(rec),
+                        "pub": str(rec.get("publication_date") or "")[:10] or None,
+                        "trailer": sd.sh_oge_trailer(rec.get("full_text"), rec.get("docket_number"), today),
+                        "published": sd.sh_published_header(rec.get("full_text")),
+                        "scraped_at": rec.get("scraped_at")})
         if court == "gr_gerichte":
             for rec in _iter_records(shards):
                 if rec.get("court") != court or not sd.GR_YEARBOOK.match(str(rec.get("docket_number") or "")):
@@ -140,6 +181,17 @@ class Context:
                         pdf_dates[_url_key(e["pdf_url"])].add(e["date"])
             # A PDF linked from two pages with different dates names no date.
             self.portal_by_pdf = {k: next(iter(v)) for k, v in pdf_dates.items() if len(v) == 1}
+        if court == "bstger":
+            if evidence is None:
+                raise SystemExit("bstger needs --evidence (scripts/fetch_bstger_court_records.py)")
+            file_dates: dict[str, set] = defaultdict(set)
+            with open(evidence, encoding="utf-8") as fh:
+                for line in fh:
+                    e = json.loads(line)
+                    if e.get("file_name") and e.get("decision_date"):
+                        file_dates[e["file_name"].lower()].add(e["decision_date"])
+            # A file name the database gives two dates names no date.
+            self.bstger_by_file = {k: next(iter(v)) for k, v in file_dates.items() if len(v) == 1}
 
 
 def _url_key(url: str | None) -> str:
@@ -199,6 +251,44 @@ def rule(rec: dict, ctx: Context) -> tuple[str | None, str, str]:
         if not e:
             return None, "ti_no_evidence", FILL
         return e.get("data_decisione"), "ti_portal_data_decisione", FILL
+
+    if court == "bstger":
+        # Only the old rows linked by PDF file name; rows linked by the
+        # database's document id are a separate question.
+        for u in (rec.get("source_url"), rec.get("pdf_url")):
+            m = re.search(r"bstger\.weblaw\.ch/pdf/([^/?#]+\.pdf)$", str(u or ""), re.IGNORECASE)
+            if m and m.group(1).lower() in ctx.bstger_by_file:
+                return ctx.bstger_by_file[m.group(1).lower()], "bstger_court_database", CORRECT
+        return None, "bstger_not_by_file_name", FILL
+
+    if court in SH_COURTS:
+        own = sd.sh_oge_trailer(text, docket, today)
+        if own:
+            return own, "sh_oge_trailer", CORRECT
+        ev = ctx.sh_evidence.get(sd._sh_first_docket(docket) or "")
+        if ev:
+            return ev, "sh_pdf_evidence", CORRECT
+        other = "sh_obergericht" if court == "sh_gerichte" else "sh_gerichte"
+        twins = [t for t in ctx.sh_by_docket.get(sd._sh_first_docket(docket) or "", [])
+                 if t["court"] == other]
+        if len(twins) != 1:
+            return None, "sh_no_single_twin", FILL
+        twin = twins[0]
+        if court == "sh_gerichte":
+            if twin["trailer"]:
+                return twin["trailer"], "sh_twin_oge_trailer", CORRECT
+            if not twin["published"]:
+                return twin["date"], "sh_twin_header", FILL
+            return None, "sh_no_source", FILL
+        # sh_obergericht: only a "(publiziert)" header is known to be wrong.
+        if not sd.sh_published_header(text):
+            return None, "sh_header_kept", FILL
+        if twin["trailer"]:
+            return twin["trailer"], "sh_twin_oge_trailer", CORRECT
+        if (twin["date"] and not sd.is_placeholder(twin["date"], twin["scraped_at"])
+                and twin["date"] != twin["pub"]):
+            return twin["date"], "sh_published_twin_direct", CORRECT
+        return None, "sh_no_source", FILL
 
     if court == "bpatger":
         # The court's own detail page: the row's page, else the page that
@@ -534,7 +624,9 @@ def main(argv=None) -> int:
     ap.add_argument("--court", required=True, choices=COURTS)
     ap.add_argument("shards", nargs="+", type=Path, help="the court's direct and es_ shards")
     ap.add_argument("--evidence", type=Path,
-                    help="ti_gerichte, bpatger: refetched portal dates (jsonl)")
+                    help="ti_gerichte, bpatger: refetched portal dates; bstger: the court's database "
+                         "records; sh_*: dates read off "
+                         "the court's PDFs (jsonl)")
     ap.add_argument("--apply", action="store_true", help="write (default: dry run)")
     ap.add_argument("--simulate", action="store_true", help="replay the build's dedup before/after")
     ap.add_argument("--examples", type=int, default=0, help="print this many changed rows")

@@ -378,3 +378,47 @@ def plausible(new: str, docket: str | None, publication_date: str | None) -> boo
     pub = str(publication_date or "")[:10]
     dated = re.fullmatch(r"(?:19[89]\d|20\d{2})-\d{2}-\d{2}", pub) and not pub.endswith("-01-01")
     return not (dated and new > pub)
+
+
+# ------------------------------------------------------------------ SH
+
+_SH_DOCKET = re.compile(r"\d{2,3}/\d{3,4}/\d+[A-Za-z°]?")
+_SH_TRAILER = re.compile(
+    rf"OGE\s+(?P<dockets>(?:Nrn?\.\s*)?\d{{2,3}}/\d{{3,4}}/[^\n]{{0,80}}?)\s+vom\s+{DATE_WORDS}",
+    re.IGNORECASE)
+
+
+def _sh_first_docket(docket: str | None) -> str | None:
+    m = _SH_DOCKET.search(str(docket or ""))
+    return m.group(0).rstrip("°").upper() if m else None
+
+
+def sh_oge_trailer(text: str | None, docket: str | None, today: date | None = None) -> str | None:
+    """The date the SH Obergericht prints under its own entry: "OGE 60/2024/33
+    vom 27. Juni 2025" closes the headnote on obergerichtsentscheide.sh.ch and
+    in the Amtsbericht. Only a trailer naming the row's own docket counts: the
+    texts also cite other rulings the same way ("OGE 40/2007/22 vom 26.
+    Oktober 2007, E. 1b"). None when the own trailer is absent or names two
+    dates."""
+    import html as _html
+    own = _sh_first_docket(docket)
+    if not own or not text:
+        return None
+    t = _html.unescape(text).replace("\xa0", " ")
+    found = set()
+    for m in _SH_TRAILER.finditer(t):
+        first = _sh_first_docket(m.group("dockets"))
+        if first != own:
+            continue
+        d = date_from_match(m, today=today)
+        if d:
+            found.add(d)
+    return next(iter(found)) if len(found) == 1 else None
+
+
+def sh_published_header(text: str | None) -> bool:
+    """The entscheidsuche SH copy opens with "Schaffhausen Obergericht
+    02.02.2021 (publiziert) 51/2017/50": that date is the day the portal
+    published the entry (the 2021-02 import), not the ruling's."""
+    return "(publiziert)" in (text or "")[:300]
+

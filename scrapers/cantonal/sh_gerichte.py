@@ -22,6 +22,7 @@ from typing import Iterator
 
 from bs4 import BeautifulSoup
 
+import source_dates
 from base_scraper import BaseScraper
 from models import (
     Decision,
@@ -269,10 +270,14 @@ class SHGerichteScraper(BaseScraper):
                 parts.append(stub["listlabel"])
             full_text = "\n\n".join(parts) if parts else f"[Text extraction failed for {docket}]"
 
-        # The judgment date lives only in the document header. Extract it there;
-        # never substitute the publication date (that is the historical bug that
-        # put a publication date up to years off into decision_date).
-        decision_date = _parse_head_date(full_text)
+        # The court's own date for the entry is the trailer under it ("OGE
+        # 60/2024/33 vom 27. Juni 2025"); headnote-only entries carry nothing
+        # else. Without it, the date from the document header. Never substitute
+        # the publication date (that is the historical bug that put a
+        # publication date up to years off into decision_date).
+        trailer = source_dates.sh_oge_trailer(full_text, docket)
+        decision_date = (date.fromisoformat(trailer) if trailer
+                         else _parse_head_date(full_text))
         if not decision_date:
             logger.warning(
                 f"SH: no judgment date in header for {stub.get('docket_number', '?')}; "

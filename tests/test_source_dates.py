@@ -193,3 +193,34 @@ def test_parse_one_rejects_impossible_and_future():
     assert sd.parse_one("1. Dezember 2027", today=TODAY) is None
     assert sd.parse_one("1er septembre 2026", today=TODAY) == "2026-09-01"
     assert sd.parse_one("1°marzo 2024", today=TODAY) == "2024-03-01"
+
+
+# ------------------------------------------------------------ SH
+
+SH_HEADNOTE = ("Verlangen die Ausschreibungsbedingungen die vorbehaltlose Anerkennung des "
+               "TU-Muster-Werkvertrags, ist ein Angebot … auszuschliessen (E. 2.1 bis E. 2.5).\n"
+               "Vgl. schon OGE 40/2007/22 vom 26. Oktober 2007, E. 1b.\n"
+               "OGE 60/2024/33 vom 27. Juni 2025\nVeröffentlichung im Amtsbericht")
+
+
+def test_sh_trailer_takes_only_the_rows_own_docket():
+    # obergerichtsentscheide.sh.ch, 60/2024/33: the headnote closes with its own
+    # trailer; the earlier OGE citation is another ruling's.
+    assert sd.sh_oge_trailer(SH_HEADNOTE, "Nr. 60/2024/33", TODAY) == "2025-06-27"
+    assert sd.sh_oge_trailer(SH_HEADNOTE, "40/2007/22", TODAY) == "2007-10-26"
+    assert sd.sh_oge_trailer(SH_HEADNOTE, "60/2024/34", TODAY) is None
+    assert sd.sh_oge_trailer(None, "60/2024/33", TODAY) is None
+
+
+def test_sh_trailer_reads_html_entities_and_rejects_two_dates():
+    es = "…aufzurechnen (E. 4.3).\n\n&nbsp;\n\nOGE&nbsp;60/2024/33 vom 27. Juni 2025\n\n&nbsp;"
+    assert sd.sh_oge_trailer(es, "60/2024/33", TODAY) == "2025-06-27"
+    two = "OGE 60/2024/33 vom 27. Juni 2025\n…\nOGE 60/2024/33 vom 3. Juli 2025"
+    assert sd.sh_oge_trailer(two, "60/2024/33", TODAY) is None
+
+
+def test_sh_published_header_marks_the_portal_import_date():
+    assert sd.sh_published_header("Schaffhausen Obergericht 02.02.2021 (publiziert) 51/2017/50\n…")
+    assert not sd.sh_published_header("Schaffhausen Obergericht 27.06.2025 60/2024/33\n…")
+    assert not sd.sh_published_header("x" * 400 + "(publiziert)")
+

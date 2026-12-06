@@ -233,3 +233,102 @@ def test_bpatger_portal_page_and_linked_pdf_correct_dates(tmp_path):
     assert d[2]["decision_date"] == "2026-01-01"
     assert e[0]["decision_date"] == "2016-02-09"
     assert e[1]["decision_date"] == "2012-01-01"
+
+
+def _sh(did, court, docket, d, text, pub=None):
+    return {"decision_id": did, "court": court, "docket_number": docket, "decision_date": d,
+            "publication_date": pub, "full_text": text, "scraped_at": "2026-02-16T09:00:00"}
+
+
+def test_sh_direct_rows_take_the_trailer_and_fold_into_their_twin(tmp_path):
+    trailer = "Ein Angebot … auszuschliessen (E. 2.1).\nOGE {} vom 27. Juni 2025\n"
+    direct = _write(tmp_path / "sh_gerichte.jsonl", [
+        # dated with the portal publication date; its own trailer says 27 June
+        _sh("sh_gerichte_Nr. 60_2024_33", "sh_gerichte", "Nr. 60/2024/33", "2025-07-10",
+            trailer.format("60/2024/33"), pub="2025-07-10"),
+        # no trailer of its own: the entscheidsuche twin's trailer
+        _sh("sh_gerichte_Nr. 60_2023_10", "sh_gerichte", "Nr. 60/2023/10", "2024-01-05",
+            "Regeste ohne Schlusszeile …", pub="2024-01-05"),
+        # read off the court's PDF (--evidence)
+        _sh("sh_gerichte_Nr. 10_2000_5", "sh_gerichte", "Nr. 10/2000/5", "2021-02-02",
+            "Regeste …", pub="2021-02-02"),
+    ])
+    es = _write(tmp_path / "es_sh_obergericht.jsonl", [
+        _sh("sh_obergericht_60_2024_33", "sh_obergericht", "60/2024/33", "2025-06-27",
+            "Schaffhausen Obergericht 27.06.2025 60/2024/33\n" + trailer.format("60/2024/33") + "x" * 400),
+        _sh("sh_obergericht_60_2023_10", "sh_obergericht", "60/2023/10", "2023-11-20",
+            "Schaffhausen Obergericht 20.11.2023 60/2023/10\n…\nOGE&nbsp;60/2023/10 vom 20. November 2023"),
+        # the 2021 import date: not the ruling's
+        _sh("sh_obergericht_10_2000_5", "sh_obergericht", "10/2000/5", "2021-02-02",
+            "Schaffhausen Obergericht 02.02.2021 (publiziert) 10/2000/5\n…"),
+    ])
+    ev = _write(tmp_path / "ev.jsonl", [{"docket": "10/2000/5", "date": "2000-08-18",
+                                         "source": "Urteil des Obergerichts Nr. 10/2000/5 vom 18. August 2000"}])
+    rep = _run("sh_gerichte", [direct, es], "--evidence", str(ev), "--simulate")
+    r = rep["sh_gerichte.jsonl"]
+    assert r["outcome:sh_oge_trailer:corrected"] == 1
+    assert r["outcome:sh_twin_oge_trailer:corrected"] == 1
+    assert r["outcome:sh_pdf_evidence:corrected"] == 1
+
+    rep = _run("sh_obergericht", [direct, es], "--evidence", str(ev), "--apply")
+    o = rep["es_sh_obergericht.jsonl"]
+    assert o["outcome:sh_oge_trailer:agrees"] == 2
+    assert o["outcome:sh_pdf_evidence:corrected"] == 1
+    assert [x["decision_date"] for x in _rows(es)] == ["2025-06-27", "2023-11-20", "2000-08-18"]
+
+
+def test_sh_obergericht_published_copy_takes_its_direct_twins_date(tmp_path):
+    direct = _write(tmp_path / "sh_gerichte.jsonl", [
+        # the direct row's date is its own (it differs from the publication date)
+        _sh("sh_gerichte_Nr. 51_2017_50", "sh_gerichte", "Nr. 51/2017/50", "2018-03-14",
+            "Regeste …", pub="2018-06-01"),
+        # a direct row dated with its publication date proves nothing
+        _sh("sh_gerichte_Nr. 51_2017_51", "sh_gerichte", "Nr. 51/2017/51", "2018-06-01",
+            "Regeste …", pub="2018-06-01"),
+    ])
+    es = _write(tmp_path / "es_sh_obergericht.jsonl", [
+        _sh("sh_obergericht_51_2017_50", "sh_obergericht", "51/2017/50", "2021-02-02",
+            "Schaffhausen Obergericht 02.02.2021 (publiziert) 51/2017/50\n…"),
+        _sh("sh_obergericht_51_2017_51", "sh_obergericht", "51/2017/51", "2021-02-02",
+            "Schaffhausen Obergericht 02.02.2021 (publiziert) 51/2017/51\n…"),
+        # an unmarked header date is kept
+        _sh("sh_obergericht_51_2017_52", "sh_obergericht", "51/2017/52", "2018-01-09",
+            "Schaffhausen Obergericht 09.01.2018 51/2017/52\n…"),
+    ])
+    rep = _run("sh_obergericht", [direct, es], "--apply")
+    assert rep["es_sh_obergericht.jsonl"]["outcome:sh_published_twin_direct:corrected"] == 1
+    assert [x["decision_date"] for x in _rows(es)] == ["2018-03-14", "2021-02-02", "2018-01-09"]
+
+
+def test_bstger_old_pdf_rows_take_the_court_databases_date(tmp_path):
+    def row(did, docket, d, url):
+        return {"decision_id": did, "court": "bstger", "docket_number": docket, "decision_date": d,
+                "full_text": "Bundesstrafgericht … " * 10, "source_url": url,
+                "scraped_at": "2026-02-16T09:00:00"}
+    pdf = "https://bstger.weblaw.ch/pdf/"
+    direct = _write(tmp_path / "bstger.jsonl", [
+        # linked by document id: not this rule's question
+        row("bstger_RR.2020.1", "RR.2020.1", "2020-03-02",
+            "https://bstger.weblaw.ch/api/getDocumentContent/x")])
+    es = _write(tmp_path / "es_bstger.jsonl", [
+        row("bstger_RR.2011.8_a", "RR.2011.8_a", "2011-12-12", pdf + "20130321_RR_2011_8_a.pdf"),
+        # "Urteil vom 30. September 2016 und 30. März 2017": the file name
+        # carries the second date, the database the first
+        row("bstger_SK.2015.44_", "SK.2015.44_", "2016-09-30", pdf + "20170330_SK_2015_44.pdf"),
+        row("bstger_BV.2020.33_A", "BV.2020.33_A", "2020-10-19", pdf + "20201019_bv_2020_33.pdf"),
+    ])
+    with pytest.raises(SystemExit, match="evidence"):
+        _run("bstger", [direct, es])
+    ev = _write(tmp_path / "ev.jsonl", [
+        {"doc_id": "1c35", "docket_number": "RR.2011.8_A", "decision_date": "2013-03-21",
+         "file_name": "20130321_RR_2011_8_a.pdf"},
+        {"doc_id": "5f5d", "docket_number": "SK.2015.44", "decision_date": "2016-09-30",
+         "file_name": "20170330_SK_2015_44.pdf"},
+        {"doc_id": "x", "docket_number": "RR.2020.1", "decision_date": "2020-03-09",
+         "file_name": "RR_2020_1.pdf"},
+    ])
+    rep = _run("bstger", [direct, es], "--evidence", str(ev), "--apply")
+    assert rep["es_bstger.jsonl"]["outcome:bstger_court_database:corrected"] == 1
+    assert rep["es_bstger.jsonl"]["outcome:bstger_court_database:agrees"] == 1
+    assert [x["decision_date"] for x in _rows(es)] == ["2013-03-21", "2016-09-30", "2020-10-19"]
+    assert _rows(direct)[0]["decision_date"] == "2020-03-02"
