@@ -5,9 +5,40 @@
     <link>https://opencaselaw.ch/feed.xml</link>
     <description>Latest published decisions across all Swiss courts indexed by OpenCaseLaw.</description>
     <language>de-CH</language>
-    <lastBuildDate>Sat, 05 Dec 2026 22:46:53 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 11:32:12 +0000</lastBuildDate>
     <generator>OpenCaseLaw publish.py</generator>
     <atom:link href="https://opencaselaw.ch/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>bs_appellationsgericht BES.2026.7 vom 2026-07-17</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bs_appellationsgericht_AG.2026.457</link>
+      <description>Appellationsgericht
+
+des Kantons Basel-Stadt
+
+Einzelgericht
+
+BES.2026.7
+
+ENTSCHEID
+
+vom 17. Juli 2026
+
+Mitwirkende
+
+lic. iur. Marc Oser
+
+und
+Gerichtsschreiber MLaw Pascal Hauenstein
+
+Beteiligte
+
+A____ Beschwerdeführer
+
+[...]</description>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">bs_appellationsgericht_AG.2026.457</guid>
+      <category>bs_appellationsgericht</category>
+    </item>
     <item>
       <title>Bundesgericht 5A_928/2026 vom 2026-11-27</title>
       <link>https://mcp.opencaselaw.ch/entscheid/bger_5A_928_2026</link>
@@ -968,25 +999,6 @@ Statuant sur les appels interjetés par D._____…</description>
       <guid isPermaLink="false">vd_gerichte_7f3905ec-51cc-41df-8978-9e9c39f20a82</guid>
       <category>vd_gerichte</category>
       <category>Fixation contribution d'entretien et    droits parentaux</category>
-    </item>
-    <item>
-      <title>vd_gerichte CACI 2026/825 vom 2026-11-06</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/vd_gerichte_952dee7c-91a1-4f87-92d4-4931549a0910</link>
-      <description>TRIBUNAL CANTONAL
-TR25.***-***
-825
-COUR D ’A PPEL CIVILE
-_____________________________
-Arrêt du 6 novembre 2026
-Composition : Mme ELKAIM, juge unique
-Greffier : M. Clerc
-**** *
-Art. 105, 109 al. 1 et 279 CPC ; 65 al. 2 et 67 al. 2 TFJC
-Statuant sur l…</description>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">vd_gerichte_952dee7c-91a1-4f87-92d4-4931549a0910</guid>
-      <category>vd_gerichte</category>
-      <category>Divorce sur demande unilatérale</category>
     </item>
   </channel>
 </rss>

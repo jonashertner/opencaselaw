@@ -5,9 +5,40 @@
     <link>https://opencaselaw.ch/feeds/de.xml</link>
     <description>Latest published Swiss court decisions in Deutsch.</description>
     <language>de-CH</language>
-    <lastBuildDate>Sat, 05 Dec 2026 22:46:53 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 11:32:13 +0000</lastBuildDate>
     <generator>OpenCaseLaw publish.py</generator>
     <atom:link href="https://opencaselaw.ch/feeds/de.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>bs_appellationsgericht BES.2026.7 vom 2026-07-17</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bs_appellationsgericht_AG.2026.457</link>
+      <description>Appellationsgericht
+
+des Kantons Basel-Stadt
+
+Einzelgericht
+
+BES.2026.7
+
+ENTSCHEID
+
+vom 17. Juli 2026
+
+Mitwirkende
+
+lic. iur. Marc Oser
+
+und
+Gerichtsschreiber MLaw Pascal Hauenstein
+
+Beteiligte
+
+A____ Beschwerdeführer
+
+[...]</description>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">bs_appellationsgericht_AG.2026.457</guid>
+      <category>bs_appellationsgericht</category>
+    </item>
     <item>
       <title>Bundesgericht 5A_928/2026 vom 2026-11-27</title>
       <link>https://mcp.opencaselaw.ch/entscheid/bger_5A_928_2026</link>
@@ -963,15 +994,6 @@ Gerichts…</description>
       <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="false">ECLI:CH:BVGer:2026:D-1382.2026</guid>
       <category>bvger</category>
-    </item>
-    <item>
-      <title>sg_versicherungsgericht EL 2026/12 vom 2026-11-10</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/sg_publikationen_EL%202026_12</link>
-      <description>Art. 5 Abs. 1 ELG. Rechtmässiger Aufenthalt eines Ausländers in der Schweiz. Rückweisung der Sache zur weiteren Abklärung des Aufenthaltsstatus des Versicherten (Entscheid des Versicherungsgerichts des Kantons St. Gallen vom 10. November 2026, EL 2026/12).</description>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">sg_publikationen_EL 2026_12</guid>
-      <category>sg_versicherungsgericht</category>
-      <category>EL - Ergänzungsleistungen</category>
     </item>
   </channel>
 </rss>
