@@ -2313,7 +2313,6 @@
     "2026": 33981
   },
   "recent_daily": {
-    "2026-11-05": 130,
     "2026-11-06": 55,
     "2026-11-09": 68,
     "2026-11-10": 84,
@@ -2684,7 +2683,7 @@
     }
   },
   "by_month": {
-    "2023-12": 3597,
+    "2023-12": 3329,
     "2024-01": 3760,
     "2024-02": 4144,
     "2024-03": 4499,
@@ -2722,7 +2721,7 @@
     "2026-11": 1115,
     "2026-12": 11
   },
-  "generated_at": "2026-12-05T22:41:53.009035+00:00",
+  "generated_at": "2026-12-06T00:13:13.068314+00:00",
   "scraper_health": {
     "run_at": "2026-12-05T05:32:54.517595+00:00",
     "run_duration_s": 16313.1,
@@ -2876,9 +2875,9 @@
         "duration_s": 7.1,
         "error": null,
         "note": null,
-        "state_count": 186,
-        "jsonl_size_mb": 11.2,
-        "jsonl_mtime": "2026-12-05T09:00:07.755744+00:00"
+        "state_count": 215,
+        "jsonl_size_mb": 12.8,
+        "jsonl_mtime": "2026-12-05T23:12:27.598839+00:00"
       },
       "be_direktionen": {
         "success": true,
@@ -4213,16 +4212,16 @@
     },
     "consultation_coverage": {
       "by_doc_type": {
-        "ergebnisbericht": 2027,
-        "erlaeuternder_bericht": 2651,
-        "stellungnahmen": 1379,
-        "synoptische_tabelle": 255,
+        "ergebnisbericht": 2032,
+        "erlaeuternder_bericht": 2653,
+        "stellungnahmen": 1380,
+        "synoptische_tabelle": 257,
         "vernehmlassung_diverses": 938,
-        "vernehmlassungsvorlage": 3364
+        "vernehmlassungsvorlage": 3367
       },
-      "counted_at": "2026-12-03T22:50:53+00:00",
-      "documents": 10614,
-      "paragraphs": 12052439,
+      "counted_at": "2026-12-05T22:52:29+00:00",
+      "documents": 10627,
+      "paragraphs": 12061191,
       "procedures": 2703,
       "procedures_fedlex": 2591,
       "year_range": {
@@ -4989,44 +4988,10 @@
     }
   ],
   "delta": {
-    "total": 146,
-    "by_court": {
-      "bger": 18,
-      "ge_gerichte": 24,
-      "bvger": 14,
-      "vd_gerichte": 755,
-      "ti_gerichte": 17,
-      "bl_gerichte": 10,
-      "gr_gerichte": 7,
-      "zh_verwaltungsgericht": 7,
-      "be_verwaltungsgericht": 3,
-      "so_gerichte": 9,
-      "untb_ccpr": 1,
-      "bs_sozialversicherungsgericht": 1,
-      "ag_strafgericht": 3,
-      "ag_versicherungsgericht": 3,
-      "ag_verwaltungsgericht": 2,
-      "ju_gerichte": 3,
-      "untb_crc": 1
-    },
-    "by_canton": {
-      "VD": 23,
-      "GE": 24,
-      "ZH": 7,
-      "TI": 17,
-      "BE": 3,
-      "BL": 10,
-      "GR": 7,
-      "AG": 8,
-      "BS": 1,
-      "SO": 9,
-      "UN": 2,
-      "JU": 3
-    },
-    "corpus": {
-      "citation_edges": 3585,
-      "statute_edges": 3496
-    },
-    "previous_generated_at": "2026-12-04T14:45:15.617375+00:00"
+    "total": 0,
+    "by_court": {},
+    "by_canton": {},
+    "corpus": {},
+    "previous_generated_at": "2026-12-05T22:41:53.009035+00:00"
   }
 }
