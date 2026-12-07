@@ -178,6 +178,8 @@ def rg(tmp_path, monkeypatch):
     monkeypatch.setenv("OCL_CITATION_ANOMALY_REPORT",
                        str(tmp_path / "report.json"))
     monkeypatch.setenv("OCL_CITATION_ANOMALY_WINDOW_DAYS", "365")
+    # hermetic: never fall back to a real output/decisions.db
+    monkeypatch.setenv("SWISS_CASELAW_DB", str(tmp_path / "no-decisions.db"))
     return tmp_path
 
 
@@ -270,3 +272,103 @@ def test_bare_regex_shape():
     assert not ca._BARE_BGE.match("BGE 143 III 666")
     assert not ca._BARE_BGE.match("2C_45/2019")
     assert not ca._BARE_BGE.match("VB.2018.00411")
+
+
+# ── text re-read of bare hits: split volumes and the Federal Gazette ──────
+# Reports 11-16..12-06: 9 of 17 hits were not the court's error. PDF
+# extraction split the volume ("1 43 V 409" = BGE 143 V 409) and the bare
+# token kept only the tail; "FF 996 I 120" is a Federal Gazette cite.
+
+TIDX = {
+    (143, "V"): [409, 418],
+    (139, "V"): [547],
+    (141, "V"): [281, 657],
+    (96, "V"): [1, 60],
+}
+TMAX = 152
+
+
+def test_split_volume_is_explained():
+    zh = ("(BGE 145 V 215 E. 5.3.2, 1 43 V 409 E. 4.2.1, 141 V 281 E. 3.7, "
+          "13 9 V 547 E. 5.2, 127 V 294 E. 4c)")
+    assert ca._text_explains(zh, "43 V 409", TIDX, TMAX) == "split_volume"
+    assert ca._text_explains(zh, "9 V 547", TIDX, TMAX) == "split_volume"
+    assert ca._text_explains("das Gepräge gibt (BGE 1 41 V 657 E. 4.5.2.1)",
+                             "41 V 657", TIDX, TMAX) == "split_volume"
+
+
+def test_federal_gazette_is_explained():
+    fr = ("(Message concernant la révision du droit du divorce, FF 996 I 120). "
+          "Dans ce dernier cas")
+    assert ca._text_explains(fr, "996 I 120", TIDX, TMAX) == "other_series"
+
+
+def test_standalone_occurrence_keeps_the_hit():
+    # one split occurrence does not excuse a second, standalone one
+    t = "vgl. 1 43 V 409 E. 4; ferner 43 V 409 E. 2"
+    assert ca._text_explains(t, "43 V 409", TIDX, TMAX) is None
+    assert ca._text_explains("siehe BGE 43 V 409", "43 V 409", TIDX, TMAX) is None
+
+
+def test_rejoined_volume_must_be_a_real_bge():
+    # 1 + 96 -> 196: no such volume, so the split reading is not proven
+    assert ca._text_explains("E. 2, 1 96 II 30", "96 II 30", TIDX, TMAX) is None
+    # 1 + 43 -> 143 V exists, but page 999 lies beyond the volume
+    assert ca._text_explains("E. 2, 1 43 V 999", "43 V 999", TIDX, TMAX) is None
+
+
+def test_digits_inside_a_consideration_number_are_not_a_split():
+    # "E. 4.2.1 43 V 409": the 1 belongs to the consideration number
+    assert ca._text_explains("E. 4.2.1 43 V 409", "43 V 409", TIDX, TMAX) is None
+
+
+def test_token_absent_from_text_keeps_the_hit():
+    assert ca._text_explains("kein Treffer", "43 V 409", TIDX, TMAX) is None
+    assert ca._text_explains("", "43 V 409", TIDX, TMAX) is None
+
+
+def test_prefixed_tokens_are_never_re_read():
+    assert ca._text_explains("1 BGE 43 V 409", "BGE 43 V 409", TIDX, TMAX) is None
+
+
+def test_end_to_end_split_volume_leaves_the_outreach_list(rg, monkeypatch):
+    c = sqlite3.connect(rg / "reference_graph.db")
+    c.executemany("INSERT INTO decisions VALUES (?,?,?,?,?,?,?)", [
+        ("bge_143 V 409", "143 V 409", "143 V 409", "bge", "CH", "de", "2017-01-01"),
+        ("zh_sv_1", "IV.2026.1", "IV.2026.1", "zh_sozialversicherungsgericht",
+         "ZH", "de", "2026-07-03"),
+    ])
+    c.executemany("INSERT INTO decision_citations VALUES (?,?,?,1,0)", [
+        ("zh_sv_1", "43 V 409", "docket"),     # split volume: set aside
+        ("zh_x_1", "96 V 900", "docket"),      # standalone bare: stays
+    ])
+    c.commit()
+    c.close()
+    d = rg / "decisions.db"
+    c = sqlite3.connect(d)
+    c.execute("CREATE TABLE decisions (decision_id TEXT PRIMARY KEY, full_text TEXT)")
+    c.executemany("INSERT INTO decisions VALUES (?,?)", [
+        ("zh_sv_1", "zumutbar (BGE 145 V 215 E. 5.3.2, 1 43 V 409 E. 4.2.1)"),
+        ("zh_x_1", "wie in 96 V 900 festgehalten"),
+    ])
+    c.commit()
+    c.close()
+    monkeypatch.setenv("SWISS_CASELAW_DB", str(d))
+    res = ca.check_nonexistent_bge_citations(None)
+    import json
+    rep = json.loads((rg / "report.json").read_text())
+    tokens = {h["token"] for h in rep["nonexistent_bge"]}
+    assert tokens == {"BGE 142 II 650", "96 V 900"}, res.message
+    assert rep["nonexistent_bge_text_explained_total"] == 1
+    gone = rep["nonexistent_bge_text_explained"][0]
+    assert gone["token"] == "43 V 409" and gone["explained"] == "split_volume"
+    assert res.metric_value == 2
+
+
+def test_without_a_decisions_db_every_hit_is_kept(rg):
+    c = sqlite3.connect(rg / "reference_graph.db")
+    c.execute("INSERT INTO decision_citations VALUES ('zh_x_1','96 V 900','docket',1,0)")
+    c.commit()
+    c.close()
+    res = ca.check_nonexistent_bge_citations(None)
+    assert res.metric_value == 2, res.message

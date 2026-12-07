@@ -122,6 +122,7 @@ _NOT_A_HOME = re.compile(
     r"(avocate?s?\b|\bMe\s|Ma[îi]tre|Rechtsanw|Advokat|\bavv\.|vertreten|repr[ée]sent|patrocinat|"
     r"amt\b|Office|Service|sekretariat|Secr[ée]tariat|Procura|anwaltschaft|Minist[èe]re|Tutrice|"
     r"Tuteur|curatelles|tutelles|SCTP|autorit[ée]|beh[öo]rde|KESB|Pr[ée]sident|Presidente|palazzo|"
+    r"Direction|Direzione|enfance|jeunesse|Jugend|"
     r"gerichts?\b|Tribunal|Corte|kasse\b|caisse|cassa|assurance|versicherung|SUVA|\bCNA\b|"
     r"fondation|stiftung|fondazione|institution|D[ée]partement|Direktion|polizei|police|Gemeinde|"
     r"Commune|Comune|\bVille\b|\bStadt\b|Kanzlei|[ÉE]tude|\bAG\b|\bSA\b|GmbH|S[àa]rl|\bsise?\b|"
@@ -145,6 +146,14 @@ _NOT_A_PERSON = re.compile(
     r"fournisseur|entreprise|firma|soci[ée]t[ée]|\bAG\b|\bSA\b|GmbH|S[àa]rl|"
     r"\bMe\s|ma[îi]tre|rechtsanw|avocat|advokat|f[üu]rsprech|notai?r|[ÉE]tude|kanzlei|"
     r"tribunal|gericht|office|amt\b|ufficio|police|polizei|commune|gemeinde|comune)", re.I)
+# Agencies whose office address follows an anonymized caseworker: "Direction
+# générale de l'enfance et de la jeunesse, C.____, avenue …" (5A_1092/2026,
+# report 11-27). Address detector only: in an IBAN or phone context the same
+# words name a person's own thing ("compte PostFinance jeunesse … ouvert au
+# nom de D.____", PS.2026.0023), so they stay out of _NOT_A_PERSON.
+_AGENCY = re.compile(
+    r"(direction|direzione|enfance|jeunesse|infanzia|giovent[ùu]|jugend|"
+    r"\bservice\b|servizio)", re.I)
 # Words that make a mobile number someone's phone.
 _PHONE_OF = re.compile(
     r"(portable|natel|handy|mobile|cellulare|raccordement|anschluss|collegamento|ctr\b|"
@@ -272,8 +281,9 @@ def find_hits(text: str, judges: str = "") -> list[dict]:
         if "_" in m.group():
             continue                                # "rue A______ 12": the court masked the street
         before = text[max(0, m.start() - 150):m.start()]
-        if _NOT_A_PERSON.search(_whose(before)):
-            continue                                # counsel, an office, a company
+        owner = _whose(before)
+        if _NOT_A_PERSON.search(owner) or _AGENCY.search(owner):
+            continue                                # counsel, an office, a company, an agency
         dom = None
         for dom in _DOMICILE.finditer(before[-90:]):
             pass                                    # the last domicile word wins

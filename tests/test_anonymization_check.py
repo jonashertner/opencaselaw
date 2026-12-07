@@ -154,6 +154,12 @@ def test_accounts_of_offices_counsel_companies_and_charities_are_dropped(body):
     "Verfahrensbeteiligte A.________, Beschwerdeführer, gegen Kommando Operationen (Kdo Op), Korpskommandant B.________, Papiermühlestrasse 20, 3003 Bern, Beschwerdegegner ",
     "gegen B.________ in Liquidation, vormals C.________, Hauptstrasse 12, 8840 Einsiedeln, Beschwerdegegnerin ",
     "Beco Berner Wirtschaft, z.H. Frau K.________, Laupenstrasse 22, 3011 Bern, ",
+    # 5A_1092/2026 (report 11-27): a child-protection agency and its
+    # anonymized caseworker, not the caseworker's home
+    "contre 1. Direction générale de l'enfance et de la jeunesse, C.________, avenue de Longemalle 1, 1020 Renens VD, 2. ",
+    "contro Direzione dell'Ufficio del sostegno, B.________, via Ghiringhelli 6, 6500 Bellinzona, ",
+    "gegen Kinder- und Jugendhilfezentrum, C.________, Musterstrasse 4, 8000 Zürich, ",
+    "contre Service de protection de la jeunesse, D.________, avenue de Longemalle 1, 1020 Renens VD, ",
 ])
 def test_addresses_of_offices_and_companies_are_dropped(body):
     text = doc(body)
@@ -166,6 +172,21 @@ def test_addresses_of_offices_and_companies_are_dropped(body):
     "Greffière : Mme von Zwehl. Participants à la procédure A.________, rue de la Gare 26, 1213 Onex, recourant, ",
 ])
 def test_a_rubrum_address_after_the_bench_line_is_an_alert(body):
+    assert detectors(doc(body)) == ["home_address"]
+
+
+def test_a_childs_youth_account_is_still_an_alert():
+    # PS.2026.0023: "jeunesse" names the account type, not an agency
+    filler = "x" * 300
+    body = (" et un compte PostFinance jeunesse CH93 0076 2011 6238 5295 7, ouvert au nom de "
+            "D.________, fille de A.________, du 30 décembre 2013 ")
+    assert detectors(doc(filler + body + filler)) == ["iban"]
+
+
+def test_a_party_named_after_an_agency_keeps_its_own_address():
+    # the agency is the other side; the parents' own address still alerts
+    body = ("Participants à la procédure A.A.________ et B.A.________, rue de la Gare 26, 1213 Onex, "
+            "recourants, contre Direction générale de l'enfance et de la jeunesse, ")
     assert detectors(doc(body)) == ["home_address"]
 
 

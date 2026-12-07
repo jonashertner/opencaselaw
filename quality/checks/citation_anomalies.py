@@ -86,6 +86,19 @@ _FED_DOCKET = re.compile(r"^(\d{1,2}[A-Z])[ _\-](\d{1,4})/(\d{4})$")
 # is a word char, so _2026 has no trailing boundary and _2069 matched.
 _ANY_YEAR = re.compile(r"/((?:19|20)\d\d)$")
 PINCITE_WINDOW = 30
+# Bare tokens are cut out of the text without their left context, which
+# hides two kinds of false alarm (reports 11-16..12-06, 9 of 17 hits):
+#   split volume   PDF extraction breaks the volume number: "1 43 V 409"
+#                  is BGE 143 V 409, "13 9 V 547" is BGE 139 V 547, but the
+#                  extractor keeps only "43 V 409" / "9 V 547".
+#                  ZH SozVG alone produced 15 such hits in eight decisions.
+#   other series   the Federal Gazette shares the "vol div page" shape:
+#                  "FF 996 I 120" (a typo for FF 1996 I 1…) is not a BGE.
+# Both are only detectable in the decision text, so recent bare hits are
+# re-read there (_text_explains) before they reach the outreach report.
+_OTHER_SERIES_BEFORE = re.compile(r"\b(?:FF|BBl|FU)\s*$")
+_SPLIT_DIGITS_BEFORE = re.compile(r"(?<![\d.,/:])(\d{1,2})\s{1,2}$")
+_LEFT_CONTEXT = 16
 
 
 def _window_days() -> int:
@@ -198,6 +211,95 @@ def _classify_bge(token: str, idx: dict, max_vol: int,
     return None
 
 
+def _is_real_bge(vol: int, div: str, page: int, idx: dict, max_vol: int) -> bool:
+    """True when (vol, div, page) is a citation the series can hold: the
+    volume exists (or is next year's), the division is one the series has
+    used and the page is not provably outside the volume."""
+    div = div.upper()
+    if not (1 <= vol <= max_vol + 1) or div not in _REAL_DIVISIONS:
+        return False
+    if vol < max_vol - 1 and not _family_pages(idx, vol, div):
+        return False
+    return _classify_bge(f"{vol} {div} {page}", idx, max_vol, bare=True) is None
+
+
+def _text_explains(full_text: str, token: str, idx: dict,
+                   max_vol: int) -> str | None:
+    """'split_volume' / 'other_series' when EVERY occurrence of a bare
+    token in the decision text is one of the two false-alarm shapes above;
+    None when any occurrence stands on its own, or the token is not found
+    (no evidence, so the hit stays)."""
+    m = _BARE_BGE.match((token or "").strip())
+    if not m or not full_text:
+        return None
+    vol, div, page = m.group(1), m.group(2), m.group(3)
+    pat = re.compile(rf"(?<!\d){vol}\s+{re.escape(div)}\s+{page}(?!\d)",
+                     re.IGNORECASE)
+    reasons: set[str] = set()
+    for occ in pat.finditer(full_text):
+        before = full_text[max(0, occ.start() - _LEFT_CONTEXT):occ.start()]
+        if _OTHER_SERIES_BEFORE.search(before):
+            reasons.add("other_series")
+            continue
+        sm = _SPLIT_DIGITS_BEFORE.search(before)
+        if sm and _is_real_bge(int(sm.group(1) + vol), div, int(page),
+                               idx, max_vol):
+            reasons.add("split_volume")
+            continue
+        return None                     # a standalone occurrence: keep it
+    if not reasons:
+        return None                     # token not found in the text
+    return " ".join(sorted(reasons))
+
+
+def _open_decisions_db() -> sqlite3.Connection | None:
+    p = Path(os.environ.get("SWISS_CASELAW_DB", "output/decisions.db"))
+    if not p.exists():
+        return None
+    c = sqlite3.connect(f"file:{p}?mode=ro&immutable=1", uri=True)
+    c.execute("PRAGMA busy_timeout=30000")
+    return c
+
+
+def _drop_text_explained(hits: list[dict], conn, idx: dict,
+                         max_vol: int) -> tuple[list[dict], list[dict]]:
+    """Split recent hits into (kept, explained). Only bare tokens are
+    re-read; one primary-key lookup per decision, no scan. Without a
+    decisions DB every hit is kept."""
+    if not any(h["form"] == "bare" for h in hits):
+        return hits, []
+    own = None
+    if conn is None:
+        conn = own = _open_decisions_db()
+    if conn is None:
+        return hits, []
+    kept: list[dict] = []
+    explained: list[dict] = []
+    texts: dict[str, str] = {}
+    try:
+        for h in hits:
+            if h["form"] != "bare":
+                kept.append(h)
+                continue
+            sid = h["decision_id"]
+            if sid not in texts:
+                row = conn.execute(
+                    "SELECT full_text FROM decisions WHERE decision_id = ?",
+                    (sid,)).fetchone()
+                texts[sid] = (row[0] if row else "") or ""
+            why = _text_explains(texts[sid], h["token"], idx, max_vol)
+            if why:
+                explained.append({**h, "explained": why})
+            else:
+                kept.append(h)
+    except sqlite3.Error:
+        return hits, []                 # unreadable DB: keep every hit
+    finally:
+        if own is not None:
+            own.close()
+    return kept, explained
+
+
 def _iter_window_tokens(rg, since: str, resolved: bool | None):
     """(source_id, source_date, target_type, token) for decisions decided
     on/after `since`. resolved=False -> only unresolved tokens."""
@@ -286,12 +388,15 @@ def check_nonexistent_bge_citations(conn: sqlite3.Connection, **_) -> CheckResul
                 recent.append({"decision_id": r["sid"], "decided": r["sdate"],
                                "token": r["ref"], "reason": reason,
                                "form": "bare" if bare else "prefixed"})
+        recent, explained = _drop_text_explained(recent, conn, idx, max_vol)
         threshold = 25
         _write_report({
             "generated": datetime.date.today().isoformat(),
             "window_days": _window_days(), "since": since,
             "nonexistent_bge": recent[:200],
             "nonexistent_bge_total": len(recent),
+            "nonexistent_bge_text_explained": explained[:200],
+            "nonexistent_bge_text_explained_total": len(explained),
             "nonexistent_bge_corpus_total": all_total,
             "nonexistent_bge_corpus_by_reason": all_by_reason,
         })
@@ -300,7 +405,9 @@ def check_nonexistent_bge_citations(conn: sqlite3.Connection, **_) -> CheckResul
             name=name, severity=sev, passed=len(recent) <= threshold,
             metric_value=len(recent), threshold=threshold,
             message=(f"{len(recent)} provably-nonexistent BGE citation(s) in "
-                     f"decisions decided since {since}; corpus-wide total "
+                     f"decisions decided since {since} ({len(explained)} more "
+                     f"set aside: split volume / Federal Gazette in the "
+                     f"text); corpus-wide total "
                      f"{all_total} (mostly historical OCR noise — QA metric, "
                      f"not outreach; detail: {_report_path()})"))
     finally:
