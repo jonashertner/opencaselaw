@@ -2,16 +2,16 @@
   "total": 1048855,
   "source_representations": 1048855,
   "representation_method_version": "2026-07-23.1",
-  "unique_decisions": 919201,
-  "unique_decisions_lower_bound": 919149,
-  "duplicate_representations": 129654,
+  "unique_decisions": 919278,
+  "unique_decisions_lower_bound": 919226,
+  "duplicate_representations": 129577,
   "unique_decisions_status": "current",
   "duplicates_by_court": {
     "ch_vb": 2275,
     "edoeb": 556,
     "ge_gerichte": 76637,
     "nw_gerichte": 485,
-    "sh_obergericht": 80,
+    "sh_obergericht": 3,
     "ur_gerichte": 193,
     "vd_findinfo": 49428
   },
@@ -2720,7 +2720,7 @@
     "2026-11": 1116,
     "2026-12": 11
   },
-  "generated_at": "2026-12-07T13:05:53.882960+00:00",
+  "generated_at": "2026-12-07T13:05:53.870422+00:00",
   "scraper_health": {
     "run_at": "2026-12-07T02:23:48.429351+00:00",
     "run_duration_s": 4965.6,
