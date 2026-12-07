@@ -19,6 +19,8 @@ tests hold the new numbers to the old queries, which are kept here verbatim.
 """
 from __future__ import annotations
 
+import os
+import shutil
 import sqlite3
 import sys
 from pathlib import Path
@@ -328,14 +330,66 @@ def test_the_three_checks_make_one_pass_between_them(tmp_path, monkeypatch):
     assert "NOT INDEXED" in full[0]
 
 
-def test_a_changed_file_is_scanned_again(tmp_path):
-    db = _corpus(tmp_path)
-    first = _late_columns.census(_ro(db), str(db))
-    conn = sqlite3.connect(db)
+def _quick_publish_swap(db: Path) -> None:
+    """What scripts/quick_publish.py does: copy, append, os.replace."""
+    tmp = db.with_name(db.name + ".quick")
+    shutil.copy2(db, tmp)
+    conn = sqlite3.connect(tmp)
     conn.execute("INSERT INTO decisions (decision_id, court, canton, docket_number, "
                  "language, source_url) VALUES ('new', 'bger', 'CH', 'x', 'de', '/rel')")
     conn.commit()
     conn.close()
+    os.replace(tmp, db)
+
+
+def test_a_file_swapped_in_mid_run_reuses_the_pass(tmp_path):
+    # 2026-12-07: quick_publish swapped decisions.db 30 s into the gate; the
+    # checks that opened the new file made a second 70 GB pass.
+    db = _corpus(tmp_path)
+    first = _late_columns.census(_ro(db), str(db))
+    _quick_publish_swap(db)
+    second = _late_columns.census(_ro(db), str(db))
+    assert second is first
+    # The census's sample rowids still name the same rows in the new file.
+    old = [r["decision_id"] for r in _ro(db).execute(
+        f"SELECT decision_id FROM decisions WHERE rowid IN "
+        f"({','.join('?' * len(first.relative_rowids))}) ORDER BY rowid",
+        first.relative_rowids)]
+    assert old and "new" not in old
+    assert all(not u.startswith("http") for (u,) in _ro(db).execute(
+        f"SELECT source_url FROM decisions WHERE rowid IN "
+        f"({','.join('?' * len(first.relative_rowids))})",
+        first.relative_rowids))
+
+
+def test_a_swap_between_checks_still_makes_one_pass(tmp_path, monkeypatch):
+    db = _corpus(tmp_path)
+    seen = _traced_statements(monkeypatch)
+    traced_open = runner._open_db
+    opened = {"n": 0}
+
+    def open_then_swap(p):
+        opened["n"] += 1
+        if opened["n"] == 2:          # after the first late check's pass
+            _quick_publish_swap(db)
+        return traced_open(p)
+
+    monkeypatch.setattr(runner, "_open_db", open_then_swap)
+    report = runner.run(db, only=LATE_CHECKS, record_history=False, parallel=False)
+    assert opened["n"] == 4
+    full = [s for s in seen
+            if ("source_url" in s or "content_hash" in s)
+            and "rowid IN" not in s]
+    assert len(full) == 1, full
+    rel = next(r for r in report.results if r.name == "urls.no_relative_source_urls")
+    assert all(row["decision_id"] != "new" for row in rel.sample_rows)
+
+
+def test_a_new_run_scans_the_new_file(tmp_path):
+    db = _corpus(tmp_path)
+    first = _late_columns.census(_ro(db), str(db))
+    _quick_publish_swap(db)
+    _late_columns._reset_cache()      # the next gate is a fresh process
     second = _late_columns.census(_ro(db), str(db))
     assert second.n_relative == first.n_relative + 1
 

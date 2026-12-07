@@ -38,8 +38,9 @@ the planner cannot pick the court index), grouped once by
 (court, docket_number, content_hash), carrying the URL counters as aggregates.
 Every number the three checks report comes from the same predicates they used
 before, so the verdicts are unchanged. The result is memoised per database
-file and shared under a lock, as in exports._draw_pool: the first check to
-arrive pays for the pass, the others wait for it.
+path and shared under a lock, as in exports._draw_pool: the first check to
+arrive pays for the pass, the others wait for it — even when quick_publish
+swaps a new file in under that path mid-run (see `_cache_key`).
 """
 from __future__ import annotations
 
@@ -110,7 +111,7 @@ class LateColumnCensus:
 
 
 _lock = threading.Lock()
-_cache: dict[tuple, LateColumnCensus] = {}
+_cache: dict[str, LateColumnCensus] = {}
 
 
 def _scan(conn: sqlite3.Connection) -> LateColumnCensus:
@@ -149,22 +150,40 @@ def _scan(conn: sqlite3.Connection) -> LateColumnCensus:
     return out
 
 
-def _cache_key(db_path: str | None) -> tuple | None:
+def _cache_key(db_path: str | None) -> str | None:
+    """The database path alone: one gate run, one pass.
+
+    The key used to carry the file's size and mtime as well. On 2026-12-07
+    bger-poller's quick_publish swapped a new decisions.db in at 13:14:44,
+    30 s into the gate (publish.py releases its lock at OCL_SWAP_DONE, so
+    this is allowed for the rest of the build). The two checks that had
+    started at 13:14 scanned the old file; the two URL checks, queued
+    behind them for a worker slot, started at 13:17 and 13:20, saw a new
+    size and mtime, waited for the first pass and then made a second one:
+    3,512 s against the gate's 3,600 s limit, where the pass itself took
+    ~1,800 s.
+
+    Keying on the path is safe because the only caller is the gate, a fresh
+    process per run (quality/cli.py), so the memo never outlives one run.
+    quick_publish copies the database and appends to the copy, so the
+    rowids a census hands to the sample queries still name the same rows
+    in the swapped-in file. Rows the poller adds during the gate are not
+    counted in these four checks; the next run counts them.
+    """
     if not db_path:
         return None
-    try:
-        st = os.stat(db_path)
-    except OSError:
+    if not os.path.exists(db_path):
         return None
-    return (os.path.realpath(db_path), st.st_size, st.st_mtime_ns)
+    return os.path.realpath(db_path)
 
 
 def census(conn: sqlite3.Connection,
            db_path: str | None = None) -> LateColumnCensus:
-    """The shared pass, computed once per database file per process.
+    """The shared pass, computed once per database path per process.
 
-    Without a ``db_path`` (a direct call on a bare connection) nothing is
-    cached and every call scans.
+    A file swapped in under the same path mid-run reuses the pass already
+    made (see ``_cache_key``). Without a ``db_path`` (a direct call on a
+    bare connection) nothing is cached and every call scans.
     """
     key = _cache_key(db_path)
     if key is None:
