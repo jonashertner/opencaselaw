@@ -1,9 +1,9 @@
 {
-  "total": 1048855,
-  "source_representations": 1048855,
+  "total": 1048956,
+  "source_representations": 1048956,
   "representation_method_version": "2026-07-23.1",
-  "unique_decisions": 919278,
-  "unique_decisions_lower_bound": 919226,
+  "unique_decisions": 919379,
+  "unique_decisions_lower_bound": 919327,
   "duplicate_representations": 129577,
   "unique_decisions_status": "current",
   "duplicates_by_court": {
@@ -19,10 +19,10 @@
     {
       "court": "bger",
       "canton": "CH",
-      "count": 195029,
+      "count": 195130,
       "earliest": "1996-01-19",
       "latest": "2026-11-27",
-      "last_scraped": "2026-12-04T11:01:11.426382+00:00",
+      "last_scraped": "2026-12-07T11:02:33.413026+00:00",
       "languages": [
         "de",
         "fr",
@@ -1798,8 +1798,8 @@
   ],
   "federal_seats": {
     "bger": {
-      "LU": 36992,
-      "VD": 158037
+      "LU": 37002,
+      "VD": 158128
     },
     "bge": {
       "LU": 3306,
@@ -2153,9 +2153,9 @@
     }
   ],
   "by_language": {
-    "fr": 487344,
-    "de": 471549,
-    "it": 83701,
+    "fr": 487374,
+    "de": 471596,
+    "it": 83725,
     "en": 6261
   },
   "by_year": {
@@ -2308,25 +2308,25 @@
     "2021": 50063,
     "2022": 49561,
     "2023": 48845,
-    "2024": 49529,
-    "2025": 49635,
-    "2026": 33982
+    "2024": 49537,
+    "2025": 49661,
+    "2026": 34049
   },
   "recent_daily": {
     "2026-11-09": 68,
-    "2026-11-10": 84,
+    "2026-11-10": 87,
     "2026-11-11": 67,
-    "2026-11-12": 72,
+    "2026-11-12": 74,
     "2026-11-13": 54,
-    "2026-11-16": 55,
-    "2026-11-17": 68,
-    "2026-11-18": 48,
-    "2026-11-19": 41,
-    "2026-11-20": 24,
-    "2026-11-23": 31,
-    "2026-11-24": 21,
-    "2026-11-25": 10,
-    "2026-11-26": 5,
+    "2026-11-16": 60,
+    "2026-11-17": 73,
+    "2026-11-18": 50,
+    "2026-11-19": 49,
+    "2026-11-20": 27,
+    "2026-11-23": 34,
+    "2026-11-24": 23,
+    "2026-11-25": 17,
+    "2026-11-26": 9,
     "2026-11-27": 3,
     "2026-11-30": 5,
     "2026-12-01": 4,
@@ -2342,7 +2342,7 @@
     {
       "court": "bger",
       "canton": "CH",
-      "count": 195029
+      "count": 195130
     },
     {
       "court": "ge_gerichte",
@@ -2540,11 +2540,11 @@
     "2022": -1.0,
     "2023": -1.4,
     "2024": 1.4,
-    "2025": 0.2,
-    "2026": -31.5
+    "2025": 0.3,
+    "2026": -31.4
   },
   "federal_vs_cantonal": {
-    "federal": 366401,
+    "federal": 366502,
     "cantonal": 682454
   },
   "language_by_year": {
@@ -2663,22 +2663,22 @@
       "it": 2207
     },
     "2024": {
-      "de": 20857,
+      "de": 20859,
       "en": 367,
-      "fr": 26252,
-      "it": 2053
+      "fr": 26255,
+      "it": 2056
     },
     "2025": {
-      "de": 22119,
+      "de": 22129,
       "en": 379,
-      "fr": 25336,
-      "it": 1801
+      "fr": 25342,
+      "it": 1811
     },
     "2026": {
-      "de": 17110,
+      "de": 17145,
       "en": 293,
-      "fr": 15414,
-      "it": 1165
+      "fr": 15435,
+      "it": 1176
     }
   },
   "by_month": {
@@ -2691,24 +2691,24 @@
     "2024-06": 4539,
     "2024-07": 3813,
     "2024-08": 3743,
-    "2024-09": 3980,
-    "2024-10": 4303,
+    "2024-09": 3981,
+    "2024-10": 4308,
     "2024-11": 4354,
-    "2024-12": 4096,
-    "2025-01": 4026,
+    "2024-12": 4098,
+    "2025-01": 4030,
     "2025-02": 3958,
-    "2025-03": 4450,
-    "2025-04": 3923,
-    "2025-05": 4152,
-    "2025-06": 4603,
+    "2025-03": 4452,
+    "2025-04": 3928,
+    "2025-05": 4155,
+    "2025-06": 4604,
     "2025-07": 3779,
     "2025-08": 3790,
-    "2025-09": 4420,
-    "2025-10": 4442,
-    "2025-11": 4142,
-    "2025-12": 3950,
-    "2026-01": 3250,
-    "2026-02": 3436,
+    "2025-09": 4421,
+    "2025-10": 4445,
+    "2025-11": 4143,
+    "2025-12": 3956,
+    "2026-01": 3257,
+    "2026-02": 3437,
     "2026-03": 4091,
     "2026-04": 3379,
     "2026-05": 3235,
@@ -2716,11 +2716,11 @@
     "2026-07": 3018,
     "2026-08": 3028,
     "2026-09": 3217,
-    "2026-10": 2426,
-    "2026-11": 1116,
+    "2026-10": 2440,
+    "2026-11": 1161,
     "2026-12": 11
   },
-  "generated_at": "2026-12-07T13:05:53.870422+00:00",
+  "generated_at": "2026-12-07T21:44:39.756699+00:00",
   "scraper_health": {
     "run_at": "2026-12-07T02:23:48.429351+00:00",
     "run_duration_s": 4965.6,
@@ -4036,7 +4036,7 @@
       "ZG": 690,
       "ZH": 945
     },
-    "commentaries": 1796,
+    "commentaries": 1797,
     "scholarship_publications": 202429,
     "scholarship_by_source": {
       "swisscovery_law": 103224,
@@ -4086,19 +4086,19 @@
       "chapter": 11,
       "bachelor_thesis": 4
     },
-    "citation_edges": 9893539,
-    "statute_edges": 12534315
+    "citation_edges": 9895307,
+    "statute_edges": 12535603
   },
   "interesting_stats": {
     "most_cited_decision": {
       "docket": "125 V 351",
-      "citation_count": 109093,
+      "citation_count": 109094,
       "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
     },
     "most_cited_statute": {
       "law_code": "LTF",
       "article": "100",
-      "ref_count": 197005
+      "ref_count": 197011
     },
     "oldest_decision": {
       "docket": "1_I_3",
@@ -4110,17 +4110,17 @@
       "de_pct": 45.2,
       "fr_pct": 46.7,
       "it_pct": 8.0,
-      "total": 1042660
+      "total": 1042695
     },
     "regeste_coverage": {
       "pct": 37.5,
-      "with_regeste": 393534,
-      "total": 1048921
+      "with_regeste": 393540,
+      "total": 1048956
     },
     "graph_size": {
-      "decision_edges": 9269359,
-      "statute_edges": 12534315,
-      "total": 21803674
+      "decision_edges": 9271573,
+      "statute_edges": 12535603,
+      "total": 21807176
     },
     "echr_switzerland": {
       "total": 1540,
@@ -4137,7 +4137,7 @@
     "top_5_decisions": [
       {
         "docket": "125 V 351",
-        "citation_count": 109093,
+        "citation_count": 109094,
         "regeste_excerpt": "Regeste\n Art. 4 BV; Art. 108 Abs. 1 lit. b UVG; Art. 40 BZP in Verbindung mit Art. 19 VwVG; Art. 95 Abs. 2 in Verbindung mit Art. 113 und 132 OG: Beweiswürdigun",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
       },
@@ -4149,7 +4149,7 @@
       },
       {
         "docket": "134 V 231",
-        "citation_count": 39194,
+        "citation_count": 39195,
         "regeste_excerpt": "Regeste\n Art. 6 Abs. 1 UVG; Beweiswert diagnostischer Methoden; funktionelle Magnetresonanztomographie; Schleudertrauma. Eine medizinisch-diagnostische Methode ",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_134 V 231"
       },
@@ -4170,7 +4170,7 @@
       {
         "law_code": "LTF",
         "article": "100",
-        "ref_count": 197005
+        "ref_count": 197011
       },
       {
         "law_code": "LTF",
@@ -4180,17 +4180,17 @@
       {
         "law_code": "LTF",
         "article": "42",
-        "ref_count": 108904
+        "ref_count": 108927
       },
       {
         "law_code": "BGG",
         "article": "42",
-        "ref_count": 97920
+        "ref_count": 97951
       },
       {
         "law_code": "BGG",
         "article": "66",
-        "ref_count": 61442
+        "ref_count": 61486
       }
     ],
     "materialien_coverage": {
@@ -4709,76 +4709,76 @@
         "summary": "Eigentumsklage,"
       },
       {
-        "decision_id": "bger_5A_1073_2026",
-        "docket": "5A_1073/2026",
+        "decision_id": "bger_5A_1195_2026",
+        "docket": "5A_1195/2026",
+        "date": "2026-11-26",
+        "court": "bger",
+        "language": "de",
+        "summary": "Vorsorgliche Massnahmen (Betretungsverbot),"
+      },
+      {
+        "decision_id": "bger_5A_1191_2026",
+        "docket": "5A_1191/2026",
+        "date": "2026-11-26",
+        "court": "bger",
+        "language": "de",
+        "summary": "Vorsorgliche Massnahmen (Aufenthaltsbestimmungsrecht und Platzierung),"
+      },
+      {
+        "decision_id": "bger_1C_629_2026",
+        "docket": "1C_629/2026",
+        "date": "2026-11-26",
+        "court": "bger",
+        "language": "de",
+        "summary": "Ermächtigung,"
+      },
+      {
+        "decision_id": "bger_1C_591_2026",
+        "docket": "1C_591/2026",
+        "date": "2026-11-26",
+        "court": "bger",
+        "language": "fr",
+        "summary": "Extradition au Brésil,"
+      },
+      {
+        "decision_id": "bger_8C_772_2026",
+        "docket": "8C_772/2026",
         "date": "2026-11-25",
         "court": "bger",
-        "language": "fr",
-        "summary": "mesures protectrices de l'union conjugale (contribution d'entretien en faveur de l'épouse),"
+        "language": "de",
+        "summary": "Arbeitslosenversicherung (Prozessvoraussetzung),"
       },
       {
-        "decision_id": "bger_9C_719_2026",
-        "docket": "9C_719/2026",
-        "date": "2026-11-24",
+        "decision_id": "bger_8C_707_2026",
+        "docket": "8C_707/2026",
+        "date": "2026-11-25",
         "court": "bger",
         "language": "de",
-        "summary": "Erwerbsersatz für Dienstleistende und bei Mutterschaft,"
+        "summary": "Invalidenversicherung (Prozessvoraussetzung),"
       },
       {
-        "decision_id": "bger_2C_682_2026",
-        "docket": "2C_682/2026",
-        "date": "2026-11-24",
-        "court": "bger",
-        "language": "fr",
-        "summary": "Détention administrative,"
-      },
-      {
-        "decision_id": "bger_1C_588_2026",
-        "docket": "1C_588/2026",
-        "date": "2026-11-24",
+        "decision_id": "bger_6B_755_2026",
+        "docket": "6B_755/2026",
+        "date": "2026-11-25",
         "court": "bger",
         "language": "de",
-        "summary": "Entzug des Führerausweises; Vorsorgliche Massnahme,"
+        "summary": "Raub, Diebstahl, Landesverweisung; Nichteintreten,"
       },
       {
-        "decision_id": "bger_5A_1184_2026",
-        "docket": "5A_1184/2026",
-        "date": "2026-11-23",
-        "court": "bger",
-        "language": "fr",
-        "summary": ""
-      },
-      {
-        "decision_id": "bger_1C_633_2026",
-        "docket": "1C_633/2026",
-        "date": "2026-11-23",
+        "decision_id": "bger_5A_1110_2026",
+        "docket": "5A_1110/2026",
+        "date": "2026-11-25",
         "court": "bger",
         "language": "de",
-        "summary": "Eidgenössische Volksabstimmung vom 29. November 2026 über die Änderung des Kriegsmaterialgesetzes (KMG),"
+        "summary": "Zustellung eines Zahlungsbefehls,"
       },
       {
-        "decision_id": "bger_1C_627_2026",
-        "docket": "1C_627/2026",
-        "date": "2026-11-23",
-        "court": "bger",
-        "language": "fr",
-        "summary": "Entraide internationale en matière pénale à l'Ukraine; remise de moyens de preuve, assistance judiciaire gratuite, désignation d'un mandataire d'office, autres mesures provisionnelles,"
-      },
-      {
-        "decision_id": "bger_1C_170_2026",
-        "docket": "1C_170/2026",
-        "date": "2026-11-23",
+        "decision_id": "bger_5A_1080_2026",
+        "docket": "5A_1080/2026",
+        "date": "2026-11-25",
         "court": "bger",
         "language": "de",
-        "summary": "Eidgenössische Volksabstimmung vom 8. März 2026,"
-      },
-      {
-        "decision_id": "bger_5A_1046_2026",
-        "docket": "5A_1046/2026",
-        "date": "2026-11-20",
-        "court": "bger",
-        "language": "fr",
-        "summary": "mesures provisionnelles de protection immédiate d'un enfant mineur (procédure de retour),"
+        "summary": "Löschung einer Betreibung,"
       }
     ],
     "cantonal": [
@@ -4892,6 +4892,22 @@
       "url": "https://www.fedlex.admin.ch/eli/cc/1979/1961_1961_1961"
     },
     {
+      "sr_number": "814.011",
+      "in_force_date": "2027-01-01",
+      "title_de": "Verordnung vom 19. Oktober 1988 über die Umweltverträglichkeitsprüfung (UVPV)",
+      "title_fr": "Ordonnance du 19 octobre 1988 relative à l'étude de l'impact sur l'environnement (OEIE)",
+      "title_it": "Ordinanza del 19 ottobre 1988 concernente l'esame dell'impatto sull'ambiente (OEIA)",
+      "url": "https://www.fedlex.admin.ch/eli/cc/1988/1931_1931_1931"
+    },
+    {
+      "sr_number": "822.221",
+      "in_force_date": "2027-01-01",
+      "title_de": "Verordnung vom 19. Juni 1995 über die Arbeits- und Ruhezeit der berufsmässigen Motorfahrzeugführer und -führerinnen (Chauffeurverordnung, ARV 1)",
+      "title_fr": "Ordonnance du 19 juin 1995 sur la durée du travail et du repos des conducteurs professionnels de véhicules automobiles (Ordonnance sur les chauffeurs, OTR 1)",
+      "title_it": "Ordinanza del 19 giugno 1995 sulla durata del lavoro e del riposo dei conducenti professionali di veicoli a motore (Ordinanza per gli autisti, OLR 1)",
+      "url": "https://www.fedlex.admin.ch/eli/cc/1995/4031_4031_4031"
+    },
+    {
       "sr_number": "172.220.111.9",
       "in_force_date": "2027-01-01",
       "title_de": "Verordnung vom 2. Dezember 2005 über das Personal für die Friedensförderung, die Stärkung der Menschenrechte und die humanitäre Hilfe (PVFMH)",
@@ -4900,12 +4916,44 @@
       "url": "https://www.fedlex.admin.ch/eli/cc/2005/764"
     },
     {
+      "sr_number": "741.013",
+      "in_force_date": "2027-01-01",
+      "title_de": "Verordnung vom 28. März 2007 über die Kontrolle des Strassenverkehrs (Strassenverkehrskontrollverordnung, SKV)",
+      "title_fr": "Ordonnance du 28 mars 2007 sur le contrôle de la circulation routière (OCCR)",
+      "title_it": "Ordinanza del 28 marzo 2007 sul controllo della circolazione stradale (OCCS)",
+      "url": "https://www.fedlex.admin.ch/eli/cc/2007/296"
+    },
+    {
+      "sr_number": "744.103",
+      "in_force_date": "2027-01-01",
+      "title_de": "Verordnung vom 2. September 2015 über die Strassentransportunternehmen (STUV)",
+      "title_fr": "Ordonnance du 2 septembre 2015 sur les entreprises de transport par route (OEnTR)",
+      "title_it": "Ordinanza del 2 settembre 2015 concernente i trasportatori su strada (OTStr)",
+      "url": "https://www.fedlex.admin.ch/eli/cc/2015/597"
+    },
+    {
       "sr_number": "420.232",
       "in_force_date": "2027-01-01",
       "title_de": "Verordnung vom 20. September 2017 der Schweizerischen Agentur für Innovationsförderung über ihr Personal (Personalverordnung Innosuisse)",
       "title_fr": "Ordonnance du 20 septembre 2017 sur le personnel de l'Agence suisse pour l'encouragement de l'innovation (Ordonnance sur le personnel d'Innosuisse)",
       "title_it": "Ordinanza del 20 settembre 2017 dell'Agenzia svizzera per la promozione dell'innovazione sul suo personale (Ordinanza sul personale di Innosuisse)",
       "url": "https://www.fedlex.admin.ch/eli/cc/2017/735"
+    },
+    {
+      "sr_number": "741.57",
+      "in_force_date": "2027-01-01",
+      "title_de": "Verordnung vom 30. November 2018 über das Informationssystem Strassenverkehrsunfälle (ISUV)",
+      "title_fr": "Ordonnance du 30 novembre 2018 sur le système d'information relatif aux accidents de la route (OSAR)",
+      "title_it": "Ordinanza del 30 novembre 2018 concernente il sistema d'informazione sugli incidenti stradali (OSIStr)",
+      "url": "https://www.fedlex.admin.ch/eli/cc/2018/782"
+    },
+    {
+      "sr_number": "510.620",
+      "in_force_date": "2027-01-01",
+      "title_de": "Verordnung vom 21. Mai 2008 über Geoinformation (Geoinformationsverordnung, GeoIV)",
+      "title_fr": "Ordonnance du 21 mai 2008 sur la géoinformation (OGéo)",
+      "title_it": "Ordinanza del 21 maggio 2008 sulla geoinformazione (OGI)",
+      "url": "https://www.fedlex.admin.ch/eli/cc/2008/389"
     },
     {
       "sr_number": "831.40",
@@ -4924,6 +4972,14 @@
       "url": "https://www.fedlex.admin.ch/eli/cc/1982/1923_1923_1923"
     },
     {
+      "sr_number": "832.10",
+      "in_force_date": "2027-01-01",
+      "title_de": "Bundesgesetz vom 18. März 1994 über die Krankenversicherung (KVG)",
+      "title_fr": "Loi fédérale du 18 mars 1994 sur l'assurance-maladie (LAMal)",
+      "title_it": "Legge federale del 18 marzo 1994 sull'assicurazione malattie (LAMal)",
+      "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328"
+    },
+    {
       "sr_number": "946.202",
       "in_force_date": "2027-01-01",
       "title_de": "Bundesgesetz vom 13. Dezember 1996 über die Kontrolle zivil und militärisch verwendbarer Güter, besonderer militärischer Güter sowie strategischer Güter (Güterkontrollgesetz, GKG)",
@@ -4938,74 +4994,23 @@
       "title_fr": "Loi fédérale du 13 décembre 1996 sur le matériel de guerre (LFMG)",
       "title_it": "Legge federale del 13 dicembre 1996 sul materiale bellico (LMB)",
       "url": "https://www.fedlex.admin.ch/eli/cc/1998/794_794_794"
-    },
-    {
-      "sr_number": "142.311",
-      "in_force_date": "2027-01-01",
-      "title_de": "Asylverordnung 1 vom 11. August 1999 über Verfahrensfragen (Asylverordnung 1, AsylV 1)",
-      "title_fr": "Ordonnance 1 du 11 août 1999 sur l'asile relative à la procédure (Ordonnance 1 sur l'asile, OA 1)",
-      "title_it": "Ordinanza 1 dell' 11 agosto 1999 sull'asilo relativa a questioni procedurali (Ordinanza 1 sull'asilo, OAsi 1)",
-      "url": "https://www.fedlex.admin.ch/eli/cc/1999/359"
-    },
-    {
-      "sr_number": "142.312",
-      "in_force_date": "2027-01-01",
-      "title_de": "Asylverordnung 2 vom 11. August 1999 über Finanzierungsfragen (Asylverordnung 2, AsylV 2)",
-      "title_fr": "Ordonnance 2 du 11 août 1999 sur l'asile relative au financement (Ordonnance 2 sur l'asile, OA 2)",
-      "title_it": "Ordinanza 2 dell' 11 agosto 1999 sull'asilo relativa alle questioni finanziarie (Ordinanza 2 sull'asilo, OAsi 2)",
-      "url": "https://www.fedlex.admin.ch/eli/cc/1999/360"
-    },
-    {
-      "sr_number": "172.220.111.343.3",
-      "in_force_date": "2027-01-01",
-      "title_de": "Verordnung des EDA vom 20. September 2002 zur Bundespersonalverordnung (VBPV-EDA)",
-      "title_fr": "Ordonnance du DFAE du 20 septembre 2002 concernant l'ordonnance sur le personnel de la Confédération (O-OPers - DFAE) ",
-      "title_it": "Ordinanza del DFAE del 20 settembre 2002 concernente l'ordinanza sul personale federale (O-OPers-DFAE)",
-      "url": "https://www.fedlex.admin.ch/eli/cc/2002/427"
-    },
-    {
-      "sr_number": "0.747.224.011",
-      "in_force_date": "2027-01-01",
-      "title_de": "Übereinkommen vom 9. September 1996 über die Sammlung, Abgabe und Annahme von Abfällen in der Rhein- und Binnenschifffahrt (mit Anlagen) ",
-      "title_fr": "Convention du 9 septembre 1996 relative à la collecte, au dépôt et à la réception des déchets survenant en navigation rhénane et intérieure (avec annexes) ",
-      "title_it": "Convenzione del 9 settembre 1996 sulla raccolta, il deposito e il ritiro di rifiuti nella navigazione sul Reno e nella navigazione interna (con annessi) ",
-      "url": "https://www.fedlex.admin.ch/eli/cc/2009/630"
-    },
-    {
-      "sr_number": "0.747.208",
-      "in_force_date": "2027-01-01",
-      "title_de": "Europäisches Übereinkommen vom 26. Mai 2000 über die internationale Beförderung von gefährlichen Gütern auf Binnenwasserstrassen (ADN) (mit V) ",
-      "title_fr": "Accord européen du 26 mai 2000 relatif au transport international des marchandises dangereuses par voies de navigation intérieures (ADN) (avec R) ",
-      "title_it": "Accordo europeo del 26 maggio 2000 sul trasporto internazionale di merci pericolose per via navigabile interna (ADN) (con R) ",
-      "url": "https://www.fedlex.admin.ch/eli/cc/2011/153"
-    },
-    {
-      "sr_number": "173.413.1",
-      "in_force_date": "2027-01-01",
-      "title_de": "Geschäftsreglement vom 28. September 2011 für das Bundespatentgericht (GR-PatGer)",
-      "title_fr": "Règlement du 28 septembre 2011 du Tribunal fédéral des brevets (RTFB)",
-      "title_it": "Regolamento del 28 settembre 2011 del Tribunale federale dei brevetti (RTFB)",
-      "url": "https://www.fedlex.admin.ch/eli/cc/2011/892"
-    },
-    {
-      "sr_number": "173.413.3",
-      "in_force_date": "2027-01-01",
-      "title_de": "Reglement vom 28. September 2011 über die Verwaltungsgebühren des Bundespatentgerichts (GebR-PatGer)",
-      "title_fr": "Règlement du 28 septembre 2011 sur les émoluments administratifs du Tribunal fédéral des brevets (REmol-TFB)",
-      "title_it": "Regolamento del 28 settembre 2011 sulle tasse amministrative del Tribunale federale dei brevetti (TA-TFB)",
-      "url": "https://www.fedlex.admin.ch/eli/cc/2011/894"
     }
   ],
   "delta": {
-    "total": -66,
+    "total": 35,
     "by_court": {
+      "bger": 101,
       "zh_sozialversicherungsgericht": 1,
       "bstger": 17
     },
     "by_canton": {
       "ZH": 1
     },
-    "corpus": {},
+    "corpus": {
+      "commentaries": 1,
+      "citation_edges": 1768,
+      "statute_edges": 1288
+    },
     "previous_generated_at": "2026-12-06T20:11:07.025962+00:00"
   }
 }
