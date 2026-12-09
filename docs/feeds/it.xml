@@ -5,7 +5,7 @@
     <link>https://opencaselaw.ch/feeds/it.xml</link>
     <description>Latest published Swiss court decisions in Italiano.</description>
     <language>de-CH</language>
-    <lastBuildDate>Tue, 08 Dec 2026 23:46:48 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 13:58:43 +0000</lastBuildDate>
     <generator>OpenCaseLaw publish.py</generator>
     <atom:link href="https://opencaselaw.ch/feeds/it.xml" rel="self" type="application/rss+xml" />
     <item>
@@ -99,6 +99,14 @@ A.…</description>
       <category>bger</category>
     </item>
     <item>
+      <title>Bundesverwaltungsgericht D-6688/2024 vom 2026-11-18</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_D-6688_2024</link>
+      <description>Asilo ed allontanamento</description>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:D-6688.2024</guid>
+      <category>bvger</category>
+    </item>
+    <item>
       <title>Bundesgericht 2C_609/2026 vom 2026-11-10</title>
       <link>https://mcp.opencaselaw.ch/entscheid/bger_2C_609_2026</link>
       <description>Bundesgericht
@@ -127,6 +135,14 @@ Pa…</description>
       <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="false">ECLI:CH:BGer:2026:2C_609.2026</guid>
       <category>bger</category>
+    </item>
+    <item>
+      <title>Bundesverwaltungsgericht D-1002/2026 vom 2026-07-29</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_D-1002_2026</link>
+      <description>Asilo (non entrata nel merito) ed allontanamento (paese terzo sicuro - art. 31a cpv. 1 lett. a LAsi)</description>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:D-1002.2026</guid>
+      <category>bvger</category>
     </item>
     <item>
       <title>bazg Merkblatt_Druck%20NCTS%20VBD%20Phase%205 vom 2026-12-07</title>
@@ -1242,64 +1258,6 @@ Partecipanti …</description>
       <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="false">ECLI:CH:BGer:2026:5A_978.2026</guid>
       <category>bger</category>
-    </item>
-    <item>
-      <title>Bundesgericht 5A_973/2026 vom 2026-11-10</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bger_5A_973_2026</link>
-      <description>Bundesgericht
-
-Tribunal fédéral
-
-Tribunale federale
-
-Tribunal federal
-
-5A_973/2026
-
-Sentenza del 10 novembre 2026
-
-II Corte di diritto civile
-
-Composizione
-
-Giudici federali Hartmann, Giudice Presidente,
-
-De Rossa, Josi,
-
-Cancelliera Antonini.
-
-Parte…</description>
-      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BGer:2026:5A_973.2026</guid>
-      <category>bger</category>
-    </item>
-    <item>
-      <title>ti_gerichte 11.2022.57 vom 2024-11-14</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/ti_gerichte_11.2022.57</link>
-      <description>Incarto n. 11.2022.57
-
-Lugano,
-
-14 novembre 2024
-
-In nome della Repubblica e Cantone Ticino
-
-La prima Camera civile del Tribunale d'appello
-
-composta dei giudici:
-
-G. A. Bernasconi, presidente,
-
-Giani e Giamboni
-
-cancelliera:
-
-F. Bernasconi
-
-sedente …</description>
-      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ti_gerichte_11.2022.57</guid>
-      <category>ti_gerichte</category>
     </item>
   </channel>
 </rss>
