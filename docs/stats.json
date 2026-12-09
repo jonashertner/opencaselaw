@@ -1,9 +1,9 @@
 {
-  "total": 1049201,
-  "source_representations": 1049201,
+  "total": 1049285,
+  "source_representations": 1049285,
   "representation_method_version": "2026-07-23.1",
-  "unique_decisions": 919624,
-  "unique_decisions_lower_bound": 919572,
+  "unique_decisions": 919708,
+  "unique_decisions_lower_bound": 919656,
   "duplicate_representations": 129577,
   "unique_decisions_status": "current",
   "duplicates_by_court": {
@@ -19,10 +19,10 @@
     {
       "court": "bger",
       "canton": "CH",
-      "count": 195118,
+      "count": 195202,
       "earliest": "1996-01-19",
-      "latest": "2026-11-27",
-      "last_scraped": "2026-12-08T11:01:38.017314+00:00",
+      "latest": "2026-11-30",
+      "last_scraped": "2026-12-09T11:02:00.050974+00:00",
       "languages": [
         "de",
         "fr",
@@ -1798,8 +1798,8 @@
   ],
   "federal_seats": {
     "bger": {
-      "LU": 37002,
-      "VD": 158116
+      "LU": 37009,
+      "VD": 158193
     },
     "bge": {
       "LU": 3306,
@@ -2153,9 +2153,9 @@
     }
   ],
   "by_language": {
-    "fr": 487502,
-    "de": 471704,
-    "it": 83722,
+    "fr": 487530,
+    "de": 471746,
+    "it": 83736,
     "en": 6273
   },
   "by_year": {
@@ -2308,27 +2308,27 @@
     "2021": 50063,
     "2022": 49561,
     "2023": 48846,
-    "2024": 49531,
-    "2025": 49637,
-    "2026": 34323
+    "2024": 49539,
+    "2025": 49663,
+    "2026": 34373
   },
   "recent_daily": {
     "2026-11-09": 74,
-    "2026-11-10": 96,
+    "2026-11-10": 97,
     "2026-11-11": 73,
-    "2026-11-12": 83,
+    "2026-11-12": 85,
     "2026-11-13": 64,
     "2026-11-16": 72,
-    "2026-11-17": 88,
-    "2026-11-18": 71,
-    "2026-11-19": 66,
-    "2026-11-20": 34,
-    "2026-11-23": 43,
-    "2026-11-24": 30,
-    "2026-11-25": 23,
+    "2026-11-17": 91,
+    "2026-11-18": 75,
+    "2026-11-19": 67,
+    "2026-11-20": 38,
+    "2026-11-23": 45,
+    "2026-11-24": 34,
+    "2026-11-25": 31,
     "2026-11-26": 16,
-    "2026-11-27": 6,
-    "2026-11-30": 9,
+    "2026-11-27": 9,
+    "2026-11-30": 11,
     "2026-12-01": 4,
     "2026-12-02": 1,
     "2026-12-03": 6,
@@ -2344,7 +2344,7 @@
     {
       "court": "bger",
       "canton": "CH",
-      "count": 195118
+      "count": 195202
     },
     {
       "court": "ge_gerichte",
@@ -2542,11 +2542,11 @@
     "2022": -1.0,
     "2023": -1.4,
     "2024": 1.4,
-    "2025": 0.2,
-    "2026": -30.9
+    "2025": 0.3,
+    "2026": -30.8
   },
   "federal_vs_cantonal": {
-    "federal": 366533,
+    "federal": 366617,
     "cantonal": 682668
   },
   "language_by_year": {
@@ -2665,22 +2665,22 @@
       "it": 2207
     },
     "2024": {
-      "de": 20859,
+      "de": 20861,
       "en": 367,
-      "fr": 26252,
-      "it": 2053
+      "fr": 26255,
+      "it": 2056
     },
     "2025": {
-      "de": 22120,
+      "de": 22130,
       "en": 379,
-      "fr": 25336,
-      "it": 1802
+      "fr": 25342,
+      "it": 1812
     },
     "2026": {
-      "de": 17262,
+      "de": 17292,
       "en": 305,
-      "fr": 15571,
-      "it": 1185
+      "fr": 15590,
+      "it": 1186
     }
   },
   "by_month": {
@@ -2693,24 +2693,24 @@
     "2024-06": 4539,
     "2024-07": 3813,
     "2024-08": 3743,
-    "2024-09": 3980,
-    "2024-10": 4303,
+    "2024-09": 3981,
+    "2024-10": 4308,
     "2024-11": 4354,
-    "2024-12": 4097,
-    "2025-01": 4027,
+    "2024-12": 4099,
+    "2025-01": 4031,
     "2025-02": 3958,
-    "2025-03": 4450,
-    "2025-04": 3923,
-    "2025-05": 4152,
-    "2025-06": 4603,
+    "2025-03": 4452,
+    "2025-04": 3928,
+    "2025-05": 4155,
+    "2025-06": 4604,
     "2025-07": 3779,
     "2025-08": 3790,
-    "2025-09": 4420,
-    "2025-10": 4442,
-    "2025-11": 4142,
-    "2025-12": 3951,
-    "2026-01": 3254,
-    "2026-02": 3449,
+    "2025-09": 4421,
+    "2025-10": 4445,
+    "2025-11": 4143,
+    "2025-12": 3957,
+    "2026-01": 3261,
+    "2026-02": 3450,
     "2026-03": 4091,
     "2026-04": 3384,
     "2026-05": 3241,
@@ -2718,11 +2718,11 @@
     "2026-07": 3024,
     "2026-08": 3035,
     "2026-09": 3248,
-    "2026-10": 2472,
-    "2026-11": 1330,
+    "2026-10": 2477,
+    "2026-11": 1367,
     "2026-12": 15
   },
-  "generated_at": "2026-12-09T13:50:36.897567+00:00",
+  "generated_at": "2026-12-09T21:43:49.485415+00:00",
   "scraper_health": {
     "run_at": "2026-12-09T02:22:53.931630+00:00",
     "run_duration_s": 4895.8,
@@ -4088,19 +4088,19 @@
       "chapter": 11,
       "bachelor_thesis": 4
     },
-    "citation_edges": 9897309,
-    "statute_edges": 12538166
+    "citation_edges": 9899767,
+    "statute_edges": 12540305
   },
   "interesting_stats": {
     "most_cited_decision": {
       "docket": "125 V 351",
-      "citation_count": 109100,
+      "citation_count": 109112,
       "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
     },
     "most_cited_statute": {
       "law_code": "LTF",
       "article": "100",
-      "ref_count": 197050
+      "ref_count": 197076
     },
     "oldest_decision": {
       "docket": "1_I_3",
@@ -4112,17 +4112,17 @@
       "de_pct": 45.2,
       "fr_pct": 46.7,
       "it_pct": 8.0,
-      "total": 1042864
+      "total": 1043012
     },
     "regeste_coverage": {
       "pct": 37.5,
-      "with_regeste": 393559,
-      "total": 1049131
+      "with_regeste": 393579,
+      "total": 1049285
     },
     "graph_size": {
-      "decision_edges": 9242326,
-      "statute_edges": 12538166,
-      "total": 21780492
+      "decision_edges": 9275797,
+      "statute_edges": 12540305,
+      "total": 21816102
     },
     "echr_switzerland": {
       "total": 1540,
@@ -4139,19 +4139,19 @@
     "top_5_decisions": [
       {
         "docket": "125 V 351",
-        "citation_count": 109100,
+        "citation_count": 109112,
         "regeste_excerpt": "Regeste\n Art. 4 BV; Art. 108 Abs. 1 lit. b UVG; Art. 40 BZP in Verbindung mit Art. 19 VwVG; Art. 95 Abs. 2 in Verbindung mit Art. 113 und 132 OG: Beweiswürdigun",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
       },
       {
         "docket": "122 V 157",
-        "citation_count": 57069,
+        "citation_count": 57073,
         "regeste_excerpt": "Regeste\n Art. 4 BV, Art. 6 Ziff. 1 EMRK. - Art. 4 BV und Art. 6 Ziff. 1 EMRK umfassen keinen formellen Anspruch auf Beizug versicherungsexterner medizinischer G",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_122 V 157"
       },
       {
         "docket": "134 V 231",
-        "citation_count": 39199,
+        "citation_count": 39206,
         "regeste_excerpt": "Regeste\n Art. 6 Abs. 1 UVG; Beweiswert diagnostischer Methoden; funktionelle Magnetresonanztomographie; Schleudertrauma. Eine medizinisch-diagnostische Methode ",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_134 V 231"
       },
@@ -4163,7 +4163,7 @@
       },
       {
         "docket": "115 V 133",
-        "citation_count": 34279,
+        "citation_count": 34281,
         "regeste_excerpt": "Regeste\n Art. 67 und 76 KUVG, Art. 6 und 18 UVG. Präzisierung der in BGE 113 V 307 veröffentlichten Rechtsprechung zum adäquaten Kausalzusammenhang.\n\n \nRegeste\n",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_115 V 133"
       }
@@ -4172,45 +4172,45 @@
       {
         "law_code": "LTF",
         "article": "100",
-        "ref_count": 197050
+        "ref_count": 197076
       },
       {
         "law_code": "LTF",
         "article": "113",
-        "ref_count": 120495
+        "ref_count": 120505
       },
       {
         "law_code": "LTF",
         "article": "42",
-        "ref_count": 108938
+        "ref_count": 108952
       },
       {
         "law_code": "BGG",
         "article": "42",
-        "ref_count": 97967
+        "ref_count": 97986
       },
       {
         "law_code": "BGG",
         "article": "66",
-        "ref_count": 61498
+        "ref_count": 61522
       }
     ],
     "materialien_coverage": {
-      "total_documents": 43885,
-      "paragraphs": 5546015,
+      "total_documents": 43897,
+      "paragraphs": 5546244,
       "article_links": 33423,
       "by_language": {
-        "de": 17834,
-        "fr": 17741,
-        "it": 8310
+        "de": 17838,
+        "fr": 17745,
+        "it": 8314
       },
       "by_doc_type": {
         "bericht_bundesrat": 4518,
         "bericht_kommission": 4943,
-        "botschaft": 26262,
-        "erlassentwurf": 1986,
+        "botschaft": 26265,
+        "erlassentwurf": 1989,
         "stellungnahme_bundesrat": 1858,
-        "vernehmlassung_eroeffnung": 4318
+        "vernehmlassung_eroeffnung": 4324
       },
       "year_range": {
         "from": 1850,
@@ -4384,7 +4384,7 @@
         "earliest": "1908-11-08",
         "latest": "2026-11-19",
         "span_years": 118,
-        "decision_count": 172259
+        "decision_count": 172283
       },
       {
         "court": "ch_vb",
@@ -4881,126 +4881,127 @@
       "sr_number": "812.212.22",
       "in_force_date": "2026-12-21",
       "title_de": "Verordnung des Schweizerischen Heilmittelinstituts vom 9. November 2001 über die Anforderungen an die Zulassung von Arzneimitteln (Arzneimittel-Zulassungsverordnung, AMZV) ",
-      "title_fr": "",
-      "title_it": "",
+      "title_fr": "Ordonnance de l'Institut suisse des produits thérapeutiques du 9 novembre 2001 sur les exigences relatives à l'autorisation de mise sur le marché des médicaments (Ordonnance sur les exigences relatives aux médicaments, OEMéd) ",
+      "title_it": "Ordinanza dell'Istituto svizzero per gli agenti terapeutici del 9 novembre 2001 concernente i requisiti per l'omologazione di medicamenti (Ordinanza per l'omologazione di medicamenti, OOMed) ",
       "url": "https://www.fedlex.admin.ch/eli/cc/2001/517"
     },
     {
       "sr_number": "741.21",
       "in_force_date": "2027-01-01",
       "title_de": "Signalisationsverordnung vom 5. September 1979 (SSV)",
-      "title_fr": "",
-      "title_it": "",
+      "title_fr": "Ordonnance du 5 septembre 1979 sur la signalisation routière (OSR)",
+      "title_it": "Ordinanza del 5 settembre 1979 sulla segnaletica stradale (OSStr)",
       "url": "https://www.fedlex.admin.ch/eli/cc/1979/1961_1961_1961"
     },
     {
       "sr_number": "814.011",
       "in_force_date": "2027-01-01",
       "title_de": "Verordnung vom 19. Oktober 1988 über die Umweltverträglichkeitsprüfung (UVPV)",
-      "title_fr": "",
-      "title_it": "",
+      "title_fr": "Ordonnance du 19 octobre 1988 relative à l'étude de l'impact sur l'environnement (OEIE)",
+      "title_it": "Ordinanza del 19 ottobre 1988 concernente l'esame dell'impatto sull'ambiente (OEIA)",
       "url": "https://www.fedlex.admin.ch/eli/cc/1988/1931_1931_1931"
     },
     {
       "sr_number": "822.221",
       "in_force_date": "2027-01-01",
       "title_de": "Verordnung vom 19. Juni 1995 über die Arbeits- und Ruhezeit der berufsmässigen Motorfahrzeugführer und -führerinnen (Chauffeurverordnung, ARV 1)",
-      "title_fr": "",
-      "title_it": "",
+      "title_fr": "Ordonnance du 19 juin 1995 sur la durée du travail et du repos des conducteurs professionnels de véhicules automobiles (Ordonnance sur les chauffeurs, OTR 1)",
+      "title_it": "Ordinanza del 19 giugno 1995 sulla durata del lavoro e del riposo dei conducenti professionali di veicoli a motore (Ordinanza per gli autisti, OLR 1)",
       "url": "https://www.fedlex.admin.ch/eli/cc/1995/4031_4031_4031"
     },
     {
       "sr_number": "172.220.111.9",
       "in_force_date": "2027-01-01",
       "title_de": "Verordnung vom 2. Dezember 2005 über das Personal für die Friedensförderung, die Stärkung der Menschenrechte und die humanitäre Hilfe (PVFMH)",
-      "title_fr": "",
-      "title_it": "",
+      "title_fr": "Ordonnance du 2 décembre 2005 sur le personnel affecté à la promotion de la paix, au renforcement des droits de l'homme et à l'aide humanitaire (OPers-PDHH)",
+      "title_it": "Ordinanza del 2 dicembre 2005 sul personale impiegato per la promozione della pace, il rafforzamento dei diritti dell'uomo e l'aiuto umanitario (OPers-PRA)",
       "url": "https://www.fedlex.admin.ch/eli/cc/2005/764"
     },
     {
       "sr_number": "741.013",
       "in_force_date": "2027-01-01",
       "title_de": "Verordnung vom 28. März 2007 über die Kontrolle des Strassenverkehrs (Strassenverkehrskontrollverordnung, SKV)",
-      "title_fr": "",
-      "title_it": "",
+      "title_fr": "Ordonnance du 28 mars 2007 sur le contrôle de la circulation routière (OCCR)",
+      "title_it": "Ordinanza del 28 marzo 2007 sul controllo della circolazione stradale (OCCS)",
       "url": "https://www.fedlex.admin.ch/eli/cc/2007/296"
     },
     {
       "sr_number": "744.103",
       "in_force_date": "2027-01-01",
       "title_de": "Verordnung vom 2. September 2015 über die Strassentransportunternehmen (STUV)",
-      "title_fr": "",
-      "title_it": "",
+      "title_fr": "Ordonnance du 2 septembre 2015 sur les entreprises de transport par route (OEnTR)",
+      "title_it": "Ordinanza del 2 settembre 2015 concernente i trasportatori su strada (OTStr)",
       "url": "https://www.fedlex.admin.ch/eli/cc/2015/597"
     },
     {
       "sr_number": "420.232",
       "in_force_date": "2027-01-01",
       "title_de": "Verordnung vom 20. September 2017 der Schweizerischen Agentur für Innovationsförderung über ihr Personal (Personalverordnung Innosuisse)",
-      "title_fr": "",
-      "title_it": "",
+      "title_fr": "Ordonnance du 20 septembre 2017 sur le personnel de l'Agence suisse pour l'encouragement de l'innovation (Ordonnance sur le personnel d'Innosuisse)",
+      "title_it": "Ordinanza del 20 settembre 2017 dell'Agenzia svizzera per la promozione dell'innovazione sul suo personale (Ordinanza sul personale di Innosuisse)",
       "url": "https://www.fedlex.admin.ch/eli/cc/2017/735"
     },
     {
       "sr_number": "741.57",
       "in_force_date": "2027-01-01",
       "title_de": "Verordnung vom 30. November 2018 über das Informationssystem Strassenverkehrsunfälle (ISUV)",
-      "title_fr": "",
-      "title_it": "",
+      "title_fr": "Ordonnance du 30 novembre 2018 sur le système d'information relatif aux accidents de la route (OSAR)",
+      "title_it": "Ordinanza del 30 novembre 2018 concernente il sistema d'informazione sugli incidenti stradali (OSIStr)",
       "url": "https://www.fedlex.admin.ch/eli/cc/2018/782"
     },
     {
       "sr_number": "510.620",
       "in_force_date": "2027-01-01",
       "title_de": "Verordnung vom 21. Mai 2008 über Geoinformation (Geoinformationsverordnung, GeoIV)",
-      "title_fr": "",
-      "title_it": "",
+      "title_fr": "Ordonnance du 21 mai 2008 sur la géoinformation (OGéo)",
+      "title_it": "Ordinanza del 21 maggio 2008 sulla geoinformazione (OGI)",
       "url": "https://www.fedlex.admin.ch/eli/cc/2008/389"
     },
     {
       "sr_number": "831.40",
       "in_force_date": "2027-01-01",
       "title_de": "Bundesgesetz vom 25. Juni 1982 über die berufliche Alters-, Hinterlassenen- und Invalidenvorsorge (BVG)",
-      "title_fr": "",
-      "title_it": "",
+      "title_fr": "Loi fédérale du 25 juin 1982 sur la prévoyance professionnelle vieillesse, survivants et invalidité (LPP)",
+      "title_it": "Legge federale del 25 giugno 1982 sulla previdenza professionale per la vecchiaia, i superstiti e l'invalidità (LPP)",
       "url": "https://www.fedlex.admin.ch/eli/cc/1983/797_797_797"
     },
     {
       "sr_number": "946.201",
       "in_force_date": "2027-01-01",
       "title_de": "Bundesgesetz vom 25. Juni 1982 über aussenwirtschaftliche Massnahmen",
-      "title_fr": "",
-      "title_it": "",
+      "title_fr": "Loi fédérale du 25 juin 1982 sur les mesures économiques extérieures",
+      "title_it": "Legge federale del 25 giugno 1982 sulle misure economiche esterne",
       "url": "https://www.fedlex.admin.ch/eli/cc/1982/1923_1923_1923"
     },
     {
       "sr_number": "832.10",
       "in_force_date": "2027-01-01",
       "title_de": "Bundesgesetz vom 18. März 1994 über die Krankenversicherung (KVG)",
-      "title_fr": "",
-      "title_it": "",
+      "title_fr": "Loi fédérale du 18 mars 1994 sur l'assurance-maladie (LAMal)",
+      "title_it": "Legge federale del 18 marzo 1994 sull'assicurazione malattie (LAMal)",
       "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328"
     },
     {
       "sr_number": "946.202",
       "in_force_date": "2027-01-01",
       "title_de": "Bundesgesetz vom 13. Dezember 1996 über die Kontrolle zivil und militärisch verwendbarer Güter, besonderer militärischer Güter sowie strategischer Güter (Güterkontrollgesetz, GKG)",
-      "title_fr": "",
-      "title_it": "",
+      "title_fr": "Loi fédérale du 13 décembre 1996 sur le contrôle des biens utilisables à des fins civiles et militaires, des biens militaires spécifiques et des biens stratégiques (Loi sur le contrôle des biens, LCB)",
+      "title_it": "Legge federale del 13 dicembre 1996 sul controllo dei beni utilizzabili a fini civili e militari, dei beni militari speciali e dei beni strategici (Legge sul controllo dei beni a duplice impiego, LBDI)",
       "url": "https://www.fedlex.admin.ch/eli/cc/1997/1697_1697_1697"
     },
     {
       "sr_number": "514.51",
       "in_force_date": "2027-01-01",
       "title_de": "Bundesgesetz vom 13. Dezember 1996 über das Kriegsmaterial (Kriegsmaterialgesetz, KMG)",
-      "title_fr": "",
-      "title_it": "",
+      "title_fr": "Loi fédérale du 13 décembre 1996 sur le matériel de guerre (LFMG)",
+      "title_it": "Legge federale del 13 dicembre 1996 sul materiale bellico (LMB)",
       "url": "https://www.fedlex.admin.ch/eli/cc/1998/794_794_794"
     }
   ],
   "delta": {
-    "total": 70,
+    "total": 154,
     "by_court": {
+      "bger": 42,
       "ge_gerichte": 24,
       "bvger": 22,
       "vd_gerichte": 15,
@@ -5033,7 +5034,10 @@
       "UN": 6,
       "JU": 5
     },
-    "corpus": {},
+    "corpus": {
+      "citation_edges": 2458,
+      "statute_edges": 2139
+    },
     "previous_generated_at": "2026-12-08T23:38:27.380137+00:00"
   }
 }
