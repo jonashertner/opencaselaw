@@ -1,9 +1,9 @@
 {
-  "total": 1049547,
-  "source_representations": 1049547,
+  "total": 1049620,
+  "source_representations": 1049620,
   "representation_method_version": "2026-07-23.1",
-  "unique_decisions": 919970,
-  "unique_decisions_lower_bound": 919918,
+  "unique_decisions": 920043,
+  "unique_decisions_lower_bound": 919991,
   "duplicate_representations": 129577,
   "unique_decisions_status": "current",
   "duplicates_by_court": {
@@ -19,10 +19,10 @@
     {
       "court": "bger",
       "canton": "CH",
-      "count": 195203,
+      "count": 195276,
       "earliest": "1996-01-19",
-      "latest": "2026-11-30",
-      "last_scraped": "2026-12-10T11:02:00.978123+00:00",
+      "latest": "2026-12-02",
+      "last_scraped": "2026-12-11T13:00:37.567814+00:00",
       "languages": [
         "de",
         "fr",
@@ -1798,8 +1798,8 @@
   ],
   "federal_seats": {
     "bger": {
-      "LU": 37014,
-      "VD": 158189
+      "LU": 37022,
+      "VD": 158254
     },
     "bge": {
       "LU": 3306,
@@ -2153,9 +2153,9 @@
     }
   ],
   "by_language": {
-    "fr": 487707,
-    "de": 471836,
-    "it": 83727,
+    "fr": 487735,
+    "de": 471867,
+    "it": 83741,
     "en": 6277
   },
   "by_year": {
@@ -2308,27 +2308,27 @@
     "2021": 50063,
     "2022": 49561,
     "2023": 48846,
-    "2024": 49531,
-    "2025": 49640,
-    "2026": 34666
+    "2024": 49539,
+    "2025": 49666,
+    "2026": 34705
   },
   "recent_daily": {
     "2026-11-11": 73,
-    "2026-11-12": 95,
-    "2026-11-13": 69,
-    "2026-11-16": 79,
-    "2026-11-17": 119,
-    "2026-11-18": 82,
+    "2026-11-12": 96,
+    "2026-11-13": 70,
+    "2026-11-16": 80,
+    "2026-11-17": 120,
+    "2026-11-18": 83,
     "2026-11-19": 86,
     "2026-11-20": 45,
-    "2026-11-23": 59,
-    "2026-11-24": 55,
-    "2026-11-25": 39,
-    "2026-11-26": 22,
-    "2026-11-27": 17,
+    "2026-11-23": 61,
+    "2026-11-24": 58,
+    "2026-11-25": 40,
+    "2026-11-26": 23,
+    "2026-11-27": 19,
     "2026-11-30": 23,
     "2026-12-01": 11,
-    "2026-12-02": 4,
+    "2026-12-02": 6,
     "2026-12-03": 7,
     "2026-12-07": 1,
     "2026-12-08": 3,
@@ -2343,7 +2343,7 @@
     {
       "court": "bger",
       "canton": "CH",
-      "count": 195203
+      "count": 195276
     },
     {
       "court": "ge_gerichte",
@@ -2541,11 +2541,11 @@
     "2022": -1.0,
     "2023": -1.4,
     "2024": 1.4,
-    "2025": 0.2,
-    "2026": -30.2
+    "2025": 0.3,
+    "2026": -30.1
   },
   "federal_vs_cantonal": {
-    "federal": 366662,
+    "federal": 366735,
     "cantonal": 682885
   },
   "language_by_year": {
@@ -2664,22 +2664,22 @@
       "it": 2207
     },
     "2024": {
-      "de": 20859,
+      "de": 20861,
       "en": 367,
-      "fr": 26252,
-      "it": 2053
+      "fr": 26255,
+      "it": 2056
     },
     "2025": {
-      "de": 22121,
+      "de": 22131,
       "en": 379,
-      "fr": 25337,
-      "it": 1803
+      "fr": 25343,
+      "it": 1813
     },
     "2026": {
-      "de": 17393,
+      "de": 17412,
       "en": 309,
-      "fr": 15775,
-      "it": 1189
+      "fr": 15794,
+      "it": 1190
     }
   },
   "by_month": {
@@ -2692,36 +2692,36 @@
     "2024-06": 4539,
     "2024-07": 3813,
     "2024-08": 3743,
-    "2024-09": 3980,
-    "2024-10": 4303,
+    "2024-09": 3981,
+    "2024-10": 4308,
     "2024-11": 4354,
-    "2024-12": 4097,
-    "2025-01": 4027,
+    "2024-12": 4099,
+    "2025-01": 4031,
     "2025-02": 3958,
-    "2025-03": 4450,
-    "2025-04": 3924,
-    "2025-05": 4152,
-    "2025-06": 4603,
+    "2025-03": 4452,
+    "2025-04": 3929,
+    "2025-05": 4155,
+    "2025-06": 4604,
     "2025-07": 3779,
     "2025-08": 3790,
-    "2025-09": 4420,
-    "2025-10": 4442,
-    "2025-11": 4142,
-    "2025-12": 3953,
-    "2026-01": 3255,
-    "2026-02": 3454,
+    "2025-09": 4421,
+    "2025-10": 4445,
+    "2025-11": 4143,
+    "2025-12": 3959,
+    "2026-01": 3262,
+    "2026-02": 3455,
     "2026-03": 4095,
     "2026-04": 3384,
     "2026-05": 3246,
     "2026-06": 3796,
     "2026-07": 3026,
     "2026-08": 3039,
-    "2026-09": 3291,
-    "2026-10": 2509,
-    "2026-11": 1543,
-    "2026-12": 28
+    "2026-09": 3292,
+    "2026-10": 2519,
+    "2026-11": 1561,
+    "2026-12": 30
   },
-  "generated_at": "2026-12-11T14:07:35.805648+00:00",
+  "generated_at": "2026-12-11T22:34:23.315061+00:00",
   "scraper_health": {
     "run_at": "2026-12-11T02:18:52.771359+00:00",
     "run_duration_s": 4671.3,
@@ -4087,19 +4087,19 @@
       "chapter": 11,
       "bachelor_thesis": 4
     },
-    "citation_edges": 9902506,
-    "statute_edges": 12542970
+    "citation_edges": 9904489,
+    "statute_edges": 12544950
   },
   "interesting_stats": {
     "most_cited_decision": {
       "docket": "125 V 351",
-      "citation_count": 109126,
+      "citation_count": 109134,
       "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
     },
     "most_cited_statute": {
       "law_code": "LTF",
       "article": "100",
-      "ref_count": 197125
+      "ref_count": 197167
     },
     "oldest_decision": {
       "docket": "1_I_3",
@@ -4111,17 +4111,17 @@
       "de_pct": 45.2,
       "fr_pct": 46.7,
       "it_pct": 8.0,
-      "total": 1043217
+      "total": 1043343
     },
     "regeste_coverage": {
       "pct": 37.5,
-      "with_regeste": 393604,
-      "total": 1049493
+      "with_regeste": 393611,
+      "total": 1049620
     },
     "graph_size": {
-      "decision_edges": 9247264,
-      "statute_edges": 12542970,
-      "total": 21790234
+      "decision_edges": 9280323,
+      "statute_edges": 12544950,
+      "total": 21825273
     },
     "echr_switzerland": {
       "total": 1540,
@@ -4138,7 +4138,7 @@
     "top_5_decisions": [
       {
         "docket": "125 V 351",
-        "citation_count": 109126,
+        "citation_count": 109134,
         "regeste_excerpt": "Regeste\n Art. 4 BV; Art. 108 Abs. 1 lit. b UVG; Art. 40 BZP in Verbindung mit Art. 19 VwVG; Art. 95 Abs. 2 in Verbindung mit Art. 113 und 132 OG: Beweiswürdigun",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
       },
@@ -4150,7 +4150,7 @@
       },
       {
         "docket": "134 V 231",
-        "citation_count": 39212,
+        "citation_count": 39217,
         "regeste_excerpt": "Regeste\n Art. 6 Abs. 1 UVG; Beweiswert diagnostischer Methoden; funktionelle Magnetresonanztomographie; Schleudertrauma. Eine medizinisch-diagnostische Methode ",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_134 V 231"
       },
@@ -4171,27 +4171,27 @@
       {
         "law_code": "LTF",
         "article": "100",
-        "ref_count": 197125
+        "ref_count": 197167
       },
       {
         "law_code": "LTF",
         "article": "113",
-        "ref_count": 120516
+        "ref_count": 120525
       },
       {
         "law_code": "LTF",
         "article": "42",
-        "ref_count": 109010
+        "ref_count": 109022
       },
       {
         "law_code": "BGG",
         "article": "42",
-        "ref_count": 98024
+        "ref_count": 98041
       },
       {
         "law_code": "BGG",
         "article": "66",
-        "ref_count": 61545
+        "ref_count": 61557
       }
     ],
     "materialien_coverage": {
@@ -4381,9 +4381,9 @@
       {
         "court": "ge_gerichte",
         "earliest": "1908-11-08",
-        "latest": "2026-11-24",
+        "latest": "2026-11-25",
         "span_years": 118,
-        "decision_count": 172377
+        "decision_count": 172417
       },
       {
         "court": "ch_vb",
@@ -4702,6 +4702,22 @@
   "recent": {
     "bge": [
       {
+        "decision_id": "bger_1C_652_2026",
+        "docket": "1C_652/2026",
+        "date": "2026-12-02",
+        "court": "bger",
+        "language": "de",
+        "summary": "Auslieferung an Rumänien; Auslieferungshaftbefehl, unentgeltliche Rechtspflege,"
+      },
+      {
+        "decision_id": "bger_1C_647_2026",
+        "docket": "1C_647/2026",
+        "date": "2026-12-02",
+        "court": "bger",
+        "language": "de",
+        "summary": "Massnahmen nach Gewaltschutzgsetz,"
+      },
+      {
         "decision_id": "bger_9C_753_2026",
         "docket": "9C_753/2026",
         "date": "2026-11-30",
@@ -4742,6 +4758,14 @@
         "summary": ""
       },
       {
+        "decision_id": "bger_9C_766_2026",
+        "docket": "9C_766/2026",
+        "date": "2026-11-27",
+        "court": "bger",
+        "language": "fr",
+        "summary": "Assurance-maladie (condition de recevabilité),"
+      },
+      {
         "decision_id": "bger_8C_781_2026",
         "docket": "8C_781/2026",
         "date": "2026-11-27",
@@ -4750,36 +4774,12 @@
         "summary": "Ergänzungsleistung zur AHV/IV, Prämienverbilligung, Gemeindezuschüsse (Prozessvoraussetzung),"
       },
       {
-        "decision_id": "bger_8C_642_2026",
-        "docket": "8C_642/2026",
+        "decision_id": "bger_8C_763_2026",
+        "docket": "8C_763/2026",
         "date": "2026-11-27",
         "court": "bger",
         "language": "de",
-        "summary": "Sozialhilfe (Prozessvoraussetzung),"
-      },
-      {
-        "decision_id": "bger_5A_928_2026",
-        "docket": "5A_928/2026",
-        "date": "2026-11-27",
-        "court": "bger",
-        "language": "de",
-        "summary": "Eigentumsklage,"
-      },
-      {
-        "decision_id": "bger_5A_564_2025",
-        "docket": "5A_564/2025",
-        "date": "2026-11-27",
-        "court": "bger",
-        "language": "fr",
-        "summary": "curatelle de représentation et de gestion, consultation du dossier,"
-      },
-      {
-        "decision_id": "bger_5A_1114_2026",
-        "docket": "5A_1114/2026",
-        "date": "2026-11-27",
-        "court": "bger",
-        "language": "de",
-        "summary": "Feststellung der Konkursmasse,"
+        "summary": "Ergänzungsleistung zur AHV/IV (Prozessvoraussetzung),"
       }
     ],
     "cantonal": [
@@ -4998,8 +4998,9 @@
     }
   ],
   "delta": {
-    "total": 54,
+    "total": 127,
     "by_court": {
+      "bger": 31,
       "ge_gerichte": 40,
       "bvger": 21,
       "vd_gerichte": 15,
@@ -5027,7 +5028,10 @@
       "UN": 1,
       "JU": 1
     },
-    "corpus": {},
+    "corpus": {
+      "citation_edges": 1983,
+      "statute_edges": 1980
+    },
     "previous_generated_at": "2026-12-10T22:43:27.024855+00:00"
   }
 }
