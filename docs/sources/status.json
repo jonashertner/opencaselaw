@@ -1,14 +1,14 @@
 {
  "schema": "source-status/v1",
- "generated_at": "2026-12-11T14:21:55+00:00",
- "as_of": "2026-12-11",
+ "generated_at": "2026-12-12T13:17:41+00:00",
+ "as_of": "2026-12-12",
  "inputs": {
-  "coverage_generated_at": "2026-12-11T14:21:49+00:00",
-  "stats_generated_at": "2026-12-11T14:07:35.805648+00:00",
+  "coverage_generated_at": "2026-12-12T13:17:40+00:00",
+  "stats_generated_at": "2026-12-12T13:08:11.864246+00:00",
   "health_runs": {
-   "cron": "2026-12-11T02:18:52.771359+00:00",
-   "federal": "2026-12-11T09:17:56.540771+00:00",
-   "manual": "2026-12-11T11:04:10.851410+00:00"
+   "cron": "2026-12-12T03:14:25.789073+00:00",
+   "federal": "2026-12-12T09:18:10.988059+00:00",
+   "manual": "2026-12-12T11:02:37.532326+00:00"
   }
  },
  "method": {
@@ -20,17 +20,17 @@
  },
  "summary": {
   "courts": 137,
-  "decisions": 1049620,
+  "decisions": 1049744,
   "by_status": {
-   "failing": 1,
-   "stale": 7,
+   "failing": 8,
+   "stale": 6,
    "no_intake": 4,
-   "fresh": 108,
+   "fresh": 102,
    "quiet": 6,
    "superseded": 8,
    "closed": 3
   },
-  "portal_measured": 45,
+  "portal_measured": 40,
   "unmapped": [],
   "registered_without_rows": [
    "ecthr_committee"
@@ -122,9 +122,9 @@
    "last_year": "2020",
    "undated": 0,
    "newest_decision": "2020-06-30",
-   "days_since_newest": 2355,
+   "days_since_newest": 2356,
    "last_added": "2026-02-10",
-   "days_since_added": 304,
+   "days_since_added": 305,
    "cadence": {
     "per_year": 0.0,
     "per_year_last_active": 2.5,
@@ -156,16 +156,16 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 3,
+       "new": 5,
        "errors": 0,
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 11613,
-       "portal_count": 11609,
+       "our_count": 11618,
+       "portal_count": 11614,
        "gap": -4
       }
      }
@@ -191,9 +191,9 @@
    "last_year": "2008",
    "undated": 0,
    "newest_decision": "2008-07-08",
-   "days_since_newest": 6730,
+   "days_since_newest": 6731,
    "last_added": "2026-02-10",
-   "days_since_added": 304,
+   "days_since_added": 305,
    "cadence": {
     "per_year": 0.0,
     "per_year_last_active": 1.5,
@@ -225,16 +225,16 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 3,
+       "new": 5,
        "errors": 0,
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 11613,
-       "portal_count": 11609,
+       "our_count": 11618,
+       "portal_count": 11614,
        "gap": -4
       }
      }
@@ -260,9 +260,9 @@
    "last_year": "2021",
    "undated": 0,
    "newest_decision": "2021-08-20",
-   "days_since_newest": 1939,
+   "days_since_newest": 1940,
    "last_added": "2026-11-08",
-   "days_since_added": 33,
+   "days_since_added": 34,
    "cadence": {
     "per_year": 0.0,
     "per_year_last_active": 6.0,
@@ -294,7 +294,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -331,9 +331,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-07-13",
-   "days_since_newest": 151,
+   "days_since_newest": 152,
    "last_added": "2026-12-04",
-   "days_since_added": 7,
+   "days_since_added": 8,
    "cadence": {
     "per_year": 2.0,
     "per_year_last_active": 2.0,
@@ -365,16 +365,16 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 3,
+       "new": 5,
        "errors": 0,
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 11613,
-       "portal_count": 11609,
+       "our_count": 11618,
+       "portal_count": 11614,
        "gap": -4
       }
      }
@@ -400,9 +400,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-08-14",
-   "days_since_newest": 119,
+   "days_since_newest": 120,
    "last_added": "2026-10-31",
-   "days_since_added": 41,
+   "days_since_added": 42,
    "cadence": {
     "per_year": 18.0,
     "per_year_last_active": 18.0,
@@ -434,16 +434,16 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 3,
+       "new": 5,
        "errors": 0,
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 11613,
-       "portal_count": 11609,
+       "our_count": 11618,
+       "portal_count": 11614,
        "gap": -4
       }
      }
@@ -469,9 +469,9 @@
    "last_year": "2025",
    "undated": 0,
    "newest_decision": "2025-01-08",
-   "days_since_newest": 702,
+   "days_since_newest": 703,
    "last_added": "2026-02-10",
-   "days_since_added": 304,
+   "days_since_added": 305,
    "cadence": {
     "per_year": 5.0,
     "per_year_last_active": 5.0,
@@ -503,16 +503,16 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 3,
+       "new": 5,
        "errors": 0,
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 11613,
-       "portal_count": 11609,
+       "our_count": 11618,
+       "portal_count": 11614,
        "gap": -4
       }
      }
@@ -538,9 +538,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-07-10",
-   "days_since_newest": 154,
+   "days_since_newest": 155,
    "last_added": "2026-11-06",
-   "days_since_added": 35,
+   "days_since_added": 36,
    "cadence": {
     "per_year": 0.0,
     "per_year_last_active": 3.0,
@@ -572,16 +572,16 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 3,
+       "new": 5,
        "errors": 0,
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 11613,
-       "portal_count": 11609,
+       "our_count": 11618,
+       "portal_count": 11614,
        "gap": -4
       }
      }
@@ -607,9 +607,9 @@
    "last_year": "2025",
    "undated": 1,
    "newest_decision": "2025-12-12",
-   "days_since_newest": 364,
+   "days_since_newest": 365,
    "last_added": "2026-03-16",
-   "days_since_added": 270,
+   "days_since_added": 271,
    "cadence": {
     "per_year": 30.0,
     "per_year_last_active": 30.0,
@@ -658,14 +658,14 @@
    "canton": "AG",
    "portal": "https://www.ag.ch/de/gerichte",
    "licence": "ch_official",
-   "count": 350,
+   "count": 351,
    "first_year": "2003",
    "last_year": "2026",
    "undated": 0,
-   "newest_decision": "2026-11-17",
-   "days_since_newest": 24,
-   "last_added": "2026-12-02",
-   "days_since_added": 9,
+   "newest_decision": "2026-11-30",
+   "days_since_newest": 12,
+   "last_added": "2026-12-12",
+   "days_since_added": 0,
    "cadence": {
     "per_year": 54.0,
     "per_year_last_active": 54.0,
@@ -697,16 +697,16 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 3,
+       "new": 5,
        "errors": 0,
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 11613,
-       "portal_count": 11609,
+       "our_count": 11618,
+       "portal_count": 11614,
        "gap": -4
       }
      }
@@ -732,9 +732,9 @@
    "last_year": "2025",
    "undated": 0,
    "newest_decision": "2025-11-06",
-   "days_since_newest": 400,
+   "days_since_newest": 401,
    "last_added": "2026-06-26",
-   "days_since_added": 168,
+   "days_since_added": 169,
    "cadence": {
     "per_year": 1.0,
     "per_year_last_active": 1.0,
@@ -766,16 +766,16 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 3,
+       "new": 5,
        "errors": 0,
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 11613,
-       "portal_count": 11609,
+       "our_count": 11618,
+       "portal_count": 11614,
        "gap": -4
       }
      }
@@ -801,9 +801,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-08-26",
-   "days_since_newest": 107,
+   "days_since_newest": 108,
    "last_added": "2026-11-06",
-   "days_since_added": 35,
+   "days_since_added": 36,
    "cadence": {
     "per_year": 23.0,
     "per_year_last_active": 23.0,
@@ -835,16 +835,16 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 3,
+       "new": 5,
        "errors": 0,
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 11613,
-       "portal_count": 11609,
+       "our_count": 11618,
+       "portal_count": 11614,
        "gap": -4
       }
      }
@@ -865,13 +865,13 @@
    "canton": "AG",
    "portal": "https://www.ag.ch/de/gerichte",
    "licence": "ch_official",
-   "count": 1244,
+   "count": 1245,
    "first_year": "1940",
    "last_year": "2026",
    "undated": 0,
-   "newest_decision": "2026-10-26",
-   "days_since_newest": 46,
-   "last_added": "2026-12-11",
+   "newest_decision": "2026-11-10",
+   "days_since_newest": 32,
+   "last_added": "2026-12-12",
    "days_since_added": 0,
    "cadence": {
     "per_year": 161.0,
@@ -882,7 +882,7 @@
    },
    "rate_check": {
     "status": "LOW",
-    "reason": "84 of 152 expected"
+    "reason": "85 of 153 expected"
    },
    "intake": {
     "live": true,
@@ -904,16 +904,16 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 3,
+       "new": 5,
        "errors": 0,
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 11613,
-       "portal_count": 11609,
+       "our_count": 11618,
+       "portal_count": 11614,
        "gap": -4
       }
      }
@@ -939,9 +939,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-11-25",
-   "days_since_newest": 16,
+   "days_since_newest": 17,
    "last_added": "2026-12-11",
-   "days_since_added": 0,
+   "days_since_added": 1,
    "cadence": {
     "per_year": 425.5,
     "per_year_last_active": 425.5,
@@ -973,16 +973,16 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 3,
+       "new": 5,
        "errors": 0,
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 11613,
-       "portal_count": 11609,
+       "our_count": 11618,
+       "portal_count": 11614,
        "gap": -4
       }
      }
@@ -1008,9 +1008,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-11-09",
-   "days_since_newest": 32,
+   "days_since_newest": 33,
    "last_added": "2026-12-10",
-   "days_since_added": 1,
+   "days_since_added": 2,
    "cadence": {
     "per_year": 463.0,
     "per_year_last_active": 463.0,
@@ -1042,16 +1042,16 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 3,
+       "new": 5,
        "errors": 0,
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 11613,
-       "portal_count": 11609,
+       "our_count": 11618,
+       "portal_count": 11614,
        "gap": -4
       }
      }
@@ -1077,9 +1077,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-11-26",
-   "days_since_newest": 15,
+   "days_since_newest": 16,
    "last_added": "2026-12-10",
-   "days_since_added": 1,
+   "days_since_added": 2,
    "cadence": {
     "per_year": 286.5,
     "per_year_last_active": 286.5,
@@ -1111,16 +1111,16 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 3,
+       "new": 5,
        "errors": 0,
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 11613,
-       "portal_count": 11609,
+       "our_count": 11618,
+       "portal_count": 11614,
        "gap": -4
       }
      }
@@ -1146,9 +1146,9 @@
    "last_year": "2020",
    "undated": 0,
    "newest_decision": "2020-09-16",
-   "days_since_newest": 2277,
+   "days_since_newest": 2278,
    "last_added": "2026-11-08",
-   "days_since_added": 33,
+   "days_since_added": 34,
    "cadence": {
     "per_year": 0.0,
     "per_year_last_active": 3.5,
@@ -1180,7 +1180,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -1210,14 +1210,14 @@
    "canton": "AG",
    "portal": "https://www.ag.ch/de/gerichte",
    "licence": "ch_official",
-   "count": 2068,
+   "count": 2071,
    "first_year": "1992",
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-11-25",
-   "days_since_newest": 16,
-   "last_added": "2026-12-09",
-   "days_since_added": 2,
+   "days_since_newest": 17,
+   "last_added": "2026-12-12",
+   "days_since_added": 0,
    "cadence": {
     "per_year": 363.5,
     "per_year_last_active": 363.5,
@@ -1249,16 +1249,16 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 3,
+       "new": 5,
        "errors": 0,
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 11613,
-       "portal_count": 11609,
+       "our_count": 11618,
+       "portal_count": 11614,
        "gap": -4
       }
      }
@@ -1284,9 +1284,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-09-01",
-   "days_since_newest": 101,
+   "days_since_newest": 102,
    "last_added": "2026-12-02",
-   "days_since_added": 9,
+   "days_since_added": 10,
    "cadence": {
     "per_year": 23.5,
     "per_year_last_active": 23.5,
@@ -1318,7 +1318,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -1353,9 +1353,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-08-06",
-   "days_since_newest": 127,
+   "days_since_newest": 128,
    "last_added": "2026-11-25",
-   "days_since_added": 16,
+   "days_since_added": 17,
    "cadence": {
     "per_year": 85.0,
     "per_year_last_active": 85.0,
@@ -1365,7 +1365,7 @@
    },
    "rate_check": {
     "status": "STALE",
-    "reason": "4 of 80 expected"
+    "reason": "4 of 81 expected"
    },
    "intake": {
     "live": true,
@@ -1387,7 +1387,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -1422,9 +1422,9 @@
    "last_year": "2026",
    "undated": 2,
    "newest_decision": "2026-12-07",
-   "days_since_newest": 4,
+   "days_since_newest": 5,
    "last_added": "2026-12-08",
-   "days_since_added": 3,
+   "days_since_added": 4,
    "cadence": {
     "per_year": 17.0,
     "per_year_last_active": 17.0,
@@ -1466,7 +1466,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T09:17:56.540771+00:00",
+       "at": "2026-12-12T09:18:10.988059+00:00",
        "run": "federal",
        "ok": true,
        "new": 0,
@@ -1501,15 +1501,15 @@
    "last_year": "2026",
    "undated": 2,
    "newest_decision": "2026-10-30",
-   "days_since_newest": 42,
+   "days_since_newest": 43,
    "last_added": "2026-11-11",
-   "days_since_added": 30,
+   "days_since_added": 31,
    "cadence": {
     "per_year": 7.0,
     "per_year_last_active": 7.0,
     "every_days": 52,
     "lag_days": 0,
-    "stale_after_days": 209
+    "stale_after_days": null
    },
    "rate_check": {
     "status": "SMALL",
@@ -1535,23 +1535,23 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
-       "ok": true,
+       "ok": false,
        "new": 0,
        "errors": 0,
        "timed_out": false,
-       "error": null,
+       "error": "4 discovery-phase connection failures (portal unreachable)",
        "note": null,
-       "our_count": 71,
-       "portal_count": 70,
-       "gap": -1
+       "our_count": null,
+       "portal_count": null,
+       "gap": null
       }
      }
     ]
    },
-   "status": "fresh",
-   "why": null,
+   "status": "failing",
+   "why": "run_failed",
    "ended": null,
    "superseded_by": null,
    "superseded_by_collection": null,
@@ -1570,15 +1570,15 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-09-18",
-   "days_since_newest": 84,
+   "days_since_newest": 85,
    "last_added": "2026-12-08",
-   "days_since_added": 3,
+   "days_since_added": 4,
    "cadence": {
     "per_year": 180.5,
     "per_year_last_active": 180.5,
     "every_days": 2,
     "lag_days": 0,
-    "stale_after_days": 60
+    "stale_after_days": null
    },
    "rate_check": {
     "status": "OK",
@@ -1604,23 +1604,23 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
-       "ok": true,
+       "ok": false,
        "new": 0,
        "errors": 0,
        "timed_out": false,
-       "error": null,
-       "note": "14 listed on portal but content not downloadable (empty page or missing PDF)",
-       "our_count": 2260,
-       "portal_count": 2276,
-       "gap": 16
+       "error": "4 discovery-phase connection failures (portal unreachable)",
+       "note": null,
+       "our_count": null,
+       "portal_count": null,
+       "gap": null
       }
      }
     ]
    },
-   "status": "fresh",
-   "why": null,
+   "status": "failing",
+   "why": "run_failed",
    "ended": null,
    "superseded_by": null,
    "superseded_by_collection": null,
@@ -1639,15 +1639,15 @@
    "last_year": "2026",
    "undated": 1,
    "newest_decision": "2026-08-20",
-   "days_since_newest": 113,
+   "days_since_newest": 114,
    "last_added": "2026-11-10",
-   "days_since_added": 31,
+   "days_since_added": 32,
    "cadence": {
     "per_year": 62.5,
     "per_year_last_active": 62.5,
     "every_days": 6,
     "lag_days": 0,
-    "stale_after_days": 60
+    "stale_after_days": null
    },
    "rate_check": {
     "status": "LOW",
@@ -1673,23 +1673,23 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
-       "ok": true,
+       "ok": false,
        "new": 0,
        "errors": 0,
        "timed_out": false,
-       "error": null,
-       "note": null,
+       "error": "12 discovery-phase connection failures (portal unreachable)",
+       "note": "9 listed on portal but content not downloadable (empty page or missing PDF)",
        "our_count": 659,
-       "portal_count": 668,
-       "gap": 9
+       "portal_count": 340,
+       "gap": -319
       }
      }
     ]
    },
-   "status": "stale",
-   "why": "no_new_decision",
+   "status": "failing",
+   "why": "run_failed",
    "ended": null,
    "superseded_by": null,
    "superseded_by_collection": null,
@@ -1708,19 +1708,19 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-10-20",
-   "days_since_newest": 52,
+   "days_since_newest": 53,
    "last_added": "2026-12-04",
-   "days_since_added": 7,
+   "days_since_added": 8,
    "cadence": {
     "per_year": 56.5,
     "per_year_last_active": 56.5,
     "every_days": 6,
     "lag_days": 0,
-    "stale_after_days": 60
+    "stale_after_days": null
    },
    "rate_check": {
     "status": "LOW",
-    "reason": "27 of 53 expected"
+    "reason": "27 of 54 expected"
    },
    "intake": {
     "live": true,
@@ -1742,23 +1742,23 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
-       "ok": true,
+       "ok": false,
        "new": 0,
        "errors": 0,
        "timed_out": false,
-       "error": null,
+       "error": "4 discovery-phase connection failures (portal unreachable)",
        "note": null,
-       "our_count": 371,
-       "portal_count": 371,
-       "gap": 0
+       "our_count": null,
+       "portal_count": null,
+       "gap": null
       }
      }
     ]
    },
-   "status": "fresh",
-   "why": null,
+   "status": "failing",
+   "why": "run_failed",
    "ended": null,
    "superseded_by": null,
    "superseded_by_collection": null,
@@ -1777,15 +1777,15 @@
    "last_year": "2026",
    "undated": 1,
    "newest_decision": "2026-11-19",
-   "days_since_newest": 22,
+   "days_since_newest": 23,
    "last_added": "2026-12-11",
-   "days_since_added": 0,
+   "days_since_added": 1,
    "cadence": {
     "per_year": 792.5,
     "per_year_last_active": 792.5,
     "every_days": 1,
     "lag_days": 0,
-    "stale_after_days": 60
+    "stale_after_days": null
    },
    "rate_check": {
     "status": "OK",
@@ -1811,23 +1811,23 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
-       "ok": true,
-       "new": 3,
+       "ok": false,
+       "new": 0,
        "errors": 0,
        "timed_out": false,
-       "error": null,
+       "error": "4 discovery-phase connection failures (portal unreachable)",
        "note": null,
-       "our_count": 11868,
-       "portal_count": 11869,
-       "gap": 1
+       "our_count": null,
+       "portal_count": null,
+       "gap": null
       }
      }
     ]
    },
-   "status": "fresh",
-   "why": null,
+   "status": "failing",
+   "why": "run_failed",
    "ended": null,
    "superseded_by": null,
    "superseded_by_collection": null,
@@ -1846,9 +1846,9 @@
    "last_year": "2024",
    "undated": 0,
    "newest_decision": "2024-11-30",
-   "days_since_newest": 741,
+   "days_since_newest": 742,
    "last_added": "2026-02-13",
-   "days_since_added": 301,
+   "days_since_added": 302,
    "cadence": {
     "per_year": 0.5,
     "per_year_last_active": 0.5,
@@ -1885,15 +1885,15 @@
    "last_year": "2026",
    "undated": 4,
    "newest_decision": "2026-10-29",
-   "days_since_newest": 43,
+   "days_since_newest": 44,
    "last_added": "2026-12-10",
-   "days_since_added": 1,
+   "days_since_added": 2,
    "cadence": {
     "per_year": 513.5,
     "per_year_last_active": 513.5,
     "every_days": 1,
     "lag_days": 0,
-    "stale_after_days": 60
+    "stale_after_days": null
    },
    "rate_check": {
     "status": "OK",
@@ -1919,23 +1919,23 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
-       "ok": true,
+       "ok": false,
        "new": 0,
        "errors": 0,
        "timed_out": false,
-       "error": null,
+       "error": "4 discovery-phase connection failures (portal unreachable)",
        "note": null,
-       "our_count": 6101,
-       "portal_count": 6105,
-       "gap": 4
+       "our_count": null,
+       "portal_count": null,
+       "gap": null
       }
      }
     ]
    },
-   "status": "fresh",
-   "why": null,
+   "status": "failing",
+   "why": "run_failed",
    "ended": null,
    "superseded_by": null,
    "superseded_by_collection": null,
@@ -1954,9 +1954,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-07-23",
-   "days_since_newest": 141,
+   "days_since_newest": 142,
    "last_added": "2026-12-04",
-   "days_since_added": 7,
+   "days_since_added": 8,
    "cadence": {
     "per_year": 226.5,
     "per_year_last_active": 226.5,
@@ -2008,7 +2008,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T09:17:56.540771+00:00",
+       "at": "2026-12-12T09:18:10.988059+00:00",
        "run": "federal",
        "ok": true,
        "new": 0,
@@ -2037,7 +2037,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -2072,15 +2072,15 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-11-12",
-   "days_since_newest": 29,
+   "days_since_newest": 30,
    "last_added": "2026-11-17",
-   "days_since_added": 24,
+   "days_since_added": 25,
    "cadence": {
     "per_year": 16.5,
     "per_year_last_active": 16.5,
     "every_days": 22,
     "lag_days": 0,
-    "stale_after_days": 88
+    "stale_after_days": null
    },
    "rate_check": {
     "status": "OK",
@@ -2106,23 +2106,23 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
-       "ok": true,
+       "ok": false,
        "new": 0,
        "errors": 0,
        "timed_out": false,
-       "error": null,
+       "error": "4 discovery-phase connection failures (portal unreachable)",
        "note": null,
-       "our_count": 494,
+       "our_count": null,
        "portal_count": null,
        "gap": null
       }
      }
     ]
    },
-   "status": "fresh",
-   "why": null,
+   "status": "failing",
+   "why": "run_failed",
    "ended": null,
    "superseded_by": null,
    "superseded_by_collection": null,
@@ -2136,17 +2136,17 @@
    "canton": null,
    "portal": "https://www.bger.ch",
    "licence": "ch_official",
-   "count": 195276,
+   "count": 195234,
    "first_year": "1996",
    "last_year": "2026",
    "undated": 0,
-   "newest_decision": "2026-11-30",
-   "days_since_newest": 11,
-   "last_added": "2026-12-10",
+   "newest_decision": "2026-12-02",
+   "days_since_newest": 10,
+   "last_added": "2026-12-11",
    "days_since_added": 1,
    "cadence": {
-    "per_year": 7289.0,
-    "per_year_last_active": 7289.0,
+    "per_year": 7272.0,
+    "per_year_last_active": 7272.0,
     "every_days": 1,
     "lag_days": 0,
     "stale_after_days": 60
@@ -2197,7 +2197,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -2205,7 +2205,7 @@
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 101045,
+       "our_count": 101076,
        "portal_count": null,
        "gap": null
       }
@@ -2232,9 +2232,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-09-18",
-   "days_since_newest": 84,
+   "days_since_newest": 85,
    "last_added": "2026-12-09",
-   "days_since_added": 2,
+   "days_since_added": 3,
    "cadence": {
     "per_year": 496.5,
     "per_year_last_active": 496.5,
@@ -2244,7 +2244,7 @@
    },
    "rate_check": {
     "status": "LOW",
-    "reason": "241 of 469 expected"
+    "reason": "241 of 471 expected"
    },
    "intake": {
     "live": true,
@@ -2266,7 +2266,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -2301,9 +2301,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-10-21",
-   "days_since_newest": 51,
+   "days_since_newest": 52,
    "last_added": "2026-12-05",
-   "days_since_added": 6,
+   "days_since_added": 7,
    "cadence": {
     "per_year": 11.5,
     "per_year_last_active": 11.5,
@@ -2345,7 +2345,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T09:17:56.540771+00:00",
+       "at": "2026-12-12T09:18:10.988059+00:00",
        "run": "federal",
        "ok": true,
        "new": 0,
@@ -2380,9 +2380,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-12-02",
-   "days_since_newest": 9,
+   "days_since_newest": 10,
    "last_added": "2026-12-09",
-   "days_since_added": 2,
+   "days_since_added": 3,
    "cadence": {
     "per_year": 623.5,
     "per_year_last_active": 623.5,
@@ -2392,7 +2392,7 @@
    },
    "rate_check": {
     "status": "LOW",
-    "reason": "317 of 589 expected"
+    "reason": "317 of 591 expected"
    },
    "intake": {
     "live": true,
@@ -2414,16 +2414,16 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 0,
+       "new": 1,
        "errors": 0,
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 11182,
-       "portal_count": 11181,
+       "our_count": 11183,
+       "portal_count": 11182,
        "gap": -1
       }
      }
@@ -2449,9 +2449,9 @@
    "last_year": "2017",
    "undated": 0,
    "newest_decision": "2017-12-04",
-   "days_since_newest": 3294,
+   "days_since_newest": 3295,
    "last_added": "2026-03-02",
-   "days_since_added": 284,
+   "days_since_added": 285,
    "cadence": {
     "per_year": 0.0,
     "per_year_last_active": 1.0,
@@ -2494,9 +2494,9 @@
    "last_year": "2014",
    "undated": 0,
    "newest_decision": "2014-09-22",
-   "days_since_newest": 4463,
+   "days_since_newest": 4464,
    "last_added": "2026-06-22",
-   "days_since_added": 172,
+   "days_since_added": 173,
    "cadence": {
     "per_year": 0.0,
     "per_year_last_active": 2.0,
@@ -2528,7 +2528,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -2563,9 +2563,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-09-09",
-   "days_since_newest": 93,
+   "days_since_newest": 94,
    "last_added": "2026-12-09",
-   "days_since_added": 2,
+   "days_since_added": 3,
    "cadence": {
     "per_year": 159.5,
     "per_year_last_active": 159.5,
@@ -2597,16 +2597,16 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 0,
+       "new": 1,
        "errors": 0,
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 11182,
-       "portal_count": 11181,
+       "our_count": 11183,
+       "portal_count": 11182,
        "gap": -1
       }
      }
@@ -2632,9 +2632,9 @@
    "last_year": "2024",
    "undated": 0,
    "newest_decision": "2024-04-25",
-   "days_since_newest": 960,
+   "days_since_newest": 961,
    "last_added": "2026-11-05",
-   "days_since_added": 36,
+   "days_since_added": 37,
    "cadence": {
     "per_year": 3.5,
     "per_year_last_active": 3.5,
@@ -2666,7 +2666,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -2696,14 +2696,14 @@
    "canton": "BS",
    "portal": "https://rechtsprechung.gerichte.bs.ch",
    "licence": "ch_official",
-   "count": 4,
+   "count": 5,
    "first_year": "2025",
    "last_year": "2026",
    "undated": 0,
-   "newest_decision": "2026-08-18",
-   "days_since_newest": 115,
-   "last_added": "2026-10-04",
-   "days_since_added": 68,
+   "newest_decision": "2026-10-16",
+   "days_since_newest": 57,
+   "last_added": "2026-12-12",
+   "days_since_added": 0,
    "cadence": {
     "per_year": 1.0,
     "per_year_last_active": 1.0,
@@ -2713,7 +2713,7 @@
    },
    "rate_check": {
     "status": "SMALL",
-    "reason": "4 rows < 100"
+    "reason": "5 rows < 100"
    },
    "intake": {
     "live": true,
@@ -2735,16 +2735,16 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 0,
+       "new": 1,
        "errors": 0,
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 11182,
-       "portal_count": 11181,
+       "our_count": 11183,
+       "portal_count": 11182,
        "gap": -1
       }
      }
@@ -2770,9 +2770,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-12-01",
-   "days_since_newest": 10,
+   "days_since_newest": 11,
    "last_added": "2026-12-10",
-   "days_since_added": 1,
+   "days_since_added": 2,
    "cadence": {
     "per_year": 573.0,
     "per_year_last_active": 573.0,
@@ -2814,7 +2814,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T09:17:56.540771+00:00",
+       "at": "2026-12-12T09:18:10.988059+00:00",
        "run": "federal",
        "ok": true,
        "new": 0,
@@ -2844,13 +2844,13 @@
    "canton": null,
    "portal": "https://www.bvger.ch",
    "licence": "ch_official",
-   "count": 95645,
+   "count": 95664,
    "first_year": "1951",
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-12-03",
-   "days_since_newest": 8,
-   "last_added": "2026-12-11",
+   "days_since_newest": 9,
+   "last_added": "2026-12-12",
    "days_since_added": 0,
    "cadence": {
     "per_year": 4677.5,
@@ -2893,7 +2893,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T09:17:56.540771+00:00",
+       "at": "2026-12-12T09:18:10.988059+00:00",
        "run": "federal",
        "ok": true,
        "new": 0,
@@ -2901,7 +2901,7 @@
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 95939,
+       "our_count": 95958,
        "portal_count": null,
        "gap": null
       }
@@ -2928,9 +2928,9 @@
    "last_year": "2025",
    "undated": 0,
    "newest_decision": "2025-10-08",
-   "days_since_newest": 429,
+   "days_since_newest": 430,
    "last_added": "2026-06-19",
-   "days_since_added": 175,
+   "days_since_added": 176,
    "cadence": {
     "per_year": 5.0,
     "per_year_last_active": 5.0,
@@ -2962,7 +2962,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -2997,9 +2997,9 @@
    "last_year": "2016",
    "undated": 0,
    "newest_decision": "2016-12-29",
-   "days_since_newest": 3634,
+   "days_since_newest": 3635,
    "last_added": "2026-02-13",
-   "days_since_added": 301,
+   "days_since_added": 302,
    "cadence": {
     "per_year": 0.0,
     "per_year_last_active": 5.0,
@@ -3036,9 +3036,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-06-18",
-   "days_since_newest": 176,
+   "days_since_newest": 177,
    "last_added": "2026-11-16",
-   "days_since_added": 25,
+   "days_since_added": 26,
    "cadence": {
     "per_year": 108.5,
     "per_year_last_active": 108.5,
@@ -3070,7 +3070,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-10T22:30:16+00:00",
+       "at": "2026-12-11T22:30:22+00:00",
        "run": "own_timer",
        "ok": true,
        "new": null,
@@ -3105,9 +3105,9 @@
    "last_year": "2024",
    "undated": 0,
    "newest_decision": "2024-12-19",
-   "days_since_newest": 722,
+   "days_since_newest": 723,
    "last_added": "2026-03-02",
-   "days_since_added": 284,
+   "days_since_added": 285,
    "cadence": {
     "per_year": 0.5,
     "per_year_last_active": 0.5,
@@ -3139,7 +3139,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -3174,9 +3174,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-12-10",
-   "days_since_newest": 1,
+   "days_since_newest": 2,
    "last_added": "2026-12-10",
-   "days_since_added": 1,
+   "days_since_added": 2,
    "cadence": {
     "per_year": 221.5,
     "per_year_last_active": 221.5,
@@ -3207,7 +3207,19 @@
         ]
        }
       ],
-      "last_run": null
+      "last_run": {
+       "at": "2026-12-11T14:30:39+00:00",
+       "run": "own_timer",
+       "ok": true,
+       "new": null,
+       "errors": null,
+       "timed_out": false,
+       "error": null,
+       "note": null,
+       "our_count": null,
+       "portal_count": null,
+       "gap": null
+      }
      },
      {
       "scraper": "hudoc_ch",
@@ -3225,14 +3237,14 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
        "errors": 0,
        "timed_out": false,
        "error": null,
-       "note": "33 listed on portal but content not downloadable (empty page or missing PDF)",
+       "note": "35 listed on portal but content not downloadable (empty page or missing PDF)",
        "our_count": 860,
        "portal_count": null,
        "gap": null
@@ -3260,9 +3272,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-11-24",
-   "days_since_newest": 17,
+   "days_since_newest": 18,
    "last_added": "2026-11-24",
-   "days_since_added": 17,
+   "days_since_added": 18,
    "cadence": {
     "per_year": 5.5,
     "per_year_last_active": 5.5,
@@ -3293,7 +3305,19 @@
         ]
        }
       ],
-      "last_run": null
+      "last_run": {
+       "at": "2026-12-11T14:30:39+00:00",
+       "run": "own_timer",
+       "ok": true,
+       "new": null,
+       "errors": null,
+       "timed_out": false,
+       "error": null,
+       "note": null,
+       "our_count": null,
+       "portal_count": null,
+       "gap": null
+      }
      },
      {
       "scraper": "hudoc_ch",
@@ -3311,14 +3335,14 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
        "errors": 0,
        "timed_out": false,
        "error": null,
-       "note": "33 listed on portal but content not downloadable (empty page or missing PDF)",
+       "note": "35 listed on portal but content not downloadable (empty page or missing PDF)",
        "our_count": 860,
        "portal_count": null,
        "gap": null
@@ -3346,9 +3370,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-11-26",
-   "days_since_newest": 15,
+   "days_since_newest": 16,
    "last_added": "2026-12-08",
-   "days_since_added": 3,
+   "days_since_added": 4,
    "cadence": {
     "per_year": 98.5,
     "per_year_last_active": 98.5,
@@ -3380,7 +3404,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -3415,9 +3439,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-10-02",
-   "days_since_newest": 70,
+   "days_since_newest": 71,
    "last_added": "2026-10-20",
-   "days_since_added": 52,
+   "days_since_added": 53,
    "cadence": {
     "per_year": 13.5,
     "per_year_last_active": 13.5,
@@ -3459,7 +3483,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T09:17:56.540771+00:00",
+       "at": "2026-12-12T09:18:10.988059+00:00",
        "run": "federal",
        "ok": true,
        "new": 0,
@@ -3494,9 +3518,9 @@
    "last_year": "2006",
    "undated": 0,
    "newest_decision": "2006-11-03",
-   "days_since_newest": 7343,
+   "days_since_newest": 7344,
    "last_added": "2026-09-10",
-   "days_since_added": 92,
+   "days_since_added": 93,
    "cadence": {
     "per_year": 0.0,
     "per_year_last_active": 25.5,
@@ -3528,7 +3552,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -3563,9 +3587,9 @@
    "last_year": "2026",
    "undated": 4,
    "newest_decision": "2026-06-10",
-   "days_since_newest": 184,
+   "days_since_newest": 185,
    "last_added": "2026-10-14",
-   "days_since_added": 58,
+   "days_since_added": 59,
    "cadence": {
     "per_year": 13.5,
     "per_year_last_active": 13.5,
@@ -3597,7 +3621,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -3632,9 +3656,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-08-11",
-   "days_since_newest": 122,
+   "days_since_newest": 123,
    "last_added": "2026-10-08",
-   "days_since_added": 64,
+   "days_since_added": 65,
    "cadence": {
     "per_year": 1.5,
     "per_year_last_active": 1.5,
@@ -3666,7 +3690,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -3701,9 +3725,9 @@
    "last_year": "2023",
    "undated": 0,
    "newest_decision": "2023-12-05",
-   "days_since_newest": 1102,
+   "days_since_newest": 1103,
    "last_added": "2026-06-20",
-   "days_since_added": 174,
+   "days_since_added": 175,
    "cadence": {
     "per_year": 0.0,
     "per_year_last_active": 1.5,
@@ -3740,9 +3764,9 @@
    "last_year": "2025",
    "undated": 1,
    "newest_decision": "2025-12-19",
-   "days_since_newest": 357,
+   "days_since_newest": 358,
    "last_added": "2026-04-22",
-   "days_since_added": 233,
+   "days_since_added": 234,
    "cadence": {
     "per_year": 44.0,
     "per_year_last_active": 44.0,
@@ -3774,7 +3798,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -3809,9 +3833,9 @@
    "last_year": "2024",
    "undated": 0,
    "newest_decision": "2024-10-21",
-   "days_since_newest": 781,
+   "days_since_newest": 782,
    "last_added": "2026-09-25",
-   "days_since_added": 77,
+   "days_since_added": 78,
    "cadence": {
     "per_year": 4.0,
     "per_year_last_active": 4.0,
@@ -3843,7 +3867,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -3880,7 +3904,7 @@
    "newest_decision": null,
    "days_since_newest": null,
    "last_added": "2026-08-27",
-   "days_since_added": 106,
+   "days_since_added": 107,
    "cadence": {
     "per_year": 0.0,
     "per_year_last_active": 0.0,
@@ -3912,7 +3936,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -3947,9 +3971,9 @@
    "last_year": "2026",
    "undated": 3,
    "newest_decision": "2026-11-05",
-   "days_since_newest": 36,
+   "days_since_newest": 37,
    "last_added": "2026-12-08",
-   "days_since_added": 3,
+   "days_since_added": 4,
    "cadence": {
     "per_year": 1091.5,
     "per_year_last_active": 1091.5,
@@ -3981,7 +4005,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -4011,13 +4035,13 @@
    "canton": "GE",
    "portal": "https://justice.ge.ch",
    "licence": "ch_official",
-   "count": 172417,
+   "count": 172513,
    "first_year": "1908",
    "last_year": "2026",
    "undated": 0,
-   "newest_decision": "2026-11-25",
-   "days_since_newest": 16,
-   "last_added": "2026-12-11",
+   "newest_decision": "2026-11-30",
+   "days_since_newest": 12,
+   "last_added": "2026-12-12",
    "days_since_added": 0,
    "cadence": {
     "per_year": 12019.5,
@@ -4028,7 +4052,7 @@
    },
    "rate_check": {
     "status": "LOW",
-    "reason": "5851 of 11361 expected"
+    "reason": "5947 of 11394 expected"
    },
    "intake": {
     "live": true,
@@ -4050,15 +4074,15 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 40,
+       "new": 96,
        "errors": 0,
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 96031,
+       "our_count": 96127,
        "portal_count": null,
        "gap": null
       }
@@ -4085,9 +4109,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-08-13",
-   "days_since_newest": 120,
+   "days_since_newest": 121,
    "last_added": "2026-10-29",
-   "days_since_added": 43,
+   "days_since_added": 44,
    "cadence": {
     "per_year": 92.5,
     "per_year_last_active": 92.5,
@@ -4097,7 +4121,7 @@
    },
    "rate_check": {
     "status": "STALE",
-    "reason": "18 of 87 expected"
+    "reason": "18 of 88 expected"
    },
    "intake": {
     "live": true,
@@ -4119,7 +4143,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -4149,13 +4173,13 @@
    "canton": "GR",
    "portal": "https://entscheidsuche.gr.ch",
    "licence": "ch_official",
-   "count": 15314,
+   "count": 15317,
    "first_year": "1992",
    "last_year": "2026",
    "undated": 92,
    "newest_decision": "2026-12-01",
-   "days_since_newest": 10,
-   "last_added": "2026-12-11",
+   "days_since_newest": 11,
+   "last_added": "2026-12-12",
    "days_since_added": 0,
    "cadence": {
     "per_year": 728.5,
@@ -4188,17 +4212,17 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 1,
+       "new": 3,
        "errors": 0,
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 15031,
-       "portal_count": 14847,
-       "gap": -184
+       "our_count": 15034,
+       "portal_count": 14852,
+       "gap": -182
       }
      }
     ]
@@ -4223,9 +4247,9 @@
    "last_year": "2026",
    "undated": 252,
    "newest_decision": "2026-11-12",
-   "days_since_newest": 29,
+   "days_since_newest": 30,
    "last_added": "2026-11-13",
-   "days_since_added": 28,
+   "days_since_added": 29,
    "cadence": {
     "per_year": 15.5,
     "per_year_last_active": 15.5,
@@ -4257,14 +4281,14 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
        "errors": 0,
        "timed_out": false,
        "error": null,
-       "note": "33 listed on portal but content not downloadable (empty page or missing PDF)",
+       "note": "35 listed on portal but content not downloadable (empty page or missing PDF)",
        "our_count": 860,
        "portal_count": null,
        "gap": null
@@ -4292,9 +4316,9 @@
    "last_year": "2025",
    "undated": 0,
    "newest_decision": "2025-12-05",
-   "days_since_newest": 371,
+   "days_since_newest": 372,
    "last_added": "2026-11-09",
-   "days_since_added": 32,
+   "days_since_added": 33,
    "cadence": {
     "per_year": 3.0,
     "per_year_last_active": 3.0,
@@ -4326,7 +4350,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-10T21:33:45+00:00",
+       "at": "2026-12-11T21:37:15+00:00",
        "run": "own_timer",
        "ok": true,
        "new": null,
@@ -4361,9 +4385,9 @@
    "last_year": "2026",
    "undated": 6,
    "newest_decision": "2026-12-02",
-   "days_since_newest": 9,
+   "days_since_newest": 10,
    "last_added": "2026-12-11",
-   "days_since_added": 0,
+   "days_since_added": 1,
    "cadence": {
     "per_year": 91.5,
     "per_year_last_active": 91.5,
@@ -4405,7 +4429,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T11:04:10.851410+00:00",
+       "at": "2026-12-12T11:02:37.532326+00:00",
        "run": "manual",
        "ok": true,
        "new": 0,
@@ -4440,9 +4464,9 @@
    "last_year": "2026",
    "undated": 1,
    "newest_decision": "2026-08-20",
-   "days_since_newest": 113,
+   "days_since_newest": 114,
    "last_added": "2026-11-14",
-   "days_since_added": 27,
+   "days_since_added": 28,
    "cadence": {
     "per_year": 37.0,
     "per_year_last_active": 37.0,
@@ -4474,7 +4498,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -4509,9 +4533,9 @@
    "last_year": "2026",
    "undated": 542,
    "newest_decision": "2026-06-25",
-   "days_since_newest": 169,
+   "days_since_newest": 170,
    "last_added": "2026-10-28",
-   "days_since_added": 44,
+   "days_since_added": 45,
    "cadence": {
     "per_year": 8.0,
     "per_year_last_active": 8.0,
@@ -4543,7 +4567,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -4578,9 +4602,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-11-18",
-   "days_since_newest": 23,
+   "days_since_newest": 24,
    "last_added": "2026-12-10",
-   "days_since_added": 1,
+   "days_since_added": 2,
    "cadence": {
     "per_year": 331.5,
     "per_year_last_active": 331.5,
@@ -4622,7 +4646,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T11:04:10.851410+00:00",
+       "at": "2026-12-12T11:02:37.532326+00:00",
        "run": "manual",
        "ok": true,
        "new": 0,
@@ -4657,9 +4681,9 @@
    "last_year": "2026",
    "undated": 1,
    "newest_decision": "2026-07-02",
-   "days_since_newest": 162,
+   "days_since_newest": 163,
    "last_added": "2026-11-19",
-   "days_since_added": 22,
+   "days_since_added": 23,
    "cadence": {
     "per_year": 11.0,
     "per_year_last_active": 11.0,
@@ -4701,7 +4725,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T11:04:10.851410+00:00",
+       "at": "2026-12-12T11:02:37.532326+00:00",
        "run": "manual",
        "ok": true,
        "new": 0,
@@ -4736,9 +4760,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-11-13",
-   "days_since_newest": 28,
+   "days_since_newest": 29,
    "last_added": "2026-11-14",
-   "days_since_added": 27,
+   "days_since_added": 28,
    "cadence": {
     "per_year": 138.5,
     "per_year_last_active": 138.5,
@@ -4770,7 +4794,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -4805,9 +4829,9 @@
    "last_year": "2022",
    "undated": 0,
    "newest_decision": "2022-12-19",
-   "days_since_newest": 1453,
+   "days_since_newest": 1454,
    "last_added": "2026-02-16",
-   "days_since_added": 298,
+   "days_since_added": 299,
    "cadence": {
     "per_year": 0.0,
     "per_year_last_active": 4.0,
@@ -4839,7 +4863,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -4874,9 +4898,9 @@
    "last_year": "2026",
    "undated": 4,
    "newest_decision": "2026-10-15",
-   "days_since_newest": 57,
+   "days_since_newest": 58,
    "last_added": "2026-11-27",
-   "days_since_added": 14,
+   "days_since_added": 15,
    "cadence": {
     "per_year": 18.5,
     "per_year_last_active": 18.5,
@@ -4886,7 +4910,7 @@
    },
    "rate_check": {
     "status": "LOW",
-    "reason": "9 of 17 expected"
+    "reason": "9 of 18 expected"
    },
    "intake": {
     "live": true,
@@ -4908,7 +4932,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -4943,9 +4967,9 @@
    "last_year": "2026",
    "undated": 28,
    "newest_decision": "2026-08-03",
-   "days_since_newest": 130,
+   "days_since_newest": 131,
    "last_added": "2026-10-09",
-   "days_since_added": 63,
+   "days_since_added": 64,
    "cadence": {
     "per_year": 0.5,
     "per_year_last_active": 0.5,
@@ -4977,7 +5001,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -5012,9 +5036,9 @@
    "last_year": "2020",
    "undated": 0,
    "newest_decision": "2020-09-28",
-   "days_since_newest": 2265,
+   "days_since_newest": 2266,
    "last_added": "2026-06-22",
-   "days_since_added": 172,
+   "days_since_added": 173,
    "cadence": {
     "per_year": 0.0,
     "per_year_last_active": 1.5,
@@ -5046,7 +5070,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -5083,7 +5107,7 @@
    "newest_decision": null,
    "days_since_newest": null,
    "last_added": "2026-04-06",
-   "days_since_added": 249,
+   "days_since_added": 250,
    "cadence": {
     "per_year": 0.0,
     "per_year_last_active": 0.0,
@@ -5120,9 +5144,9 @@
    "last_year": "2004",
    "undated": 32,
    "newest_decision": "2004-05-27",
-   "days_since_newest": 8233,
+   "days_since_newest": 8234,
    "last_added": "2026-04-06",
-   "days_since_added": 249,
+   "days_since_added": 250,
    "cadence": {
     "per_year": 0.0,
     "per_year_last_active": 1.0,
@@ -5159,9 +5183,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-01-14",
-   "days_since_newest": 331,
+   "days_since_newest": 332,
    "last_added": "2026-02-13",
-   "days_since_added": 301,
+   "days_since_added": 302,
    "cadence": {
     "per_year": 33.5,
     "per_year_last_active": 33.5,
@@ -5198,9 +5222,9 @@
    "last_year": "2024",
    "undated": 0,
    "newest_decision": "2024-07-02",
-   "days_since_newest": 892,
+   "days_since_newest": 893,
    "last_added": "2026-02-15",
-   "days_since_added": 299,
+   "days_since_added": 300,
    "cadence": {
     "per_year": 0.5,
     "per_year_last_active": 0.5,
@@ -5232,7 +5256,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -5267,9 +5291,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-10-28",
-   "days_since_newest": 44,
+   "days_since_newest": 45,
    "last_added": "2026-11-26",
-   "days_since_added": 15,
+   "days_since_added": 16,
    "cadence": {
     "per_year": 50.0,
     "per_year_last_active": 50.0,
@@ -5301,7 +5325,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -5336,9 +5360,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-11-18",
-   "days_since_newest": 23,
+   "days_since_newest": 24,
    "last_added": "2026-12-03",
-   "days_since_added": 8,
+   "days_since_added": 9,
    "cadence": {
     "per_year": 112.5,
     "per_year_last_active": 112.5,
@@ -5370,7 +5394,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -5405,9 +5429,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-11-10",
-   "days_since_newest": 31,
+   "days_since_newest": 32,
    "last_added": "2026-12-04",
-   "days_since_added": 7,
+   "days_since_added": 8,
    "cadence": {
     "per_year": 294.0,
     "per_year_last_active": 294.0,
@@ -5439,7 +5463,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -5474,9 +5498,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-09-24",
-   "days_since_newest": 78,
+   "days_since_newest": 79,
    "last_added": "2026-11-25",
-   "days_since_added": 16,
+   "days_since_added": 17,
    "cadence": {
     "per_year": 135.5,
     "per_year_last_active": 135.5,
@@ -5508,7 +5532,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -5543,9 +5567,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-07-02",
-   "days_since_newest": 162,
+   "days_since_newest": 163,
    "last_added": "2026-10-29",
-   "days_since_added": 43,
+   "days_since_added": 44,
    "cadence": {
     "per_year": 22.0,
     "per_year_last_active": 22.0,
@@ -5577,7 +5601,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -5607,14 +5631,14 @@
    "canton": "SH",
    "portal": "https://obergerichtsentscheide.sh.ch",
    "licence": "ch_official",
-   "count": 29,
+   "count": 30,
    "first_year": "2018",
    "last_year": "2026",
    "undated": 0,
-   "newest_decision": "2026-11-10",
-   "days_since_newest": 31,
-   "last_added": "2026-11-28",
-   "days_since_added": 13,
+   "newest_decision": "2026-12-08",
+   "days_since_newest": 4,
+   "last_added": "2026-12-12",
+   "days_since_added": 0,
    "cadence": {
     "per_year": 2.5,
     "per_year_last_active": 2.5,
@@ -5624,7 +5648,7 @@
    },
    "rate_check": {
     "status": "SMALL",
-    "reason": "29 rows < 100"
+    "reason": "30 rows < 100"
    },
    "intake": {
     "live": true,
@@ -5646,15 +5670,15 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 0,
+       "new": 1,
        "errors": 0,
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 724,
+       "our_count": 725,
        "portal_count": null,
        "gap": null
       }
@@ -5681,9 +5705,9 @@
    "last_year": "2025",
    "undated": 0,
    "newest_decision": "2025-12-16",
-   "days_since_newest": 360,
+   "days_since_newest": 361,
    "last_added": "2026-02-13",
-   "days_since_added": 301,
+   "days_since_added": 302,
    "cadence": {
     "per_year": 43.5,
     "per_year_last_active": 43.5,
@@ -5722,9 +5746,9 @@
    "last_year": "2025",
    "undated": 0,
    "newest_decision": "2025-02-27",
-   "days_since_newest": 652,
+   "days_since_newest": 653,
    "last_added": "2026-11-07",
-   "days_since_added": 34,
+   "days_since_added": 35,
    "cadence": {
     "per_year": 5.0,
     "per_year_last_active": 5.0,
@@ -5756,7 +5780,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -5791,9 +5815,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-11-30",
-   "days_since_newest": 11,
+   "days_since_newest": 12,
    "last_added": "2026-12-09",
-   "days_since_added": 2,
+   "days_since_added": 3,
    "cadence": {
     "per_year": 752.0,
     "per_year_last_active": 752.0,
@@ -5825,7 +5849,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -5855,13 +5879,13 @@
    "canton": "SZ",
    "portal": "https://gerichte.sz.ch",
    "licence": "ch_official",
-   "count": 3533,
+   "count": 3536,
    "first_year": "2008",
    "last_year": "2026",
    "undated": 3,
    "newest_decision": "2026-10-26",
-   "days_since_newest": 46,
-   "last_added": "2026-12-11",
+   "days_since_newest": 47,
+   "last_added": "2026-12-12",
    "days_since_added": 0,
    "cadence": {
     "per_year": 338.0,
@@ -5894,7 +5918,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 3,
@@ -5902,8 +5926,8 @@
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 3536,
-       "portal_count": 3561,
+       "our_count": 3539,
+       "portal_count": 3564,
        "gap": 25
       }
      }
@@ -5929,9 +5953,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-11-17",
-   "days_since_newest": 24,
+   "days_since_newest": 25,
    "last_added": "2026-12-08",
-   "days_since_added": 3,
+   "days_since_added": 4,
    "cadence": {
     "per_year": 206.0,
     "per_year_last_active": 206.0,
@@ -5963,7 +5987,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -5998,9 +6022,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-09-25",
-   "days_since_newest": 77,
+   "days_since_newest": 78,
    "last_added": "2026-11-11",
-   "days_since_added": 30,
+   "days_since_added": 31,
    "cadence": {
     "per_year": 33.5,
     "per_year_last_active": 33.5,
@@ -6009,8 +6033,8 @@
     "stale_after_days": 60
    },
    "rate_check": {
-    "status": "OK",
-    "reason": null
+    "status": "LOW",
+    "reason": "19 of 32 expected"
    },
    "intake": {
     "live": true,
@@ -6032,7 +6056,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -6069,7 +6093,7 @@
    "newest_decision": null,
    "days_since_newest": null,
    "last_added": "2026-04-06",
-   "days_since_added": 249,
+   "days_since_added": 250,
    "cadence": {
     "per_year": 0.0,
     "per_year_last_active": 0.0,
@@ -6101,7 +6125,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -6136,9 +6160,9 @@
    "last_year": "2026",
    "undated": 26,
    "newest_decision": "2026-05-27",
-   "days_since_newest": 198,
+   "days_since_newest": 199,
    "last_added": "2026-07-22",
-   "days_since_added": 142,
+   "days_since_added": 143,
    "cadence": {
     "per_year": 78.5,
     "per_year_last_active": 78.5,
@@ -6170,7 +6194,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -6205,9 +6229,9 @@
    "last_year": "2020",
    "undated": 0,
    "newest_decision": "2020-01-01",
-   "days_since_newest": 2536,
+   "days_since_newest": 2537,
    "last_added": "2026-02-13",
-   "days_since_added": 301,
+   "days_since_added": 302,
    "cadence": {
     "per_year": 0.0,
     "per_year_last_active": 1.0,
@@ -6241,24 +6265,24 @@
    "canton": "TI",
    "portal": "https://www.sentenze.ti.ch",
    "licence": "ch_official",
-   "count": 60816,
+   "count": 60825,
    "first_year": "1922",
    "last_year": "2026",
    "undated": 0,
-   "newest_decision": "2026-10-20",
-   "days_since_newest": 52,
-   "last_added": "2026-12-11",
+   "newest_decision": "2026-10-27",
+   "days_since_newest": 46,
+   "last_added": "2026-12-12",
    "days_since_added": 0,
    "cadence": {
-    "per_year": 1020.5,
-    "per_year_last_active": 1020.5,
+    "per_year": 1021.0,
+    "per_year_last_active": 1021.0,
     "every_days": 1,
     "lag_days": 0,
     "stale_after_days": 60
    },
    "rate_check": {
     "status": "LOW",
-    "reason": "371 of 965 expected"
+    "reason": "378 of 968 expected"
    },
    "intake": {
     "live": true,
@@ -6290,7 +6314,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T11:04:10.851410+00:00",
+       "at": "2026-12-12T11:02:37.532326+00:00",
        "run": "manual",
        "ok": true,
        "new": 0,
@@ -6298,7 +6322,7 @@
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 58470,
+       "our_count": 58479,
        "portal_count": null,
        "gap": null
       }
@@ -6325,9 +6349,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-10-29",
-   "days_since_newest": 43,
+   "days_since_newest": 44,
    "last_added": "2026-12-03",
-   "days_since_added": 8,
+   "days_since_added": 9,
    "cadence": {
     "per_year": 42.0,
     "per_year_last_active": 42.0,
@@ -6359,7 +6383,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -6394,9 +6418,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-11-03",
-   "days_since_newest": 38,
+   "days_since_newest": 39,
    "last_added": "2026-11-07",
-   "days_since_added": 34,
+   "days_since_added": 35,
    "cadence": {
     "per_year": 18.5,
     "per_year_last_active": 18.5,
@@ -6428,7 +6452,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -6463,9 +6487,9 @@
    "last_year": "2026",
    "undated": 51,
    "newest_decision": "2026-04-24",
-   "days_since_newest": 231,
+   "days_since_newest": 232,
    "last_added": "2026-10-25",
-   "days_since_added": 47,
+   "days_since_added": 48,
    "cadence": {
     "per_year": 60.5,
     "per_year_last_active": 60.5,
@@ -6497,7 +6521,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-10T18:05:02+00:00",
+       "at": "2026-12-11T18:21:03+00:00",
        "run": "own_timer",
        "ok": true,
        "new": null,
@@ -6532,9 +6556,9 @@
    "last_year": "2026",
    "undated": 68,
    "newest_decision": "2026-11-05",
-   "days_since_newest": 36,
+   "days_since_newest": 37,
    "last_added": "2026-12-10",
-   "days_since_added": 1,
+   "days_since_added": 2,
    "cadence": {
     "per_year": 82.5,
     "per_year_last_active": 82.5,
@@ -6566,7 +6590,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-10T18:05:02+00:00",
+       "at": "2026-12-11T18:21:03+00:00",
        "run": "own_timer",
        "ok": true,
        "new": null,
@@ -6601,9 +6625,9 @@
    "last_year": "2025",
    "undated": 0,
    "newest_decision": "2025-04-01",
-   "days_since_newest": 619,
+   "days_since_newest": 620,
    "last_added": "2026-10-25",
-   "days_since_added": 47,
+   "days_since_added": 48,
    "cadence": {
     "per_year": 0.5,
     "per_year_last_active": 0.5,
@@ -6635,7 +6659,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-10T18:05:02+00:00",
+       "at": "2026-12-11T18:21:03+00:00",
        "run": "own_timer",
        "ok": true,
        "new": null,
@@ -6670,9 +6694,9 @@
    "last_year": "2025",
    "undated": 24,
    "newest_decision": "2025-08-05",
-   "days_since_newest": 493,
+   "days_since_newest": 494,
    "last_added": "2026-12-03",
-   "days_since_added": 8,
+   "days_since_added": 9,
    "cadence": {
     "per_year": 4.0,
     "per_year_last_active": 4.0,
@@ -6704,7 +6728,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-10T18:05:02+00:00",
+       "at": "2026-12-11T18:21:03+00:00",
        "run": "own_timer",
        "ok": true,
        "new": null,
@@ -6739,9 +6763,9 @@
    "last_year": "2026",
    "undated": 8,
    "newest_decision": "2026-08-18",
-   "days_since_newest": 115,
+   "days_since_newest": 116,
    "last_added": "2026-11-12",
-   "days_since_added": 29,
+   "days_since_added": 30,
    "cadence": {
     "per_year": 2.5,
     "per_year_last_active": 2.5,
@@ -6773,7 +6797,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-10T18:05:02+00:00",
+       "at": "2026-12-11T18:21:03+00:00",
        "run": "own_timer",
        "ok": true,
        "new": null,
@@ -6808,9 +6832,9 @@
    "last_year": "2026",
    "undated": 1,
    "newest_decision": "2026-02-20",
-   "days_since_newest": 294,
+   "days_since_newest": 295,
    "last_added": "2026-10-25",
-   "days_since_added": 47,
+   "days_since_added": 48,
    "cadence": {
     "per_year": 12.0,
     "per_year_last_active": 12.0,
@@ -6842,7 +6866,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-10T18:05:02+00:00",
+       "at": "2026-12-11T18:21:03+00:00",
        "run": "own_timer",
        "ok": true,
        "new": null,
@@ -6877,9 +6901,9 @@
    "last_year": "2026",
    "undated": 2,
    "newest_decision": "2026-09-25",
-   "days_since_newest": 77,
+   "days_since_newest": 78,
    "last_added": "2026-12-07",
-   "days_since_added": 4,
+   "days_since_added": 5,
    "cadence": {
     "per_year": 20.5,
     "per_year_last_active": 20.5,
@@ -6911,7 +6935,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-10T18:05:02+00:00",
+       "at": "2026-12-11T18:21:03+00:00",
        "run": "own_timer",
        "ok": true,
        "new": null,
@@ -6946,9 +6970,9 @@
    "last_year": "2026",
    "undated": 1,
    "newest_decision": "2026-03-26",
-   "days_since_newest": 260,
+   "days_since_newest": 261,
    "last_added": "2026-10-25",
-   "days_since_added": 47,
+   "days_since_added": 48,
    "cadence": {
     "per_year": 8.0,
     "per_year_last_active": 8.0,
@@ -6980,7 +7004,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-10T18:05:02+00:00",
+       "at": "2026-12-11T18:21:03+00:00",
        "run": "own_timer",
        "ok": true,
        "new": null,
@@ -7015,9 +7039,9 @@
    "last_year": "2026",
    "undated": 8,
    "newest_decision": "2026-04-01",
-   "days_since_newest": 254,
+   "days_since_newest": 255,
    "last_added": "2026-12-08",
-   "days_since_added": 3,
+   "days_since_added": 4,
    "cadence": {
     "per_year": 74.0,
     "per_year_last_active": 74.0,
@@ -7049,7 +7073,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-10T18:05:02+00:00",
+       "at": "2026-12-11T18:21:03+00:00",
        "run": "own_timer",
        "ok": true,
        "new": null,
@@ -7084,9 +7108,9 @@
    "last_year": "2026",
    "undated": 3,
    "newest_decision": "2026-11-16",
-   "days_since_newest": 25,
+   "days_since_newest": 26,
    "last_added": "2026-11-25",
-   "days_since_added": 16,
+   "days_since_added": 17,
    "cadence": {
     "per_year": 74.5,
     "per_year_last_active": 74.5,
@@ -7118,7 +7142,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -7153,9 +7177,9 @@
    "last_year": "2025",
    "undated": 0,
    "newest_decision": "2025-12-20",
-   "days_since_newest": 356,
+   "days_since_newest": 357,
    "last_added": "2026-02-13",
-   "days_since_added": 301,
+   "days_since_added": 302,
    "cadence": {
     "per_year": 3030.0,
     "per_year_last_active": 3030.0,
@@ -7165,7 +7189,7 @@
    },
    "rate_check": {
     "status": "STALE",
-    "reason": "0 of 2864 expected"
+    "reason": "0 of 2872 expected"
    },
    "intake": {
     "live": false,
@@ -7189,13 +7213,13 @@
    "canton": "VD",
    "portal": "https://prestations.vd.ch/pub/101623",
    "licence": "ch_official",
-   "count": 69211,
+   "count": 69235,
    "first_year": "1969",
    "last_year": "2026",
    "undated": 0,
-   "newest_decision": "2026-11-25",
+   "newest_decision": "2026-11-26",
    "days_since_newest": 16,
-   "last_added": "2026-12-11",
+   "last_added": "2026-12-12",
    "days_since_added": 0,
    "cadence": {
     "per_year": 3789.5,
@@ -7228,15 +7252,15 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 15,
+       "new": 24,
        "errors": 0,
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 88295,
+       "our_count": 88319,
        "portal_count": null,
        "gap": null
       }
@@ -7263,9 +7287,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-11-03",
-   "days_since_newest": 38,
+   "days_since_newest": 39,
    "last_added": "2026-11-10",
-   "days_since_added": 31,
+   "days_since_added": 32,
    "cadence": {
     "per_year": 938.0,
     "per_year_last_active": 938.0,
@@ -7275,7 +7299,7 @@
    },
    "rate_check": {
     "status": "STALE",
-    "reason": "63 of 887 expected"
+    "reason": "63 of 889 expected"
    },
    "intake": {
     "live": true,
@@ -7297,7 +7321,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": false,
        "new": 0,
@@ -7332,9 +7356,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-10-01",
-   "days_since_newest": 71,
+   "days_since_newest": 72,
    "last_added": "2026-12-11",
-   "days_since_added": 0,
+   "days_since_added": 1,
    "cadence": {
     "per_year": 637.5,
     "per_year_last_active": 637.5,
@@ -7344,7 +7368,7 @@
    },
    "rate_check": {
     "status": "LOW",
-    "reason": "312 of 603 expected"
+    "reason": "312 of 604 expected"
    },
    "intake": {
     "live": true,
@@ -7366,10 +7390,10 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 1,
+       "new": 0,
        "errors": 0,
        "timed_out": false,
        "error": null,
@@ -7401,9 +7425,9 @@
    "last_year": "2026",
    "undated": 6,
    "newest_decision": "2026-09-30",
-   "days_since_newest": 72,
+   "days_since_newest": 73,
    "last_added": "2026-12-04",
-   "days_since_added": 7,
+   "days_since_added": 8,
    "cadence": {
     "per_year": 27.0,
     "per_year_last_active": 27.0,
@@ -7413,7 +7437,7 @@
    },
    "rate_check": {
     "status": "SMALL",
-    "reason": "expected 3.3 < 5"
+    "reason": "expected 3.4 < 5"
    },
    "intake": {
     "live": true,
@@ -7435,7 +7459,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -7470,9 +7494,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-08-12",
-   "days_since_newest": 121,
+   "days_since_newest": 122,
    "last_added": "2026-10-14",
-   "days_since_added": 58,
+   "days_since_added": 59,
    "cadence": {
     "per_year": 2.0,
     "per_year_last_active": 2.0,
@@ -7504,16 +7528,16 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 0,
+       "new": 1,
        "errors": 0,
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 1362,
-       "portal_count": 1362,
+       "our_count": 1363,
+       "portal_count": 1363,
        "gap": 0
       }
      }
@@ -7539,9 +7563,9 @@
    "last_year": "2016",
    "undated": 0,
    "newest_decision": "2016-12-31",
-   "days_since_newest": 3632,
+   "days_since_newest": 3633,
    "last_added": "2026-09-10",
-   "days_since_added": 92,
+   "days_since_added": 93,
    "cadence": {
     "per_year": 0.0,
     "per_year_last_active": 4.0,
@@ -7573,16 +7597,16 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 0,
+       "new": 1,
        "errors": 0,
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 1362,
-       "portal_count": 1362,
+       "our_count": 1363,
+       "portal_count": 1363,
        "gap": 0
       }
      }
@@ -7608,9 +7632,9 @@
    "last_year": "2024",
    "undated": 0,
    "newest_decision": "2024-12-18",
-   "days_since_newest": 723,
+   "days_since_newest": 724,
    "last_added": "2026-09-10",
-   "days_since_added": 92,
+   "days_since_added": 93,
    "cadence": {
     "per_year": 1.0,
     "per_year_last_active": 1.0,
@@ -7642,16 +7666,16 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 0,
+       "new": 1,
        "errors": 0,
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 1362,
-       "portal_count": 1362,
+       "our_count": 1363,
+       "portal_count": 1363,
        "gap": 0
       }
      }
@@ -7677,9 +7701,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-11-10",
-   "days_since_newest": 31,
+   "days_since_newest": 32,
    "last_added": "2026-11-26",
-   "days_since_added": 15,
+   "days_since_added": 16,
    "cadence": {
     "per_year": 298.0,
     "per_year_last_active": 298.0,
@@ -7711,7 +7735,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -7740,16 +7764,16 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 0,
+       "new": 1,
        "errors": 0,
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 1362,
-       "portal_count": 1362,
+       "our_count": 1363,
+       "portal_count": 1363,
        "gap": 0
       }
      }
@@ -7775,9 +7799,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-08-18",
-   "days_since_newest": 115,
+   "days_since_newest": 116,
    "last_added": "2026-11-18",
-   "days_since_added": 23,
+   "days_since_added": 24,
    "cadence": {
     "per_year": 6.0,
     "per_year_last_active": 6.0,
@@ -7809,16 +7833,16 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 0,
+       "new": 1,
        "errors": 0,
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 1362,
-       "portal_count": 1362,
+       "our_count": 1363,
+       "portal_count": 1363,
        "gap": 0
       }
      }
@@ -7844,9 +7868,9 @@
    "last_year": "2005",
    "undated": 0,
    "newest_decision": "2005-11-23",
-   "days_since_newest": 7688,
+   "days_since_newest": 7689,
    "last_added": "2026-09-10",
-   "days_since_added": 92,
+   "days_since_added": 93,
    "cadence": {
     "per_year": 0.0,
     "per_year_last_active": 3.0,
@@ -7878,16 +7902,16 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 0,
+       "new": 1,
        "errors": 0,
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 1362,
-       "portal_count": 1362,
+       "our_count": 1363,
+       "portal_count": 1363,
        "gap": 0
       }
      }
@@ -7908,14 +7932,14 @@
    "canton": "ZG",
    "portal": "https://verwaltungsgericht.zg.ch",
    "licence": "ch_official",
-   "count": 1961,
+   "count": 1966,
    "first_year": "1996",
    "last_year": "2026",
    "undated": 10,
-   "newest_decision": "2026-10-12",
-   "days_since_newest": 60,
-   "last_added": "2026-12-10",
-   "days_since_added": 1,
+   "newest_decision": "2026-10-22",
+   "days_since_newest": 51,
+   "last_added": "2026-12-12",
+   "days_since_added": 0,
    "cadence": {
     "per_year": 241.5,
     "per_year_last_active": 241.5,
@@ -7947,17 +7971,17 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 0,
+       "new": 4,
        "errors": 0,
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 2756,
-       "portal_count": 1479,
-       "gap": -1277
+       "our_count": 2760,
+       "portal_count": 1485,
+       "gap": -1275
       }
      },
      {
@@ -7976,16 +8000,16 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 0,
+       "new": 1,
        "errors": 0,
        "timed_out": false,
        "error": null,
        "note": null,
-       "our_count": 1362,
-       "portal_count": 1362,
+       "our_count": 1363,
+       "portal_count": 1363,
        "gap": 0
       }
      }
@@ -8011,9 +8035,9 @@
    "last_year": "2026",
    "undated": 23,
    "newest_decision": "2026-06-23",
-   "days_since_newest": 171,
+   "days_since_newest": 172,
    "last_added": "2026-11-19",
-   "days_since_added": 22,
+   "days_since_added": 23,
    "cadence": {
     "per_year": 18.0,
     "per_year_last_active": 18.0,
@@ -8045,7 +8069,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -8074,7 +8098,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -8109,9 +8133,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-06-26",
-   "days_since_newest": 168,
+   "days_since_newest": 169,
    "last_added": "2026-10-20",
-   "days_since_added": 52,
+   "days_since_added": 53,
    "cadence": {
     "per_year": 26.5,
     "per_year_last_active": 26.5,
@@ -8143,7 +8167,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -8178,9 +8202,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-01-21",
-   "days_since_newest": 324,
+   "days_since_newest": 325,
    "last_added": "2026-10-02",
-   "days_since_added": 70,
+   "days_since_added": 71,
    "cadence": {
     "per_year": 4.0,
     "per_year_last_active": 4.0,
@@ -8212,7 +8236,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -8247,9 +8271,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-06-09",
-   "days_since_newest": 185,
+   "days_since_newest": 186,
    "last_added": "2026-10-02",
-   "days_since_added": 70,
+   "days_since_added": 71,
    "cadence": {
     "per_year": 5.0,
     "per_year_last_active": 5.0,
@@ -8281,7 +8305,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -8316,9 +8340,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-07-14",
-   "days_since_newest": 150,
+   "days_since_newest": 151,
    "last_added": "2026-11-19",
-   "days_since_added": 22,
+   "days_since_added": 23,
    "cadence": {
     "per_year": 27.0,
     "per_year_last_active": 27.0,
@@ -8350,7 +8374,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -8385,9 +8409,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-08-20",
-   "days_since_newest": 113,
+   "days_since_newest": 114,
    "last_added": "2026-10-29",
-   "days_since_added": 43,
+   "days_since_added": 44,
    "cadence": {
     "per_year": 26.0,
     "per_year_last_active": 26.0,
@@ -8419,7 +8443,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -8454,9 +8478,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-05-12",
-   "days_since_newest": 213,
+   "days_since_newest": 214,
    "last_added": "2026-11-19",
-   "days_since_added": 22,
+   "days_since_added": 23,
    "cadence": {
     "per_year": 28.0,
     "per_year_last_active": 28.0,
@@ -8488,7 +8512,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -8523,9 +8547,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-07-07",
-   "days_since_newest": 157,
+   "days_since_newest": 158,
    "last_added": "2026-10-29",
-   "days_since_added": 43,
+   "days_since_added": 44,
    "cadence": {
     "per_year": 23.5,
     "per_year_last_active": 23.5,
@@ -8557,7 +8581,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -8592,9 +8616,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-04-02",
-   "days_since_newest": 253,
+   "days_since_newest": 254,
    "last_added": "2026-11-19",
-   "days_since_added": 22,
+   "days_since_added": 23,
    "cadence": {
     "per_year": 20.5,
     "per_year_last_active": 20.5,
@@ -8626,7 +8650,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -8661,9 +8685,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-09-15",
-   "days_since_newest": 87,
+   "days_since_newest": 88,
    "last_added": "2026-11-19",
-   "days_since_added": 22,
+   "days_since_added": 23,
    "cadence": {
     "per_year": 15.5,
     "per_year_last_active": 15.5,
@@ -8695,7 +8719,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -8730,9 +8754,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-03-16",
-   "days_since_newest": 270,
+   "days_since_newest": 271,
    "last_added": "2026-10-15",
-   "days_since_added": 57,
+   "days_since_added": 58,
    "cadence": {
     "per_year": 14.5,
     "per_year_last_active": 14.5,
@@ -8764,7 +8788,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -8799,9 +8823,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-08-13",
-   "days_since_newest": 120,
+   "days_since_newest": 121,
    "last_added": "2026-11-19",
-   "days_since_added": 22,
+   "days_since_added": 23,
    "cadence": {
     "per_year": 20.0,
     "per_year_last_active": 20.0,
@@ -8833,7 +8857,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -8868,9 +8892,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-06-23",
-   "days_since_newest": 171,
+   "days_since_newest": 172,
    "last_added": "2026-11-05",
-   "days_since_added": 36,
+   "days_since_added": 37,
    "cadence": {
     "per_year": 31.0,
     "per_year_last_active": 31.0,
@@ -8902,7 +8926,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -8937,9 +8961,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-07-29",
-   "days_since_newest": 135,
+   "days_since_newest": 136,
    "last_added": "2026-11-19",
-   "days_since_added": 22,
+   "days_since_added": 23,
    "cadence": {
     "per_year": 99.5,
     "per_year_last_active": 99.5,
@@ -8971,7 +8995,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -9006,9 +9030,9 @@
    "last_year": "2025",
    "undated": 0,
    "newest_decision": "2025-05-05",
-   "days_since_newest": 585,
+   "days_since_newest": 586,
    "last_added": "2026-02-17",
-   "days_since_added": 297,
+   "days_since_added": 298,
    "cadence": {
     "per_year": 1.5,
     "per_year_last_active": 1.5,
@@ -9067,9 +9091,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-09-16",
-   "days_since_newest": 86,
+   "days_since_newest": 87,
    "last_added": "2026-11-19",
-   "days_since_added": 22,
+   "days_since_added": 23,
    "cadence": {
     "per_year": 142.5,
     "per_year_last_active": 142.5,
@@ -9101,7 +9125,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -9136,9 +9160,9 @@
    "last_year": "2012",
    "undated": 1,
    "newest_decision": "2012-06-25",
-   "days_since_newest": 5282,
+   "days_since_newest": 5283,
    "last_added": "2026-10-03",
-   "days_since_added": 69,
+   "days_since_added": 70,
    "cadence": {
     "per_year": 0.0,
     "per_year_last_active": 68.0,
@@ -9175,9 +9199,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-11-16",
-   "days_since_newest": 25,
+   "days_since_newest": 26,
    "last_added": "2026-11-20",
-   "days_since_added": 21,
+   "days_since_added": 22,
    "cadence": {
     "per_year": 16.5,
     "per_year_last_active": 16.5,
@@ -9209,7 +9233,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -9244,9 +9268,9 @@
    "last_year": "2026",
    "undated": 1,
    "newest_decision": "2026-10-01",
-   "days_since_newest": 71,
+   "days_since_newest": 72,
    "last_added": "2026-11-19",
-   "days_since_added": 22,
+   "days_since_added": 23,
    "cadence": {
     "per_year": 2103.0,
     "per_year_last_active": 2103.0,
@@ -9278,7 +9302,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -9313,9 +9337,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-11-04",
-   "days_since_newest": 37,
+   "days_since_newest": 38,
    "last_added": "2026-12-11",
-   "days_since_added": 0,
+   "days_since_added": 1,
    "cadence": {
     "per_year": 1080.5,
     "per_year_last_active": 1080.5,
@@ -9347,10 +9371,10 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
-       "new": 5,
+       "new": 0,
        "errors": 0,
        "timed_out": false,
        "error": null,
@@ -9382,9 +9406,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-06-30",
-   "days_since_newest": 164,
+   "days_since_newest": 165,
    "last_added": "2026-09-26",
-   "days_since_added": 76,
+   "days_since_added": 77,
    "cadence": {
     "per_year": 20.5,
     "per_year_last_active": 20.5,
@@ -9416,7 +9440,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -9451,9 +9475,9 @@
    "last_year": "2026",
    "undated": 0,
    "newest_decision": "2026-11-19",
-   "days_since_newest": 22,
+   "days_since_newest": 23,
    "last_added": "2026-12-09",
-   "days_since_added": 2,
+   "days_since_added": 3,
    "cadence": {
     "per_year": 629.5,
     "per_year_last_active": 629.5,
@@ -9485,7 +9509,7 @@
        }
       ],
       "last_run": {
-       "at": "2026-12-11T02:18:52.771359+00:00",
+       "at": "2026-12-12T03:14:25.789073+00:00",
        "run": "cron",
        "ok": true,
        "new": 0,
@@ -9615,7 +9639,7 @@
       }
      ],
      "result": "success",
-     "finished": "2026-12-11T04:38:26+00:00",
+     "finished": "2026-12-12T04:45:54+00:00",
      "active": "inactive"
     },
     {
@@ -9627,12 +9651,12 @@
       }
      ],
      "result": "success",
-     "finished": "2026-12-11T00:34:22+00:00",
+     "finished": "2026-12-12T00:34:17+00:00",
      "active": "inactive"
     }
    ],
-   "db_updated": "2026-12-11",
-   "last_success": "2026-12-11",
+   "db_updated": "2026-12-12",
+   "last_success": "2026-12-12",
    "status": "fresh"
   },
   {
@@ -9660,9 +9684,9 @@
        "time": "22:45"
       }
      ],
-     "result": "exec-condition",
-     "finished": null,
-     "active": "inactive"
+     "result": "exit-code",
+     "finished": "2026-12-11T22:51:54+00:00",
+     "active": "failed"
     }
    ],
    "db_updated": "2026-12-07",
