@@ -2720,7 +2720,7 @@
     "2026-11": 1676,
     "2026-12": 39
   },
-  "generated_at": "2026-12-12T20:20:22.012295+00:00",
+  "generated_at": "2026-12-12T22:32:23.966830+00:00",
   "scraper_health": {
     "run_at": "2026-12-12T03:14:25.789073+00:00",
     "run_duration_s": 7987.8,
@@ -3284,7 +3284,7 @@
         "note": null,
         "state_count": 101093,
         "jsonl_size_mb": 1530.2,
-        "jsonl_mtime": "2026-12-12T01:18:42.101413+00:00"
+        "jsonl_mtime": "2026-12-12T21:08:25.796641+00:00"
       },
       "nw_gerichte": {
         "success": true,
@@ -4118,9 +4118,9 @@
       "total": 1049744
     },
     "graph_size": {
-      "decision_edges": 9282413,
+      "decision_edges": 9251209,
       "statute_edges": 12547354,
-      "total": 21829767
+      "total": 21798563
     },
     "echr_switzerland": {
       "total": 1540,
