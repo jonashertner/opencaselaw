@@ -2720,7 +2720,7 @@
     "2026-11": 1676,
     "2026-12": 41
   },
-  "generated_at": "2026-12-13T11:59:38.215814+00:00",
+  "generated_at": "2026-12-13T20:48:29.661795+00:00",
   "scraper_health": {
     "run_at": "2026-12-13T02:40:09.913958+00:00",
     "run_duration_s": 5932.0,
@@ -4037,29 +4037,29 @@
       "ZH": 945
     },
     "commentaries": 1797,
-    "scholarship_publications": 202429,
+    "scholarship_publications": 202493,
     "scholarship_by_source": {
       "swisscovery_law": 103224,
       "helveticat_law": 37345,
       "zora_law": 14188,
-      "boris_law": 7678,
+      "boris_law": 7698,
       "unige_law": 6573,
       "alexandria_law": 5697,
       "erara_law": 5577,
-      "edoc_unibas_law": 3640,
+      "edoc_unibas_law": 3661,
       "zhaw_digitalcollection": 3152,
       "e_periodica_polsci": 3098,
       "e_periodica_law": 3041,
-      "libra_unine": 2035,
-      "eth_research_collection": 1835,
-      "e_periodica_pubadmin": 857,
+      "libra_unine": 2041,
+      "eth_research_collection": 1844,
+      "e_periodica_pubadmin": 858,
       "unifr_law": 795,
-      "openlegalcommentary": 599,
+      "openlegalcommentary": 600,
       "fhnw_irf": 533,
       "onlinekommentar": 399,
-      "lory_unilu_law": 306,
-      "sui_generis": 299,
-      "medialex": 285,
+      "lory_unilu_law": 307,
+      "sui_generis": 300,
+      "medialex": 288,
       "eizpublishing": 283,
       "leges": 210,
       "ex_ante": 195,
@@ -4068,31 +4068,31 @@
       "anci_ch": 100,
       "cognitio": 58,
       "cfs": 52,
-      "leoh": 47,
+      "leoh": 48,
       "fernuni_law": 39,
       "repositorium_ch": 32,
       "usi_law": 8
     },
     "scholarship_by_type": {
-      "book": 102355,
-      "article": 56732,
-      "dissertation": 38105,
+      "book": 102356,
+      "article": 56791,
+      "dissertation": 38107,
       "serial": 3098,
-      "commentary": 1126,
+      "commentary": 1127,
       "report": 683,
-      "working_paper": 205,
+      "working_paper": 206,
       "guidance": 70,
       "reference_article": 40,
       "chapter": 11,
       "bachelor_thesis": 4
     },
-    "citation_edges": 9906851,
-    "statute_edges": 12547354
+    "citation_edges": 9906931,
+    "statute_edges": 12547431
   },
   "interesting_stats": {
     "most_cited_decision": {
       "docket": "125 V 351",
-      "citation_count": 109164,
+      "citation_count": 109166,
       "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
     },
     "most_cited_statute": {
@@ -4110,17 +4110,17 @@
       "de_pct": 45.2,
       "fr_pct": 46.8,
       "it_pct": 8.0,
-      "total": 1043467
+      "total": 1043473
     },
     "regeste_coverage": {
       "pct": 37.5,
       "with_regeste": 393620,
-      "total": 1049744
+      "total": 1049750
     },
     "graph_size": {
-      "decision_edges": 9251209,
-      "statute_edges": 12547354,
-      "total": 21798563
+      "decision_edges": 9282486,
+      "statute_edges": 12547431,
+      "total": 21829917
     },
     "echr_switzerland": {
       "total": 1540,
@@ -4137,19 +4137,19 @@
     "top_5_decisions": [
       {
         "docket": "125 V 351",
-        "citation_count": 109164,
+        "citation_count": 109166,
         "regeste_excerpt": "Regeste\n Art. 4 BV; Art. 108 Abs. 1 lit. b UVG; Art. 40 BZP in Verbindung mit Art. 19 VwVG; Art. 95 Abs. 2 in Verbindung mit Art. 113 und 132 OG: Beweiswürdigun",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
       },
       {
         "docket": "122 V 157",
-        "citation_count": 57094,
+        "citation_count": 57095,
         "regeste_excerpt": "Regeste\n Art. 4 BV, Art. 6 Ziff. 1 EMRK. - Art. 4 BV und Art. 6 Ziff. 1 EMRK umfassen keinen formellen Anspruch auf Beizug versicherungsexterner medizinischer G",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_122 V 157"
       },
       {
         "docket": "134 V 231",
-        "citation_count": 39232,
+        "citation_count": 39233,
         "regeste_excerpt": "Regeste\n Art. 6 Abs. 1 UVG; Beweiswert diagnostischer Methoden; funktionelle Magnetresonanztomographie; Schleudertrauma. Eine medizinisch-diagnostische Methode ",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_134 V 231"
       },
@@ -4185,7 +4185,7 @@
       {
         "law_code": "BGG",
         "article": "42",
-        "ref_count": 98039
+        "ref_count": 98043
       },
       {
         "law_code": "BGG",
@@ -5006,7 +5006,10 @@
     "by_canton": {
       "BS": 5
     },
-    "corpus": {},
+    "corpus": {
+      "citation_edges": 80,
+      "statute_edges": 77
+    },
     "previous_generated_at": "2026-12-12T22:32:23.966830+00:00"
   }
 }
