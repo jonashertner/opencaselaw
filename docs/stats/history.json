@@ -1,7 +1,7 @@
 {
 "schema": "opencaselaw.stats_history.v1",
 "note": "One point per day, taken from the committed docs/stats.json of that day. Seeded from git history on 2026-09-17; a nightly appender is proposed (see docs/proposals/stats-dashboard.md). null = not computed that day.",
-"generated_at": "2026-12-14T22:28:46+00:00",
+"generated_at": "2026-12-15T13:40:36+00:00",
 "series": [
 {
 "date": "2026-05-01",
@@ -2906,6 +2906,19 @@
 "date": "2026-12-14",
 "total": 1049831,
 "unique": 920254,
+"duplicates": 129577,
+"courts": 137,
+"federal_laws": 5548,
+"cantonal_laws": 18806,
+"scholarship": 202493,
+"commentaries": 1809,
+"citation_edges": 9908340,
+"statute_edges": 12548326
+},
+{
+"date": "2026-12-15",
+"total": 1049882,
+"unique": 920305,
 "duplicates": 129577,
 "courts": 137,
 "federal_laws": 5548,
