@@ -1,9 +1,9 @@
 {
-  "total": 1049882,
-  "source_representations": 1049882,
+  "total": 1049964,
+  "source_representations": 1049964,
   "representation_method_version": "2026-07-23.1",
-  "unique_decisions": 920305,
-  "unique_decisions_lower_bound": 920253,
+  "unique_decisions": 920387,
+  "unique_decisions_lower_bound": 920335,
   "duplicate_representations": 129577,
   "unique_decisions_status": "current",
   "duplicates_by_court": {
@@ -19,10 +19,10 @@
     {
       "court": "bger",
       "canton": "CH",
-      "count": 195267,
+      "count": 195344,
       "earliest": "1996-01-19",
       "latest": "2026-12-07",
-      "last_scraped": "2026-12-14T11:01:47.706371+00:00",
+      "last_scraped": "2026-12-15T12:02:06.335738+00:00",
       "languages": [
         "de",
         "fr",
@@ -259,6 +259,18 @@
       ]
     },
     {
+      "court": "ecthr_chamber",
+      "canton": "CE",
+      "count": 7670,
+      "earliest": "1960-11-14",
+      "latest": "2026-12-15",
+      "last_scraped": "2026-12-15T14:11:13.108084+00:00",
+      "languages": [
+        "fr",
+        "en"
+      ]
+    },
+    {
       "court": "sg_versicherungsgericht",
       "canton": "SG",
       "count": 7670,
@@ -267,18 +279,6 @@
       "last_scraped": "2026-12-04T01:21:21.843185+00:00",
       "languages": [
         "de"
-      ]
-    },
-    {
-      "court": "ecthr_chamber",
-      "canton": "CE",
-      "count": 7666,
-      "earliest": "1960-11-14",
-      "latest": "2026-12-10",
-      "last_scraped": "2026-12-10T14:04:52.217377+00:00",
-      "languages": [
-        "fr",
-        "en"
       ]
     },
     {
@@ -1038,10 +1038,10 @@
     {
       "court": "ecthr_chamber",
       "canton": "CH",
-      "count": 167,
+      "count": 168,
       "earliest": "1979-12-04",
-      "latest": "2026-11-05",
-      "last_scraped": "2026-11-05T14:02:52.488104+00:00",
+      "latest": "2026-12-15",
+      "last_scraped": "2026-12-15T14:11:07.116901+00:00",
       "languages": [
         "fr",
         "en"
@@ -1798,8 +1798,8 @@
   ],
   "federal_seats": {
     "bger": {
-      "LU": 37020,
-      "VD": 158247
+      "LU": 37024,
+      "VD": 158320
     },
     "bge": {
       "LU": 3306,
@@ -1967,10 +1967,10 @@
     {
       "canton": "CE",
       "name": "CE",
-      "count": 8164,
+      "count": 8168,
       "court_count": 2,
       "earliest": "1960-11-14",
-      "latest": "2026-12-10",
+      "latest": "2026-12-15",
       "languages": [
         "fr",
         "en"
@@ -2153,10 +2153,10 @@
     }
   ],
   "by_language": {
-    "fr": 487899,
-    "de": 471956,
-    "it": 83750,
-    "en": 6277
+    "fr": 487922,
+    "de": 471993,
+    "it": 83768,
+    "en": 6281
   },
   "by_year": {
     "1875": 153,
@@ -2308,40 +2308,42 @@
     "2021": 50063,
     "2022": 49561,
     "2023": 48847,
-    "2024": 49531,
-    "2025": 49643,
-    "2026": 34997
+    "2024": 49539,
+    "2025": 49669,
+    "2026": 35045
   },
   "recent_daily": {
     "2026-11-16": 89,
-    "2026-11-17": 135,
-    "2026-11-18": 95,
-    "2026-11-19": 101,
+    "2026-11-17": 137,
+    "2026-11-18": 97,
+    "2026-11-19": 103,
     "2026-11-20": 56,
     "2026-11-23": 86,
-    "2026-11-24": 69,
-    "2026-11-25": 54,
-    "2026-11-26": 43,
-    "2026-11-27": 27,
-    "2026-11-30": 32,
-    "2026-12-01": 17,
-    "2026-12-02": 12,
-    "2026-12-03": 12,
+    "2026-11-24": 70,
+    "2026-11-25": 59,
+    "2026-11-26": 47,
+    "2026-11-27": 28,
+    "2026-11-30": 35,
+    "2026-12-01": 20,
+    "2026-12-02": 13,
+    "2026-12-03": 14,
+    "2026-12-04": 1,
     "2026-12-07": 2,
     "2026-12-08": 4,
     "2026-12-10": 2,
-    "2026-12-11": 1
+    "2026-12-11": 1,
+    "2026-12-15": 5
   },
   "date_range": {
     "earliest": "1875-01-01",
-    "latest": "2026-12-11"
+    "latest": "2026-12-15"
   },
   "court_count": 137,
   "top_courts": [
     {
       "court": "bger",
       "canton": "CH",
-      "count": 195267
+      "count": 195344
     },
     {
       "court": "ge_gerichte",
@@ -2539,12 +2541,12 @@
     "2022": -1.0,
     "2023": -1.4,
     "2024": 1.4,
-    "2025": 0.2,
-    "2026": -29.5
+    "2025": 0.3,
+    "2026": -29.4
   },
   "federal_vs_cantonal": {
-    "federal": 366756,
-    "cantonal": 683126
+    "federal": 366834,
+    "cantonal": 683130
   },
   "language_by_year": {
     "2005": {
@@ -2662,22 +2664,22 @@
       "it": 2208
     },
     "2024": {
-      "de": 20859,
+      "de": 20861,
       "en": 367,
-      "fr": 26252,
-      "it": 2053
+      "fr": 26255,
+      "it": 2056
     },
     "2025": {
-      "de": 22121,
+      "de": 22131,
       "en": 379,
-      "fr": 25337,
-      "it": 1806
+      "fr": 25343,
+      "it": 1816
     },
     "2026": {
-      "de": 17513,
-      "en": 309,
-      "fr": 15967,
-      "it": 1208
+      "de": 17538,
+      "en": 313,
+      "fr": 15981,
+      "it": 1213
     }
   },
   "by_month": {
@@ -2690,24 +2692,24 @@
     "2024-06": 4539,
     "2024-07": 3813,
     "2024-08": 3743,
-    "2024-09": 3980,
-    "2024-10": 4303,
+    "2024-09": 3981,
+    "2024-10": 4308,
     "2024-11": 4354,
-    "2024-12": 4097,
-    "2025-01": 4028,
+    "2024-12": 4099,
+    "2025-01": 4032,
     "2025-02": 3958,
-    "2025-03": 4450,
-    "2025-04": 3924,
-    "2025-05": 4152,
-    "2025-06": 4603,
+    "2025-03": 4452,
+    "2025-04": 3929,
+    "2025-05": 4155,
+    "2025-06": 4604,
     "2025-07": 3779,
     "2025-08": 3790,
-    "2025-09": 4420,
-    "2025-10": 4444,
-    "2025-11": 4142,
-    "2025-12": 3953,
-    "2026-01": 3256,
-    "2026-02": 3459,
+    "2025-09": 4421,
+    "2025-10": 4447,
+    "2025-11": 4143,
+    "2025-12": 3959,
+    "2026-01": 3263,
+    "2026-02": 3460,
     "2026-03": 4109,
     "2026-04": 3387,
     "2026-05": 3247,
@@ -2715,11 +2717,11 @@
     "2026-07": 3027,
     "2026-08": 3042,
     "2026-09": 3313,
-    "2026-10": 2559,
-    "2026-11": 1750,
-    "2026-12": 50
+    "2026-10": 2561,
+    "2026-11": 1776,
+    "2026-12": 62
   },
-  "generated_at": "2026-12-15T13:06:17.835194+00:00",
+  "generated_at": "2026-12-15T20:56:03.662370+00:00",
   "scraper_health": {
     "run_at": "2026-12-15T02:39:54.586496+00:00",
     "run_duration_s": 5933.5,
@@ -4085,19 +4087,19 @@
       "chapter": 11,
       "bachelor_thesis": 4
     },
-    "citation_edges": 9908340,
-    "statute_edges": 12548326
+    "citation_edges": 9910174,
+    "statute_edges": 12550269
   },
   "interesting_stats": {
     "most_cited_decision": {
       "docket": "125 V 351",
-      "citation_count": 109168,
+      "citation_count": 109183,
       "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
     },
     "most_cited_statute": {
       "law_code": "LTF",
       "article": "100",
-      "ref_count": 197206
+      "ref_count": 197233
     },
     "oldest_decision": {
       "docket": "1_I_3",
@@ -4109,46 +4111,46 @@
       "de_pct": 45.2,
       "fr_pct": 46.8,
       "it_pct": 8.0,
-      "total": 1043554
+      "total": 1043683
     },
     "regeste_coverage": {
       "pct": 37.5,
-      "with_regeste": 393620,
-      "total": 1049831
+      "with_regeste": 393628,
+      "total": 1049964
     },
     "graph_size": {
-      "decision_edges": 9252852,
-      "statute_edges": 12548326,
-      "total": 21801178
+      "decision_edges": 9285765,
+      "statute_edges": 12550269,
+      "total": 21836034
     },
     "echr_switzerland": {
-      "total": 1540,
+      "total": 1541,
       "grand_chamber": 19,
-      "in_2026": 42,
-      "ecthr_corpus_total": 9704,
+      "in_2026": 43,
+      "ecthr_corpus_total": 9709,
       "most_recent": {
-        "decision_date": "2026-11-12",
-        "docket": "20261112_45008_22",
-        "regeste_excerpt": "Urteilskopf\n 45008/22 Roux c. Suisse\nArrêt no. 45008/22, 12 novembre 2026\n \nRegeste\n Diese Zusammenfassung existiert nur auf Französisch. \n ",
-        "url": "https://mcp.opencaselaw.ch/entscheid/bge_egmr_20261112_45008_22"
+        "decision_date": "2026-12-15",
+        "docket": "5590/23_20261215",
+        "regeste_excerpt": "No violation of Article 8 - Right to respect for private and family life (Article 8 - Positive obligations;Article 8-1 - Respect for family ",
+        "url": "https://mcp.opencaselaw.ch/entscheid/ecthr_chamber_5590_23_20261215"
       }
     },
     "top_5_decisions": [
       {
         "docket": "125 V 351",
-        "citation_count": 109168,
+        "citation_count": 109183,
         "regeste_excerpt": "Regeste\n Art. 4 BV; Art. 108 Abs. 1 lit. b UVG; Art. 40 BZP in Verbindung mit Art. 19 VwVG; Art. 95 Abs. 2 in Verbindung mit Art. 113 und 132 OG: Beweiswürdigun",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
       },
       {
         "docket": "122 V 157",
-        "citation_count": 57095,
+        "citation_count": 57099,
         "regeste_excerpt": "Regeste\n Art. 4 BV, Art. 6 Ziff. 1 EMRK. - Art. 4 BV und Art. 6 Ziff. 1 EMRK umfassen keinen formellen Anspruch auf Beizug versicherungsexterner medizinischer G",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_122 V 157"
       },
       {
         "docket": "134 V 231",
-        "citation_count": 39235,
+        "citation_count": 39244,
         "regeste_excerpt": "Regeste\n Art. 6 Abs. 1 UVG; Beweiswert diagnostischer Methoden; funktionelle Magnetresonanztomographie; Schleudertrauma. Eine medizinisch-diagnostische Methode ",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_134 V 231"
       },
@@ -4169,45 +4171,45 @@
       {
         "law_code": "LTF",
         "article": "100",
-        "ref_count": 197206
+        "ref_count": 197233
       },
       {
         "law_code": "LTF",
         "article": "113",
-        "ref_count": 120539
+        "ref_count": 120554
       },
       {
         "law_code": "LTF",
         "article": "42",
-        "ref_count": 109080
+        "ref_count": 109086
       },
       {
         "law_code": "BGG",
         "article": "42",
-        "ref_count": 98069
+        "ref_count": 98107
       },
       {
         "law_code": "BGG",
         "article": "66",
-        "ref_count": 61571
+        "ref_count": 61594
       }
     ],
     "materialien_coverage": {
-      "total_documents": 43897,
-      "paragraphs": 5546244,
+      "total_documents": 43918,
+      "paragraphs": 5546826,
       "article_links": 33423,
       "by_language": {
-        "de": 17838,
-        "fr": 17745,
-        "it": 8314
+        "de": 17845,
+        "fr": 17752,
+        "it": 8321
       },
       "by_doc_type": {
         "bericht_bundesrat": 4518,
-        "bericht_kommission": 4943,
+        "bericht_kommission": 4946,
         "botschaft": 26265,
-        "erlassentwurf": 1989,
+        "erlassentwurf": 1992,
         "stellungnahme_bundesrat": 1858,
-        "vernehmlassung_eroeffnung": 4324
+        "vernehmlassung_eroeffnung": 4339
       },
       "year_range": {
         "from": 1850,
@@ -4381,7 +4383,7 @@
         "earliest": "1908-11-08",
         "latest": "2026-11-30",
         "span_years": 118,
-        "decision_count": 172513
+        "decision_count": 172538
       },
       {
         "court": "ch_vb",
@@ -4708,12 +4710,44 @@
         "summary": "Mietvertrag,"
       },
       {
+        "decision_id": "bger_5A_566_2026",
+        "docket": "5A_566/2026",
+        "date": "2026-12-04",
+        "court": "bger",
+        "language": "de",
+        "summary": "Anerkennung eines ausländischen Urteils (alleinige elterliche Sorge),"
+      },
+      {
+        "decision_id": "bger_7B_1569_2026",
+        "docket": "7B_1569/2026",
+        "date": "2026-12-03",
+        "court": "bger",
+        "language": "de",
+        "summary": "Verlängerung Ersatzmassnahmen,"
+      },
+      {
+        "decision_id": "bger_1C_412_2025",
+        "docket": "1C_412/2025",
+        "date": "2026-12-03",
+        "court": "bger",
+        "language": "de",
+        "summary": "Baubewilligung; Neubau einer Mobilfunkanlage,"
+      },
+      {
         "decision_id": "bger_8C_531_2026",
         "docket": "8C_531/2026",
         "date": "2026-12-02",
         "court": "bger",
         "language": "de",
         "summary": "Sozialhilfe,"
+      },
+      {
+        "decision_id": "bger_5F_73_2026",
+        "docket": "5F_73/2026",
+        "date": "2026-12-02",
+        "court": "bger",
+        "language": "de",
+        "summary": "Revisionsgesuch gegen das Urteil des Schweizerischen Bundesgerichts 5A_288/2026 vom 12. Oktober 2026."
       },
       {
         "decision_id": "bger_5A_944_2026",
@@ -4746,41 +4780,45 @@
         "court": "bger",
         "language": "de",
         "summary": "Rechtsverzögerung / Rechtsverweigerung,"
-      },
-      {
-        "decision_id": "bger_2C_743_2026",
-        "docket": "2C_743/2026",
-        "date": "2026-12-01",
-        "court": "bger",
-        "language": "de",
-        "summary": "Familiennachzug, Rechtsverzögerungs"
-      },
-      {
-        "decision_id": "bger_9C_753_2026",
-        "docket": "9C_753/2026",
-        "date": "2026-11-30",
-        "court": "bger",
-        "language": "de",
-        "summary": "Mehrwertsteuer, Steuerperioden 2016 - 2020,"
-      },
-      {
-        "decision_id": "bger_7B_1433_2026",
-        "docket": "7B_1433/2026",
-        "date": "2026-11-30",
-        "court": "bger",
-        "language": "fr",
-        "summary": "Prolongation de la détention provisoire,"
-      },
-      {
-        "decision_id": "bger_7B_1358_2026",
-        "docket": "7B_1358/2026",
-        "date": "2026-11-30",
-        "court": "bger",
-        "language": "fr",
-        "summary": "Irrecevabilité du"
       }
     ],
     "cantonal": [
+      {
+        "decision_id": "ecthr_chamber_54409_21_20261215",
+        "docket": "54409/21_20261215",
+        "date": "2026-12-15",
+        "court": "ecthr_chamber",
+        "language": "en",
+        "summary": "Preliminary objection joined to merits and dismissed (Art. 35) Admissibility criteria;(Art. 35-1) Exhaustion of domestic remedies;Violation of Article 14+3 - Prohibition of discrimination (Article 14 - Discrimination) (…",
+        "canton": "CE"
+      },
+      {
+        "decision_id": "ecthr_chamber_51324_16_20261215",
+        "docket": "51324/16_20261215",
+        "date": "2026-12-15",
+        "court": "ecthr_chamber",
+        "language": "en",
+        "summary": "Violation of Article 6 - Right to a fair trial (Article 6 - Criminal proceedings;Article 6-1 - Fair hearing);Violation of Article 18+6-1 - Limitation on use of restrictions on rights (Article 18 - Restrictions for unaut…",
+        "canton": "CE"
+      },
+      {
+        "decision_id": "ecthr_chamber_42707_18_20261215",
+        "docket": "42707/18_20261215",
+        "date": "2026-12-15",
+        "court": "ecthr_chamber",
+        "language": "fr",
+        "summary": "Violation de l'article 3 du Protocole n° 1 - Droit à des élections libres - {général} (Article 3 du Protocole n° 1 - Libre expression de l'opinion du peuple);Dommage matériel et préjudice moral - réparation (Article 41…",
+        "canton": "CE"
+      },
+      {
+        "decision_id": "ecthr_chamber_17469_24_20261215",
+        "docket": "17469/24_20261215",
+        "date": "2026-12-15",
+        "court": "ecthr_chamber",
+        "language": "en",
+        "summary": "No violation of Article 7 - No punishment without law (Article 7-1 - Nulla poena sine lege);Violation of Article 14+5 - Prohibition of discrimination (Article 14 - Discrimination) (Article 5 - Right to liberty and secur…",
+        "canton": "CE"
+      },
       {
         "decision_id": "ecthr_chamber_38496_21_20261210",
         "docket": "38496/21_20261210",
@@ -4833,42 +4871,6 @@
         "court": "ecthr_chamber",
         "language": "fr",
         "summary": "Non-violation de l'article 6 - Droit à un procès équitable (Article 6 - Procédure pénale;Article 6-1 - Procès équitable); No violation: 6;6-1; [EGMR / CourEDH / CorteEDU; Art. 6 EMRK / CEDH / CEDU]",
-        "canton": "CE"
-      },
-      {
-        "decision_id": "ecthr_chamber_59984_21_20261203",
-        "docket": "59984/21_20261203",
-        "date": "2026-12-03",
-        "court": "ecthr_chamber",
-        "language": "fr",
-        "summary": "Violation de l'article 10 - Liberté d'expression - {général} (Article 10-1 - Liberté d'expression);Dommage matériel - demande rejetée (Article 41 - Dommage matériel;Satisfaction équitable);Préjudice moral - réparation (…",
-        "canton": "CE"
-      },
-      {
-        "decision_id": "ecthr_chamber_53610_19_20261203",
-        "docket": "53610/19_20261203",
-        "date": "2026-12-03",
-        "court": "ecthr_chamber",
-        "language": "en",
-        "summary": "Preliminary objection joined to merits and dismissed (Art. 35) Admissibility criteria;(Art. 35-1) Exhaustion of domestic remedies;Violation of Article 1 of Protocol No. 1 - Protection of property (Article 1 para. 1 of P…",
-        "canton": "CE"
-      },
-      {
-        "decision_id": "ecthr_chamber_25947_23_20261203",
-        "docket": "25947/23_20261203",
-        "date": "2026-12-03",
-        "court": "ecthr_chamber",
-        "language": "en",
-        "summary": "Remainder inadmissible (Art. 35) Admissibility criteria;(Art. 35-1) Exhaustion of domestic remedies;No violation of Article 11 - Freedom of assembly and association;No violation of Article 14+11-1 - Prohibition of discr…",
-        "canton": "CE"
-      },
-      {
-        "decision_id": "ecthr_chamber_24143_20_20261203",
-        "docket": "24143/20_20261203",
-        "date": "2026-12-03",
-        "court": "ecthr_chamber",
-        "language": "en",
-        "summary": "Violation of Article 3 - Prohibition of torture (Article 3 - Degrading treatment) (Substantive aspect);Non-pecuniary damage - award (Article 41 - Non-pecuniary damage;Just satisfaction); Violation: 3; [EGMR / CourEDH /…",
         "canton": "CE"
       }
     ]
@@ -4996,14 +4998,16 @@
     }
   ],
   "delta": {
-    "total": 51,
+    "total": 133,
     "by_court": {
+      "bger": 35,
       "ge_gerichte": 25,
       "bvger": 10,
       "vd_gerichte": 14,
       "ti_gerichte": 12,
       "zh_sozialversicherungsgericht": 18,
       "fr_gerichte": 1,
+      "ecthr_chamber": 5,
       "ag_strafgericht": 9,
       "ag_zivilgericht": 1,
       "ag_verwaltungsgericht": 1,
@@ -5016,9 +5020,13 @@
       "TI": 12,
       "FR": 1,
       "AG": 11,
+      "CE": 4,
       "ZG": 2
     },
-    "corpus": {},
+    "corpus": {
+      "citation_edges": 1834,
+      "statute_edges": 1943
+    },
     "previous_generated_at": "2026-12-14T22:23:02.563412+00:00"
   }
 }
