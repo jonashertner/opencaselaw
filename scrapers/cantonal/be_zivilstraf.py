@@ -12,6 +12,7 @@ Source: https://www.zsg-entscheide.apps.be.ch/tribunapublikation
 """
 from __future__ import annotations
 
+import os
 from datetime import date
 
 import source_dates
@@ -27,6 +28,10 @@ class BEZivilStrafScraper(TribunaBaseScraper):
     CANTON = "BE"
     COURT_CODE_STR = "be_zivilstraf"
     BASE_URL = "https://www.zsg-entscheide.apps.be.ch/tribunapublikation"
+    # The be.ch hosts stopped answering TCP from the Hetzner IP on 2026-12-12
+    # (connect timeout; fine from the Mac and via the SOCKS tunnel). Like
+    # TI_PROXY / NE_PROXY; if empty, BaseScraper falls back to SCRAPER_PROXY.
+    PROXY = os.environ.get("BE_PROXY", "")
     COURT_FILTERS = ["OG", "BM", "BJS", "EO", "O", "WSG"]
     LOCALE = "de"
     REQUEST_DELAY = 2.5

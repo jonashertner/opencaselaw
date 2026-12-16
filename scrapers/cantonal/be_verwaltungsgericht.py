@@ -15,6 +15,7 @@ is therefore date-windowed by year (DATE_WINDOW_FIELD); see base_tribuna.
 """
 from __future__ import annotations
 
+import os
 from scrapers.cantonal.base_tribuna import TribunaBaseScraper
 
 
@@ -22,6 +23,10 @@ class BEVerwaltungsgerichtScraper(TribunaBaseScraper):
     CANTON = "BE"
     COURT_CODE_STR = "be_verwaltungsgericht"
     BASE_URL = "https://www.vg-urteile.apps.be.ch/tribunapublikation"
+    # The be.ch hosts stopped answering TCP from the Hetzner IP on 2026-12-12
+    # (connect timeout; fine from the Mac and via the SOCKS tunnel). Like
+    # TI_PROXY / NE_PROXY; if empty, BaseScraper falls back to SCRAPER_PROXY.
+    PROXY = os.environ.get("BE_PROXY", "")
     COURT_FILTER = "VG"  # Verwaltungsgericht
     LOCALE = "de"
     REQUEST_DELAY = 4.0  # Increased from 2.5 to avoid 503 rate limit

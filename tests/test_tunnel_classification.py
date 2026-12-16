@@ -26,6 +26,37 @@ def test_tunnel_dependent_set_covers_the_blocked_courts():
     assert "zh_gerichte" not in r.TUNNEL_DEPENDENT
 
 
+BE_TUNNEL_SCRAPERS = (
+    "be_anwaltsaufsicht", "be_bvd", "be_direktionen", "be_steuerrekurs",
+    "be_verwaltungsgericht", "be_zivilstraf",
+)
+
+
+def test_bern_scrapers_route_through_the_tunnel():
+    # Every be.ch host stopped answering TCP from the Hetzner IP on 2026-12-12.
+    assert set(BE_TUNNEL_SCRAPERS) <= r.TUNNEL_DEPENDENT
+    # The late run retries them only after a failed nightly run.
+    for court in BE_TUNNEL_SCRAPERS:
+        assert r.RETRY_ONLY_IF_EARLIER_FAILED[court] == ("scraper_health.json", "nightly")
+
+
+def test_bern_scrapers_read_be_proxy(monkeypatch):
+    import importlib
+
+    monkeypatch.setenv("BE_PROXY", "socks5h://127.0.0.1:1080")
+    for court in BE_TUNNEL_SCRAPERS:
+        mod = importlib.reload(importlib.import_module(f"scrapers.cantonal.{court}"))
+        classes = [c for c in vars(mod).values()
+                   if isinstance(c, type) and c.__module__ == mod.__name__
+                   and c.__name__.endswith("Scraper")]
+        assert classes, court
+        for cls in classes:
+            assert cls.PROXY == "socks5h://127.0.0.1:1080", (court, cls.__name__)
+    monkeypatch.delenv("BE_PROXY")
+    for court in BE_TUNNEL_SCRAPERS:
+        importlib.reload(importlib.import_module(f"scrapers.cantonal.{court}"))
+
+
 def test_tunnel_down_on_closed_port():
     assert r._socks_tunnel_up(port=65000) is False
 

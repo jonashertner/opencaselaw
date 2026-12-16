@@ -87,7 +87,7 @@ TOLERATED_PARTIAL_SOURCES = {
 }
 # These scrapers egress through the Mac mini reverse-SOCKS tunnel, which
 # sleeps when the laptop sleeps (JU/NE/TI portals block Hetzner at TCP,
-# sentenze.ti.ch since 2026-10-22;
+# sentenze.ti.ch since 2026-10-22; every be.ch host since 2026-12-12;
 # search.bger.ch Incapsula-blocks the Hetzner IP since 2026-06-29, so
 # BGer/BGE discovery is proxied too). Failures during the 01:00 UTC
 # window are normal; the late-scrapers timer at 10:00 UTC retries once
@@ -99,6 +99,12 @@ TUNNEL_DEPENDENT_SOURCES = {
     "ne_gerichte",
     "ne_jurisprudence_adm",
     "ti_gerichte",
+    "be_anwaltsaufsicht",
+    "be_bvd",
+    "be_direktionen",
+    "be_steuerrekurs",
+    "be_verwaltungsgericht",
+    "be_zivilstraf",
 }
 
 # Scrapers that run on their OWN systemd timer rather than through

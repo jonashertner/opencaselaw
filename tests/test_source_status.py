@@ -50,9 +50,11 @@ def test_schedules_are_read_from_the_code_that_decides_them():
     assert _kinds("ecthr") == ["own_timer"]
     assert FACTS["schedule"]["ecthr"][0]["when"] == [{"cadence": "daily", "time": "14:00"}]
     # be_steuerrekurs sat in SKIP_BY_DEFAULT (never ran) until its court-filter
-    # fix of 2026-11-08; it and be_bvd now run nightly.
-    assert _kinds("be_steuerrekurs") == ["nightly"]
-    assert _kinds("be_bvd") == ["nightly"]
+    # fix of 2026-11-08; it and be_bvd now run nightly. Since be.ch blocked the
+    # Hetzner IP (2026-12-12) they go via the tunnel, and the late run retries
+    # a failed night.
+    assert _kinds("be_steuerrekurs") == ["nightly", "late"]
+    assert _kinds("be_bvd") == ["nightly", "late"]
     assert FACTS["schedule"]["vd_gerichte"][0]["when"] == [{"cadence": "daily", "time": "01:00"}]
 
 

@@ -27,6 +27,7 @@ copies of GSI/GEF, BKD and DIJ/JGK rulings under that court code.
 from __future__ import annotations
 
 import logging
+import os
 import re
 from datetime import date, datetime, timezone
 from typing import Iterator
@@ -152,6 +153,10 @@ class BEDirektionenScraper(BaseScraper):
 
     REQUEST_DELAY = 10.0  # robots Crawl-delay:10
     TIMEOUT = 120
+    # The be.ch hosts stopped answering TCP from the Hetzner IP on 2026-12-12
+    # (connect timeout; fine from the Mac and via the SOCKS tunnel). Like
+    # TI_PROXY / NE_PROXY; if empty, BaseScraper falls back to SCRAPER_PROXY.
+    PROXY = os.environ.get("BE_PROXY", "")
 
     @property
     def court_code(self) -> str:

@@ -28,6 +28,7 @@ Source: https://www.bvd-entscheide.apps.be.ch/
 """
 from __future__ import annotations
 
+import os
 from scrapers.cantonal.base_tribuna import TribunaBaseScraper
 
 
@@ -35,6 +36,10 @@ class BEBvdScraper(TribunaBaseScraper):
     CANTON = "BE"
     COURT_CODE_STR = "be_bvd"
     BASE_URL = "https://www.bvd-entscheide.apps.be.ch"
+    # The be.ch hosts stopped answering TCP from the Hetzner IP on 2026-12-12
+    # (connect timeout; fine from the Mac and via the SOCKS tunnel). Like
+    # TI_PROXY / NE_PROXY; if empty, BaseScraper falls back to SCRAPER_PROXY.
+    PROXY = os.environ.get("BE_PROXY", "")
     TRIBUNA_PATH = "tribunavtplus"
     COURT_FILTER = "TRI"           # what the portal's own search sends (see above)
     LOCALE = "de"

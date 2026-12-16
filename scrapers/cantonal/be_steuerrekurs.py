@@ -23,6 +23,7 @@ Source: https://www.strk-entscheide.apps.be.ch/tribunapublikation
 """
 from __future__ import annotations
 
+import os
 from scrapers.cantonal.base_tribuna import TribunaBaseScraper
 
 
@@ -30,6 +31,10 @@ class BESteuerrekursScraper(TribunaBaseScraper):
     CANTON = "BE"
     COURT_CODE_STR = "be_steuerrekurs"
     BASE_URL = "https://www.strk-entscheide.apps.be.ch/tribunapublikation"
+    # The be.ch hosts stopped answering TCP from the Hetzner IP on 2026-12-12
+    # (connect timeout; fine from the Mac and via the SOCKS tunnel). Like
+    # TI_PROXY / NE_PROXY; if empty, BaseScraper falls back to SCRAPER_PROXY.
+    PROXY = os.environ.get("BE_PROXY", "")
     COURT_FILTER = "StRK"  # case-sensitive; "STRK" answers //OK[0]
     LOCALE = "de"
     REQUEST_DELAY = 2.5

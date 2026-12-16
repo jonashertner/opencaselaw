@@ -106,7 +106,8 @@ SKIP_BY_DEFAULT: set[str] = {
 
 # Scrapers that route through the Mac reverse-SOCKS tunnel (127.0.0.1:1080) via
 # BGER_PROXY / JU_PROXY / NE_PROXY / TI_PROXY because their portals block the
-# Hetzner IP (sentenze.ti.ch since 2026-10-22).
+# Hetzner IP (sentenze.ti.ch since 2026-10-22). The Bern scrapers go via
+# BE_PROXY: every be.ch host stopped answering TCP from Hetzner on 2026-12-12.
 # When the tunnel is down (the Mac is asleep at the 01:00 UTC scrape) the portal
 # is unreachable through no fault of the scraper, producing a burst of
 # discovery-phase connection failures. That must read as "skipped (tunnel down)",
@@ -115,6 +116,8 @@ SKIP_BY_DEFAULT: set[str] = {
 TUNNEL_DEPENDENT: set[str] = {
     "bger", "bge", "ju_gerichte", "ne_gerichte", "ne_jurisprudence_adm",
     "ti_gerichte",
+    "be_anwaltsaufsicht", "be_bvd", "be_direktionen", "be_steuerrekurs",
+    "be_verwaltungsgericht", "be_zivilstraf",
 }
 
 
@@ -128,9 +131,18 @@ TUNNEL_DEPENDENT: set[str] = {
 #         repeated in full at 10:20). The hourly poller reads the day's
 #         Neuheiten page from 05:00 to 16:00 UTC and fetches what is new, so
 #         a second full walk the same morning finds nothing the poller does not.
+#   be_*  the 01:00 nightly run; the late run only catches up a night the
+#         tunnel was down or the portal failed (be_verwaltungsgericht takes
+#         ~40 min, so a daily second pass would double the load for nothing).
 RETRY_ONLY_IF_EARLIER_FAILED: dict[str, tuple[str, str]] = {
     "bge": ("scraper_health_federal.json", "federal"),
     "bger": ("scraper_health.json", "nightly"),
+    "be_anwaltsaufsicht": ("scraper_health.json", "nightly"),
+    "be_bvd": ("scraper_health.json", "nightly"),
+    "be_direktionen": ("scraper_health.json", "nightly"),
+    "be_steuerrekurs": ("scraper_health.json", "nightly"),
+    "be_verwaltungsgericht": ("scraper_health.json", "nightly"),
+    "be_zivilstraf": ("scraper_health.json", "nightly"),
 }
 
 
