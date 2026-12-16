@@ -5,9 +5,38 @@
     <link>https://opencaselaw.ch/feeds/it.xml</link>
     <description>Latest published Swiss court decisions in Italiano.</description>
     <language>de-CH</language>
-    <lastBuildDate>Tue, 15 Dec 2026 23:14:50 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 14:39:16 +0000</lastBuildDate>
     <generator>OpenCaseLaw publish.py</generator>
     <atom:link href="https://opencaselaw.ch/feeds/it.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Bundesgericht 8C_730/2026 vom 2026-11-18</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bger_8C_730_2026</link>
+      <description>Bundesgericht
+
+Tribunal fédéral
+
+Tribunale federale
+
+Tribunal federal
+
+8C_730/2026
+
+Sentenza del 18 novembre 2026
+
+IV Corte di diritto pubblico
+
+Composizione
+
+Giudice federale Viscione, Presidente,
+
+Cancelliere Colombi.
+
+Partecipanti al procedimento
+…</description>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BGer:2026:8C_730.2026</guid>
+      <category>bger</category>
+    </item>
     <item>
       <title>Bundesgericht 7B_903/2026 vom 2026-11-26</title>
       <link>https://mcp.opencaselaw.ch/entscheid/bger_7B_903_2026</link>
@@ -67,6 +96,14 @@ Partecipanti al pro…</description>
       <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="false">ECLI:CH:BGer:2026:4A_373.2026</guid>
       <category>bger</category>
+    </item>
+    <item>
+      <title>Bundesstrafgericht BG.2026.83 vom 2026-11-19</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bstger_BG.2026.83</link>
+      <description>Conflitti in materia di foro (art. 40 cpv. 2 CPP)</description>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BStGer:2026:BG.2026.83</guid>
+      <category>bstger</category>
     </item>
     <item>
       <title>Bundesgericht 2C_160/2026 vom 2026-11-17</title>
@@ -1230,62 +1267,6 @@ Cancelliera Ieronimo Perroud.
 Partecipanti al …</description>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="false">ECLI:CH:BGer:2026:2C_487.2026</guid>
-      <category>bger</category>
-    </item>
-    <item>
-      <title>Bundesgericht 2C_488/2026 vom 2026-11-17</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bger_2C_488_2026</link>
-      <description>Bundesgericht
-
-Tribunal fédéral
-
-Tribunale federale
-
-Tribunal federal
-
-2C_488/2026
-
-Decreto del 17 novembre 2026
-
-II Corte di diritto pubblico
-
-Composizione
-
-Giudice federale Ryter, Giudice presidente,
-
-Cancelliera Ieronimo Perroud.
-
-Partecipanti al …</description>
-      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BGer:2026:2C_488.2026</guid>
-      <category>bger</category>
-    </item>
-    <item>
-      <title>Bundesgericht 2C_489/2026 vom 2026-11-17</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bger_2C_489_2026</link>
-      <description>Bundesgericht
-
-Tribunal fédéral
-
-Tribunale federale
-
-Tribunal federal
-
-2C_489/2026
-
-Decreto del 17 novembre 2026
-
-II Corte di diritto pubblico
-
-Composizione
-
-Giudice federale Ryter, Giudice presidente,
-
-Cancelliera Ieronimo Perroud.
-
-Partecipanti al …</description>
-      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BGer:2026:2C_489.2026</guid>
       <category>bger</category>
     </item>
   </channel>
