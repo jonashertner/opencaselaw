@@ -5,9 +5,25 @@
     <link>https://opencaselaw.ch/feeds/it.xml</link>
     <description>Latest published Swiss court decisions in Italiano.</description>
     <language>de-CH</language>
-    <lastBuildDate>Wed, 16 Dec 2026 14:39:16 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 13:45:28 +0000</lastBuildDate>
     <generator>OpenCaseLaw publish.py</generator>
     <atom:link href="https://opencaselaw.ch/feeds/it.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Bundesverwaltungsgericht B-1220/2025 vom 2026-12-04</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_B-1220_2025</link>
+      <description>Atto illecito (LBCR, LBVM, LICol)</description>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:B-1220.2025</guid>
+      <category>bvger</category>
+    </item>
+    <item>
+      <title>Bundesverwaltungsgericht D-3459/2026 vom 2026-11-19</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_D-3459_2026</link>
+      <description>Asilo (non entrata nel merito) ed allontanamento (paese terzo sicuro - art. 31a cpv. 1 lett. a LAsi)</description>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:D-3459.2026</guid>
+      <category>bvger</category>
+    </item>
     <item>
       <title>Bundesgericht 8C_730/2026 vom 2026-11-18</title>
       <link>https://mcp.opencaselaw.ch/entscheid/bger_8C_730_2026</link>
@@ -36,6 +52,36 @@ Partecipanti al procedimento
       <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="false">ECLI:CH:BGer:2026:8C_730.2026</guid>
       <category>bger</category>
+    </item>
+    <item>
+      <title>ti_gerichte 11.2025.170 vom 2026-03-04</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/ti_gerichte_11.2025.170</link>
+      <description>Incarto n. 11.2025.170
+
+Lugano
+
+4 marzo 2026
+
+In nome della Repubblica e Cantone Ticino
+
+La prima Camera civile del Tribunale d'appello
+
+composta dei giudici
+
+e della giudice
+
+Giani, presidente, e Jaques
+
+Giamboni
+
+cancelliera
+
+Chietti Soldati
+
+seden…</description>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ti_gerichte_11.2025.170</guid>
+      <category>ti_gerichte</category>
     </item>
     <item>
       <title>Bundesgericht 7B_903/2026 vom 2026-11-26</title>
@@ -1183,90 +1229,6 @@ Cancelliera Ieronimo Perroud.
 Partecipanti al …</description>
       <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="false">ECLI:CH:BGer:2026:2C_544.2026</guid>
-      <category>bger</category>
-    </item>
-    <item>
-      <title>Bundesgericht 2C_623/2026 vom 2026-11-19</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bger_2C_623_2026</link>
-      <description>Bundesgericht
-
-Tribunal fédéral
-
-Tribunale federale
-
-Tribunal federal
-
-2C_623/2026
-
-Decreto del 19 novembre 2026
-
-II Corte di diritto pubblico
-
-Composizione
-
-Giudice federale Ryter, Giudice presidente,
-
-Cancelliera Ieronimo Perroud.
-
-Partecipanti al …</description>
-      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BGer:2026:2C_623.2026</guid>
-      <category>bger</category>
-    </item>
-    <item>
-      <title>Bundesgericht 2C_484/2026 vom 2026-11-17</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bger_2C_484_2026</link>
-      <description>Bundesgericht
-
-Tribunal fédéral
-
-Tribunale federale
-
-Tribunal federal
-
-2C_484/2026
-
-Decreto del 17 novembre 2026
-
-II Corte di diritto pubblico
-
-Composizione
-
-Giudice federale Ryter, Giudice presidente,
-
-Cancelliera Ieronimo Perroud.
-
-Partecipanti al …</description>
-      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BGer:2026:2C_484.2026</guid>
-      <category>bger</category>
-    </item>
-    <item>
-      <title>Bundesgericht 2C_487/2026 vom 2026-11-17</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bger_2C_487_2026</link>
-      <description>Bundesgericht
-
-Tribunal fédéral
-
-Tribunale federale
-
-Tribunal federal
-
-2C_487/2026
-
-Decreto del 17 novembre 2026
-
-II Corte di diritto pubblico
-
-Composizione
-
-Giudice federale Ryter, Giudice presidente,
-
-Cancelliera Ieronimo Perroud.
-
-Partecipanti al …</description>
-      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BGer:2026:2C_487.2026</guid>
       <category>bger</category>
     </item>
   </channel>
