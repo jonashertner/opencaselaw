@@ -1,9 +1,9 @@
 {
-  "total": 1050317,
-  "source_representations": 1050317,
+  "total": 1050397,
+  "source_representations": 1050397,
   "representation_method_version": "2026-07-23.1",
-  "unique_decisions": 920740,
-  "unique_decisions_lower_bound": 920688,
+  "unique_decisions": 920820,
+  "unique_decisions_lower_bound": 920768,
   "duplicate_representations": 129577,
   "unique_decisions_status": "current",
   "duplicates_by_court": {
@@ -19,10 +19,10 @@
     {
       "court": "bger",
       "canton": "CH",
-      "count": 195328,
+      "count": 195402,
       "earliest": "1996-01-19",
-      "latest": "2026-12-07",
-      "last_scraped": "2026-12-16T11:01:31.372149+00:00",
+      "latest": "2026-12-09",
+      "last_scraped": "2026-12-17T11:03:18.034840+00:00",
       "languages": [
         "de",
         "fr",
@@ -259,6 +259,18 @@
       ]
     },
     {
+      "court": "ecthr_chamber",
+      "canton": "CE",
+      "count": 7676,
+      "earliest": "1960-11-14",
+      "latest": "2026-12-17",
+      "last_scraped": "2026-12-17T14:04:14.655596+00:00",
+      "languages": [
+        "fr",
+        "en"
+      ]
+    },
+    {
       "court": "sg_versicherungsgericht",
       "canton": "SG",
       "count": 7671,
@@ -267,18 +279,6 @@
       "last_scraped": "2026-12-16T01:27:04.001667+00:00",
       "languages": [
         "de"
-      ]
-    },
-    {
-      "court": "ecthr_chamber",
-      "canton": "CE",
-      "count": 7670,
-      "earliest": "1960-11-14",
-      "latest": "2026-12-15",
-      "last_scraped": "2026-12-15T14:11:13.108084+00:00",
-      "languages": [
-        "fr",
-        "en"
       ]
     },
     {
@@ -1798,8 +1798,8 @@
   ],
   "federal_seats": {
     "bger": {
-      "LU": 37026,
-      "VD": 158302
+      "LU": 37037,
+      "VD": 158365
     },
     "bge": {
       "LU": 3306,
@@ -1967,10 +1967,10 @@
     {
       "canton": "CE",
       "name": "CE",
-      "count": 8168,
+      "count": 8174,
       "court_count": 2,
       "earliest": "1960-11-14",
-      "latest": "2026-12-15",
+      "latest": "2026-12-17",
       "languages": [
         "fr",
         "en"
@@ -2153,10 +2153,10 @@
     }
   ],
   "by_language": {
-    "fr": 488159,
-    "de": 472107,
-    "it": 83764,
-    "en": 6287
+    "fr": 488182,
+    "de": 472146,
+    "it": 83778,
+    "en": 6291
   },
   "by_year": {
     "1875": 153,
@@ -2308,42 +2308,43 @@
     "2021": 50063,
     "2022": 49561,
     "2023": 48847,
-    "2024": 49531,
-    "2025": 49646,
-    "2026": 35426
+    "2024": 49539,
+    "2025": 49672,
+    "2026": 35472
   },
   "recent_daily": {
     "2026-11-17": 142,
-    "2026-11-18": 102,
-    "2026-11-19": 112,
+    "2026-11-18": 103,
+    "2026-11-19": 114,
     "2026-11-20": 59,
     "2026-11-23": 93,
-    "2026-11-24": 82,
-    "2026-11-25": 73,
+    "2026-11-24": 83,
+    "2026-11-25": 76,
     "2026-11-26": 76,
     "2026-11-27": 44,
-    "2026-11-30": 51,
+    "2026-11-30": 53,
     "2026-12-01": 41,
     "2026-12-02": 22,
-    "2026-12-03": 25,
-    "2026-12-04": 16,
-    "2026-12-07": 14,
+    "2026-12-03": 28,
+    "2026-12-04": 19,
+    "2026-12-07": 18,
     "2026-12-08": 11,
-    "2026-12-09": 1,
+    "2026-12-09": 2,
     "2026-12-10": 3,
     "2026-12-11": 1,
-    "2026-12-15": 7
+    "2026-12-15": 7,
+    "2026-12-17": 6
   },
   "date_range": {
     "earliest": "1875-01-01",
-    "latest": "2026-12-15"
+    "latest": "2026-12-17"
   },
   "court_count": 137,
   "top_courts": [
     {
       "court": "bger",
       "canton": "CH",
-      "count": 195328
+      "count": 195402
     },
     {
       "court": "ge_gerichte",
@@ -2541,12 +2542,12 @@
     "2022": -1.0,
     "2023": -1.4,
     "2024": 1.4,
-    "2025": 0.2,
+    "2025": 0.3,
     "2026": -28.6
   },
   "federal_vs_cantonal": {
-    "federal": 366873,
-    "cantonal": 683444
+    "federal": 366947,
+    "cantonal": 683450
   },
   "language_by_year": {
     "2005": {
@@ -2664,22 +2665,22 @@
       "it": 2208
     },
     "2024": {
-      "de": 20859,
+      "de": 20861,
       "en": 367,
-      "fr": 26252,
-      "it": 2053
+      "fr": 26255,
+      "it": 2056
     },
     "2025": {
-      "de": 22123,
+      "de": 22133,
       "en": 379,
-      "fr": 25338,
-      "it": 1806
+      "fr": 25344,
+      "it": 1816
     },
     "2026": {
-      "de": 17662,
-      "en": 316,
-      "fr": 16226,
-      "it": 1222
+      "de": 17689,
+      "en": 320,
+      "fr": 16240,
+      "it": 1223
     }
   },
   "by_month": {
@@ -2692,36 +2693,36 @@
     "2024-06": 4539,
     "2024-07": 3813,
     "2024-08": 3743,
-    "2024-09": 3980,
-    "2024-10": 4303,
+    "2024-09": 3981,
+    "2024-10": 4308,
     "2024-11": 4354,
-    "2024-12": 4097,
-    "2025-01": 4028,
+    "2024-12": 4099,
+    "2025-01": 4032,
     "2025-02": 3958,
-    "2025-03": 4450,
-    "2025-04": 3924,
-    "2025-05": 4152,
-    "2025-06": 4603,
+    "2025-03": 4452,
+    "2025-04": 3929,
+    "2025-05": 4155,
+    "2025-06": 4604,
     "2025-07": 3779,
     "2025-08": 3790,
-    "2025-09": 4420,
-    "2025-10": 4445,
-    "2025-11": 4143,
-    "2025-12": 3954,
-    "2026-01": 3256,
-    "2026-02": 3461,
+    "2025-09": 4421,
+    "2025-10": 4448,
+    "2025-11": 4144,
+    "2025-12": 3960,
+    "2026-01": 3263,
+    "2026-02": 3462,
     "2026-03": 4110,
     "2026-04": 3390,
     "2026-05": 3250,
     "2026-06": 3827,
     "2026-07": 3031,
     "2026-08": 3048,
-    "2026-09": 3337,
-    "2026-10": 2603,
-    "2026-11": 1972,
-    "2026-12": 141
+    "2026-09": 3338,
+    "2026-10": 2607,
+    "2026-11": 1988,
+    "2026-12": 158
   },
-  "generated_at": "2026-12-17T13:36:14.943060+00:00",
+  "generated_at": "2026-12-17T22:20:18.696980+00:00",
   "scraper_health": {
     "run_at": "2026-12-17T02:22:20.624997+00:00",
     "run_duration_s": 4862.6,
@@ -3319,7 +3320,7 @@
         "note": null,
         "state_count": 101219,
         "jsonl_size_mb": 1532.4,
-        "jsonl_mtime": "2026-12-17T12:01:49.395499+00:00"
+        "jsonl_mtime": "2026-12-17T16:02:33.613575+00:00"
       },
       "postcom": {
         "success": true,
@@ -4087,19 +4088,19 @@
       "chapter": 11,
       "bachelor_thesis": 4
     },
-    "citation_edges": 9912511,
-    "statute_edges": 12552579
+    "citation_edges": 9915705,
+    "statute_edges": 12555344
   },
   "interesting_stats": {
     "most_cited_decision": {
       "docket": "125 V 351",
-      "citation_count": 109206,
+      "citation_count": 109248,
       "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
     },
     "most_cited_statute": {
       "law_code": "LTF",
       "article": "100",
-      "ref_count": 197287
+      "ref_count": 197309
     },
     "oldest_decision": {
       "docket": "1_I_3",
@@ -4111,58 +4112,58 @@
       "de_pct": 45.2,
       "fr_pct": 46.8,
       "it_pct": 8.0,
-      "total": 1043860
+      "total": 1044106
     },
     "regeste_coverage": {
       "pct": 37.5,
-      "with_regeste": 393638,
-      "total": 1050144
+      "with_regeste": 393673,
+      "total": 1050397
     },
     "graph_size": {
-      "decision_edges": 9256793,
-      "statute_edges": 12552579,
-      "total": 21809372
+      "decision_edges": 9290933,
+      "statute_edges": 12555344,
+      "total": 21846277
     },
     "echr_switzerland": {
-      "total": 1542,
+      "total": 1543,
       "grand_chamber": 19,
-      "in_2026": 44,
-      "ecthr_corpus_total": 9710,
+      "in_2026": 45,
+      "ecthr_corpus_total": 9717,
       "most_recent": {
         "decision_date": "2026-12-15",
-        "docket": "5590/23_20261215",
-        "regeste_excerpt": "No violation of Article 8 - Right to respect for private and family life (Article 8 - Positive obligations;Article 8-1 - Respect for family ",
-        "url": "https://mcp.opencaselaw.ch/entscheid/ecthr_chamber_5590_23_20261215"
+        "docket": "20261215_5590_23",
+        "regeste_excerpt": "Urteilskopf\n 5590/23 S.K. et autres c. Suisse\nArrêt no. 5590/23, 15 décembre 2026\n \nRegeste\n Diese Zusammenfassung existiert nur auf Französ",
+        "url": "https://mcp.opencaselaw.ch/entscheid/bge_egmr_20261215_5590_23"
       }
     },
     "top_5_decisions": [
       {
         "docket": "125 V 351",
-        "citation_count": 109206,
+        "citation_count": 109248,
         "regeste_excerpt": "Regeste\n Art. 4 BV; Art. 108 Abs. 1 lit. b UVG; Art. 40 BZP in Verbindung mit Art. 19 VwVG; Art. 95 Abs. 2 in Verbindung mit Art. 113 und 132 OG: Beweiswürdigun",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
       },
       {
         "docket": "122 V 157",
-        "citation_count": 57103,
+        "citation_count": 57134,
         "regeste_excerpt": "Regeste\n Art. 4 BV, Art. 6 Ziff. 1 EMRK. - Art. 4 BV und Art. 6 Ziff. 1 EMRK umfassen keinen formellen Anspruch auf Beizug versicherungsexterner medizinischer G",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_122 V 157"
       },
       {
         "docket": "134 V 231",
-        "citation_count": 39256,
+        "citation_count": 39278,
         "regeste_excerpt": "Regeste\n Art. 6 Abs. 1 UVG; Beweiswert diagnostischer Methoden; funktionelle Magnetresonanztomographie; Schleudertrauma. Eine medizinisch-diagnostische Methode ",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_134 V 231"
       },
       {
         "docket": "126 V 75",
-        "citation_count": 35374,
+        "citation_count": 35379,
         "regeste_excerpt": "Regeste\n Art. 28 Abs. 2 IVG: Kürzung von Tabellenlöhnen. - Für die Bestimmung des Invalideneinkommens ist primär von der beruflich-erwerblichen Situation auszug",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_126 V 75"
       },
       {
         "docket": "115 V 133",
-        "citation_count": 34289,
+        "citation_count": 34302,
         "regeste_excerpt": "Regeste\n Art. 67 und 76 KUVG, Art. 6 und 18 UVG. Präzisierung der in BGE 113 V 307 veröffentlichten Rechtsprechung zum adäquaten Kausalzusammenhang.\n\n \nRegeste\n",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_115 V 133"
       }
@@ -4171,43 +4172,43 @@
       {
         "law_code": "LTF",
         "article": "100",
-        "ref_count": 197287
+        "ref_count": 197309
       },
       {
         "law_code": "LTF",
         "article": "113",
-        "ref_count": 120566
+        "ref_count": 120576
       },
       {
         "law_code": "LTF",
         "article": "42",
-        "ref_count": 109103
+        "ref_count": 109175
       },
       {
         "law_code": "BGG",
         "article": "42",
-        "ref_count": 98128
+        "ref_count": 98132
       },
       {
         "law_code": "BGG",
         "article": "66",
-        "ref_count": 61611
+        "ref_count": 61599
       }
     ],
     "materialien_coverage": {
-      "total_documents": 43927,
-      "paragraphs": 5547030,
+      "total_documents": 43942,
+      "paragraphs": 5547840,
       "article_links": 33423,
       "by_language": {
-        "de": 17848,
-        "fr": 17755,
-        "it": 8324
+        "de": 17853,
+        "fr": 17760,
+        "it": 8329
       },
       "by_doc_type": {
         "bericht_bundesrat": 4521,
         "bericht_kommission": 4946,
-        "botschaft": 26268,
-        "erlassentwurf": 1995,
+        "botschaft": 26274,
+        "erlassentwurf": 2004,
         "stellungnahme_bundesrat": 1858,
         "vernehmlassung_eroeffnung": 4339
       },
@@ -4362,7 +4363,7 @@
         "earliest": "1875-01-01",
         "latest": "2026-07-23",
         "span_years": 151,
-        "decision_count": 35887
+        "decision_count": 35891
       },
       {
         "court": "ur_gerichte",
@@ -4381,9 +4382,9 @@
       {
         "court": "ge_gerichte",
         "earliest": "1908-11-08",
-        "latest": "2026-12-07",
+        "latest": "2026-12-08",
         "span_years": 118,
-        "decision_count": 172592
+        "decision_count": 172684
       },
       {
         "court": "ch_vb",
@@ -4706,6 +4707,30 @@
   "recent": {
     "bge": [
       {
+        "decision_id": "bger_5A_1225_2026",
+        "docket": "5A_1225/2026",
+        "date": "2026-12-09",
+        "court": "bger",
+        "language": "fr",
+        "summary": ""
+      },
+      {
+        "decision_id": "bger_5A_1171_2026",
+        "docket": "5A_1171/2026",
+        "date": "2026-12-07",
+        "court": "bger",
+        "language": "fr",
+        "summary": "refus de l'effet suspensif (résiliation d'un contrat de bail à loyer conclu par le failli),"
+      },
+      {
+        "decision_id": "bger_5A_1000_2026",
+        "docket": "5A_1000/2026",
+        "date": "2026-12-07",
+        "court": "bger",
+        "language": "fr",
+        "summary": "déni de justice (requêtes d'effet suspensif; institution d'une curatelle provisoire de représentation ayant pour objet la gestion du patrimoine, ordonnance d'instruction [expertise psychiatrique]),"
+      },
+      {
         "decision_id": "bger_4A_688_2026",
         "docket": "4A_688/2026",
         "date": "2026-12-07",
@@ -4714,12 +4739,36 @@
         "summary": "Mietvertrag,"
       },
       {
+        "decision_id": "bger_4A_547_2026",
+        "docket": "4A_547/2026",
+        "date": "2026-12-07",
+        "court": "bger",
+        "language": "de",
+        "summary": "Kostenvorschuss,"
+      },
+      {
+        "decision_id": "bger_4A_377_2026",
+        "docket": "4A_377/2026",
+        "date": "2026-12-07",
+        "court": "bger",
+        "language": "de",
+        "summary": "Aberkennungsklage,"
+      },
+      {
         "decision_id": "bger_1C_494_2026",
         "docket": "1C_494/2026",
         "date": "2026-12-07",
         "court": "bger",
         "language": "de",
         "summary": "Baubewilligung,"
+      },
+      {
+        "decision_id": "bger_7B_1509_2026",
+        "docket": "7B_1509/2026",
+        "date": "2026-12-04",
+        "court": "bger",
+        "language": "de",
+        "summary": "Haftentlassung,"
       },
       {
         "decision_id": "bger_5F_66_2026",
@@ -4736,57 +4785,63 @@
         "court": "bger",
         "language": "de",
         "summary": "Revisionsgesuch gegen das Urteil des Schweizerischen Bundesgerichts 5A_610/2026 vom 11. August 2026."
-      },
-      {
-        "decision_id": "bger_5A_566_2026",
-        "docket": "5A_566/2026",
-        "date": "2026-12-04",
-        "court": "bger",
-        "language": "de",
-        "summary": "Anerkennung eines ausländischen Urteils (alleinige elterliche Sorge),"
-      },
-      {
-        "decision_id": "bger_5A_1158_2026",
-        "docket": "5A_1158/2026",
-        "date": "2026-12-04",
-        "court": "bger",
-        "language": "de",
-        "summary": "Konkurseröffnung,"
-      },
-      {
-        "decision_id": "bger_1C_654_2026",
-        "docket": "1C_654/2026",
-        "date": "2026-12-04",
-        "court": "bger",
-        "language": "de",
-        "summary": "Vollstreckung eines Führerausweisentzugs,"
-      },
-      {
-        "decision_id": "bger_7B_1569_2026",
-        "docket": "7B_1569/2026",
-        "date": "2026-12-03",
-        "court": "bger",
-        "language": "de",
-        "summary": "Verlängerung Ersatzmassnahmen,"
-      },
-      {
-        "decision_id": "bger_5A_1063_2026",
-        "docket": "5A_1063/2026",
-        "date": "2026-12-03",
-        "court": "bger",
-        "language": "de",
-        "summary": "Zahlungsbefehl,"
-      },
-      {
-        "decision_id": "bger_4D_182_2026",
-        "docket": "4D_182/2026",
-        "date": "2026-12-03",
-        "court": "bger",
-        "language": "de",
-        "summary": "Rechtsöffnung,"
       }
     ],
     "cantonal": [
+      {
+        "decision_id": "ecthr_chamber_55382_20_20261217",
+        "docket": "55382/20_20261217",
+        "date": "2026-12-17",
+        "court": "ecthr_chamber",
+        "language": "fr",
+        "summary": "Non-violation de l'article 6 - Droit à un procès équitable (Article 6 - Procédure pénale;Article 6-1 - Procès équitable); No violation: 6;6-1; [EGMR / CourEDH / CorteEDU; Art. 6 EMRK / CEDH / CEDU]",
+        "canton": "CE"
+      },
+      {
+        "decision_id": "ecthr_chamber_34129_21_20261217",
+        "docket": "34129/21_20261217",
+        "date": "2026-12-17",
+        "court": "ecthr_chamber",
+        "language": "en",
+        "summary": "Violation of Article 2 - Right to life (Article 2-1 - Life) (Substantive aspect);Violation of Article 2 - Right to life (Article 2-1 - Effective investigation) (Procedural aspect);Non-pecuniary damage - award (Article 4…",
+        "canton": "CE"
+      },
+      {
+        "decision_id": "ecthr_chamber_27137_23_20261217",
+        "docket": "27137/23_20261217",
+        "date": "2026-12-17",
+        "court": "ecthr_chamber",
+        "language": "en",
+        "summary": "Violation of Article 8 - Right to respect for private and family life (Article 8-1 - Respect for family life;Respect for private life);Non-pecuniary damage - award (Article 41 - Non-pecuniary damage;Just satisfaction);…",
+        "canton": "CE"
+      },
+      {
+        "decision_id": "ecthr_chamber_22716_25_20261217",
+        "docket": "22716/25_20261217",
+        "date": "2026-12-17",
+        "court": "ecthr_chamber",
+        "language": "en",
+        "summary": "Violation of Article 8 - Right to respect for private and family life (Article 8 - Positive obligations;Article 8-1 - Respect for family life);Pecuniary damage - claim dismissed (Article 41 - Pecuniary damage;Just satis…",
+        "canton": "CE"
+      },
+      {
+        "decision_id": "ecthr_chamber_17660_20_20261217",
+        "docket": "17660/20_20261217",
+        "date": "2026-12-17",
+        "court": "ecthr_chamber",
+        "language": "en",
+        "summary": "Violation of Article 8 - Right to respect for private and family life (Article 8-1 - Respect for family life);No violation of Article 8 - Right to respect for private and family life (Article 8 - Positive obligations;Ar…",
+        "canton": "CE"
+      },
+      {
+        "decision_id": "ecthr_chamber_1511_20_20261217",
+        "docket": "1511/20_20261217",
+        "date": "2026-12-17",
+        "court": "ecthr_chamber",
+        "language": "fr",
+        "summary": "Non-violation de l'article 10 - Liberté d'expression - {général} (Article 10-1 - Liberté de recevoir des informations); No violation: 10;10-1; [EGMR / CourEDH / CorteEDU; Art. 10 EMRK / CEDH / CEDU]",
+        "canton": "CE"
+      },
       {
         "decision_id": "ecthr_chamber_54409_21_20261215",
         "docket": "54409/21_20261215",
@@ -4822,60 +4877,6 @@
         "language": "en",
         "summary": "No violation of Article 7 - No punishment without law (Article 7-1 - Nulla poena sine lege);Violation of Article 14+5 - Prohibition of discrimination (Article 14 - Discrimination) (Article 5 - Right to liberty and secur…",
         "canton": "CE"
-      },
-      {
-        "decision_id": "ecthr_chamber_38496_21_20261210",
-        "docket": "38496/21_20261210",
-        "date": "2026-12-10",
-        "court": "ecthr_chamber",
-        "language": "en",
-        "summary": "Violation of Article 3 - Prohibition of torture (Article 3 - Effective investigation;Positive obligations) (Procedural aspect);Violation of Article 8 - Right to respect for private and family life (Article 8 - Positive…",
-        "canton": "CE"
-      },
-      {
-        "decision_id": "ecthr_chamber_33503_18_20261210",
-        "docket": "33503/18_20261210",
-        "date": "2026-12-10",
-        "court": "ecthr_chamber",
-        "language": "fr",
-        "summary": "Violation de l'article 1 du Protocole n° 1 - Protection de la propriété (Article 1 al. 1 du Protocole n° 1 - Respect des biens);Dommage matériel - décision réservée (Article 41 - Dommage matériel;Satisfaction équitable)…",
-        "canton": "CE"
-      },
-      {
-        "decision_id": "ecthr_chamber_6603_22_34796_22_20261208",
-        "docket": "6603/22_34796/22_20261208",
-        "date": "2026-12-08",
-        "court": "ecthr_chamber",
-        "language": "en",
-        "summary": "Struck out of the list (Art. 37) Striking out applications-{general};(Art. 37-1) Striking out applications;(Art. 37-1) Respect for human rights;(Art. 37-1-c) Continued examination not justified;Remainder inadmissible (A…",
-        "canton": "CE"
-      },
-      {
-        "decision_id": "ecthr_chamber_57385_22_240_23_488_23_20261208",
-        "docket": "57385/22_240/23_488/23_20261208",
-        "date": "2026-12-08",
-        "court": "ecthr_chamber",
-        "language": "fr",
-        "summary": "Exception préliminaire jointe au fond et rejetée (Art. 35) Conditions de recevabilité;(Art. 35-3-a) Ratione personae;Partiellement irrecevable (Art. 35) Conditions de recevabilité;(Art. 35-3-a) Ratione personae;Violatio…",
-        "canton": "CE"
-      },
-      {
-        "decision_id": "ecthr_chamber_3984_21_3986_21_5567_21_20261208",
-        "docket": "3984/21_3986/21_5567/21_20261208",
-        "date": "2026-12-08",
-        "court": "ecthr_chamber",
-        "language": "fr",
-        "summary": "Exception préliminaire jointe au fond et rejetée (Art. 35) Conditions de recevabilité;(Art. 35-3-a) Ratione materiae;Partiellement irrecevable (Art. 35) Conditions de recevabilité;(Art. 35-3-a) Manifestement mal fondé;V…",
-        "canton": "CE"
-      },
-      {
-        "decision_id": "ecthr_chamber_62583_17_20261203",
-        "docket": "62583/17_20261203",
-        "date": "2026-12-03",
-        "court": "ecthr_chamber",
-        "language": "fr",
-        "summary": "Non-violation de l'article 6 - Droit à un procès équitable (Article 6 - Procédure pénale;Article 6-1 - Procès équitable); No violation: 6;6-1; [EGMR / CourEDH / CorteEDU; Art. 6 EMRK / CEDH / CEDU]",
-        "canton": "CE"
       }
     ]
   },
@@ -4883,127 +4884,128 @@
     {
       "sr_number": "812.212.22",
       "in_force_date": "2026-12-21",
-      "title_de": "",
-      "title_fr": "",
-      "title_it": "",
+      "title_de": "Verordnung des Schweizerischen Heilmittelinstituts vom 9. November 2001 über die Anforderungen an die Zulassung von Arzneimitteln (Arzneimittel-Zulassungsverordnung, AMZV) ",
+      "title_fr": "Ordonnance de l'Institut suisse des produits thérapeutiques du 9 novembre 2001 sur les exigences relatives à l'autorisation de mise sur le marché des médicaments (Ordonnance sur les exigences relatives aux médicaments, OEMéd) ",
+      "title_it": "Ordinanza dell'Istituto svizzero per gli agenti terapeutici del 9 novembre 2001 concernente i requisiti per l'omologazione di medicamenti (Ordinanza per l'omologazione di medicamenti, OOMed) ",
       "url": "https://www.fedlex.admin.ch/eli/cc/2001/517"
     },
     {
       "sr_number": "741.21",
       "in_force_date": "2027-01-01",
-      "title_de": "",
-      "title_fr": "",
-      "title_it": "",
+      "title_de": "Signalisationsverordnung vom 5. September 1979 (SSV)",
+      "title_fr": "Ordonnance du 5 septembre 1979 sur la signalisation routière (OSR)",
+      "title_it": "Ordinanza del 5 settembre 1979 sulla segnaletica stradale (OSStr)",
       "url": "https://www.fedlex.admin.ch/eli/cc/1979/1961_1961_1961"
     },
     {
       "sr_number": "814.011",
       "in_force_date": "2027-01-01",
-      "title_de": "",
-      "title_fr": "",
-      "title_it": "",
+      "title_de": "Verordnung vom 19. Oktober 1988 über die Umweltverträglichkeitsprüfung (UVPV)",
+      "title_fr": "Ordonnance du 19 octobre 1988 relative à l'étude de l'impact sur l'environnement (OEIE)",
+      "title_it": "Ordinanza del 19 ottobre 1988 concernente l'esame dell'impatto sull'ambiente (OEIA)",
       "url": "https://www.fedlex.admin.ch/eli/cc/1988/1931_1931_1931"
     },
     {
       "sr_number": "822.221",
       "in_force_date": "2027-01-01",
-      "title_de": "",
-      "title_fr": "",
-      "title_it": "",
+      "title_de": "Verordnung vom 19. Juni 1995 über die Arbeits- und Ruhezeit der berufsmässigen Motorfahrzeugführer und -führerinnen (Chauffeurverordnung, ARV 1)",
+      "title_fr": "Ordonnance du 19 juin 1995 sur la durée du travail et du repos des conducteurs professionnels de véhicules automobiles (Ordonnance sur les chauffeurs, OTR 1)",
+      "title_it": "Ordinanza del 19 giugno 1995 sulla durata del lavoro e del riposo dei conducenti professionali di veicoli a motore (Ordinanza per gli autisti, OLR 1)",
       "url": "https://www.fedlex.admin.ch/eli/cc/1995/4031_4031_4031"
     },
     {
       "sr_number": "172.220.111.9",
       "in_force_date": "2027-01-01",
-      "title_de": "",
-      "title_fr": "",
-      "title_it": "",
+      "title_de": "Verordnung vom 2. Dezember 2005 über das Personal für die Friedensförderung, die Stärkung der Menschenrechte und die humanitäre Hilfe (PVFMH)",
+      "title_fr": "Ordonnance du 2 décembre 2005 sur le personnel affecté à la promotion de la paix, au renforcement des droits de l'homme et à l'aide humanitaire (OPers-PDHH)",
+      "title_it": "Ordinanza del 2 dicembre 2005 sul personale impiegato per la promozione della pace, il rafforzamento dei diritti dell'uomo e l'aiuto umanitario (OPers-PRA)",
       "url": "https://www.fedlex.admin.ch/eli/cc/2005/764"
     },
     {
       "sr_number": "741.013",
       "in_force_date": "2027-01-01",
-      "title_de": "",
-      "title_fr": "",
-      "title_it": "",
+      "title_de": "Verordnung vom 28. März 2007 über die Kontrolle des Strassenverkehrs (Strassenverkehrskontrollverordnung, SKV)",
+      "title_fr": "Ordonnance du 28 mars 2007 sur le contrôle de la circulation routière (OCCR)",
+      "title_it": "Ordinanza del 28 marzo 2007 sul controllo della circolazione stradale (OCCS)",
       "url": "https://www.fedlex.admin.ch/eli/cc/2007/296"
     },
     {
       "sr_number": "744.103",
       "in_force_date": "2027-01-01",
-      "title_de": "",
-      "title_fr": "",
-      "title_it": "",
+      "title_de": "Verordnung vom 2. September 2015 über die Strassentransportunternehmen (STUV)",
+      "title_fr": "Ordonnance du 2 septembre 2015 sur les entreprises de transport par route (OEnTR)",
+      "title_it": "Ordinanza del 2 settembre 2015 concernente i trasportatori su strada (OTStr)",
       "url": "https://www.fedlex.admin.ch/eli/cc/2015/597"
     },
     {
       "sr_number": "420.232",
       "in_force_date": "2027-01-01",
-      "title_de": "",
-      "title_fr": "",
-      "title_it": "",
+      "title_de": "Verordnung vom 20. September 2017 der Schweizerischen Agentur für Innovationsförderung über ihr Personal (Personalverordnung Innosuisse)",
+      "title_fr": "Ordonnance du 20 septembre 2017 sur le personnel de l'Agence suisse pour l'encouragement de l'innovation (Ordonnance sur le personnel d'Innosuisse)",
+      "title_it": "Ordinanza del 20 settembre 2017 dell'Agenzia svizzera per la promozione dell'innovazione sul suo personale (Ordinanza sul personale di Innosuisse)",
       "url": "https://www.fedlex.admin.ch/eli/cc/2017/735"
     },
     {
       "sr_number": "741.57",
       "in_force_date": "2027-01-01",
-      "title_de": "",
-      "title_fr": "",
-      "title_it": "",
+      "title_de": "Verordnung vom 30. November 2018 über das Informationssystem Strassenverkehrsunfälle (ISUV)",
+      "title_fr": "Ordonnance du 30 novembre 2018 sur le système d'information relatif aux accidents de la route (OSAR)",
+      "title_it": "Ordinanza del 30 novembre 2018 concernente il sistema d'informazione sugli incidenti stradali (OSIStr)",
       "url": "https://www.fedlex.admin.ch/eli/cc/2018/782"
     },
     {
       "sr_number": "510.620",
       "in_force_date": "2027-01-01",
-      "title_de": "",
-      "title_fr": "",
-      "title_it": "",
+      "title_de": "Verordnung vom 21. Mai 2008 über Geoinformation (Geoinformationsverordnung, GeoIV)",
+      "title_fr": "Ordonnance du 21 mai 2008 sur la géoinformation (OGéo)",
+      "title_it": "Ordinanza del 21 maggio 2008 sulla geoinformazione (OGI)",
       "url": "https://www.fedlex.admin.ch/eli/cc/2008/389"
     },
     {
       "sr_number": "831.40",
       "in_force_date": "2027-01-01",
-      "title_de": "",
-      "title_fr": "",
-      "title_it": "",
+      "title_de": "Bundesgesetz vom 25. Juni 1982 über die berufliche Alters-, Hinterlassenen- und Invalidenvorsorge (BVG)",
+      "title_fr": "Loi fédérale du 25 juin 1982 sur la prévoyance professionnelle vieillesse, survivants et invalidité (LPP)",
+      "title_it": "Legge federale del 25 giugno 1982 sulla previdenza professionale per la vecchiaia, i superstiti e l'invalidità (LPP)",
       "url": "https://www.fedlex.admin.ch/eli/cc/1983/797_797_797"
     },
     {
       "sr_number": "946.201",
       "in_force_date": "2027-01-01",
-      "title_de": "",
-      "title_fr": "",
-      "title_it": "",
+      "title_de": "Bundesgesetz vom 25. Juni 1982 über aussenwirtschaftliche Massnahmen",
+      "title_fr": "Loi fédérale du 25 juin 1982 sur les mesures économiques extérieures",
+      "title_it": "Legge federale del 25 giugno 1982 sulle misure economiche esterne",
       "url": "https://www.fedlex.admin.ch/eli/cc/1982/1923_1923_1923"
     },
     {
       "sr_number": "832.10",
       "in_force_date": "2027-01-01",
-      "title_de": "",
-      "title_fr": "",
-      "title_it": "",
+      "title_de": "Bundesgesetz vom 18. März 1994 über die Krankenversicherung (KVG)",
+      "title_fr": "Loi fédérale du 18 mars 1994 sur l'assurance-maladie (LAMal)",
+      "title_it": "Legge federale del 18 marzo 1994 sull'assicurazione malattie (LAMal)",
       "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328"
     },
     {
       "sr_number": "946.202",
       "in_force_date": "2027-01-01",
-      "title_de": "",
-      "title_fr": "",
-      "title_it": "",
+      "title_de": "Bundesgesetz vom 13. Dezember 1996 über die Kontrolle zivil und militärisch verwendbarer Güter, besonderer militärischer Güter sowie strategischer Güter (Güterkontrollgesetz, GKG)",
+      "title_fr": "Loi fédérale du 13 décembre 1996 sur le contrôle des biens utilisables à des fins civiles et militaires, des biens militaires spécifiques et des biens stratégiques (Loi sur le contrôle des biens, LCB)",
+      "title_it": "Legge federale del 13 dicembre 1996 sul controllo dei beni utilizzabili a fini civili e militari, dei beni militari speciali e dei beni strategici (Legge sul controllo dei beni a duplice impiego, LBDI)",
       "url": "https://www.fedlex.admin.ch/eli/cc/1997/1697_1697_1697"
     },
     {
       "sr_number": "514.51",
       "in_force_date": "2027-01-01",
-      "title_de": "",
-      "title_fr": "",
-      "title_it": "",
+      "title_de": "Bundesgesetz vom 13. Dezember 1996 über das Kriegsmaterial (Kriegsmaterialgesetz, KMG)",
+      "title_fr": "Loi fédérale du 13 décembre 1996 sur le matériel de guerre (LFMG)",
+      "title_it": "Legge federale del 13 dicembre 1996 sul materiale bellico (LMB)",
       "url": "https://www.fedlex.admin.ch/eli/cc/1998/794_794_794"
     }
   ],
   "delta": {
-    "total": 173,
+    "total": 253,
     "by_court": {
+      "bger": 32,
       "ge_gerichte": 92,
       "bvger": 25,
       "vd_gerichte": 18,
@@ -5014,6 +5016,7 @@
       "fr_gerichte": 13,
       "zh_verwaltungsgericht": 14,
       "be_verwaltungsgericht": 14,
+      "ecthr_chamber": 6,
       "vs_gerichte": 1,
       "untb_ccpr": 2,
       "sz_verwaltungsgericht": 1,
@@ -5036,12 +5039,16 @@
       "FR": 13,
       "AG": 1,
       "BS": 4,
+      "CE": 6,
       "VS": 1,
       "SZ": 1,
       "UN": 3,
       "ZG": 1
     },
-    "corpus": {},
+    "corpus": {
+      "citation_edges": 3194,
+      "statute_edges": 2765
+    },
     "previous_generated_at": "2026-12-16T22:23:40.671670+00:00"
   }
 }
