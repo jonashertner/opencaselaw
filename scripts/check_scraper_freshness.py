@@ -69,6 +69,7 @@ KNOWN_DEAD_SOURCES = {
     "ta_sst",                # rare publication
     "ch_bundesrat",          # rare publication
     "comcom",                # rare publication
+    "vd_omni",               # jurisprudence.vd.ch switched off 2026-12-08; rulings now via vd_gerichte
 }
 
 # Courts that ONLY come from entscheidsuche.ch — use ES last-modified to grade them

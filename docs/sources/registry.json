@@ -938,7 +938,10 @@
    "canton": "VD",
    "portal": "https://jurisprudence.vd.ch",
    "licence": "ch_official",
-   "feed": "entscheidsuche"
+   "feed": "entscheidsuche",
+   "superseded_by": [
+    "vd_gerichte"
+   ]
   },
   "vs_gerichte": {
    "name": "VS Kantonsgericht",

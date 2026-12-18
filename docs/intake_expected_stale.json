@@ -6,6 +6,10 @@
       "reason": "ended series: the VPB/JAAC ceased publication on 1 Jan 2018; frozen shard from amtsdruckschriften.bar.admin.ch of the 2,502 VPB/JAAC PDFs (1987-2017) plus ~20,400 Bundesblatt, Amtliches Bulletin and Amtliche Sammlung pages, no new intake by design",
       "since": "2016"
     },
+    "vd_omni": {
+      "reason": "frozen feed: the canton switched jurisprudence.vd.ch off on 2026-12-08; CDAP and Cour constitutionnelle rulings are now published on prestations.vd.ch and arrive as vd_gerichte",
+      "since": "2026"
+    },
     "mkg": {
       "reason": "Militaerkassationsgericht archival corpus, volumes 1-16 (1915-2025); the court publishes no new volumes",
       "since": "2025"

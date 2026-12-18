@@ -102,6 +102,13 @@ SKIP_BY_DEFAULT: set[str] = {
     # icj: ~200 case pages and ~1,500 PDFs (many via the Internet Archive) on
     # the first run; own unit systemd/opencaselaw-icj.service.
     "icj",
+    # vd_omni read jurisprudence.vd.ch, which the canton switched off on
+    # 2026-12-08: all Tribunal cantonal rulings, CDAP and Cour
+    # constitutionnelle included, are now published only on prestations.vd.ch
+    # (vd_gerichte). The site answers every request with a "Probleme
+    # technique" page (HTTP 200), so each night failed. The vd_omni rows stay
+    # served from their shard; the scraper is still runnable by hand.
+    "vd_omni",
 }
 
 # Scrapers that route through the Mac reverse-SOCKS tunnel (127.0.0.1:1080) via

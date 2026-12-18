@@ -542,5 +542,7 @@ def test_registered_and_no_longer_graded_as_entscheidsuche_only():
     sys.path.insert(0, str(REPO / "scripts"))
     import check_scraper_freshness as F
     assert "vd_omni" not in F.ENTSCHEIDSUCHE_ONLY
+    # The portal was switched off on 2026-12-08: the feed is frozen now and
+    # exempt from the intake-rate detector (tests/test_vd_omni_retired.py).
     policy = json.loads((REPO / "docs" / "intake_expected_stale.json").read_text())
-    assert "vd_omni" not in policy["expected_stale"]
+    assert "vd_omni" in policy["expected_stale"]
