@@ -2722,7 +2722,7 @@
     "2026-11": 2145,
     "2026-12": 243
   },
-  "generated_at": "2026-12-19T12:42:55.237234+00:00",
+  "generated_at": "2026-12-19T19:38:00.920893+00:00",
   "scraper_health": {
     "run_at": "2026-12-19T03:20:50.103015+00:00",
     "run_duration_s": 8372.0,
@@ -4071,19 +4071,19 @@
       "chapter": 11,
       "bachelor_thesis": 4
     },
-    "citation_edges": 9919383,
-    "statute_edges": 12558920
+    "citation_edges": 9920579,
+    "statute_edges": 12560644
   },
   "interesting_stats": {
     "most_cited_decision": {
       "docket": "125 V 351",
-      "citation_count": 109253,
+      "citation_count": 109270,
       "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
     },
     "most_cited_statute": {
       "law_code": "LTF",
       "article": "100",
-      "ref_count": 197351
+      "ref_count": 197379
     },
     "oldest_decision": {
       "docket": "1_I_3",
@@ -4095,17 +4095,17 @@
       "de_pct": 45.2,
       "fr_pct": 46.8,
       "it_pct": 8.0,
-      "total": 1044295
+      "total": 1044404
     },
     "regeste_coverage": {
       "pct": 37.5,
-      "with_regeste": 393681,
-      "total": 1050586
+      "with_regeste": 393711,
+      "total": 1050697
     },
     "graph_size": {
-      "decision_edges": 9263426,
-      "statute_edges": 12558920,
-      "total": 21822346
+      "decision_edges": 9295598,
+      "statute_edges": 12560644,
+      "total": 21856242
     },
     "echr_switzerland": {
       "total": 1543,
@@ -4122,31 +4122,31 @@
     "top_5_decisions": [
       {
         "docket": "125 V 351",
-        "citation_count": 109253,
+        "citation_count": 109270,
         "regeste_excerpt": "Regeste\n Art. 4 BV; Art. 108 Abs. 1 lit. b UVG; Art. 40 BZP in Verbindung mit Art. 19 VwVG; Art. 95 Abs. 2 in Verbindung mit Art. 113 und 132 OG: Beweiswürdigun",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
       },
       {
         "docket": "122 V 157",
-        "citation_count": 57135,
+        "citation_count": 57141,
         "regeste_excerpt": "Regeste\n Art. 4 BV, Art. 6 Ziff. 1 EMRK. - Art. 4 BV und Art. 6 Ziff. 1 EMRK umfassen keinen formellen Anspruch auf Beizug versicherungsexterner medizinischer G",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_122 V 157"
       },
       {
         "docket": "134 V 231",
-        "citation_count": 39282,
+        "citation_count": 39291,
         "regeste_excerpt": "Regeste\n Art. 6 Abs. 1 UVG; Beweiswert diagnostischer Methoden; funktionelle Magnetresonanztomographie; Schleudertrauma. Eine medizinisch-diagnostische Methode ",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_134 V 231"
       },
       {
         "docket": "126 V 75",
-        "citation_count": 35379,
+        "citation_count": 35382,
         "regeste_excerpt": "Regeste\n Art. 28 Abs. 2 IVG: Kürzung von Tabellenlöhnen. - Für die Bestimmung des Invalideneinkommens ist primär von der beruflich-erwerblichen Situation auszug",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_126 V 75"
       },
       {
         "docket": "115 V 133",
-        "citation_count": 34303,
+        "citation_count": 34304,
         "regeste_excerpt": "Regeste\n Art. 67 und 76 KUVG, Art. 6 und 18 UVG. Präzisierung der in BGE 113 V 307 veröffentlichten Rechtsprechung zum adäquaten Kausalzusammenhang.\n\n \nRegeste\n",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_115 V 133"
       }
@@ -4155,27 +4155,27 @@
       {
         "law_code": "LTF",
         "article": "100",
-        "ref_count": 197351
+        "ref_count": 197379
       },
       {
         "law_code": "LTF",
         "article": "113",
-        "ref_count": 120586
+        "ref_count": 120595
       },
       {
         "law_code": "LTF",
         "article": "42",
-        "ref_count": 109200
+        "ref_count": 109217
       },
       {
         "law_code": "BGG",
         "article": "42",
-        "ref_count": 98165
+        "ref_count": 98163
       },
       {
         "law_code": "BGG",
         "article": "66",
-        "ref_count": 61640
+        "ref_count": 61628
       }
     ],
     "materialien_coverage": {
@@ -4353,7 +4353,7 @@
         "earliest": "1901-01-01",
         "latest": "2026-11-16",
         "span_years": 125,
-        "decision_count": 1259
+        "decision_count": 1260
       },
       {
         "court": "ar_gerichte",
@@ -4365,9 +4365,9 @@
       {
         "court": "ge_gerichte",
         "earliest": "1908-11-08",
-        "latest": "2026-12-08",
+        "latest": "2026-12-11",
         "span_years": 118,
-        "decision_count": 172727
+        "decision_count": 172771
       },
       {
         "court": "ch_vb",
@@ -5022,7 +5022,10 @@
       "JU": 1,
       "UR": 1
     },
-    "corpus": {},
+    "corpus": {
+      "citation_edges": 1196,
+      "statute_edges": 1724
+    },
     "previous_generated_at": "2026-12-18T22:17:14.326325+00:00"
   }
 }
