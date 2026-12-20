@@ -5,7 +5,7 @@
     <link>https://opencaselaw.ch/feeds/de.xml</link>
     <description>Latest published Swiss court decisions in Deutsch.</description>
     <language>de-CH</language>
-    <lastBuildDate>Sat, 19 Dec 2026 22:27:59 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 14:01:10 +0000</lastBuildDate>
     <generator>OpenCaseLaw publish.py</generator>
     <atom:link href="https://opencaselaw.ch/feeds/de.xml" rel="self" type="application/rss+xml" />
     <item>
@@ -505,6 +505,18 @@ nebenamtlic…</description>
       <category>bger</category>
     </item>
     <item>
+      <title>ar_gerichte OG ERZ-26-44 vom 2026-08-13</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/ar_gerichte_OG%20ERZ-26-44</link>
+      <description>Obergericht Appenzell Ausserrhoden Einzelrichter
+Die vom Beschwerdegegner gegen dieses Urteil erhobene Beschwerde an das
+Bundesgericht hat dieses mit Entscheid vom 4. November 2026 mit Nichteintreten erledigt
+(4A_519/2026).
+Urteil vom 13. August 2026…</description>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ar_gerichte_OG ERZ-26-44</guid>
+      <category>ar_gerichte</category>
+    </item>
+    <item>
       <title>bs_appellationsgericht AUS.2026.109 vom 2026-12-16</title>
       <link>https://mcp.opencaselaw.ch/entscheid/bs_appellationsgericht_AG.2026.777</link>
       <description>Appellationsgericht
@@ -926,36 +938,6 @@ Bundesrichterin Moser-Szeless, Präsidentin,
 Bun…</description>
       <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="false">ECLI:CH:BGer:2026:9C_573.2024</guid>
-      <category>bger</category>
-    </item>
-    <item>
-      <title>Bundesgericht 4A_532/2026 vom 2026-11-18</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bger_4A_532_2026</link>
-      <description>Bundesgericht
-
-Tribunal fédéral
-
-Tribunale federale
-
-Tribunal federal
-
-4A_532/2026
-
-Urteil vom 18. November 2026
-
-I. zivilrechtliche Abteilung
-
-Besetzung
-
-Bundesrichter Hurni, Präsident,
-
-Gerichtsschreiber Leemann.
-
-Verfahrensbeteiligte
-
-1. A._______…</description>
-      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BGer:2026:4A_532.2026</guid>
       <category>bger</category>
     </item>
   </channel>
