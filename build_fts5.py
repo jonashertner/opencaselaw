@@ -35,6 +35,7 @@ from pathlib import Path
 from db_schema import COVERAGE_SCHEMA_SQL, INSERT_COLUMNS, INSERT_OR_IGNORE_SQL, SCHEMA_SQL
 from models import make_canonical_key
 from dehyphenate import configured_lexicon, dehyphenate
+from official_links import official_links
 
 logger = logging.getLogger("build_fts5")
 
@@ -2410,6 +2411,7 @@ def insert_decision(conn: sqlite3.Connection, row: dict) -> bool:
 
       * docket whitespace + internal newlines collapsed
       * source_url host prefixed for bs/gl_gerichte
+      * dead FR / ZG Obergericht / JU portal links replaced (official_links.py)
       * year-0000 / far-future dates → NULL
       * decision_date recovered from full_text where the scraper missed it
         (5 safe courts, anchor-phrase + month-name regex)
@@ -2479,6 +2481,14 @@ def insert_decision(conn: sqlite3.Connection, row: dict) -> bool:
                                              row.get("docket_number"))
             if recovered:
                 row["decision_date"] = recovered
+
+        # FR / ZG Obergericht / JU: dead encrypted download links and the
+        # entscheidsuche helper links -> the court's own working link. Needs
+        # the final docket and date, hence after the two blocks above.
+        row["source_url"], row["pdf_url"] = official_links(
+            court, row["docket_number"], row["decision_date"],
+            row.get("source_url"), row.get("pdf_url"),
+        )
 
         # gross date-inversion guard: NULL a publication_date that precedes
         # the ruling by >1 month (impossible → mislabel/parse error). Runs

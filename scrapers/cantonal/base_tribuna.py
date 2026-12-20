@@ -37,6 +37,7 @@ from urllib.parse import quote
 from typing import Iterator
 
 import chamber_rules
+import official_links
 from base_scraper import BaseScraper
 from models import Decision, detect_language, extract_citations, make_decision_id, parse_date
 
@@ -115,9 +116,23 @@ def _row_records_from_stream(text: str) -> dict[str, tuple[str | None, str | Non
     ASCII codes that collide with small table indices; the row records come
     after them, so the LAST match wins.
     """
+    refs = _row_refs(text)
+    records: dict[str, tuple[str | None, str | None]] = {}
+    for i in range(1, len(refs)):
+        s, prev = refs[i], refs[i - 1]
+        if (s is not None and prev is not None and _RE_DOCKET.match(s)
+                and _RE_DATE.match(prev) and prev != "0000-00-00"):
+            nxt = refs[i + 1] if i + 1 < len(refs) else None
+            records[s] = (prev, nxt if _is_subject(nxt) else None)
+    return records
+
+
+def _row_refs(text: str) -> list[str | None]:
+    """The integer stream of a GWT-RPC response, resolved against its string
+    table (None where an integer is not a reference)."""
     table_at = text.find('["')
     if not text.startswith("//OK[") or table_at < 0:
-        return {}
+        return []
     table = [_gwt_unescape(s) for s in _RE_GWT_STRING.findall(text[table_at:])]
     refs: list[str | None] = []
     for tok in text[5:table_at].split(","):
@@ -127,14 +142,31 @@ def _row_records_from_stream(text: str) -> dict[str, tuple[str | None, str | Non
             refs.append(None)
             continue
         refs.append(table[n - 1] if 0 < n <= len(table) else None)
-    records: dict[str, tuple[str | None, str | None]] = {}
-    for i in range(1, len(refs)):
-        s, prev = refs[i], refs[i - 1]
-        if (s is not None and prev is not None and _RE_DOCKET.match(s)
-                and _RE_DATE.match(prev) and prev != "0000-00-00"):
-            nxt = refs[i + 1] if i + 1 < len(refs) else None
-            records[s] = (prev, nxt if _is_subject(nxt) else None)
-    return records
+    return refs
+
+
+_ROW_TAG = ".ERGEBNISSTORE/"  # type of one result row, closes its leading fields
+
+
+def _row_doc_ids_from_stream(text: str) -> dict[str, str]:
+    """Map docket -> document id, from each row's own record.
+
+    The id sits two references after the dossierNumber (decisionDate,
+    dossierNumber, Betreff, id), and the record's own type tag six after it.
+    The tag is required: the leading byte-array blocks can imitate the rest
+    (the 2026-09-14 FR page pairs 605 2025 116 with another ruling's id).
+    A docket listed with two documents on one page is left out: the row's
+    download token may belong to either.
+    """
+    refs = _row_refs(text)
+    found: dict[str, set[str]] = {}
+    for i in range(1, len(refs) - 6):
+        docket, date, doc_id, tag = refs[i], refs[i - 1], refs[i + 2], refs[i + 6]
+        if (docket and date and doc_id and tag and _ROW_TAG in tag
+                and _RE_DOCKET.match(docket)
+                and _RE_DATE.match(date) and _RE_DOC_ID.match(doc_id)):
+            found.setdefault(docket, set()).add(doc_id)
+    return {d: ids.pop() for d, ids in found.items() if len(ids) == 1}
 
 
 def _is_subject(s: str | None) -> bool:
@@ -238,6 +270,13 @@ class TribunaBaseScraper(BaseScraper):
     # one with its date (wrong in 407 of 2,091 be_bvd rows, measured
     # 2026-11-08), and drops the live id without an alias.
     ID_SPACES_AS_UNDERSCORES: bool = False
+
+    # Stored link (opt-in, 2026-12-20). True: source_url is the portal's own
+    # permalink (?dec=<document id>). False: the encrypted download address the
+    # text was fetched from, which dies when the portal changes its encryption
+    # (FR ~2026-08/09, ZG ~2026-12-01: every stored link answered HTTP 500).
+    # Needs an entry in official_links.PERMALINK_PORTALS.
+    PERMALINK: bool = False
 
     @property
     def court_code(self) -> str:
@@ -476,7 +515,9 @@ class TribunaBaseScraper(BaseScraper):
         Returns (total_count, list_of_stubs).
         Each stub has: docket_number, decision_date, enc_path, title.
         (doc_id was dropped 2026-08-27 — optional upstream, never read,
-        and gating on it silently discarded rows. See GitHub #68.)
+        and gating on it silently discarded rows. See GitHub #68. Since
+        2026-12-20 it is back for PERMALINK portals only, as the stored link;
+        a row without one is still listed and fetched.)
         """
         if text.startswith("//EX"):
             # GWT-RPC server-side exception (typically
@@ -581,6 +622,7 @@ class TribunaBaseScraper(BaseScraper):
         # its span and picks up createDate / the Rechtskraft date instead.
         # See _row_dates_from_stream.
         row_records = _row_records_from_stream(text)
+        doc_ids = _row_doc_ids_from_stream(text) if self.PERMALINK else {}
         corrected = 0
 
         # One row per docket. Row i spans [its own index, next docket's index).
@@ -608,6 +650,8 @@ class TribunaBaseScraper(BaseScraper):
                 "enc_path": _first("enc_path"),
                 "title": (rec_title if self.TITLE_FROM_RECORD else None) or _first("title"),
             })
+            if self.PERMALINK:
+                decisions[-1]["doc_id"] = doc_ids.get(docket, "")
 
         if corrected:
             logger.info(
@@ -848,6 +892,17 @@ class TribunaBaseScraper(BaseScraper):
             f"?path={enc_path}&pathIsEncrypted=1&dossiernummer={docket_url}"
         )
 
+    def _source_url(self, stub: dict, download_url: str) -> str:
+        """The link to store: the permalink where the portal row gave an id,
+        else the address the PDF came from."""
+        link = None
+        if self.PERMALINK:
+            link = official_links.permalink(self.court_code, stub.get("doc_id"))
+            if not link:
+                logger.warning(f"[{self.court_code}] No document id for "
+                               f"{stub['docket_number']}: storing the download link")
+        return link or download_url
+
     def fetch_decision(self, stub: dict) -> Decision | None:
         """Fetch the PDF and extract text for a decision."""
         url = self._build_download_url(stub)
@@ -892,7 +947,7 @@ class TribunaBaseScraper(BaseScraper):
                 language=language,
                 title=stub.get("title"),
                 full_text=text,
-                source_url=url,
+                source_url=self._source_url(stub, url),
                 cited_decisions=extract_citations(text),
             )
         except Exception as e:

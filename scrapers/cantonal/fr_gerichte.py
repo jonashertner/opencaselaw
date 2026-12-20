@@ -26,3 +26,4 @@ class FRGerichteScraper(TribunaBaseScraper):
     # the scraper CA bundle (deploy/certs). The old opt-out silently did
     # nothing anyway once REQUESTS_CA_BUNDLE shipped — see base_scraper._build_session.
     SEARCH_FIELD_COUNT = 21  # New Tribuna version (47-param search)
+    PERMALINK = True  # store ?dec=<document id>, not the encrypted download link

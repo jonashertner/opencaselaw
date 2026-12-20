@@ -108,6 +108,7 @@ py-modules = [
     "mcp_server",
     "metric_tools",
     "models",
+    "official_links",
     "pipeline",
     "proceeding_map",
     "research_contracts",
