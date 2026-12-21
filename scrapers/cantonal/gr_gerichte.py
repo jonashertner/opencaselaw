@@ -30,6 +30,7 @@ class GRGerichteScraper(TribunaBaseScraper):
     # ("application is out of date"). Same upgrade BE went through 2026-06-19;
     # send the 47-param form (was 20).
     SEARCH_FIELD_COUNT = 21
+    PERMALINK = True  # store ?dec=<document id>, not the encrypted download link
 
     def fetch_decision(self, stub: dict):
         """A Praxis entry (PKG/PVG/POG) is dated by the trailer that closes it

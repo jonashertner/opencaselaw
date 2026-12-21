@@ -2411,7 +2411,7 @@ def insert_decision(conn: sqlite3.Connection, row: dict) -> bool:
 
       * docket whitespace + internal newlines collapsed
       * source_url host prefixed for bs/gl_gerichte
-      * dead FR / ZG Obergericht / JU portal links replaced (official_links.py)
+      * dead FR / ZG / GR / JU portal links replaced (official_links.py)
       * year-0000 / far-future dates → NULL
       * decision_date recovered from full_text where the scraper missed it
         (5 safe courts, anchor-phrase + month-name regex)
@@ -2482,7 +2482,7 @@ def insert_decision(conn: sqlite3.Connection, row: dict) -> bool:
             if recovered:
                 row["decision_date"] = recovered
 
-        # FR / ZG Obergericht / JU: dead encrypted download links and the
+        # FR / ZG / GR / JU: dead encrypted download links and the
         # entscheidsuche helper links -> the court's own working link. Needs
         # the final docket and date, hence after the two blocks above.
         row["source_url"], row["pdf_url"] = official_links(

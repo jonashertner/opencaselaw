@@ -13,6 +13,13 @@ document by its id instead, and that one carries no key:
 hold. The page answers HTTP 200 whatever the id is, so a status check proves
 nothing: render it.
 
+The ZG Verwaltungsgericht (same key change as the Obergericht) and GR (the
+2026-10-21/22 upgrade changed the key; every stored address answers the
+Tribuna error page) went the same way: 10 of 10 sampled hex addresses dead at
+each. Their permalinks were checked the same way: ZG VG 16 of 16, GR 16 of 16
+opened the ruling we hold (2026-12-20). BE and SZ still accept their hex
+addresses and are not listed here.
+
 The ids come from one full listing of each portal, stored in
 scrapers/cantonal/seeds/<court>.permalinks.tsv (docket, decision date, doc_id).
 A fourth column is the date WE hold where the portal states none or another;
@@ -37,6 +44,9 @@ SEEDS = Path(__file__).resolve().parent / "scrapers" / "cantonal" / "seeds"
 PERMALINK_PORTALS = {
     "fr_gerichte": ("https://publicationtc.fr.ch", "TC", "fr"),
     "zg_obergericht": ("https://obergericht.zg.ch", "TRI", "de"),
+    "zg_verwaltungsgericht": ("https://verwaltungsgericht.zg.ch", "TRI", "de"),
+    # one portal, one index for every GR court (all 17,923 rows on 2026-12-20)
+    "gr_gerichte": ("https://entscheidsuche.gr.ch", "OG", "de"),
 }
 JU_PORTAL = "https://jurisprudence.jura.ch"
 

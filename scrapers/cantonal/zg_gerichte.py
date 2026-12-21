@@ -25,3 +25,4 @@ class ZGVerwaltungsgerichtScraper(TribunaBaseScraper):
     # The 2026-12-01/02 VTPlus upgrade (GWT permutation 19E753BA… -> 0315D4A0…)
     # removed the 46-param search(): nf=20 answers //EX, nf=21 answers //OK.
     SEARCH_FIELD_COUNT = 21
+    PERMALINK = True  # store ?dec=<document id>, not the encrypted download link

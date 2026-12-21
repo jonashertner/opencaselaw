@@ -22,12 +22,16 @@ if str(REPO) not in sys.path:
 import build_fts5
 import official_links as ol
 from scrapers.cantonal.base_tribuna import _row_doc_ids_from_stream
+from scrapers.cantonal.be_verwaltungsgericht import BEVerwaltungsgerichtScraper
 from scrapers.cantonal.fr_gerichte import FRGerichteScraper
+from scrapers.cantonal.gr_gerichte import GRGerichteScraper
 from scrapers.cantonal.zg_gerichte import ZGVerwaltungsgerichtScraper
 from scrapers.cantonal.zg_obergericht import ZGObergerichtScraper
 
 FIXTURES = REPO / "tests" / "fixtures"
 FR_PAGE0 = (FIXTURES / "tribuna_fr_page0_base64path_20260914.txt").read_text(encoding="utf-8")
+GR_PAGE0 = (FIXTURES / "tribuna_gr_page0_hexpath_20261220.txt").read_text(encoding="utf-8")
+ZGVG_PAGE0 = (FIXTURES / "tribuna_zgvg_page0_base64path_20261220.txt").read_text(encoding="utf-8")
 
 HEX = "f18a529e" * 20
 ID_A, ID_B, ID_C = "a" * 32, "b" * 32, "c" * 32
@@ -61,6 +65,16 @@ def seed(monkeypatch):
         "zg_obergericht": {
             "Z2 2023 43": (("2023-06-29", ID_B, False),),
             "BA 2023 76": (("2023-12-05", ID_C, False),),
+        },
+        "zg_verwaltungsgericht": {
+            "S 2025 84": (("2025-10-27", ID_A, False), ("2025-10-27", ID_A, True)),
+            "V 2024 86": (("2026-03-04", ID_B, False),),
+        },
+        "gr_gerichte": {
+            "S 2006 29": (("2006-05-09", ID_C, False),),
+            # twin uploads under one docket and date; the text comparison settled ours
+            "ZR1 2023 161": (("2025-08-18", ID_A, False), ("2025-08-18", ID_B, False),
+                             ("2025-08-18", ID_A, True)),
         },
     }
     monkeypatch.setattr(ol, "_seed", lambda court: docs[court])
@@ -223,7 +237,71 @@ def test_new_fr_ruling_is_fetched_by_token_and_stored_with_the_permalink(monkeyp
 
 
 def test_permalink_settings_match_the_scrapers():
-    for cls in (FRGerichteScraper, ZGObergerichtScraper):
+    for cls in (FRGerichteScraper, ZGObergerichtScraper, ZGVerwaltungsgerichtScraper, GRGerichteScraper):
         assert cls.PERMALINK
         assert ol.PERMALINK_PORTALS[cls.COURT_CODE_STR] == (cls.BASE_URL, cls.COURT_FILTER, cls.LOCALE)
-    assert not ZGVerwaltungsgerichtScraper.PERMALINK
+    # BE still accepts its hex addresses (5 portals checked 2026-12-20)
+    assert not BEVerwaltungsgerichtScraper.PERMALINK
+    assert "be_verwaltungsgericht" not in ol.PERMALINK_PORTALS
+
+
+# ── ZG Verwaltungsgericht and GR (2026-12-20) ────────────────────────────
+
+ZGVG_HEX = ("https://verwaltungsgericht.zg.ch/tribunavtplus/ServletDownload/"
+            f"V_2024_86_{HEX}?path={HEX}&pathIsEncrypted=1&dossiernummer=V_2024_86")
+ZGVG_B64 = ("https://verwaltungsgericht.zg.ch/tribunavtplus/ServletDownload/S_2025_84"
+            "?path=AAAADB30dky%2BnHI%3D&pathIsEncrypted=1&dossiernummer=S_2025_84")
+# GR stored the token in the path segment only, no ?path= parameter
+GR_HEX = f"https://entscheidsuche.gr.ch/tribunavtplus/ServletDownload/S_2006_29_{HEX}"
+
+
+def test_zg_verwaltungsgericht_links(seed):
+    link = f"https://verwaltungsgericht.zg.ch/?dec={ID_B}&index=TRI&locale=de"
+    # 1,337 rows: portal root as the source, the dead download as the PDF
+    assert ol.official_links("zg_verwaltungsgericht", "V_2024_86", "2026-03-04",
+                             "https://verwaltungsgericht.zg.ch/", ZGVG_HEX) == (link, None)
+    assert ol.official_links("zg_verwaltungsgericht", "V 2024 86", "2026-03-04", ZGVG_HEX, None) == (link, None)
+    # a working base64 link still gives way to the permalink, which outlives the next key change
+    assert ol.official_links("zg_verwaltungsgericht", "S 2025 84", "2025-10-27", ZGVG_B64, None) == (
+        f"https://verwaltungsgericht.zg.ch/?dec={ID_A}&index=TRI&locale=de", None)
+    # the GVP collection keeps its own links
+    gvp = ("https://bgs.zg.ch/app/de/decrees/1350", "https://decwork.zg.ch/api/main/v1/de/decrees_pdf/1350")
+    assert ol.official_links("zg_verwaltungsgericht", "V 2009 1", "2009-01-01", *gvp) == gvp
+
+
+def test_gr_links(seed):
+    assert ol.official_links("gr_gerichte", "S_2006_29", "2006-05-09", GR_HEX, GR_HEX) == (
+        f"https://entscheidsuche.gr.ch/?dec={ID_C}&index=OG&locale=de", None)
+    # twin uploads: the text-compared one wins, never a guess
+    assert ol.lookup("gr_gerichte", "ZR1 2023 161", "2025-08-18") == ID_A
+    # a held date the portal does not list: the portal page, not another ruling
+    assert ol.official_links("gr_gerichte", "S 2006 29", "2006-06-01", GR_HEX, None) == (
+        "https://entscheidsuche.gr.ch/", None)
+
+
+def test_gr_and_zg_verwaltungsgericht_listings_carry_document_ids():
+    for cls, page, docket, doc_id in (
+        (GRGerichteScraper, GR_PAGE0, "VR3 2026 67", "fec873c13f4746198b68b1bc3d5cacfb"),
+        (ZGVerwaltungsgerichtScraper, ZGVG_PAGE0, "S 2025 43", "edcf9ee1b0ff4dd1b3cf0e0f12599177"),
+    ):
+        ids = _row_doc_ids_from_stream(page)
+        assert ids[docket] == doc_id
+        _, rows = cls()._parse_search_response(page)
+        assert len(rows) == 20 and all(r["doc_id"] for r in rows)
+        assert len({r["doc_id"] for r in rows}) == 20
+        assert {r["docket_number"]: r["doc_id"] for r in rows} == ids
+
+
+def test_new_gr_ruling_is_fetched_by_token_and_stored_with_the_permalink(monkeypatch):
+    s = GRGerichteScraper()
+    _, rows = s._parse_search_response(GR_PAGE0)
+    stub = next(r for r in rows if r["docket_number"] == "VR3 2026 67")
+    stub["decision_id"] = "gr_gerichte_VR3 2026 67"
+    fetched = []
+    resp = SimpleNamespace(headers={"Content-Type": "application/pdf"}, content=b"%PDF-1.7")
+    monkeypatch.setattr(s, "get", lambda url, **k: fetched.append(url) or resp)
+    monkeypatch.setattr(s, "_pdf_text", lambda data: "Urteil vom 27. Oktober 2026 Verwaltungsgericht " * 5)
+    d = s.fetch_decision(stub)
+    assert "ServletDownload/VR3_2026_67_" in fetched[0]
+    assert d.source_url == ("https://entscheidsuche.gr.ch/?dec=fec873c13f4746198b68b1bc3d5cacfb"
+                            "&index=OG&locale=de")
