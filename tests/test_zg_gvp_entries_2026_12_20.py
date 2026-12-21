@@ -473,3 +473,53 @@ def test_repair_script_dry_run_apply_and_idempotent(tmp_path):
 
     again = rep.run([shard], apply=False)
     assert again["already_done"] == 3 and again["sliced"] == 0 and again["recovered_from_volume"] == 0
+
+
+def test_docket_parenthesis_closing_on_the_next_page_is_kept():
+    # Z2 2022 37 (VPS shard): "... vom 5. Januar 2023 (Z2" / 82 / page break /
+    # running head / "2022 37)" / "Das Urteil ist rechtskräftig."
+    text = (
+        PREV_ENTRY_END + OWN_ENTRY_BODY
+        + "Urteil des Obergerichts des Kantons Zug, II. Zivilabteilung, vom 2. Februar 2012 (Z2\n82\n\n"
+        "II. Zivilrecht\n2011 37)\nDas Urteil ist rechtskräftig.\n"
+        "2. Vertragsrecht\n2.1 Art. 418d OR\nRegeste:\n"
+        "Art. 418d OR – Keine analoge Anwendung auf den Franchisevertrag.\n"
+        "Aus den Erwägungen:\n1. Die Klägerin verlangt eine Entschädigung.\n83"
+    )
+    own, status = _cut(text, OWN_REGESTE, "2012-02-02", "Z2 2011 37")
+    assert status == "complete"
+    assert own.endswith("2011 37)\nDas Urteil ist rechtskräftig.")
+    assert "Vertragsrecht" not in own
+
+
+def test_heading_wrapped_inside_a_parenthesis_is_kept():
+    # A 2021 22: "6.2 Steuerrechtliche Amtshilfe (Herausgabe ... von Dritt-" /
+    # "parteien an die Steuerbehörde)" / "Regeste:"
+    text = (
+        "A Gerichtspraxis\n(. . .)\nUrteil des Verwaltungsgerichts vom 13. November 2011, A 2011 6\n"
+        "Das Urteil ist rechtskräftig.\n"
+        "6.2 Steuerrechtliche Amtshilfe (Herausgabe von Gebäudeversicherungswerten von Dritt-\n"
+        "parteien an die Steuerbehörde)\n"
+        + OWN_ENTRY_BODY.split("\n", 1)[1]
+        + "Urteil des Verwaltungsgerichts vom 2. Februar 2012, A 2011 22\n" + NEXT_ENTRY
+    )
+    own, status = _cut(text, OWN_REGESTE, "2012-02-02", "A 2011 22")
+    assert status == "complete"
+    assert own.startswith("6.2 Steuerrechtliche Amtshilfe (Herausgabe")
+
+
+def test_appeal_note_running_over_a_page_break_onto_a_docket_year_is_kept():
+    # AK 2021 16 (VPS shard): "... bestätigt mit Urteil ... des Obergerichts BZ" /
+    # 106 / page break / running head / "2022 69 vom 14. September 2022 ..."
+    text = (
+        PREV_ENTRY_END + OWN_ENTRY_BODY
+        + "Aufsichtskommission über die Rechtsanwältinnen und Rechtsanwälte, 23. Mai 2011\n"
+        "(AK 2011 16), bestätigt mit Urteil der II. Beschwerdeabteilung des Obergerichts BZ\n106\n\n\n"
+        "IV. Rechtspflege\n2012 69 vom 14. September 2012 und mit Urteil des Bundesgerichts 2C_1/2012.\n"
+        "2. Strafrechtspflege\n2.1 Art. 9 StPO\nRegeste:\n"
+        "Art. 9 StPO – Anklagegrundsatz.\nAus den Erwägungen:\n1. Die Anklage ist zu präzisieren.\n107"
+    )
+    # DecWork's date is the confirmation date: the printed docket finds the end
+    own, status = _cut(text, OWN_REGESTE, "2012-09-14", "AK 2011 16")
+    assert status == "complete"
+    assert own.endswith("2012 69 vom 14. September 2012 und mit Urteil des Bundesgerichts 2C_1/2012.")

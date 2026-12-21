@@ -6,7 +6,7 @@
 {"decision_id": "zg_anwaltsaufsicht_AK 2023 4", "court": "zg_anwaltsaufsicht", "docket": "AK 2023 4", "date": "2023-12-19", "reason": "own_entry_only", "from_len": 8122}
 {"decision_id": "zg_anwaltsaufsicht_AK 2023 3", "court": "zg_anwaltsaufsicht", "docket": "AK 2023 3", "date": "2023-12-10", "reason": "sliced", "from_len": 8187, "to_len": 7569}
 {"decision_id": "zg_anwaltsaufsicht_AK 2022 1", "court": "zg_anwaltsaufsicht", "docket": "AK 2022 1", "date": "2023-11-27", "reason": "own_entry_only", "from_len": 10664}
-{"decision_id": "zg_anwaltsaufsicht_AK 2021 16", "court": "zg_anwaltsaufsicht", "docket": "AK 2021 16", "date": "2022-09-14", "reason": "sliced", "from_len": 11106, "to_len": 6374}
+{"decision_id": "zg_anwaltsaufsicht_AK 2021 16", "court": "zg_anwaltsaufsicht", "docket": "AK 2021 16", "date": "2022-09-14", "reason": "sliced", "from_len": 11106, "to_len": 6495}
 {"decision_id": "zg_anwaltsaufsicht_AP 2022 68", "court": "zg_anwaltsaufsicht", "docket": "AP 2022 68", "date": "2022-06-09", "reason": "sliced", "from_len": 8162, "to_len": 5968}
 {"decision_id": "zg_anwaltsaufsicht_AK 2021 4", "court": "zg_anwaltsaufsicht", "docket": "AK 2021 4", "date": "2021-11-24", "reason": "sliced", "from_len": 12196, "to_len": 12105}
 {"decision_id": "zg_anwaltsaufsicht_AK 2021 9", "court": "zg_anwaltsaufsicht", "docket": "AK 2021 9", "date": "2021-11-24", "reason": "sliced", "from_len": 7659, "to_len": 5335}
@@ -640,7 +640,7 @@
 {"decision_id": "zg_regierungsrat_BD 2024-06-25", "court": "zg_regierungsrat", "docket": "BD 2024-06-25", "date": "2024-06-25", "reason": "sliced_partial_head", "from_len": 27734, "to_len": 26829}
 {"decision_id": "zg_regierungsrat_SD 2023-071", "court": "zg_regierungsrat", "docket": "SD 2023-071", "date": "2023-12-12", "reason": "sliced", "from_len": 34078, "to_len": 33141}
 {"decision_id": "zg_regierungsrat_SD 2023-063", "court": "zg_regierungsrat", "docket": "SD 2023-063", "date": "2023-11-14", "reason": "sliced", "from_len": 28866, "to_len": 26213}
-{"decision_id": "zg_regierungsrat_GD 2022-043", "court": "zg_regierungsrat", "docket": "GD 2022-043", "date": "2023-10-23", "reason": "sliced_partial_head", "from_len": 10537, "to_len": 9054}
+{"decision_id": "zg_regierungsrat_GD 2022-043", "court": "zg_regierungsrat", "docket": "GD 2022-043", "date": "2023-10-23", "reason": "sliced_partial_head", "from_len": 10537, "to_len": 9169}
 {"decision_id": "zg_regierungsrat_VD 2023-047", "court": "zg_regierungsrat", "docket": "VD 2023-047", "date": "2023-08-14", "reason": "unchanged", "from_len": 9051}
 {"decision_id": "zg_regierungsrat_BD 2023-114", "court": "zg_regierungsrat", "docket": "BD 2023-114", "date": "2023-07-11", "reason": "own_entry_only", "from_len": 14872}
 {"decision_id": "zg_regierungsrat_DI 2023-030", "court": "zg_regierungsrat", "docket": "DI 2023-030", "date": "2023-03-14", "reason": "own_entry_only", "from_len": 12175}
@@ -1179,7 +1179,7 @@
 {"decision_id": "zg_verwaltungsgericht_S 2004 _ 165", "court": "zg_verwaltungsgericht", "docket": "S 2004 / 165", "date": "2005-08-25", "reason": "sliced", "from_len": 7719, "to_len": 6505}
 {"decision_id": "zg_verwaltungsgericht_S 2005 _ 79", "court": "zg_verwaltungsgericht", "docket": "S 2005 / 79", "date": "2005-08-25", "reason": "sliced", "from_len": 7506, "to_len": 4880}
 {"decision_id": "zg_verwaltungsgericht_S 2005 _ 72", "court": "zg_verwaltungsgericht", "docket": "S 2005 / 72", "date": "2005-07-28", "reason": "sliced", "from_len": 8272, "to_len": 7984}
-{"decision_id": "zg_verwaltungsgericht_S 2004 _ 151", "court": "zg_verwaltungsgericht", "docket": "S 2004 / 151", "date": "2005-04-28", "reason": "sliced", "from_len": 13306, "to_len": 9378}
+{"decision_id": "zg_verwaltungsgericht_S 2004 _ 151", "court": "zg_verwaltungsgericht", "docket": "S 2004 / 151", "date": "2005-04-28", "reason": "sliced", "from_len": 13306, "to_len": 9387}
 {"decision_id": "zg_verwaltungsgericht_S 2004 _ 24", "court": "zg_verwaltungsgericht", "docket": "S 2004 / 24", "date": "2005-04-28", "reason": "sliced", "from_len": 41513, "to_len": 40380}
 {"decision_id": "zg_verwaltungsgericht_S 2004 _ 94", "court": "zg_verwaltungsgericht", "docket": "S 2004 / 94", "date": "2005-04-28", "reason": "sliced", "from_len": 2553, "to_len": 852}
 {"decision_id": "zg_verwaltungsgericht_A 2004 _ 19", "court": "zg_verwaltungsgericht", "docket": "A 2004 / 19", "date": "2005-04-26", "reason": "sliced", "from_len": 11143, "to_len": 6446}

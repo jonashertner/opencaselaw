@@ -1,7 +1,8 @@
 # ZG GVP rows carry their neighbours' yearbook text (2026-12-20)
 
-Status: **proposal, nothing applied**. Scraper change, repair script and tests are
-in the working tree, uncommitted. No shard, VPS or production DB touched.
+Status: **committed on branch `claude/compassionate-rosalind-82797f`, not
+pushed, not applied.** Dry run done on the VPS shard on 2026-12-21; it wrote
+nothing. No shard or production DB has been changed.
 
 ## Question
 
@@ -102,18 +103,18 @@ and 182 carry a foreign tail (101 + 66 + 15).
   untouched.
 - It is idempotent.
 
-Tests: `tests/test_zg_gvp_entries_2026_12_20.py` (offline, 20 tests). They use
+Tests: `tests/test_zg_gvp_entries_2026_12_20.py` (offline, 23 tests). They use
 fixtures in old and new layouts and cover:
 
 - the wrong DecWork date, signatures and appeal notes that wrap onto the next
-  line, and a reference that closes the regeste;
+  line or over a page break, a heading that wraps inside a parenthesis, and a
+  reference that closes the regeste;
 - born-digital rulings and glyph text, which are left alone;
 - volume recovery, including a page gap and a page two PDFs disagree on;
 - the scraper path and the repair script's dry run, apply, idempotency and
   reversal.
 
-`make test` (7,531 passed) and `make verify-offline` passed on the
-first version of the fix. Re-run both before a commit.
+`make test` and `make verify-offline` pass on the committed code.
 
 ## Repair rehearsal
 
@@ -170,14 +171,60 @@ cuts found this way:
 The fixes also made several foreign tails visible that the old status had
 hidden. Those are now cut, among them A 2017 42, V 2010 19,24 and RR 2011 003.
 
+## VPS dry run (2026-12-21)
+
+The dry run read `/opt/caselaw/repo/output/decisions/zg_gvp.jsonl` (1,364 rows,
+all GVP), using the committed code copied to `/tmp/zggvp-783399d4` on the VPS.
+The VPS checkout was not touched. The shard's sha256 was the same before and
+after, and no backup was made.
+
+| reason | all | zg_obergericht |
+|---|---:|---:|
+| sliced (both sides clean) | 853 | 244 |
+| sliced, head only | 16 | 5 |
+| sliced, tail only | 29 | 5 |
+| recovered from the volume | 17 | 15 |
+| **rows changed** | **915** | **269** |
+| own entry only, unchanged | 252 | 74 |
+| unchanged (no safe cut) | 143 | 6 |
+| cid glyphs, unchanged | 54 | 16 |
+
+How it compares with the rehearsal:
+
+- The shard has 10 rows that the HF snapshot lacks (A 2018 25, A 2019 20,
+  A 2021 22, A 2022 6, A 2023 1, A 2023 4, A 2023 16, A 2024 21, S 2022 38,
+  Z2 2024 37).
+- 18 rows get a different result, because the shard holds raw extractor text
+  and the build joins hyphenated words afterwards. Where the shard cuts less,
+  the result is only more conservative. Where it cuts more, every boundary was
+  checked by hand and is correct.
+- The named rows come out as in the rehearsal: S 2023 6-8 29,229 → 27,884,
+  Z1 2023 6 30,182 → 30,127, BZ 2011 101 4,679 → 2,386, BZ 2011 98
+  10,408 → 10,354.
+
+`report-vps-2026-12-21.jsonl` lists every row (IDs and lengths only).
+
+The raw text showed four more wrong boundaries, each fixed with a test:
+
+| row | wrong cut | fix |
+|---|---|---|
+| Z2 2022 37 | docket "(Z2" / page break / "2022 37)" closing on the next page cut off | open parenthesis in the signature runs on |
+| A 2021 22 | wrapped heading "(… Dritt-" / "parteien …)" lost | a line closing the heading's parenthesis belongs to the heading |
+| AK 2021 16 | appeal note "… Obergerichts BZ" / page break / "2022 69 vom …" cut off | a signature ending in a word runs on; a line opening with a year is no heading |
+| S 2004 151 | "2005 ab." of the appeal note cut off | same |
+
+After these fixes, two random samples of 20 and 25 VPS boundaries were all
+correct.
+
 ## To apply (needs Jonas's OK)
 
-1. Review and commit the three files and this note. Deploy the scraper change.
+1. Push the commit to main and deploy it to the VPS (`git merge --ff-only`),
+   so new GVP PDFs are cut by the scraper.
 2. On the VPS, after the 01:00 UTC scrape and before the 03:30 build, run the
-   dry run:
+   dry run again:
    `python3 scripts/repair_zg_gvp_entries.py output/decisions/zg_gvp.jsonl --examples 5 --report /tmp/zg_gvp_repair.jsonl`
-3. Compare the numbers with the tables above, then run the same command with
-   `--apply`.
+3. Check the counts against the VPS table above (915 rows), then run the same
+   command with `--apply`.
 4. After the next build, spot-check S 2023 6-8, Z1 2023 6 and BZ 2011 101.
 
 Build dedup merges GVP rows with Tribuna rows on canonical_key, and the row with

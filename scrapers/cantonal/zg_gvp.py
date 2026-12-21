@@ -279,9 +279,10 @@ _MONTHS_DE = (
 )
 _LIGATURES = {"\ufb00": "ff", "\ufb01": "fi", "\ufb02": "fl", "\ufb03": "ffi", "\ufb04": "ffl"}
 _ANY_DATE_RE = re.compile(r"\b\d{1,2}\.\s*(?:" + "|".join(_MONTHS_DE) + r"|Maerz)\s+\d{4}\b")
-# a line opening with a date continues a sentence ("... hat das Bundesgericht am
-# / 6. November 2017 abgewiesen"); it is no numbered heading
-_DATE_START_RE = re.compile(r"^\s*\d{1,2}\.\s*(?:" + "|".join(_MONTHS_DE) + r"|Maerz)\b")
+# a line opening with a date or a year continues a sentence ("... hat das
+# Bundesgericht am / 6. November 2017 abgewiesen", "... Obergerichts BZ /
+# 2022 69 vom 14. September 2022"); it is no numbered heading
+_DATE_START_RE = re.compile(r"^\s*(?:\d{1,2}\.\s*(?:" + "|".join(_MONTHS_DE) + r"|Maerz)\b|(?:19|20)\d\d\b)")
 # a line ending in an abbreviation that takes a number runs on ("Verletzung
 # von Art. / 9 BV.")
 _RUNS_ON = ("Art.", "Abs.", "Ziff.", "lit.", "Nr.", "Bst.", "S.", "E.", "i.S.", "i. S.", " c.", " vom", " am", ",", " und")
@@ -429,9 +430,13 @@ def _entry_start(text: str, anchor: int, heads: set[str]) -> int:
             start = j
             j -= 1
             continue
-        # a heading wrapped onto a second line: "4.6 Art. 3 ... Art. 49bis" / "AHVV"
-        if (j > 0 and len(s) < 80 and not s.endswith((".", ")", ":")) and not _ANY_DATE_RE.search(s)
-                and heading(spans[j - 1][2].strip())):
+        # a heading wrapped onto a second line: "4.6 Art. 3 ... Art. 49bis" / "AHVV",
+        # or closing the heading's parenthesis: "6.2 Amtshilfe (... von Dritt-" /
+        # "parteien an die Steuerbehörde)"
+        prev = spans[j - 1][2].strip() if j > 0 else ""
+        closes_paren = s.endswith(")") and prev.count("(") > prev.count(")")
+        if (j > 0 and len(s) < 80 and (closes_paren or not s.endswith((".", ")", ":")))
+                and not _ANY_DATE_RE.search(s) and heading(prev)):
             start = j - 1
             j -= 2
             continue
@@ -525,11 +530,22 @@ def _entry_end(text: str, sig: tuple[int, int], heads: set[str]) -> int:
     """Extend the signature over its trailer lines."""
     spans = _line_spans(text)
     end = sig[1]
-    acc = depth = 0
+    acc = 0
     sig_line = spans[_line_at(spans, sig[1])][2].strip()
     # "25. November 2010; eine gegen die Verfügung" runs on to the next line
     runs_on = sig_line.endswith(_RUNS_ON)
-    cont = (";" in sig_line and not sig_line.endswith((".", ")"))) or runs_on
+    # "vom 5. Januar 2023 (Z2" / page break / "2022 37)": the docket's
+    # parenthesis closes on the next page
+    sig_text = text[spans[_line_at(spans, sig[0])][0]:sig[1]]  # may span lines
+    depth = max(0, sig_text.count("(") - sig_text.count(")"))
+    # a signature closes on a date, a docket, "." or ")": one ending in a word
+    # ("... des Obergerichts BZ" / page break / "2022 69 vom ...") runs on
+    cont = (
+        (";" in sig_line and not sig_line.endswith((".", ")")))
+        or runs_on
+        or depth > 0
+        or sig_line[-1:].isalpha()
+    )
     for _, b, line in spans[_line_at(spans, sig[1]) + 1:]:
         s = line.strip()
         if _is_furniture(s, heads):
