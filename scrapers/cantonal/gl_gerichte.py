@@ -25,9 +25,11 @@ from __future__ import annotations
 
 import logging
 import re
+import time
 from datetime import date
 from typing import Iterator
 
+import requests
 from bs4 import BeautifulSoup
 
 from base_scraper import BaseScraper
@@ -44,7 +46,13 @@ HOST = "https://findinfo.gl.ch"
 CGI_PATH = "/cgi-bin/nph-omniscgi.exe"
 CGI_URL = HOST + CGI_PATH
 
-RESULTS_PER_PAGE = 10  # Server default
+# The server default is 10, but it honours 100: 8 listing requests instead of 73.
+# Since ~2026-11-12 findinfo.gl.ch takes about a minute per listing request, and
+# the 10-per-page walk (30-50 min) kept dying at a timed-out page.
+RESULTS_PER_PAGE = 100
+LISTING_TIMEOUT = 240  # seconds per listing request (a 100-row page takes ~60 s)
+PAGE_ATTEMPTS = 3      # a failed page is retried after PAGE_RETRY_PAUSE seconds
+PAGE_RETRY_PAUSE = 30
 
 # Fixed CGI parameters
 BASE_PARAMS = {
@@ -125,6 +133,18 @@ class GLGerichteScraper(BaseScraper):
     def court_code(self):
         return "gl_gerichte"
 
+    def _listing_request(self, call, page: int):
+        """One listing request, retried PAGE_ATTEMPTS times on a network error."""
+        for attempt in range(1, PAGE_ATTEMPTS + 1):
+            try:
+                return call()
+            except requests.RequestException as e:
+                if attempt == PAGE_ATTEMPTS:
+                    raise
+                logger.warning(f"GL: page {page} attempt {attempt} failed ({e}); "
+                               f"retrying in {PAGE_RETRY_PAUSE} s")
+                time.sleep(PAGE_RETRY_PAUSE)
+
     def discover_new(self, since_date=None) -> Iterator[dict]:
         if since_date and isinstance(since_date, str):
             since_date = date.fromisoformat(since_date)
@@ -148,10 +168,11 @@ class GLGerichteScraper(BaseScraper):
             formdata["dPublikationsdatumVon"] = since_date.strftime("%d.%m.%Y")
 
         try:
-            r = self.post(CGI_URL, data=formdata)
+            r = self._listing_request(lambda: self.post(CGI_URL, data=formdata,
+                                                        timeout=LISTING_TIMEOUT), 1)
         except Exception as e:
             logger.error(f"GL: initial search failed: {e}")
-            return
+            raise RuntimeError(f"GL: initial search failed: {e}") from e
 
         html = r.text
         total_hits = self._parse_total(html)
@@ -176,6 +197,7 @@ class GLGerichteScraper(BaseScraper):
         # Paginate
         if total_hits > RESULTS_PER_PAGE and session_key:
             total_pages = (total_hits + RESULTS_PER_PAGE - 1) // RESULTS_PER_PAGE
+            failed_pages: list[int] = []
             for page in range(2, total_pages + 1):
                 try:
                     params = dict(BASE_PARAMS)
@@ -188,7 +210,8 @@ class GLGerichteScraper(BaseScraper):
                         "W10_KEY": session_key,
                         "nAnzahlTreffer": str(total_hits),
                     })
-                    r = self.get(CGI_URL, params=params)
+                    r = self._listing_request(
+                        lambda p=params: self.get(CGI_URL, params=p, timeout=LISTING_TIMEOUT), page)
                     # Update session key if changed
                     new_key = self._extract_session_key(r.text)
                     if new_key:
@@ -200,12 +223,21 @@ class GLGerichteScraper(BaseScraper):
                             total_yielded += 1
                             yield stub
                 except Exception as e:
+                    # Keep walking: one slow page must not hide the pages after it.
                     logger.error(f"GL: page {page} failed: {e}")
-                    break
+                    failed_pages.append(page)
+                    continue
 
                 if page % 20 == 0:
                     logger.info(f"GL: page {page}/{total_pages}, {total_yielded} new stubs")
 
+            if failed_pages:
+                logger.info(f"GL: discovery incomplete: {total_yielded} new stubs")
+                # Raised after the walk, so every stub of the other pages is
+                # already fetched; the non-zero exit marks the run FAILED in
+                # scraper_health.json instead of "OK, Errors: 0".
+                raise RuntimeError(
+                    f"GL: listing page(s) {failed_pages} of {total_pages} failed")
         logger.info(f"GL: discovery complete: {total_yielded} new stubs")
 
     def _parse_total(self, html: str) -> int | None:

@@ -324,13 +324,14 @@ class BStGerScraper(DateAwareIdentityMixin, BaseScraper):
         ab_date: date,
         bis_date: date,
         from_offset: int = 0,
+        date_field: str = "rulingDate",
     ) -> dict:
         """Build JSON request body for a date range."""
         body = dict(BASE_JSON)
         body["userID"] = _random_user_id()
         body["sessionDuration"] = str(int(time.time()))
         body["metadataDateMap"] = {
-            "rulingDate": {
+            date_field: {
                 "from": ab_date.strftime("%Y-%m-%dT00:00:00.000Z"),
                 "to": bis_date.strftime("%Y-%m-%dT23:59:59.999Z"),
             }
@@ -340,7 +341,8 @@ class BStGerScraper(DateAwareIdentityMixin, BaseScraper):
         return body
 
     def _fetch_window(
-        self, ab_date: date, window_days: int, from_offset: int = 0
+        self, ab_date: date, window_days: int, from_offset: int = 0,
+        date_field: str = "rulingDate",
     ) -> tuple[list[dict], int, bool, date]:
         """
         Fetch a single date-range window.
@@ -349,7 +351,7 @@ class BStGerScraper(DateAwareIdentityMixin, BaseScraper):
         If total > MAX_RESULTS_PER_WINDOW, caller should halve window.
         """
         bis_date = ab_date + timedelta(days=window_days)
-        body = self._build_request_body(ab_date, bis_date, from_offset)
+        body = self._build_request_body(ab_date, bis_date, from_offset, date_field)
 
         response = self.post(
             DOCUMENTS_URL,
@@ -371,8 +373,14 @@ class BStGerScraper(DateAwareIdentityMixin, BaseScraper):
 
     # Daily runs look back this many days instead of scanning from 2005
     DAILY_LOOKBACK_DAYS = 365
+    # ...and also take everything PUBLISHED in this many days, whatever its
+    # decision date. The court posts some judgments more than a year after the
+    # ruling (SK.2025.6: decided 2025-09-24, posted 2026-12-08; nine such
+    # postings in 2026), which the decision-date window alone never sees.
+    PUBLISHED_LOOKBACK_DAYS = 90
 
-    def _discover_windowed(self, since_date=None) -> Iterator[dict]:
+    def _discover_windowed(self, since_date=None, date_field: str = "rulingDate",
+                           start: date | None = None) -> Iterator[dict]:
         """
         Discover BStGer decisions using adaptive date windowing.
 
@@ -381,13 +389,16 @@ class BStGerScraper(DateAwareIdentityMixin, BaseScraper):
         - If >100 results, halve the window and retry
         - Move forward through time until today
         - Daily runs (no since_date) look back 365 days, not from 2005
+        - ``date_field``/``start`` walk another date field from a given day
+          (the publication-date pass of discover_new)
         """
-        start = date.fromisoformat(START_DATE)
-        if since_date:
+        if start is None and since_date:
+            start = date.fromisoformat(START_DATE)
             if isinstance(since_date, str):
                 since_date = parse_date(since_date) or start
             start = max(since_date, start)
-        else:
+        elif start is None:
+            start = date.fromisoformat(START_DATE)
             # Daily mode: only look back DAILY_LOOKBACK_DAYS
             daily_start = date.today() - timedelta(days=self.DAILY_LOOKBACK_DAYS)
             start = max(daily_start, start)
@@ -399,7 +410,7 @@ class BStGerScraper(DateAwareIdentityMixin, BaseScraper):
 
         while current_date < today:
             documents, total, has_more, bis_date = self._fetch_window(
-                current_date, window_days
+                current_date, window_days, date_field=date_field
             )
 
             if total > MAX_RESULTS_PER_WINDOW:
@@ -412,7 +423,7 @@ class BStGerScraper(DateAwareIdentityMixin, BaseScraper):
                 continue
 
             logger.info(
-                f"BStGer {current_date}–{bis_date}: {total} decisions, "
+                f"BStGer {date_field} {current_date}–{bis_date}: {total} decisions, "
                 f"{len(documents)} on this page"
             )
 
@@ -428,7 +439,7 @@ class BStGerScraper(DateAwareIdentityMixin, BaseScraper):
             offset = len(documents)
             while has_more and offset < total:
                 documents, _, has_more, _ = self._fetch_window(
-                    current_date, window_days, offset
+                    current_date, window_days, offset, date_field=date_field
                 )
                 for doc in documents:
                     stub = self._parse_document(doc, user_id)
@@ -447,6 +458,10 @@ class BStGerScraper(DateAwareIdentityMixin, BaseScraper):
         self._load_known_dates()
         if os.environ.get(TPF_ONLY_ENV, "") not in ("1", "true", "yes"):
             yield from self._discover_windowed(since_date)
+            if not since_date:
+                pub_start = date.today() - timedelta(days=self.PUBLISHED_LOOKBACK_DAYS)
+                logger.info(f"BStGer: rulings published since {pub_start}, any decision date")
+                yield from self._discover_windowed(date_field="publicationDate", start=pub_start)
         if since_date:
             if isinstance(since_date, str):
                 since_date = parse_date(since_date)

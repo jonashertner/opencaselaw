@@ -210,7 +210,7 @@ def test_listing_error_is_loud(scraper, monkeypatch):
 
 def test_discover_daily_lists_recent_volumes_only(scraper, monkeypatch):
     years = []
-    monkeypatch.setattr(b.BStGerScraper, "_discover_windowed", lambda self, since: iter(()))
+    monkeypatch.setattr(b.BStGerScraper, "_discover_windowed", lambda self, since=None, **k: iter(()))
     monkeypatch.setattr(b.BStGerScraper, "list_tpf_year",
                         lambda self, y: (years.append(y), ([], 1))[1])
     list(scraper.discover_new())
@@ -232,7 +232,7 @@ def test_tpf_only_skips_windowed_pass(scraper, monkeypatch):
 
 
 def test_known_entries_are_not_rediscovered(scraper, monkeypatch):
-    monkeypatch.setattr(b.BStGerScraper, "_discover_windowed", lambda self, since: iter(()))
+    monkeypatch.setattr(b.BStGerScraper, "_discover_windowed", lambda self, since=None, **k: iter(()))
     monkeypatch.setattr(b.BStGerScraper, "post", lambda self, url, **kw: SimpleNamespace(json=_listing))
     scraper.state.mark_scraped("bstger_TPF_2024_194")
     found = [s["decision_id"] for s in scraper._discover_tpf(2024, 2024)]

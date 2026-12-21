@@ -19,6 +19,27 @@ API endpoint (reverse-engineered from TYPO3 extension):
   Params: q, geschaeftsnummer, gericht, kammer,
           entscheiddatum_von, entscheiddatum_bis, erweitert=1
 
+New site (2026-12): the courts moved decision publication to a new search app at
+www.gerichte-zh.ch/entscheidsuche/ ("Version 1.0.6"; no new publications until
+31.01.2027 at the latest because of the relaunch). The old livesearch above still
+answers and covers the archive; discover_new reads it first, then the new site's
+server-rendered lists, which is where new decisions appear:
+  - /entscheidsuche/neuheiten  — every recently published ruling (OG, HG, BG)
+  - /entscheidsuche/zmp        — the Zürcher Mietrechtspraxis, current volume
+    (ZMP 2026 Nr. 19 is on the new site only)
+  Each entry carries case number, court, chamber, dates and the document key,
+  which is the PDF file name the old portal used (PS260330-O1), so an entry is
+  recognised as held by file name before the docket/date rule applies.
+  PDFs: /entscheidsuche/api/<list>-documents/<key>.pdf; the HTML page
+  /entscheidsuche/<list>/entscheid/<key> is the source_url. The app's own
+  robots.txt disallows /api/ and the entscheid pages, and the server enforces
+  it: our User-Agent (SwissCaselawBot) gets 403 there, the lists answer 200.
+  Decided 2026-12-21: keep identifying as our bot. So the lists are read and
+  every ruling we do not hold is logged as refused, not requested
+  (NEW_SITE_FETCH = False); turn it on only if the courts grant access.
+  The app's full-text search is interactive (Blazor server) and is not read;
+  the Bezirksgerichte are only there (the lists carry OG, HG and the ZMP).
+
 Courts covered:
   - Obergericht des Kantons Zürich (I./II. Zivilkammer, I./II. Strafkammer)
   - Handelsgericht des Kantons Zürich
@@ -41,6 +62,7 @@ import re
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Iterator
+from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 
@@ -96,6 +118,17 @@ FIXED_PARAMS = {
     "sucheZiff3": "Ziff./lit.",
     "suchfilter": "1",
 }
+
+# The new decision search (2026-12): server-rendered lists, read after the old
+# livesearch walk. (list path, label)
+NEW_BASE = HOST + "/entscheidsuche/"
+# The new site answers 403 to our bot for documents and decision pages; we do
+# not disguise the scraper (2026-12-21), so new entries are reported, not fetched.
+NEW_SITE_FETCH = False
+NEW_SITE_LISTS = (
+    ("neuheiten", "Neuheiten"),
+    ("zmp", "Zürcher Mietrechtspraxis"),
+)
 
 # Source URL template (for the print view)
 PRINT_URL_TEMPLATE = (
@@ -360,6 +393,74 @@ def _parse_date_ddmmyyyy(text: str) -> date | None:
     return None
 
 
+def _file_name(url: str | None) -> str:
+    """The PDF file name of a URL (PS260330-O1.pdf), the key both sites share."""
+    return (url or "").split("?")[0].rstrip("/").rsplit("/", 1)[-1]
+
+
+def _new_list_filters(article) -> dict[str, str]:
+    """The card-filter values of one list entry, by their icon."""
+    icons = {"fa-calendar-check": "published", "fa-gavel": "decided",
+             "fa-landmark": "court", "fa-sitemap": "kammer",
+             "fa-scale-balanced": "entscheidart"}
+    out: dict[str, str] = {}
+    for button in article.select("button.card-filter"):
+        span = button.find("span")
+        if span is None:
+            continue
+        for icon in button.find_all("i"):
+            key = next((icons[c] for c in icon.get("class", []) if c in icons), None)
+            if key:
+                out[key] = span.get_text(" ", strip=True)
+                break
+    return out
+
+
+def _parse_new_list(html: str, path: str) -> Iterator[dict]:
+    """Stubs of one list of the new decision search (neuheiten, zmp)."""
+    soup = BeautifulSoup(html, "html.parser")
+    for article in soup.select("article.result-entry"):
+        link = article.select_one("a.result-case-link")
+        pdf = article.select_one("a.result-pdf")
+        if link is None or pdf is None or not link.get("href") or not pdf.get("href"):
+            continue
+        key = link["href"].rstrip("/").rsplit("/", 1)[-1]
+        f = _new_list_filters(article)
+        docket_el = article.find("span", attrs={"title": "Geschäftsnummer"})
+        num = (docket_el or link).get_text(" ", strip=True)
+        gericht = f.get("court") or ""
+        if not gericht:
+            court_el = article.select_one("span.mx-1")
+            gericht = court_el.get_text(" ", strip=True) if court_el else ""
+        kammer = f.get("kammer") or ""
+        if "|" in gericht and not kammer:
+            gericht, kammer = (part.strip() for part in gericht.split("|", 1))
+        court_code, chamber = _map_court(gericht, kammer)
+        subject = article.select_one("span.result-subject")
+        keywords = article.select_one(".collection-keywords")
+        titel = _tidy((subject or keywords).get_text(" ", strip=True)) if (subject or keywords) else ""
+        headnote = article.select_one("div.headnote")
+        leitsatz = _tidy(headnote.get_text(" ", strip=True)) if headnote else ""
+        laws = article.select_one("div.result-meta span.text-muted")
+        yield {
+            "decision_id": make_decision_id(court_code, num),
+            "doc_id": f"{path}:{key}",
+            "docket_number": num,
+            "decision_date": _parse_date_ddmmyyyy(f.get("decided") or ""),
+            "court_code": court_code,
+            "chamber": chamber,
+            "gericht": gericht,
+            "kammer": kammer,
+            "title": titel,
+            "leitsatz": leitsatz if len(leitsatz) >= MIN_HEADNOTE_CHARS else "",
+            "entscheidart": f.get("entscheidart") or "",
+            "verweise": "",
+            "gesetze": laws.get_text(" ", strip=True) if laws else "",
+            "pdf_url": urljoin(NEW_BASE, pdf["href"]),
+            "source_url": urljoin(NEW_BASE, link["href"]),
+        }
+
+
 # ============================================================
 # Scraper
 # ============================================================
@@ -417,6 +518,7 @@ class ZHGerichteScraper(BaseScraper):
     def _load_docids(self) -> None:
         self._docids = None
         self._held: dict[str, list[tuple[str, str]]] = {}
+        self._held_files: set[str] = set()
         self._claimed: set[str] = set()
         self._collisions = 0
         if getattr(self, "state", None) is None:
@@ -433,6 +535,8 @@ class ZHGerichteScraper(BaseScraper):
             doc, did = parts[0], parts[1]
             day = parts[2] if len(parts) > 2 else ""
             pdf = parts[3] if len(parts) > 3 else ""
+            if pdf:
+                self._held_files.add(_file_name(pdf))
             if did != "-":
                 if not self.state.is_known(did):
                     continue                                    # crash window: retried
@@ -444,6 +548,7 @@ class ZHGerichteScraper(BaseScraper):
             logger.error(f"ZH doc-id sidecar holds {stored} stored documents vs {known} "
                          "known ids — refusing half-seeded mode, legacy")
             self._held = {}
+            self._held_files = set()
             return
         self._docids = docs
 
@@ -451,6 +556,8 @@ class ZHGerichteScraper(BaseScraper):
         if self._docids is None or not doc_id or doc_id in self._docids:
             return                                              # legacy never writes
         self._docids[doc_id] = decision_id
+        if pdf_url:
+            self._held_files.add(_file_name(pdf_url))
         if decision_id != "-":
             self._held.setdefault(_DATED_ID_RE.sub("", decision_id), []).append((day, pdf_url))
         with open(self._docid_sidecar(), "a", encoding="utf-8") as f:
@@ -471,7 +578,7 @@ class ZHGerichteScraper(BaseScraper):
             return None             # undated entry under a held docket: nothing to tell it by
         day = stub["decision_date"].isoformat()
         held = self._held.get(base, [])
-        if any(pdf == stub["pdf_url"] for _, pdf in held):
+        if any(_file_name(pdf) == _file_name(stub["pdf_url"]) for _, pdf in held):
             self._mark_docid(doc, "-", day, stub["pdf_url"])    # the same file listed again
             return None
         if not held:
@@ -532,6 +639,7 @@ class ZHGerichteScraper(BaseScraper):
                 logger.warning(f"ZH pre-1980 fetch failed: {e}")
 
         # Main date-windowed iteration
+        windows = failed_windows = 0
         von = start
         while von <= today:
             bis = von + delta
@@ -543,6 +651,7 @@ class ZHGerichteScraper(BaseScraper):
 
             logger.info(f"ZH: fetching window {von_str} – {bis_str}")
 
+            windows += 1
             try:
                 window_count = 0
                 window_new = 0
@@ -561,11 +670,57 @@ class ZHGerichteScraper(BaseScraper):
                     f"{window_count} found, {window_new} new"
                 )
             except Exception as e:
+                failed_windows += 1
                 logger.error(f"ZH window {von_str}–{bis_str} failed: {e}")
 
             von = bis + one_day
 
-        logger.info(f"ZH discovery complete: {total_found} total, {total_new} new")
+        logger.info(f"ZH old search: {total_found} total, {total_new} new")
+        if windows and failed_windows == windows:
+            # The relaunch will retire the old livesearch; the new site carries on.
+            logger.error("ZH: the old livesearch failed in every window — "
+                         "retired? Only the new site was read.")
+
+        yield from self._discover_new_site()
+        logger.info("ZH discovery complete")
+
+    def _discover_new_site(self) -> Iterator[dict]:
+        """New entries of the new decision search's lists (see the module notes).
+
+        A list that fails or shows no entries is an error that fails the run,
+        raised once the other list is read."""
+        failures: list[str] = []
+        for path, label in NEW_SITE_LISTS:
+            url = NEW_BASE + path
+            try:
+                html = self.get(url, timeout=self.TIMEOUT).text
+            except Exception as e:
+                logger.error(f"ZH new site: {label} list failed: {e}")
+                failures.append(path)
+                continue
+            stubs = list(_parse_new_list(html, path))
+            if not stubs:
+                logger.error(f"ZH new site: {label} list shows no entries — layout changed?")
+                failures.append(path)
+                continue
+            new: list[dict] = []
+            for stub in stubs:
+                if _file_name(stub["pdf_url"]) in self._held_files:
+                    continue                        # held under the old portal's file name
+                did = self._identity(stub)
+                if did is not None:
+                    stub["decision_id"] = did
+                    new.append(stub)
+            logger.info(f"ZH new site: {label}: {len(stubs)} listed, {len(new)} new")
+            if new and not NEW_SITE_FETCH:
+                logger.warning(
+                    f"ZH new site: {len(new)} {label} ruling(s) we do not hold; the site "
+                    "refuses our bot its documents (403), not requested: "
+                    + ", ".join(f"{s['docket_number']} ({_file_name(s['pdf_url'])})" for s in new))
+                continue
+            yield from new
+        if failures:
+            raise RuntimeError(f"ZH new site: list(s) {failures} failed")
 
     def _fetch_window(self, von: str, bis: str) -> Iterator[dict]:
         """
