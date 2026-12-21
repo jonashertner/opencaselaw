@@ -147,6 +147,10 @@ def _fold_dockets(court, docket, docket2) -> set:
     keys.add(key)
     if str(court or "").startswith("sh_"):
         keys.add(re.sub(r"^NR(?=\d)", "", key))
+    if str(court or "").startswith("ar_"):
+        # AR: the portal titles a ruling "OG O3V-24-13", "KG ...", "Verwaltung ARGVP ...";
+        # the entscheidsuche copy scripts/repair_ar_twins.py drops was "O3V-24-13".
+        keys.add(re.sub(r"^(?:OG|VG|KG|VERWALTUNG)(?=[A-Z0-9])", "", key))
     if str(court or "").startswith("tg_"):
         keys.add(re.sub(r"NR(?=\d)", "", key))
         yb = _tg_yearbook_key(docket)

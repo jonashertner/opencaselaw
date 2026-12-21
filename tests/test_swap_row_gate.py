@@ -202,6 +202,18 @@ def test_fold_keys_follow_the_dedup_identity():
     assert build_fts5._fold_dockets("x", "", None) == set()
 
 
+def test_ar_fold_keys_ignore_the_portal_prefix():
+    # scripts/repair_ar_twins.py (2026-12-21) aliases "O3V-24-13" to "OG O3V-24-13";
+    # the gate must see the alias as the same ruling.
+    fold = build_fts5._fold_dockets
+    assert fold("ar_gerichte", "O3V-24-13", None) & fold("ar_gerichte", "OG O3V-24-13", None)
+    assert fold("ar_gerichte", "ARGVP 2024 1586", None) & fold(
+        "ar_gerichte", "Verwaltung ARGVP 2024 1586", None)
+    assert not fold("ar_gerichte", "O3V-24-13", None) & fold("ar_gerichte", "OG O3V-24-14", None)
+    # Only for AR: another court keeps "OG" as part of its docket.
+    assert not fold("zh_gerichte", "O3V-24-13", None) & fold("zh_gerichte", "OG O3V-24-13", None)
+
+
 # ── OCL_SWAP_GATE_EXEMPT: case-insensitive, warns on an unknown code ─────
 # (ported from the retired OCL_SWAP_GATE_EXEMPT_COURTS during the ch_vb
 # retirement, 2026-10; the env var itself is unchanged, see
