@@ -53,6 +53,7 @@ from .nkvf import NkvfScraper
 from .bwo_mietrecht import BwoMietrechtScraper
 from .egba import EgbaScraper
 from .grundbuch_kantone import GrundbuchKantoneScraper
+from .steuer_kantone import STEUER_EXPERIMENTAL, STEUER_SCRAPERS
 
 logger = logging.getLogger(__name__)
 
@@ -132,6 +133,13 @@ ENABLED_SCRAPERS = {
     "bwo_mietrecht":     BwoMietrechtScraper,
     "egba":              EgbaScraper,
     "grundbuch_kantone": GrundbuchKantoneScraper,
+    # Cantonal tax handbooks (suggestion 0009, 2026-12-20): one source per
+    # canton, steuer_<canton>; 20 cantons, ~3,000 rows. The first run fetches
+    # every document (a few hours: BE, LU, TG and ZG are entry-by-entry HTML,
+    # the rest PDFs); after that each run re-reads the indexes and entry pages
+    # (~1,500 requests, ~30 min) and fetches only new or re-issued files.
+    # be.ch via BE_PROXY (the server's IP range is blocked since 2026-12-12).
+    **STEUER_SCRAPERS,
 }
 
 # Defensive scaffolds — need first-run validation before enabling
@@ -139,6 +147,8 @@ EXPERIMENTAL_SCRAPERS = {
     "ssk_ks":            SskKreisschreibenScraper,
     "are_vollzug":       AreVollzugshilfenScraper,
     "epa_personalrecht": EpaPersonalrechtScraper,
+    # SG and VS tax handbooks: robots.txt disallows the document paths.
+    **STEUER_EXPERIMENTAL,
 }
 
 ALL_SCRAPERS = {**ENABLED_SCRAPERS, **EXPERIMENTAL_SCRAPERS}

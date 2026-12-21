@@ -1,0 +1,202 @@
+{
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch",
+"items": [
+{
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/einleitung",
+"description": "",
+"items": [],
+"number": "1",
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"title": "Einleitung"
+},
+{
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-a7-1-einkommenssteuern-system-der-postnumerandobesteuerung",
+"description": "",
+"items": [
+{
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-a7-1-einkommenssteuern-system-der-postnumerandobesteuerung/unbeschraenkte-steuerpflicht-abgrenzung-zur-beschraenkten-steuerpflicht",
+"description": "",
+"items": [],
+"number": "2.1",
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"title": "Unbeschränkte Steuerpflicht/Abgrenzung zur beschränkten Steuerpflicht"
+},
+{
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-a7-1-einkommenssteuern-system-der-postnumerandobesteuerung/identitaet-von-steuer-und-bemessungsperiode-im-postnumerandosystem",
+"description": "",
+"items": [],
+"number": "2.2",
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"title": "Identität von Steuer- und Bemessungsperiode im Postnumerandosystem"
+},
+{
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-a7-1-einkommenssteuern-system-der-postnumerandobesteuerung/ganzjaehrige-unterjaehrige-steuerpflicht-im-system-der-postnumerandobesteuerung",
+"description": "",
+"items": [],
+"number": "2.3",
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"title": "Ganzjährige/unterjährige Steuerpflicht im System der Postnumerandobesteuerung"
+},
+{
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-a7-1-einkommenssteuern-system-der-postnumerandobesteuerung/besteuerungskompetenz",
+"description": "",
+"items": [],
+"number": "2.4",
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"title": "Besteuerungskompetenz"
+},
+{
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-a7-1-einkommenssteuern-system-der-postnumerandobesteuerung/ausnahmen-von-der-besteuerung",
+"description": "",
+"items": [],
+"number": "2.5",
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"title": "Ausnahmen von der Besteuerungskompetenz"
+},
+{
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-a7-1-einkommenssteuern-system-der-postnumerandobesteuerung/steuererklaerung-fuer-personen-mit-steuerlichen-beziehungen-zu-mehreren-kantonen",
+"description": "",
+"items": [],
+"number": "2.6",
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"title": "Steuererklärung für Personen mit steuerlichen Beziehungen zu mehreren Kantonen"
+},
+{
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-a7-1-einkommenssteuern-system-der-postnumerandobesteuerung/wirtschaftliche-zugehoerigkeit-aenderung-bei-nebensteuerdomizilen",
+"description": "",
+"items": [],
+"number": "2.7",
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"title": "Wirtschaftliche Zugehörigkeit/Änderung bei Nebensteuerdomizilen"
+},
+{
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-a7-1-einkommenssteuern-system-der-postnumerandobesteuerung/stichtag-fuer-sozial-und-versicherungsabzug",
+"description": "",
+"items": [],
+"number": "2.8",
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"title": "Stichtag für Sozial- und Versicherungsabzug"
+},
+{
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-a7-1-einkommenssteuern-system-der-postnumerandobesteuerung/zustaendigkeit-betreffend-direkte-bundessteuer",
+"description": "",
+"items": [],
+"number": "2.9",
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"title": "Zuständigkeit betreffend Direkte Bundessteuer"
+},
+{
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-a7-1-einkommenssteuern-system-der-postnumerandobesteuerung/zustaendigkeit-rueckerstattung-verrechnungssteuer",
+"description": "",
+"items": [],
+"number": "2.10",
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"title": "Zuständigkeit betreffend Rückerstattung Verrechnungssteuer"
+},
+{
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-a7-1-einkommenssteuern-system-der-postnumerandobesteuerung/zustaendigkeit-fuer-ahv-meldungen-bei-selbstaendigerwerbenden",
+"description": "",
+"items": [],
+"number": "2.11",
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"title": "Zuständigkeit betreffend AHV-Meldungen bei Selbständigerwerbenden"
+}
+],
+"number": "2",
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"title": "Erläuterungen zu § 1 - Einkommenssteuern: System der Postnumerandobesteuerung"
+},
+{
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-a7-18-ter",
+"description": "",
+"items": [
+{
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-a7-18-ter/allgemeines",
+"description": "",
+"items": [],
+"number": "11.1",
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"title": "Allgemeines"
+},
+{
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-a7-18-ter/a7-18-ter-stg-im-ueberblick-ab-steuerperiode-2012",
+"description": "",
+"items": [],
+"number": "11.2",
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"title": "§ 18 ter StG im Überblick (ab Steuerperiode 2012)"
+},
+{
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-a7-18-ter/hinweis-direkte-bundessteuer-ab-steuerperiode-2009",
+"description": "",
+"items": [],
+"number": "11.3",
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"title": "Hinweis: Direkte Bundessteuer (ab Steuerperiode 2009)"
+}
+],
+"number": "11",
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"title": "Erläuterungen zu § 18 ter - Teilbesteuerung der Einkünfte aus Beteiligungen des Geschäftsvermögens (ab Steuerperiode 2012)"
+},
+{
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-ssss-132-135-einspracheverfahren",
+"description": "",
+"items": [
+{
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-ssss-132-135-einspracheverfahren/form-und-inhalt-der-einsprache",
+"description": "",
+"items": [],
+"number": "60.1",
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"title": "Form und Inhalt der Einsprache"
+},
+{
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-ssss-132-135-einspracheverfahren/einspracheinstanz-zustaendigkeit",
+"description": "",
+"items": [],
+"number": "60.2",
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"title": "Einspracheinstanz / Zuständigkeit"
+},
+{
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-ssss-132-135-einspracheverfahren/einsprachefrist",
+"description": "",
+"items": [],
+"number": "60.3",
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"title": "Einsprachefrist"
+},
+{
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-ssss-132-135-einspracheverfahren/verspaetete-einsprache-fristwiederherstellung",
+"description": "",
+"items": [],
+"number": "60.4",
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"title": "Verspätete Einsprache / Fristwiederherstellung"
+},
+{
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-ssss-132-135-einspracheverfahren/einsprache-gegen-eine-ermessensveranlagung",
+"description": "",
+"items": [],
+"number": "60.5",
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"title": "Einsprache gegen eine Ermessensveranlagung"
+},
+{
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-ssss-132-135-einspracheverfahren/einspracheentscheid",
+"description": "",
+"items": [],
+"number": "60.6",
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"title": "Einspracheentscheid"
+}
+],
+"number": "60",
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"title": "Erläuterungen zu §§ 132 - 135 - Einspracheverfahren"
+}
+],
+"number": "",
+"title": "Steuerbuch"
+}

@@ -11,6 +11,8 @@ Environment=NE_PROXY=socks5h://127.0.0.1:1080
 Environment=JU_PROXY=socks5h://127.0.0.1:1080
 Environment=TI_PROXY=socks5h://127.0.0.1:1080
 Environment=GL_PROXY=socks5h://127.0.0.1:1080
+# steuer_be (TaxInfo): be.ch blocks the server since 2026-12-12.
+Environment=BE_PROXY=socks5h://127.0.0.1:1080
 # Skip the week while a nightly build is still running (a late Saturday build
 # reaches 21:30): the practice.db rebuild and the worker restart must not land
 # in its tail. A oneshot build reads "activating", not "active".

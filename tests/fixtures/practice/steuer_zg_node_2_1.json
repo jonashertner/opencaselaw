@@ -1,0 +1,121 @@
+{
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-a7-1-einkommenssteuern-system-der-postnumerandobesteuerung/unbeschraenkte-steuerpflicht-abgrenzung-zur-beschraenkten-steuerpflicht",
+"@type": "Chapter",
+"UID": "c5e4a5d6867e69d4694a0c3b0e2ab86c",
+"allow_discussion": false,
+"created": "2025-11-03T21:22:37+00:00",
+"description": "",
+"effective": null,
+"enabled": null,
+"expires": null,
+"hide": false,
+"id": "unbeschraenkte-steuerpflicht-abgrenzung-zur-beschraenkten-steuerpflicht",
+"is_folderish": true,
+"items": [],
+"items_total": 0,
+"layout": "@@simplelayout-view",
+"lock": {},
+"modified": "2025-11-04T07:36:02+00:00",
+"next_item": {},
+"number": "2.1",
+"parent": {
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-a7-1-einkommenssteuern-system-der-postnumerandobesteuerung",
+"@type": "Chapter",
+"description": "",
+"effective": "1969-12-30T23:00:00+00:00",
+"end": null,
+"getObjSize": null,
+"getRemoteUrl": null,
+"head_title": null,
+"image_field": null,
+"image_scales": {},
+"mime_type": null,
+"nav_title": null,
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"start": null,
+"title": "Erläuterungen zu § 1 - Einkommenssteuern: System der Postnumerandobesteuerung",
+"type_title": "Kapitel"
+},
+"previous_item": {},
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"slblocks": {
+"263b6705020767204c26b70a4f29c0e5": {
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-a7-1-einkommenssteuern-system-der-postnumerandobesteuerung/unbeschraenkte-steuerpflicht-abgrenzung-zur-beschraenkten-steuerpflicht/buchblock.2012-03-21.9297629421",
+"@type": "Paragraph",
+"UID": "263b6705020767204c26b70a4f29c0e5",
+"allow_discussion": false,
+"created": "2025-11-03T21:22:37+00:00",
+"id": "buchblock.2012-03-21.9297629421",
+"image": null,
+"image_alt_text": null,
+"image_caption": null,
+"is_folderish": true,
+"layout": "view",
+"lock": {},
+"modified": "2025-11-04T07:36:02+00:00",
+"next_item": {},
+"parent": {
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-a7-1-einkommenssteuern-system-der-postnumerandobesteuerung/unbeschraenkte-steuerpflicht-abgrenzung-zur-beschraenkten-steuerpflicht",
+"@type": "Chapter",
+"description": "",
+"effective": "1969-12-30T23:00:00+00:00",
+"end": null,
+"getObjSize": null,
+"getRemoteUrl": null,
+"head_title": null,
+"image_field": null,
+"image_scales": {},
+"mime_type": null,
+"nav_title": null,
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"start": null,
+"title": "Unbeschränkte Steuerpflicht/Abgrenzung zur beschränkten Steuerpflicht",
+"type_title": "Kapitel"
+},
+"previous_item": {},
+"review_state": null,
+"show_in_toc": false,
+"show_title": false,
+"text": {
+"content-type": "text/html",
+"data": "<p>Jede natürliche Person, die im Kanton Zug Wohnsitz oder Aufenthalt hat, ist auf Grund persönlicher Zugehörigkeit (Hauptsteuerdomizil) generell für ihr gesamtes Einkommen und Vermögen steuerpflichtig (§ 3 StG). Diese Steuerpflicht wird auch als <strong>unbeschränkte Steuerpflicht</strong> bezeichnet. Der steuerrechtliche Wohnsitz ist im Normalfall mit dem zivilrechtlichen Wohnsitz identisch.</p><p>Eine <strong>beschränkte Steuerpflicht </strong>wird begründet durch die Zugehörigkeit zu einem anderen Gebiet auf Grund wirtschaftlicher Beziehungen. Das mit der wirtschaftlichen Zugehörigkeit zusammenhängende Einkommen und Vermögen unterliegt einer beschränkten Steuerpflicht. Die häufigsten wirtschaftlichen Anknüpfungspunkte (Nebensteuerdomizile) sind Geschäftsorte, Betriebsstätten sowie Grundeigentum (weitere wirtschaftliche Anknüpfungspunkte siehe § 4 Abs. 2 StG).</p>",
+"encoding": "utf-8"
+},
+"title": "Unbeschränkte/beschränkte Steuerpflicht",
+"type_title": "Absatz",
+"version": "current"
+}
+},
+"slblocks_layout": {
+"items": [
+{
+"@type": "row",
+"items": [
+{
+"@type": "col",
+"items": [
+"263b6705020767204c26b70a4f29c0e5"
+],
+"width": "12.0"
+}
+],
+"properties": {
+"columns": 1,
+"css_classes": [
+"single-column",
+"columns-1",
+"single-block"
+],
+"single_block": true,
+"single_column": true,
+"title_only_block": false
+}
+}
+]
+},
+"title": "Unbeschränkte Steuerpflicht/Abgrenzung zur beschränkten Steuerpflicht",
+"type_title": "Kapitel",
+"version": "current",
+"working_copy": null,
+"working_copy_of": null
+}

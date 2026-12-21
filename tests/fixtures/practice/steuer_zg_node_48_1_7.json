@@ -1,0 +1,738 @@
+{
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-ss-64-gewinne-von-vereinen-stiftungen-und-anlagefonds/vereine/berechnungsbeispiel-3-steuerbarer-gewinn",
+"@type": "Chapter",
+"UID": "4488b02e0cbc4a4c9c562dc9c3d340df",
+"allow_discussion": false,
+"created": "2025-11-03T21:34:18+00:00",
+"description": "",
+"effective": null,
+"enabled": null,
+"expires": null,
+"hide": false,
+"id": "berechnungsbeispiel-3-steuerbarer-gewinn",
+"is_folderish": true,
+"items": [],
+"items_total": 0,
+"layout": "@@simplelayout-view",
+"lock": {},
+"modified": "2025-11-04T07:36:11+00:00",
+"next_item": {},
+"number": "48.1.7",
+"parent": {
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-ss-64-gewinne-von-vereinen-stiftungen-und-anlagefonds/vereine",
+"@type": "Chapter",
+"description": "",
+"effective": "1969-12-30T23:00:00+00:00",
+"end": null,
+"getObjSize": null,
+"getRemoteUrl": null,
+"head_title": null,
+"image_field": null,
+"image_scales": {},
+"mime_type": null,
+"nav_title": null,
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"start": null,
+"title": "Vereine",
+"type_title": "Kapitel"
+},
+"previous_item": {},
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"slblocks": {
+"bcae5c0ecf2243b79369ff97c798a9df": {
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-ss-64-gewinne-von-vereinen-stiftungen-und-anlagefonds/vereine/berechnungsbeispiel-3-steuerbarer-gewinn/berechnungsbeispiel-3-steuerbarer-gewinn",
+"@type": "Paragraph",
+"UID": "bcae5c0ecf2243b79369ff97c798a9df",
+"allow_discussion": false,
+"created": "2025-11-03T21:34:19+00:00",
+"id": "berechnungsbeispiel-3-steuerbarer-gewinn",
+"image": null,
+"image_alt_text": null,
+"image_caption": null,
+"is_folderish": true,
+"layout": "view",
+"lock": {},
+"modified": "2025-11-04T07:36:11+00:00",
+"next_item": {},
+"parent": {
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-ss-64-gewinne-von-vereinen-stiftungen-und-anlagefonds/vereine/berechnungsbeispiel-3-steuerbarer-gewinn",
+"@type": "Chapter",
+"description": "",
+"effective": "1969-12-30T23:00:00+00:00",
+"end": null,
+"getObjSize": null,
+"getRemoteUrl": null,
+"head_title": null,
+"image_field": null,
+"image_scales": {},
+"mime_type": null,
+"nav_title": null,
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"start": null,
+"title": "Berechnungsbeispiel 3 - steuerbarer Gewinn",
+"type_title": "Kapitel"
+},
+"previous_item": {},
+"review_state": null,
+"show_in_toc": false,
+"show_title": false,
+"text": {
+"content-type": "text/html",
+"data": "<p>Der Turnverein X. hat im abgelaufenen Jahr Mitgliederbeiträge von Fr. 20'000.– erzielt. Die allgemeinen Vereinsaufwendungen (Turnhallenmiete, Teilnahmegelder und Reisekosten für Turnfeste, Druck- und Versandkosten, Vorstandsspesen usw.) beliefen sich auf Fr. 30'000.–. Zudem wurde das 50-jährige Bestehen des Vereins mit einem zweitägigen Jubiläumsanlass gefeiert. Dabei wurden Erträge aus Eintrittsgeldern, Konsumationen, Werbung usw. von Fr. 50'000.– erzielt. Der Aufwand für die Jubiläumsfeierlichkeiten (Saalmiete, Catering, Jazzband usw.) belief sich auf Fr. 60'000.–.</p>",
+"encoding": "utf-8"
+},
+"title": "Berechnungsbeispiel 3 - steuerbarer Gewinn",
+"type_title": "Absatz",
+"version": "current"
+},
+"e4b6f9d25e0f4225bfbc9589263f3da3": {
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-ss-64-gewinne-von-vereinen-stiftungen-und-anlagefonds/vereine/berechnungsbeispiel-3-steuerbarer-gewinn/tabelle-3-berechnung-steuerbarer-gewinn",
+"@type": "TableBlock",
+"UID": "e4b6f9d25e0f4225bfbc9589263f3da3",
+"allow_discussion": false,
+"created": "2025-11-03T21:34:19+00:00",
+"footnote": {
+"content-type": "text/html",
+"data": "<p>Im Gegensatz zum Berechnungsbeispiel 2 fällt das Ergebnis der Sparte 1 nicht «ins Leere», da die allgemeinen Aufwendungen die Mitgliederbeiträge übersteigen und demzufolge zusammen mit dem Verlust der Sparte 2 mit zukünftigen Gewinnen des Vereins verrechnet werden können.</p>",
+"encoding": "utf-8"
+},
+"id": "tabelle-3-berechnung-steuerbarer-gewinn",
+"is_folderish": true,
+"layout": "view",
+"lock": {},
+"modified": "2025-11-04T07:36:11+00:00",
+"next_item": {},
+"parent": {
+"@id": "https://wissen-backend.webcloud7.ch/steuerbuch/erlaeuterung-zu-ss-64-gewinne-von-vereinen-stiftungen-und-anlagefonds/vereine/berechnungsbeispiel-3-steuerbarer-gewinn",
+"@type": "Chapter",
+"description": "",
+"effective": "1969-12-30T23:00:00+00:00",
+"end": null,
+"getObjSize": null,
+"getRemoteUrl": null,
+"head_title": null,
+"image_field": null,
+"image_scales": {},
+"mime_type": null,
+"nav_title": null,
+"review_state": "website_workflow--STATUS--veroffentlicht",
+"start": null,
+"title": "Berechnungsbeispiel 3 - steuerbarer Gewinn",
+"type_title": "Kapitel"
+},
+"previous_item": {},
+"review_state": null,
+"show_in_toc": false,
+"show_title": false,
+"table": {
+"content-type": "text/html",
+"data": "<table class=\"listing\"> <colgroup> <col width=\"55%\"><col width=\"15%\"><col width=\"15%\"><col width=\"15%\"></colgroup><tbody> <tr> <td class=\"border-left border-bottom border-top border-right fullColspan left\" colspan=\"4\" headers=\"column_0\">Der steuerbare Gewinn errechnet sich anhand einer Spartenrechnung wie folgt:</td></tr><tr> <td class=\"bold border-left border-bottom border-top border-right left\" headers=\"column_0\"> </td><td class=\"right bold border-left border-bottom border-top border-right\" headers=\"column_1\">Sparte 1</td><td class=\"right bold border-left border-bottom border-top border-right\" headers=\"column_2\">Sparte 2</td><td class=\"right bold border-left border-bottom border-top border-right\" headers=\"column_3\">Total</td></tr><tr> <td class=\"border-right border-bottom border-top border-left left\" headers=\"column_0\">Mitgliederbeiträge</td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_1\">+ 20'000.–</td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_2\"> </td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_3\"> </td></tr><tr> <td class=\"border-right border-bottom border-top border-left left\" headers=\"column_0\">Allgemeine Vereinsaufwendungen</td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_1\">– 30'000.–</td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_2\"> </td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_3\"> </td></tr><tr> <td class=\"border-right border-bottom border-top border-left left\" headers=\"column_0\">Ertrag aus Jubiläumsveranstaltung</td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_1\"> </td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_2\">+ 50'000.–</td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_3\"> </td></tr><tr> <td class=\"border-right border-bottom border-top border-left left\" headers=\"column_0\">Aufwand für Jubiläumsveranstaltung</td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_1\"> </td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_2\">– 60'000.–</td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_3\"> </td></tr><tr> <td class=\"border-right border-bottom border-top border-left left\" headers=\"column_0\"> </td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_1\"> </td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_2\"> </td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_3\"> </td></tr><tr> <td class=\"border-right border-bottom border-top border-left left\" headers=\"column_0\">Total Verlust gemäss Jahresrechnung</td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_1\">– 10'000.–</td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_2\">– 10'000.–</td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_3\">– 20'000.–</td></tr><tr> <td class=\"border-right border-bottom border-top border-left left\" headers=\"column_0\"> </td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_1\"> </td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_2\"> </td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_3\"> </td></tr><tr> <td class=\"border-right border-bottom border-top border-left left\" headers=\"column_0\">Ermittlung des steuerbaren Gewinns:</td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_1\"> </td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_2\"> </td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_3\"> </td></tr><tr> <td class=\"border-right border-bottom border-top border-left left\" headers=\"column_0\">Gewinn-/Verlust der Sparte</td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_1\">– 10'000.–</td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_2\">– 10'000.–</td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_3\">– 20'000.–</td></tr><tr> <td class=\"border-right border-bottom border-top border-left left\" headers=\"column_0\">Umlage auf andere Sparte</td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_1\">0.–</td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_2\">0.–</td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_3\">0.–</td></tr><tr> <td class=\"border-right border-bottom border-top border-left left\" headers=\"column_0\">Steuerbarer Gewinn</td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_1\"> </td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_2\"> </td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_3\">0.–</td></tr><tr> <td class=\"border-right border-bottom border-top border-left left\" headers=\"column_0\">Verlustvortrag (Verrechnung mit künftigen Gewinnen)</td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_1\">10'000.–</td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_2\">10'000.–</td><td class=\"right border-right border-bottom border-top border-left\" headers=\"column_3\">20'000.–</td></tr></tbody></table>\n",
+"encoding": "utf-8",
+"json": {
+"@type": "table",
+"attrs": {
+"class": "listing"
+},
+"rows": [
+{
+"@type": "row",
+"attrs": {},
+"cells": [
+{
+"@type": "cell",
+"attrs": {
+"class": "border-left border-bottom border-top border-right fullColspan left",
+"colspan": "4",
+"headers": "column_0"
+},
+"content": "Der steuerbare Gewinn errechnet sich anhand einer Spartenrechnung wie folgt:",
+"header": false
+}
+]
+},
+{
+"@type": "row",
+"attrs": {},
+"cells": [
+{
+"@type": "cell",
+"attrs": {
+"class": "bold border-left border-bottom border-top border-right left",
+"headers": "column_0"
+},
+"content": " ",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right bold border-left border-bottom border-top border-right",
+"headers": "column_1"
+},
+"content": "Sparte 1",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right bold border-left border-bottom border-top border-right",
+"headers": "column_2"
+},
+"content": "Sparte 2",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right bold border-left border-bottom border-top border-right",
+"headers": "column_3"
+},
+"content": "Total",
+"header": false
+}
+]
+},
+{
+"@type": "row",
+"attrs": {},
+"cells": [
+{
+"@type": "cell",
+"attrs": {
+"class": "border-right border-bottom border-top border-left left",
+"headers": "column_0"
+},
+"content": "Mitgliederbeiträge",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_1"
+},
+"content": "+ 20'000.–",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_2"
+},
+"content": " ",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_3"
+},
+"content": " ",
+"header": false
+}
+]
+},
+{
+"@type": "row",
+"attrs": {},
+"cells": [
+{
+"@type": "cell",
+"attrs": {
+"class": "border-right border-bottom border-top border-left left",
+"headers": "column_0"
+},
+"content": "Allgemeine Vereinsaufwendungen",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_1"
+},
+"content": "– 30'000.–",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_2"
+},
+"content": " ",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_3"
+},
+"content": " ",
+"header": false
+}
+]
+},
+{
+"@type": "row",
+"attrs": {},
+"cells": [
+{
+"@type": "cell",
+"attrs": {
+"class": "border-right border-bottom border-top border-left left",
+"headers": "column_0"
+},
+"content": "Ertrag aus Jubiläumsveranstaltung",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_1"
+},
+"content": " ",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_2"
+},
+"content": "+ 50'000.–",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_3"
+},
+"content": " ",
+"header": false
+}
+]
+},
+{
+"@type": "row",
+"attrs": {},
+"cells": [
+{
+"@type": "cell",
+"attrs": {
+"class": "border-right border-bottom border-top border-left left",
+"headers": "column_0"
+},
+"content": "Aufwand für Jubiläumsveranstaltung",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_1"
+},
+"content": " ",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_2"
+},
+"content": "– 60'000.–",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_3"
+},
+"content": " ",
+"header": false
+}
+]
+},
+{
+"@type": "row",
+"attrs": {},
+"cells": [
+{
+"@type": "cell",
+"attrs": {
+"class": "border-right border-bottom border-top border-left left",
+"headers": "column_0"
+},
+"content": " ",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_1"
+},
+"content": " ",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_2"
+},
+"content": " ",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_3"
+},
+"content": " ",
+"header": false
+}
+]
+},
+{
+"@type": "row",
+"attrs": {},
+"cells": [
+{
+"@type": "cell",
+"attrs": {
+"class": "border-right border-bottom border-top border-left left",
+"headers": "column_0"
+},
+"content": "Total Verlust gemäss Jahresrechnung",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_1"
+},
+"content": "– 10'000.–",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_2"
+},
+"content": "– 10'000.–",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_3"
+},
+"content": "– 20'000.–",
+"header": false
+}
+]
+},
+{
+"@type": "row",
+"attrs": {},
+"cells": [
+{
+"@type": "cell",
+"attrs": {
+"class": "border-right border-bottom border-top border-left left",
+"headers": "column_0"
+},
+"content": " ",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_1"
+},
+"content": " ",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_2"
+},
+"content": " ",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_3"
+},
+"content": " ",
+"header": false
+}
+]
+},
+{
+"@type": "row",
+"attrs": {},
+"cells": [
+{
+"@type": "cell",
+"attrs": {
+"class": "border-right border-bottom border-top border-left left",
+"headers": "column_0"
+},
+"content": "Ermittlung des steuerbaren Gewinns:",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_1"
+},
+"content": " ",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_2"
+},
+"content": " ",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_3"
+},
+"content": " ",
+"header": false
+}
+]
+},
+{
+"@type": "row",
+"attrs": {},
+"cells": [
+{
+"@type": "cell",
+"attrs": {
+"class": "border-right border-bottom border-top border-left left",
+"headers": "column_0"
+},
+"content": "Gewinn-/Verlust der Sparte",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_1"
+},
+"content": "– 10'000.–",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_2"
+},
+"content": "– 10'000.–",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_3"
+},
+"content": "– 20'000.–",
+"header": false
+}
+]
+},
+{
+"@type": "row",
+"attrs": {},
+"cells": [
+{
+"@type": "cell",
+"attrs": {
+"class": "border-right border-bottom border-top border-left left",
+"headers": "column_0"
+},
+"content": "Umlage auf andere Sparte",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_1"
+},
+"content": "0.–",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_2"
+},
+"content": "0.–",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_3"
+},
+"content": "0.–",
+"header": false
+}
+]
+},
+{
+"@type": "row",
+"attrs": {},
+"cells": [
+{
+"@type": "cell",
+"attrs": {
+"class": "border-right border-bottom border-top border-left left",
+"headers": "column_0"
+},
+"content": "Steuerbarer Gewinn",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_1"
+},
+"content": " ",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_2"
+},
+"content": " ",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_3"
+},
+"content": "0.–",
+"header": false
+}
+]
+},
+{
+"@type": "row",
+"attrs": {},
+"cells": [
+{
+"@type": "cell",
+"attrs": {
+"class": "border-right border-bottom border-top border-left left",
+"headers": "column_0"
+},
+"content": "Verlustvortrag (Verrechnung mit künftigen Gewinnen)",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_1"
+},
+"content": "10'000.–",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_2"
+},
+"content": "10'000.–",
+"header": false
+},
+{
+"@type": "cell",
+"attrs": {
+"class": "right border-right border-bottom border-top border-left",
+"headers": "column_3"
+},
+"content": "20'000.–",
+"header": false
+}
+]
+}
+]
+}
+},
+"title": "Tabelle 3 - Berechnung steuerbarer Gewinn",
+"type_title": "TableBlock",
+"version": "current"
+}
+},
+"slblocks_layout": {
+"items": [
+{
+"@type": "row",
+"items": [
+{
+"@type": "col",
+"items": [
+"bcae5c0ecf2243b79369ff97c798a9df",
+"e4b6f9d25e0f4225bfbc9589263f3da3"
+],
+"width": "12.0"
+}
+],
+"properties": {
+"columns": 1,
+"css_classes": [
+"single-column",
+"columns-1"
+],
+"single_block": false,
+"single_column": true
+}
+}
+]
+},
+"title": "Berechnungsbeispiel 3 - steuerbarer Gewinn",
+"type_title": "Kapitel",
+"version": "current",
+"working_copy": null,
+"working_copy_of": null
+}
