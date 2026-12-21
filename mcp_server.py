@@ -34258,7 +34258,7 @@ def _list_tools() -> list[Tool]:
             name="search_practice",
             title="Search administrative practice",
             description=(
-                "Use this tool for ADMINISTRATIVE PRACTICE (Verwaltungspraxis): Wegleitungen, Kreisschreiben, Weisungen, Rundschreiben, Empfehlungen — agency guidance, not court decisions. 19,000+ documents. Social insurance: BSV, OAK BV, BAG, SECO (ArG, AVIG). Tax and finance: ESTV, FINMA, MROS, SIF. Company law and competition: WEKO, UEK, RAB, EHRA, Stiftungsaufsicht. Asylum: SEM. Environment: BAFU. SchKG: BJ + cantons. Criminal law: WOSTA, SSK-CPS, cantonal prosecutors, BA, BJ Rechtshilfe, concordats, NKVF. Land register and tenancy: EGBA, cantonal land registers, BWO tenancy decisions. Cantonal documents: canton=. UN: recommendations to Switzerland (un_uhri), General Comments (un_gc). Returns ranked excerpts; superseded versions collapse to the newest, for past conduct pass include_superseded=true. NOT covered: cantonal Sozialhilfe/SKOS, Prämienverbilligung — say so. UN complaint decisions: search_decisions(court='untb_*'). VPB/JAAC 1987–2017: search_decisions(court='ch_vb')."
+                "Use this tool for ADMINISTRATIVE PRACTICE (Verwaltungspraxis): Wegleitungen, Kreisschreiben, Weisungen, Rundschreiben, Empfehlungen — agency guidance, not court decisions. 19,000+ documents. Social insurance: BSV, OAK BV, BAG, SECO (ArG, AVIG). Tax and finance: ESTV, cantonal tax handbooks, FINMA, MROS, SIF. Company law and competition: WEKO, UEK, RAB, EHRA, Stiftungsaufsicht. Asylum: SEM. Environment: BAFU. SchKG: BJ + cantons. Criminal law: WOSTA, SSK-CPS, cantonal prosecutors, BA, BJ Rechtshilfe, concordats, NKVF. Land register and tenancy: EGBA, cantonal land registers, BWO tenancy decisions. Cantonal documents: canton=. UN: recommendations to Switzerland (un_uhri), General Comments (un_gc). Returns ranked excerpts; superseded versions collapse to the newest, for past conduct pass include_superseded=true. NOT covered: cantonal Sozialhilfe/SKOS, Prämienverbilligung — say so. UN complaint decisions: search_decisions(court='untb_*'). VPB/JAAC 1987–2017: search_decisions(court='ch_vb')."
             ),
             inputSchema={
                 "type": "object",
@@ -34278,7 +34278,10 @@ def _list_tools() -> list[Tool]:
                                  "uek_rs", "rab_rs", "ehra", "finma_aufsicht", "stiftungsaufsicht",
                                  "hr_kantone", "mros", "estv_aia", "sif", "bankingombudsman",
                                  "strafverfolgung", "bj_rechtshilfe", "strafvollzug", "nkvf",
-                                 "bwo_mietrecht", "egba", "grundbuch_kantone"],
+                                 "bwo_mietrecht", "egba", "grundbuch_kantone",
+                                 "steuer_zh", "steuer_be", "steuer_lu", "steuer_sz", "steuer_ow", "steuer_nw", "steuer_gl",
+                                 "steuer_zg", "steuer_fr", "steuer_so", "steuer_bs", "steuer_ar", "steuer_gr", "steuer_ag",
+                                 "steuer_tg", "steuer_ti", "steuer_vd", "steuer_ne", "steuer_ge", "steuer_ju"],
                         "description": (
                             "Filter by source key. finma_rs (1,133), seco_arg (1,102), "
                             "bafu_vollzug (297), estv_ks (285), estv_mwst (153), sem_weisungen (92), "
@@ -34386,7 +34389,12 @@ def _list_tools() -> list[Tool]:
                             "Grundbuchführung, Kreisschreiben and Merkblätter; the GE Office du registre foncier's directives "
                             "(cédules hypothécaires, servitudes, mises en communication) and guides; the VS Service du "
                             "registre foncier's notes to notaries; the AR Kreisschreiben, the GR Richtlinie on AVGBS data "
-                            "exchange and the LU Grundbuchamt's Weisungen page; authority = canton code)."
+                            "exchange and the LU Grundbuchamt's Weisungen page; authority = canton code), "
+                            "steuer_<canton> (the cantonal tax administrations' practice: Steuerbücher, Weisungen, "
+                            "Praxisfestlegungen, Merkblätter, circulaires, circolari, with the StG article commented "
+                            "on as topic and earlier versions where the canton keeps them; ZH, BE, LU, SZ, OW, NW, "
+                            "GL, ZG, FR, SO, BS, AR, GR, AG, TG, TI, VD, NE, GE, JU; not UR, BL, AI, SH, SG, VS; "
+                            "authority = canton code)."
                         ),
                     },
                     "issuing_authority": {
@@ -34432,7 +34440,8 @@ def _list_tools() -> list[Tool]:
                             "bj_schkg); for GE, VD and BE, its commercial register's practice notes "
                             "(hr_kantone); for ZH, BE, VS, VD, FR, GE and AG, its public prosecutor's Weisungen and "
                             "Empfehlungen (strafverfolgung); for ZH, BS, BE, AG, GE, VS, AR, GR and LU, its land-register "
-                            "practice (grundbuch_kantone). KBKS = the national conference of enforcement officials."
+                            "practice (grundbuch_kantone); for 20 cantons, its tax administration's Steuerbuch, Weisungen and "
+                            "Merkblätter (steuer_<canton>). KBKS = the national conference of enforcement officials."
                         ),
                     },
                     "doc_type": {

@@ -143,6 +143,15 @@ def test_tg_entry_number_and_body_without_older_versions_table():
     assert s._make_doc_id(stub) == "steuer_tg_stp_10_nr_1_de"
 
 
+def test_tg_lower_case_stp_heading_is_normalised():
+    # 2026-09 prints "Stp 76 Nr. 1"; the first harvest crashed on it.
+    html = (FIX / "steuer_tg_entry.html").read_text().replace("StP 10 Nr. 1", "Stp 10 Nr. 1")
+    parsed = tg.parse_entry(html)
+    assert parsed["number"] == "StP 10 Nr. 1"
+    stub = _scraper(tg.TgSteuerpraxisScraper).stub_for("https://x/stp-10-nr-1", "2026-09", parsed)
+    assert "§ 10 StG" in stub["topics"]
+
+
 # --- SO ---------------------------------------------------------------------
 
 def test_so_links_and_entry_pattern():

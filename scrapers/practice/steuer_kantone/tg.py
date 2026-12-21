@@ -77,7 +77,8 @@ def parse_entry(html: bytes | str) -> dict | None:
         return None
     return {
         "withdrawn": bool(m.group(1)),
-        "number": clean(m.group(2)),
+        # One heading is spelled "Stp 76 Nr. 1" (2026-09).
+        "number": re.sub(r"^stp\b", "StP", clean(m.group(2)), flags=re.I),
         "title": clean(m.group(3)) or heading,
         "body": body,
     }
@@ -103,7 +104,7 @@ class TgSteuerpraxisScraper(SteuerKantonScraper):
                 yield self.stub_for(url, snap, parsed)
 
     def stub_for(self, url: str, snap: str, parsed: dict) -> dict:
-        para = re.search(r"StP\s+(\d+[a-z]?)", parsed["number"]).group(1)
+        para = re.search(r"StP\s+(\d+[a-z]?)", parsed["number"], re.I).group(1)
         topics = [f"Stand {snap}", f"§ {para} StG"]
         if parsed["withdrawn"]:
             topics.append("entfallen")
