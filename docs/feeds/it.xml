@@ -5,9 +5,17 @@
     <link>https://opencaselaw.ch/feeds/it.xml</link>
     <description>Latest published Swiss court decisions in Italiano.</description>
     <language>de-CH</language>
-    <lastBuildDate>Mon, 21 Dec 2026 15:20:07 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 14:37:12 +0000</lastBuildDate>
     <generator>OpenCaseLaw publish.py</generator>
     <atom:link href="https://opencaselaw.ch/feeds/it.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Bundesverwaltungsgericht B-5050/2026 vom 2026-12-10</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_B-5050_2026</link>
+      <description>Prestazione di lavoro di pubblico interesse (servizio civile)</description>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:B-5050.2026</guid>
+      <category>bvger</category>
+    </item>
     <item>
       <title>Bundesgericht 9C_712/2026 vom 2026-11-26</title>
       <link>https://mcp.opencaselaw.ch/entscheid/bger_9C_712_2026</link>
@@ -1325,32 +1333,6 @@ Gianluca Menghetti
 sedente p…</description>
       <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="false">ti_gerichte_30.2026.16</guid>
-      <category>ti_gerichte</category>
-    </item>
-    <item>
-      <title>ti_gerichte 38.2026.33 vom 2026-10-19</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/ti_gerichte_38.2026.33</link>
-      <description>Raccomandata
-
-Incarto n. 38.2026.33
-
-rs
-
-Lugano
-
-19 ottobre 2026
-
-In nome della Repubblica e Cantone Ticino
-
-Il presidente del Tribunale cantonale delle assicurazioni
-
-Giudice Daniele Cattaneo
-
-con redattrice:
-
-Raffaella Sartoris Vacchini, cancellier…</description>
-      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ti_gerichte_38.2026.33</guid>
       <category>ti_gerichte</category>
     </item>
   </channel>
