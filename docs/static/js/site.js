@@ -143,4 +143,9 @@
       if (opts.onReady) opts.onReady(window.OCL);
     }
   };
+
+  // Site-wide notice banner (static/js/notice.js), one file for every page.
+  var nt = document.createElement('script');
+  nt.src = '/static/js/notice.js?v=1';
+  document.head.appendChild(nt);
 })();
