@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-22",
-  "root": "181dae4bb009cb31aa68b72928d0d601eac1d1f8c472a1605262ce8bab54b7bb",
+  "date": "2026-12-23",
+  "root": "47c190e7e7b2027e3244f831627e4891dc6eec30fcc47e147b368375f383e476",
   "algorithm": "RFC6962-SHA256",
   "leaf_encoding": "decision_id\\ncli_ch\\necli\\ncontent_hash\\ndecision_date",
-  "decisions_count": 1051150,
+  "decisions_count": 1051345,
   "skipped_no_content_hash": 0,
   "first_decision_id": "ag_anwaltskommission_AGVE_2000_18",
   "last_decision_id": "zh_verwaltungsgericht__VR.2025.00002",
-  "build_started_at": "2026-12-22T21:45:15.751848+00:00",
-  "build_finished_at": "2026-12-22T22:25:22.388087+00:00",
-  "build_duration_s": 2406.6,
-  "iter_duration_s": 2405.8,
+  "build_started_at": "2026-12-23T21:49:22.917149+00:00",
+  "build_finished_at": "2026-12-23T22:26:56.076533+00:00",
+  "build_duration_s": 2253.2,
+  "iter_duration_s": 2252.3,
   "merkle_duration_s": 0.8,
-  "ots_stamp": "2026-12-22.root.ots"
+  "ots_stamp": "2026-12-23.root.ots"
 }
