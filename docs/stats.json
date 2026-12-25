@@ -2722,7 +2722,7 @@
     "2026-11": 2402,
     "2026-12": 485
   },
-  "generated_at": "2026-12-25T14:38:10.643364+00:00",
+  "generated_at": "2026-12-25T22:27:09.657839+00:00",
   "scraper_health": {
     "run_at": "2026-12-25T03:23:51.464746+00:00",
     "run_duration_s": 8568.1,
@@ -4071,19 +4071,19 @@
       "chapter": 11,
       "bachelor_thesis": 4
     },
-    "citation_edges": 9929685,
-    "statute_edges": 12568640
+    "citation_edges": 9929994,
+    "statute_edges": 12569230
   },
   "interesting_stats": {
     "most_cited_decision": {
       "docket": "125 V 351",
-      "citation_count": 109309,
+      "citation_count": 109320,
       "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
     },
     "most_cited_statute": {
       "law_code": "LTF",
       "article": "100",
-      "ref_count": 197494
+      "ref_count": 197518
     },
     "oldest_decision": {
       "docket": "1_I_3",
@@ -4095,17 +4095,17 @@
       "de_pct": 45.2,
       "fr_pct": 46.8,
       "it_pct": 8.0,
-      "total": 1045208
+      "total": 1045223
     },
     "regeste_coverage": {
       "pct": 37.4,
-      "with_regeste": 393767,
-      "total": 1051503
+      "with_regeste": 393775,
+      "total": 1051518
     },
     "graph_size": {
-      "decision_edges": 9273089,
-      "statute_edges": 12568640,
-      "total": 21841729
+      "decision_edges": 9304499,
+      "statute_edges": 12569230,
+      "total": 21873729
     },
     "echr_switzerland": {
       "total": 1543,
@@ -4122,19 +4122,19 @@
     "top_5_decisions": [
       {
         "docket": "125 V 351",
-        "citation_count": 109309,
+        "citation_count": 109320,
         "regeste_excerpt": "Regeste\n Art. 4 BV; Art. 108 Abs. 1 lit. b UVG; Art. 40 BZP in Verbindung mit Art. 19 VwVG; Art. 95 Abs. 2 in Verbindung mit Art. 113 und 132 OG: Beweiswürdigun",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
       },
       {
         "docket": "122 V 157",
-        "citation_count": 57150,
+        "citation_count": 57153,
         "regeste_excerpt": "Regeste\n Art. 4 BV, Art. 6 Ziff. 1 EMRK. - Art. 4 BV und Art. 6 Ziff. 1 EMRK umfassen keinen formellen Anspruch auf Beizug versicherungsexterner medizinischer G",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_122 V 157"
       },
       {
         "docket": "134 V 231",
-        "citation_count": 39310,
+        "citation_count": 39316,
         "regeste_excerpt": "Regeste\n Art. 6 Abs. 1 UVG; Beweiswert diagnostischer Methoden; funktionelle Magnetresonanztomographie; Schleudertrauma. Eine medizinisch-diagnostische Methode ",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_134 V 231"
       },
@@ -4155,17 +4155,17 @@
       {
         "law_code": "LTF",
         "article": "100",
-        "ref_count": 197494
+        "ref_count": 197518
       },
       {
         "law_code": "LTF",
         "article": "113",
-        "ref_count": 120636
+        "ref_count": 120653
       },
       {
         "law_code": "LTF",
         "article": "42",
-        "ref_count": 109306
+        "ref_count": 109296
       },
       {
         "law_code": "BGG",
@@ -4175,7 +4175,7 @@
       {
         "law_code": "BGG",
         "article": "66",
-        "ref_count": 61711
+        "ref_count": 61699
       }
     ],
     "materialien_coverage": {
@@ -5018,7 +5018,10 @@
       "BE": 6,
       "BS": 3
     },
-    "corpus": {},
+    "corpus": {
+      "citation_edges": 309,
+      "statute_edges": 590
+    },
     "previous_generated_at": "2026-12-24T23:02:13.450816+00:00"
   }
 }
