@@ -5,7 +5,7 @@
     <link>https://opencaselaw.ch/feeds/de.xml</link>
     <description>Latest published Swiss court decisions in Deutsch.</description>
     <language>de-CH</language>
-    <lastBuildDate>Thu, 24 Dec 2026 15:01:10 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 14:43:55 +0000</lastBuildDate>
     <generator>OpenCaseLaw publish.py</generator>
     <atom:link href="https://opencaselaw.ch/feeds/de.xml" rel="self" type="application/rss+xml" />
     <item>
@@ -37,6 +37,22 @@ Verfahrensbeteilig…</description>
       <category>bger</category>
     </item>
     <item>
+      <title>Bundesverwaltungsgericht E-4546/2022 vom 2026-12-14</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_E-4546_2022</link>
+      <description>Asyl (ohne Wegweisungsvollzug)</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:E-4546.2022</guid>
+      <category>bvger</category>
+    </item>
+    <item>
+      <title>Bundesverwaltungsgericht F-8929/2026 vom 2026-12-11</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_F-8929_2026</link>
+      <description>Nichteintreten auf Asylgesuch und Wegweisung (Dublin-Verfahren - Art. 31a Abs. 1 Bst. b AsylG)</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:F-8929.2026</guid>
+      <category>bvger</category>
+    </item>
+    <item>
       <title>Bundesgericht 9C_481/2026 vom 2026-12-10</title>
       <link>https://mcp.opencaselaw.ch/entscheid/bger_9C_481_2026</link>
       <description>Bundesgericht
@@ -63,6 +79,14 @@ Verfahrensbetei…</description>
       <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="false">ECLI:CH:BGer:2026:9C_481.2026</guid>
       <category>bger</category>
+    </item>
+    <item>
+      <title>Bundesverwaltungsgericht D-8364/2026 vom 2026-12-09</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_D-8364_2026</link>
+      <description>Asyl und Wegweisung (beschleunigtes Verfahren)</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:D-8364.2026</guid>
+      <category>bvger</category>
     </item>
     <item>
       <title>Bundesgericht 4A_664/2026 vom 2026-12-07</title>
@@ -239,6 +263,14 @@ Bundesri…</description>
       <category>bger</category>
     </item>
     <item>
+      <title>Bundesverwaltungsgericht D-3034/2025 vom 2026-11-26</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_D-3034_2025</link>
+      <description>Vollzug der Wegweisung</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:D-3034.2025</guid>
+      <category>bvger</category>
+    </item>
+    <item>
       <title>Bundesgericht 6F_22/2026 vom 2026-11-20</title>
       <link>https://mcp.opencaselaw.ch/entscheid/bger_6F_22_2026</link>
       <description>Bundesgericht
@@ -267,6 +299,14 @@ Gerich…</description>
       <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="false">ECLI:CH:BGer:2026:6F_22.2026</guid>
       <category>bger</category>
+    </item>
+    <item>
+      <title>Bundesverwaltungsgericht D-9014/2025 vom 2026-11-19</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_D-9014_2025</link>
+      <description>Nichteintreten auf Asylgesuch und Wegweisung (sicherer Drittstaat - Art. 31a Abs. 1 Bst. a AsylG)</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:D-9014.2025</guid>
+      <category>bvger</category>
     </item>
     <item>
       <title>Bundesgericht 7B_452/2025 vom 2026-11-17</title>
@@ -518,6 +558,14 @@ Gericht…</description>
       <category>bger</category>
     </item>
     <item>
+      <title>Bundesverwaltungsgericht D-4568/2025 vom 2026-11-06</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_D-4568_2025</link>
+      <description>Familienzusammenführung (Asyl)</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:D-4568.2025</guid>
+      <category>bvger</category>
+    </item>
+    <item>
       <title>Bundesgericht 4A_506/2026 vom 2026-11-02</title>
       <link>https://mcp.opencaselaw.ch/entscheid/bger_4A_506_2026</link>
       <description>Bundesgericht
@@ -574,6 +622,107 @@ Geric…</description>
       <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="false">ECLI:CH:BGer:2026:4A_458.2025</guid>
       <category>bger</category>
+    </item>
+    <item>
+      <title>bs_appellationsgericht BES.2026.5 vom 2026-07-16</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bs_appellationsgericht_AG.2026.451</link>
+      <description>Appellationsgericht
+
+des Kantons Basel-Stadt
+
+Einzelgericht
+
+BES.2026.5
+
+DGS.2025.46
+
+ENTSCHEID
+
+vom 16. Juli 2026
+
+Mitwirkende
+
+lic. iur. Marc Oser
+
+und
+Gerichtsschreiberin Dr. Jenny Burckhardt
+
+Beteiligte
+
+A____ , geb. [...]                       …</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">bs_appellationsgericht_AG.2026.451</guid>
+      <category>bs_appellationsgericht</category>
+    </item>
+    <item>
+      <title>bs_appellationsgericht ZB.2026.2 vom 2026-07-10</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bs_appellationsgericht_AG.2026.445</link>
+      <description>Appellationsgericht
+
+des Kantons Basel-Stadt
+
+Dreiergericht
+
+ZB.2026.2
+
+ENTSCHEID
+
+vom 10.
+Juli 2026
+
+Mitwirkende
+
+Dr. Stephan Wullschleger, lic. iur.
+André Equey, Dr. Nicole Kuster
+
+und Gerichtsschreiberin
+Dr. Jenny Burckhardt
+
+Parteien
+
+A____ Be…</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">bs_appellationsgericht_AG.2026.445</guid>
+      <category>bs_appellationsgericht</category>
+    </item>
+    <item>
+      <title>bs_appellationsgericht SB.2025.31 vom 2026-05-06</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bs_appellationsgericht_AG.2026.388</link>
+      <description>Appellationsgericht
+
+des Kantons Basel-Stadt
+
+Dreiergericht
+
+SB.2025.31
+
+URTEIL
+
+vom 6.
+Mai 2026
+
+Mitwirkende
+
+lic. iur. Eva Christ (Vorsitz),
+
+Prof. Dr. Jonas
+Weber , MLaw Désirée Stramandino
+
+und Gerichtsschreiberin
+Dr. Jenny Burckhardt
+
+Beteili…</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">bs_appellationsgericht_AG.2026.388</guid>
+      <category>bs_appellationsgericht</category>
+    </item>
+    <item>
+      <title>Bundesverwaltungsgericht D-5270/2022 vom 2025-12-31</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_D-5270_2022</link>
+      <description>Asyl und Wegweisung (Wiedererwägung)</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2025:D-5270.2022</guid>
+      <category>bvger</category>
     </item>
     <item>
       <title>Bundesverwaltungsgericht E-3328/2026 vom 2026-12-15</title>
@@ -1039,232 +1188,6 @@ Verfahrensb…</description>
       <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="false">ECLI:CH:BGer:2026:2C_701.2026</guid>
       <category>bger</category>
-    </item>
-    <item>
-      <title>Bundesgericht 2C_740/2026 vom 2026-12-08</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bger_2C_740_2026</link>
-      <description>Bundesgericht
-
-Tribunal fédéral
-
-Tribunale federale
-
-Tribunal federal
-
-2C_740/2026
-
-Urteil vom 8. Dezember 2026
-
-II. öffentlich-rechtliche Abteilung
-
-Besetzung
-
-Bundesrichterin Hänni, präsidierendes Mitglied,
-
-Gerichtsschreiberin Ivanov.
-
-Verfahrensb…</description>
-      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BGer:2026:2C_740.2026</guid>
-      <category>bger</category>
-    </item>
-    <item>
-      <title>Bundesgericht 5A_1231/2026 vom 2026-12-07</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bger_5A_1231_2026</link>
-      <description>Bundesgericht
-
-Tribunal fédéral
-
-Tribunale federale
-
-Tribunal federal
-
-5A_1231/2026
-
-Verfügung vom 7. Dezember 2026
-
-II. zivilrechtliche Abteilung
-
-Besetzung
-
-Bundesrichter Bovey, Präsident,
-
-Gerichtsschreiber Zingg.
-
-Verfahrensbeteiligte
-
-A.________…</description>
-      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BGer:2026:5A_1231.2026</guid>
-      <category>bger</category>
-    </item>
-    <item>
-      <title>Bundesgericht 9C_500/2026 vom 2026-12-07</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bger_9C_500_2026</link>
-      <description>Bundesgericht
-
-Tribunal fédéral
-
-Tribunale federale
-
-Tribunal federal
-
-9C_500/2026
-
-Verfügung vom 7. Dezember 2026
-
-III. öffentlich-rechtliche Abteilung
-
-Besetzung
-
-Bundesrichter Stadelmann, als Einzelrichter,
-
-Gerichtsschreiberin Nünlist.
-
-Verfahren…</description>
-      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BGer:2026:9C_500.2026</guid>
-      <category>bger</category>
-    </item>
-    <item>
-      <title>Bundesgericht 7F_75/2026 vom 2026-12-04</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bger_7F_75_2026</link>
-      <description>Bundesgericht
-
-Tribunal fédéral
-
-Tribunale federale
-
-Tribunal federal
-
-7F_75/2026
-
-Urteil vom 4. Dezember 2026
-
-II. strafrechtliche Abteilung
-
-Besetzung
-
-Bundesrichter Bovey, Präsident,
-
-Bundesrichter Hartmann,
-
-Bundesrichterin De Rossa,
-
-Bundesricht…</description>
-      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BGer:2026:7F_75.2026</guid>
-      <category>bger</category>
-    </item>
-    <item>
-      <title>Bundesgericht 8C_380/2026 vom 2026-12-04</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bger_8C_380_2026</link>
-      <description>Bundesgericht
-
-Tribunal fédéral
-
-Tribunale federale
-
-Tribunal federal
-
-8C_380/2026
-
-Urteil vom 4. Dezember 2026
-
-IV. öffentlich-rechtliche Abteilung
-
-Besetzung
-
-Bundesrichterin Viscione, Präsidentin,
-
-Bundesrichterinnen Heine, Thurnherr Keller,
-
-Geri…</description>
-      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BGer:2026:8C_380.2026</guid>
-      <category>bger</category>
-    </item>
-    <item>
-      <title>Bundesverwaltungsgericht F-8732/2026 vom 2026-12-04</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bvger_F-8732_2026</link>
-      <description>Nichteintreten auf Asylgesuch und Wegweisung (Dublin-Verfahren - Art. 31a Abs. 1 Bst. b AsylG)</description>
-      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BVGer:2026:F-8732.2026</guid>
-      <category>bvger</category>
-    </item>
-    <item>
-      <title>Bundesverwaltungsgericht F-8686/2026 vom 2026-12-03</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bvger_F-8686_2026</link>
-      <description>Nichteintreten auf Asylgesuch und Wegweisung (sicherer Drittstaat - Art. 31a Abs. 1 Bst. a AsylG)</description>
-      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BVGer:2026:F-8686.2026</guid>
-      <category>bvger</category>
-    </item>
-    <item>
-      <title>Bundesgericht 5A_282/2026 vom 2026-12-02</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bger_5A_282_2026</link>
-      <description>Bundesgericht
-
-Tribunal fédéral
-
-Tribunale federale
-
-Tribunal federal
-
-5A_282/2026
-
-Urteil vom 2. Dezember 2026
-
-II. zivilrechtliche Abteilung
-
-Besetzung
-
-Bundesrichter Bovey, Präsident,
-
-Bundesrichterin De Rossa, Bundesrichter Josi,
-
-Gerichtsschreib…</description>
-      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BGer:2026:5A_282.2026</guid>
-      <category>bger</category>
-    </item>
-    <item>
-      <title>Bundesgericht 5A_958/2025 vom 2026-12-02</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bger_5A_958_2025</link>
-      <description>Bundesgericht
-
-Tribunal fédéral
-
-Tribunale federale
-
-Tribunal federal
-
-5A_958/2025
-
-Urteil vom 2. Dezember 2026
-
-II. zivilrechtliche Abteilung
-
-Besetzung
-
-Bundesrichter Bovey, Präsident,
-
-Bundesrichter Hartmann, Josi,
-
-Gerichtsschreiber Baumann.
-
-Ver…</description>
-      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BGer:2026:5A_958.2025</guid>
-      <category>bger</category>
-    </item>
-    <item>
-      <title>Bundesstrafgericht BG.2026.89 vom 2026-12-02</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bstger_BG.2026.89</link>
-      <description>Gerichtsstandskonflikt (Art. 40 Abs. 2 StPO)</description>
-      <pubDate>Wed, 23 Dec 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BStGer:2026:BG.2026.89</guid>
-      <category>bstger</category>
     </item>
   </channel>
 </rss>
