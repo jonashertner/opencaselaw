@@ -5,9 +5,25 @@
     <link>https://opencaselaw.ch/feeds/bvger.xml</link>
     <description>Latest published Bundesverwaltungsgericht decisions.</description>
     <language>de-CH</language>
-    <lastBuildDate>Fri, 25 Dec 2026 14:43:54 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 14:26:40 +0000</lastBuildDate>
     <generator>OpenCaseLaw publish.py</generator>
     <atom:link href="https://opencaselaw.ch/feeds/bvger.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Bundesverwaltungsgericht B-7025/2025 vom 2026-12-03</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_B-7025_2025</link>
+      <description>Assicurazione contro la disoccupazione</description>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:B-7025.2025</guid>
+      <category>bvger</category>
+    </item>
+    <item>
+      <title>Bundesverwaltungsgericht B-7039/2025 vom 2026-12-03</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bvger_B-7039_2025</link>
+      <description>Assicurazione contro la disoccupazione</description>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BVGer:2026:B-7039.2025</guid>
+      <category>bvger</category>
+    </item>
     <item>
       <title>Bundesverwaltungsgericht E-4546/2022 vom 2026-12-14</title>
       <link>https://mcp.opencaselaw.ch/entscheid/bvger_E-4546_2022</link>
@@ -390,22 +406,6 @@
       <description>Révision de la rente</description>
       <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="false">ECLI:CH:BVGer:2026:C-8093.2025</guid>
-      <category>bvger</category>
-    </item>
-    <item>
-      <title>Bundesverwaltungsgericht D-8907/2025 vom 2026-12-10</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bvger_D-8907_2025</link>
-      <description>Familienzusammenführung (Asyl)</description>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BVGer:2026:D-8907.2025</guid>
-      <category>bvger</category>
-    </item>
-    <item>
-      <title>Bundesverwaltungsgericht E-1927/2022 vom 2026-12-10</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/bvger_E-1927_2022</link>
-      <description>Asyl (ohne Wegweisungsvollzug) (Mehrfachgesuch)</description>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ECLI:CH:BVGer:2026:E-1927.2022</guid>
       <category>bvger</category>
     </item>
   </channel>
