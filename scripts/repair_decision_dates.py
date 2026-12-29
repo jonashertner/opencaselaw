@@ -134,12 +134,21 @@ COURTS_PUBLICATION_DATE_AS_DECISION = {
 # Kreispräsidenten Chur vom 14. November 2006") or a Federal Court ruling noted
 # under the docket. The 03-12 run gave ~2,200 rows that date
 # (repair_source_dates.py rule gr_own_head, report 2026-11-27).
+# zh_*: the portals give the decision date; the 03-12 run replaced it with a
+# date from the text, often that of a cited precedent (VB.2021.00854: decided
+# 14 July 2022, served as 3 December 2020; restore_zh_dates.py, report
+# 2026-12-29).
 NEVER_REPAIR_SHARDS = frozenset({
     "bge", "es_bge", "bge_historical", "sg_publikationen", "es_sg_gerichte",
     "bger", "ai_gerichte", "ow_gerichte", "es_ow_gerichte",
     "lu_gerichte", "es_lu_gerichte",
     "ge_gerichte", "es_ge_gerichte",
     "gr_gerichte", "es_gr_gerichte",
+    "zh_verwaltungsgericht", "es_zh_verwaltungsgericht",
+    "zh_sozialversicherungsgericht", "es_zh_sozialversicherungsgericht",
+    "zh_steuerrekursgericht", "es_zh_steuerrekursgericht",
+    "zh_baurekursgericht", "es_zh_baurekursgericht",
+    "zh_gerichte", "es_zh_gerichte",
 })
 
 

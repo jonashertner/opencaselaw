@@ -366,6 +366,54 @@ def check_docket_year_plausibility(conn: sqlite3.Connection, **_) -> CheckResult
     )
 
 
+# Zurich courts whose dates were restored (scripts/restore_zh_dates.py, report
+# 2026-12-29: VB.2021.00854 served as 2020-12-03). Their dockets carry the
+# filing year, so a ruling dated before it is wrong, without the one-year
+# tolerance above. The numbers are the rows left for a human by that repair;
+# lower them as the rows are settled.
+ZH_BEFORE_DOCKET_YEAR_FLOORS = {
+    "zh_verwaltungsgericht": 0,
+    "zh_sozialversicherungsgericht": 6,
+    "zh_steuerrekursgericht": 6,
+    "zh_baurekursgericht": 4,
+}
+
+
+def check_zh_dates_before_docket_year(conn: sqlite3.Connection, **_) -> CheckResult:
+    """A Zurich ruling dated before its docket was opened: the date comes from
+    a cited or appealed ruling. Read through the court index."""
+    from collections import Counter
+
+    n: Counter = Counter()
+    sample = []
+    for court in ZH_BEFORE_DOCKET_YEAR_FLOORS:
+        for docket, d, did in conn.execute(
+            "SELECT docket_number, decision_date, decision_id FROM decisions "
+            "WHERE court = ? AND decision_date IS NOT NULL "
+            "AND length(decision_date) = 10", (court,),
+        ):
+            year = docket_registration_year((docket or "").strip())
+            if year and int(d[:4]) < year:
+                n[court] += 1
+                if len(sample) < 5:
+                    sample.append({"decision_id": did, "docket_number": docket,
+                                   "decision_date": d})
+    over = {c: n[c] for c, floor in ZH_BEFORE_DOCKET_YEAR_FLOORS.items() if n[c] > floor}
+    return CheckResult(
+        name="dates.zh_before_docket_year",
+        severity=Severity.WARNING,
+        passed=not over,
+        metric_value=sum(n.values()),
+        threshold=sum(ZH_BEFORE_DOCKET_YEAR_FLOORS.values()),
+        message=f"ZH rulings dated before their docket year: {dict(n)}"
+                + (f"; above the floor: {over}" if over else ""),
+        sample_rows=sample,
+        extra={"by_court": dict(n)},
+        fix_advice="compare with the ruling's own head; dry-run "
+                   "scripts/restore_zh_dates.py on the court's shards",
+    )
+
+
 def check_total_null_dates(conn: sqlite3.Connection, **_) -> CheckResult:
     """Aggregate: total rows with NULL decision_date should not exceed
     the sum of known floors + 200 absolute slack."""

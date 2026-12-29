@@ -61,3 +61,21 @@ def test_check_counts_only_impossible_rows(tmp_path):
     assert res.passed is True                          # 1 <= baseline
     assert res.extra["by_court"] == {"ag_verwaltungsgericht": 1}
     assert res.sample_rows and res.sample_rows[0]["decision_id"] == "a1"
+
+
+def test_zh_ruling_before_its_docket_year_alerts():
+    conn = sqlite3.connect(":memory:")
+    conn.row_factory = sqlite3.Row
+    conn.execute("CREATE TABLE decisions (decision_id TEXT, court TEXT, "
+                 "docket_number TEXT, decision_date TEXT)")
+    vg = "zh_verwaltungsgericht"
+    conn.execute("INSERT INTO decisions VALUES ('ok', ?, 'VB.2021.00854', '2022-07-14')", (vg,))
+    # another court's early date is not this check's business
+    conn.execute("INSERT INTO decisions VALUES ('ge', 'ge_gerichte', 'ACJC/1/2021', '2020-01-01')")
+    assert dates.check_zh_dates_before_docket_year(conn).passed
+    # one year early: inside the corpus-wide check's tolerance, wrong all the same
+    conn.execute("INSERT INTO decisions VALUES ('bad', ?, ' VB.2021.00854', '2020-12-03')", (vg,))
+    r = dates.check_zh_dates_before_docket_year(conn)
+    assert not r.passed and r.severity is Severity.WARNING
+    assert r.extra["by_court"] == {vg: 1} and r.sample_rows[0]["decision_id"] == "bad"
+    assert dates.check_docket_year_plausibility(conn).metric_value == 0

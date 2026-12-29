@@ -1606,7 +1606,8 @@ def _recover_decision_dates(conn: sqlite3.Connection) -> int:
     """König audit P4: recover decision_date from full_text for NULL rows.
 
     Only applies to courts with VERIFIED clean anchor-phrase patterns:
-      - zh_verwaltungsgericht: "Endentscheid vom DD.MM.YYYY" (100% precision)
+      - zh_verwaltungsgericht: "Entscheidart und -datum: … vom DD.MM.YYYY"
+                               (zh_vg_header_date), then the anchors
       - gr_gerichte:           "Urteil/Entscheid vom DD. Monat YYYY"
       - bl_gerichte:           "Entscheid vom DD. Monat YYYY"
       - fr_gerichte:           "Arrêt du DD mois YYYY" (FR anchors)
@@ -1739,7 +1740,7 @@ def _recover_decision_dates(conn: sqlite3.Connection) -> int:
     )
     placeholders = ",".join("?" * len(SAFE_COURTS))
     rows = conn.execute(
-        f"SELECT decision_id, full_text, docket_number FROM decisions "
+        f"SELECT decision_id, full_text, docket_number, court FROM decisions "
         f"WHERE court IN ({placeholders}) "
         f"AND (decision_date IS NULL OR decision_date='') "
         f"AND full_text IS NOT NULL AND LENGTH(full_text) > 50",
@@ -1747,7 +1748,11 @@ def _recover_decision_dates(conn: sqlite3.Connection) -> int:
     ).fetchall()
 
     updates = []
-    for did, ft, docket in rows:
+    for did, ft, docket, court in rows:
+        own = zh_vg_header_date(ft) if court == "zh_verwaltungsgericht" else None
+        if own:  # the court's own line beats any date in the text
+            updates.append((own, did))
+            continue
         d = _recover(ft, docket)
         if d:
             updates.append((d.isoformat(), did))
@@ -2271,6 +2276,22 @@ def _recovered_date_plausible(iso_date, docket):
         return True
 
 
+# The Zurich Verwaltungsgericht's own metadata line, printed at the top of every
+# decision page: "Entscheidart und -datum:\nEndentscheid vom 14.07.2022".
+_ZH_VG_HEADER_RE = re.compile(
+    r"Entscheidart\s+und\s*-?\s*datum:\s*[^:]{0,120}?\s+vom\s+"
+    r"(\d{1,2})\.(\d{1,2})\.(\d{4})\b")
+
+
+def zh_vg_header_date(text):
+    """ISO decision date from that line, or None if the text does not have it."""
+    m = _ZH_VG_HEADER_RE.search((text or "")[:6000])
+    if not m:
+        return None
+    d = _date_try_parse(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    return d.isoformat() if d else None
+
+
 def _date_recover_inline(court, full_text, docket=None):
     """König P4: recover decision_date from full_text (5 safe courts only).
 
@@ -2285,6 +2306,13 @@ def _date_recover_inline(court, full_text, docket=None):
         return None
     if not full_text or len(full_text) < 50:
         return None
+    # The court's own line first. The anchor search below tries "Urteil vom"
+    # before "Endentscheid vom" and so took the date of a cited or appealed
+    # ruling from the text (report 2026-12-29).
+    if court == "zh_verwaltungsgericht":
+        own = zh_vg_header_date(full_text)
+        if own:
+            return own
     head = full_text[:8000]
     head_lower = head.lower()
     for anchor in _DATE_ANCHORS:
