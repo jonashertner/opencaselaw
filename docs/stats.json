@@ -2720,7 +2720,7 @@
     "2026-11": 2449,
     "2026-12": 642
   },
-  "generated_at": "2026-12-30T14:40:22.470427+00:00",
+  "generated_at": "2026-12-30T22:08:18.579365+00:00",
   "scraper_health": {
     "run_at": "2026-12-30T03:26:52.103364+00:00",
     "run_duration_s": 8733.9,
@@ -4069,19 +4069,19 @@
       "chapter": 11,
       "bachelor_thesis": 4
     },
-    "citation_edges": 9933867,
-    "statute_edges": 12572776
+    "citation_edges": 9929656,
+    "statute_edges": 12571003
   },
   "interesting_stats": {
     "most_cited_decision": {
       "docket": "125 V 351",
-      "citation_count": 109339,
+      "citation_count": 109344,
       "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
     },
     "most_cited_statute": {
       "law_code": "LTF",
       "article": "100",
-      "ref_count": 197536
+      "ref_count": 197559
     },
     "oldest_decision": {
       "docket": "1_I_3",
@@ -4091,19 +4091,19 @@
     },
     "language_split": {
       "de_pct": 45.2,
-      "fr_pct": 46.7,
+      "fr_pct": 46.8,
       "it_pct": 8.0,
-      "total": 1045485
+      "total": 1045115
     },
     "regeste_coverage": {
       "pct": 37.4,
-      "with_regeste": 393803,
-      "total": 1051780
+      "with_regeste": 393427,
+      "total": 1051412
     },
     "graph_size": {
-      "decision_edges": 9276988,
-      "statute_edges": 12572776,
-      "total": 21849764
+      "decision_edges": 9302314,
+      "statute_edges": 12571003,
+      "total": 21873317
     },
     "echr_switzerland": {
       "total": 1543,
@@ -4120,7 +4120,7 @@
     "top_5_decisions": [
       {
         "docket": "125 V 351",
-        "citation_count": 109339,
+        "citation_count": 109344,
         "regeste_excerpt": "Regeste\n Art. 4 BV; Art. 108 Abs. 1 lit. b UVG; Art. 40 BZP in Verbindung mit Art. 19 VwVG; Art. 95 Abs. 2 in Verbindung mit Art. 113 und 132 OG: Beweiswürdigun",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
       },
@@ -4132,7 +4132,7 @@
       },
       {
         "docket": "134 V 231",
-        "citation_count": 39329,
+        "citation_count": 39332,
         "regeste_excerpt": "Regeste\n Art. 6 Abs. 1 UVG; Beweiswert diagnostischer Methoden; funktionelle Magnetresonanztomographie; Schleudertrauma. Eine medizinisch-diagnostische Methode ",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_134 V 231"
       },
@@ -4144,7 +4144,7 @@
       },
       {
         "docket": "115 V 133",
-        "citation_count": 34307,
+        "citation_count": 34308,
         "regeste_excerpt": "Regeste\n Art. 67 und 76 KUVG, Art. 6 und 18 UVG. Präzisierung der in BGE 113 V 307 veröffentlichten Rechtsprechung zum adäquaten Kausalzusammenhang.\n\n \nRegeste\n",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_115 V 133"
       }
@@ -4153,27 +4153,27 @@
       {
         "law_code": "LTF",
         "article": "100",
-        "ref_count": 197536
+        "ref_count": 197559
       },
       {
         "law_code": "LTF",
         "article": "113",
-        "ref_count": 120665
+        "ref_count": 120683
       },
       {
         "law_code": "LTF",
         "article": "42",
-        "ref_count": 109330
+        "ref_count": 109321
       },
       {
         "law_code": "BGG",
         "article": "42",
-        "ref_count": 98397
+        "ref_count": 98392
       },
       {
         "law_code": "BGG",
         "article": "66",
-        "ref_count": 61759
+        "ref_count": 61747
       }
     ],
     "materialien_coverage": {
@@ -5015,7 +5015,10 @@
       "BE": 15,
       "UN": 2
     },
-    "corpus": {},
+    "corpus": {
+      "citation_edges": -4211,
+      "statute_edges": -1773
+    },
     "previous_generated_at": "2026-12-29T22:56:24.596225+00:00"
   }
 }
