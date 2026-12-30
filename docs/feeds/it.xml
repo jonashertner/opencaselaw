@@ -5,7 +5,7 @@
     <link>https://opencaselaw.ch/feeds/it.xml</link>
     <description>Latest published Swiss court decisions in Italiano.</description>
     <language>de-CH</language>
-    <lastBuildDate>Tue, 29 Dec 2026 15:03:46 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 14:48:01 +0000</lastBuildDate>
     <generator>OpenCaseLaw publish.py</generator>
     <atom:link href="https://opencaselaw.ch/feeds/it.xml" rel="self" type="application/rss+xml" />
     <item>
@@ -39,6 +39,15 @@ Parte…</description>
       <category>bger</category>
     </item>
     <item>
+      <title>Bundesstrafgericht RR.2026.122 vom 2026-12-02</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bstger_RR.2026.122</link>
+      <description>Assistenza giudiziaria internazionale in materia penale all'Italia;
+consegna di mezzi di prova (art. 74 AIMP)</description>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BStGer:2026:RR.2026.122</guid>
+      <category>bstger</category>
+    </item>
+    <item>
       <title>Bundesgericht 5A_1053/2026 vom 2026-12-01</title>
       <link>https://mcp.opencaselaw.ch/entscheid/bger_5A_1053_2026</link>
       <description>Bundesgericht
@@ -67,6 +76,14 @@ A.…</description>
       <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="false">ECLI:CH:BGer:2026:5A_1053.2026</guid>
       <category>bger</category>
+    </item>
+    <item>
+      <title>Bundesstrafgericht RR.2026.96 vom 2026-11-11</title>
+      <link>https://mcp.opencaselaw.ch/entscheid/bstger_RR.2026.96</link>
+      <description>Consegna di mezzi di prova (art. 74 AIMP); assistenza giudiziaria gratuita (art. 65 PA)</description>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">ECLI:CH:BStGer:2026:RR.2026.96</guid>
+      <category>bstger</category>
     </item>
     <item>
       <title>Bundesgericht 5A_19/2025 vom 2026-10-26</title>
@@ -1209,66 +1226,6 @@ Partecipanti al…</description>
       <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
       <guid isPermaLink="false">ECLI:CH:BGer:2026:2C_684.2026</guid>
       <category>bger</category>
-    </item>
-    <item>
-      <title>ti_gerichte 11.2026.118 vom 2026-09-21</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/ti_gerichte_11.2026.118</link>
-      <description>Incarto n. 11.2026.118
-
-Lugano
-
-21 settembre 2026
-
-In nome della Repubblica e Cantone Ticino
-
-La prima Camera civile del Tribunale d'appello
-
-composta dei giudici
-
-e della giudice
-
-Giani, presidente, e Jaques
-
-Giamboni
-
-cancelliera
-
-Bucci
-
-sedente pe…</description>
-      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ti_gerichte_11.2026.118</guid>
-      <category>ti_gerichte</category>
-    </item>
-    <item>
-      <title>ti_gerichte 11.2024.153 vom 2026-09-04</title>
-      <link>https://mcp.opencaselaw.ch/entscheid/ti_gerichte_11.2024.153</link>
-      <description>Incarto n. 11.2024.153
-
-Lugano
-
-4 settembre 2026
-
-In nome della Repubblica e Cantone Ticino
-
-La prima Camera civile del Tribunale d'appello
-
-composta dei giudici
-
-e della giudice
-
-Giani, presidente, e Jaques
-
-Giamboni
-
-cancelliera
-
-Bucci
-
-sedente per…</description>
-      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">ti_gerichte_11.2024.153</guid>
-      <category>ti_gerichte</category>
     </item>
   </channel>
 </rss>

@@ -1,9 +1,9 @@
 {
  "schema": "coverage/v1",
- "generated_at": "2026-12-29T15:03:48+00:00",
+ "generated_at": "2026-12-30T14:48:03+00:00",
  "methodology": "total/by_year = decisions in the served corpus by decision year. portal_total = the source portal's own result count where the daily scrape can observe one (not every portal exposes totals). gap = portal_total - our_count at check time; a gap is NOT necessarily missing data — see the per-court note. Publication practice varies enormously between courts: absence of a decision here usually means the court never published it.",
  "totals": {
-  "decisions": 1051780,
+  "decisions": 1051412,
   "courts": 137,
   "courts_with_portal_total": 22,
   "courts_with_note": 15
@@ -98,7 +98,7 @@
    "portal_total": 255,
    "our_count_at_check": 249,
    "gap": 6,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -249,7 +249,7 @@
    "portal_total": 11677,
    "our_count_at_check": 11681,
    "gap": -4,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -535,7 +535,7 @@
    "portal_total": 10,
    "our_count_at_check": 10,
    "gap": 0,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -623,7 +623,7 @@
    "portal_total": null,
    "our_count_at_check": 178,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -727,7 +727,7 @@
    "portal_total": null,
    "our_count_at_check": 1667,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -754,7 +754,7 @@
    "portal_total": null,
    "our_count_at_check": 124,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -781,7 +781,7 @@
    "portal_total": 72,
    "our_count_at_check": 73,
    "gap": -1,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -819,7 +819,7 @@
    "portal_total": 2291,
    "our_count_at_check": 2275,
    "gap": 16,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -858,7 +858,7 @@
    "portal_total": 679,
    "our_count_at_check": 671,
    "gap": 8,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -884,12 +884,12 @@
    "portal_total": 373,
    "our_count_at_check": 373,
    "gap": 0,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": "The portal was never down: from Feb 2026 the scraper sent the court filter STRK where the portal expects StRK (case-sensitive), and every query answered zero rows. Fixed 2026-11-08; the portal lists 367 decisions (2015-2026)."
   },
   {
    "court": "be_verwaltungsgericht",
-   "total": 12373,
+   "total": 12385,
    "first_year": "1962",
    "last_year": "2026",
    "undated": 1,
@@ -913,12 +913,12 @@
     "2023": 775,
     "2024": 770,
     "2025": 816,
-    "2026": 803
+    "2026": 815
    },
-   "portal_total": 11900,
-   "our_count_at_check": 11899,
+   "portal_total": 11912,
+   "our_count_at_check": 11911,
    "gap": 1,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": "Direct scrape at parity since the docket-anchored parser fix of 2026-08-27: on 2026-09-15 the portal's 11,633 listing rows resolved to 11,600 distinct dockets, all held (11,618 held in total). The remaining listing difference is duplicate or under-filled rows of the date-windowed listing."
   },
   {
@@ -959,7 +959,7 @@
   },
   {
    "court": "be_zivilstraf",
-   "total": 6195,
+   "total": 6198,
    "first_year": "1979",
    "last_year": "2026",
    "undated": 4,
@@ -984,13 +984,13 @@
     "2022": 554,
     "2023": 563,
     "2024": 488,
-    "2025": 542,
-    "2026": 457
+    "2025": 544,
+    "2026": 458
    },
-   "portal_total": 6153,
-   "our_count_at_check": 6151,
+   "portal_total": 6156,
+   "our_count_at_check": 6154,
    "gap": 2,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -1156,7 +1156,7 @@
    "portal_total": null,
    "our_count_at_check": 21420,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": "Official collection complete (verified 0 missing vs external benchmark). Volume citations before 1954 partially carry publication-year dating semantics."
   },
   {
@@ -1213,12 +1213,12 @@
    "portal_total": null,
    "our_count_at_check": 495,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
    "court": "bger",
-   "total": 195712,
+   "total": 195670,
    "first_year": "1996",
    "last_year": "2026",
    "undated": 0,
@@ -1251,14 +1251,14 @@
     "2021": 7251,
     "2022": 6888,
     "2023": 7100,
-    "2024": 7042,
-    "2025": 7536,
-    "2026": 7647
+    "2024": 7034,
+    "2025": 7510,
+    "2026": 7639
    },
    "portal_total": null,
-   "our_count_at_check": 101467,
+   "our_count_at_check": 101512,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": "Complete for published decisions from 2000 (verified against citation-gap oracles). Pre-2000 ordinary judgments were never put online by the court. Pre-2007 EVG social-insurance decisions (~15,215) are recoverable and queued."
   },
   {
@@ -1304,7 +1304,7 @@
    "portal_total": null,
    "our_count_at_check": 9551,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": "The Kantonsgericht published ~4,997 decisions on a portal that went offline; 903 recovered via the Internet Archive (2026-04). Outreach to the court pending since 2026-04-17; remainder is a known upstream-availability gap, not a scrape failure."
   },
   {
@@ -1333,7 +1333,7 @@
    "portal_total": null,
    "our_count_at_check": 215,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -1390,7 +1390,7 @@
    "portal_total": 11200,
    "our_count_at_check": 11201,
    "gap": -1,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -1475,7 +1475,7 @@
   },
   {
    "court": "bstger",
-   "total": 12014,
+   "total": 12016,
    "first_year": "2004",
    "last_year": "2026",
    "undated": 0,
@@ -1502,17 +1502,17 @@
     "2023": 641,
     "2024": 554,
     "2025": 593,
-    "2026": 494
+    "2026": 496
    },
    "portal_total": null,
-   "our_count_at_check": 12017,
+   "our_count_at_check": 12019,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
    "court": "bvger",
-   "total": 95822,
+   "total": 95831,
    "first_year": "1951",
    "last_year": "2026",
    "undated": 0,
@@ -1551,12 +1551,12 @@
     "2023": 4595,
     "2024": 4538,
     "2025": 4818,
-    "2026": 4632
+    "2026": 4641
    },
    "portal_total": null,
-   "our_count_at_check": 96116,
+   "our_count_at_check": 96125,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -1578,7 +1578,7 @@
    "portal_total": 19,
    "our_count_at_check": 19,
    "gap": 0,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -1775,7 +1775,7 @@
    "portal_total": null,
    "our_count_at_check": 64,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -1943,7 +1943,7 @@
    "portal_total": null,
    "our_count_at_check": 678,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -1976,7 +1976,7 @@
    "portal_total": null,
    "our_count_at_check": 436,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -2009,7 +2009,7 @@
    "portal_total": null,
    "our_count_at_check": 433,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -2028,7 +2028,7 @@
    "portal_total": null,
    "our_count_at_check": 67,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -2078,7 +2078,7 @@
    "portal_total": null,
    "our_count_at_check": 420,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -2121,7 +2121,7 @@
    "portal_total": null,
    "our_count_at_check": 455,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -2166,7 +2166,7 @@
    "portal_total": null,
    "our_count_at_check": 2585,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -2179,7 +2179,7 @@
    "portal_total": null,
    "our_count_at_check": 3,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": "Registered source; the authority has published zero decisions to date (0 by design, not a failure)."
   },
   {
@@ -2211,7 +2211,7 @@
    "portal_total": 14983,
    "our_count_at_check": 14982,
    "gap": 1,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -2284,7 +2284,7 @@
    "portal_total": null,
    "our_count_at_check": 96457,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": "7,051 decisions (ATAS/ACJC 2006-2013) had unreadable CID-font PDF text; recovered via OCR on 2026-07-01 and fully searchable since 2026-07-02. Docket field carries bare cause numbers for some older rows."
   },
   {
@@ -2319,7 +2319,7 @@
    "portal_total": 728,
    "our_count_at_check": 728,
    "gap": 0,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -2368,7 +2368,7 @@
    "portal_total": 15505,
    "our_count_at_check": 15073,
    "gap": 432,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -2428,7 +2428,7 @@
    "portal_total": null,
    "our_count_at_check": 861,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -2545,7 +2545,7 @@
    "portal_total": 1258,
    "our_count_at_check": 1242,
    "gap": 16,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -2596,7 +2596,7 @@
    "portal_total": null,
    "our_count_at_check": 4059,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -2710,7 +2710,7 @@
    "portal_total": null,
    "our_count_at_check": 1251,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": "Complete archival corpus of the Militärkassationsgericht, volumes 1-16 (1915-2025); the court publishes no new volumes."
   },
   {
@@ -2760,7 +2760,7 @@
    "portal_total": 7907,
    "our_count_at_check": 7899,
    "gap": 8,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -2794,7 +2794,7 @@
    "portal_total": 1660,
    "our_count_at_check": 1660,
    "gap": 0,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -2820,7 +2820,7 @@
    "portal_total": null,
    "our_count_at_check": 578,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -2893,7 +2893,7 @@
    "portal_total": null,
    "our_count_at_check": 2205,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": "The portal is online but frozen: it lists the same 2,205 decisions every night, newest upload 2022-12-19. A successor portal appeared in 2026 and is re-probed weekly; intake resumes if it yields decisions."
   },
   {
@@ -2923,7 +2923,7 @@
    "portal_total": null,
    "our_count_at_check": 339,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -2957,7 +2957,7 @@
    "portal_total": null,
    "our_count_at_check": 209,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -2975,7 +2975,7 @@
    "portal_total": null,
    "our_count_at_check": 5,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -3159,7 +3159,7 @@
    "portal_total": null,
    "our_count_at_check": 12940,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": "Publication practice example: St. Gallen published 5 of 272 employment rulings 2002-2017. Low counts here reflect court publication policy, not capture failure."
   },
   {
@@ -3324,7 +3324,7 @@
    "portal_total": null,
    "our_count_at_check": 726,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -3389,7 +3389,7 @@
    "portal_total": null,
    "our_count_at_check": 65,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -3465,7 +3465,7 @@
    "portal_total": null,
    "our_count_at_check": 9565,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -3498,7 +3498,7 @@
    "portal_total": 3577,
    "our_count_at_check": 3552,
    "gap": 25,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -3529,7 +3529,7 @@
    "portal_total": 2291,
    "our_count_at_check": 2290,
    "gap": 1,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -3554,7 +3554,7 @@
    "portal_total": null,
    "our_count_at_check": 121,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -3567,7 +3567,7 @@
    "portal_total": null,
    "our_count_at_check": 5,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -3614,7 +3614,7 @@
    "portal_total": null,
    "our_count_at_check": 2279,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -3687,7 +3687,7 @@
    "portal_total": null,
    "our_count_at_check": null,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": "~549 rows carry no machine-readable date (PDFs truncated upstream). Text completeness restored 2026-06-29 (control-character stripping). Since 2026-09-15 new rows take their decision date from the result table; older undated rows await a backfill."
   },
   {
@@ -3730,7 +3730,7 @@
    "portal_total": null,
    "our_count_at_check": 686,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -3774,12 +3774,12 @@
    "portal_total": null,
    "our_count_at_check": 788,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
    "court": "untb_cat",
-   "total": 987,
+   "total": 988,
    "first_year": "1990",
    "last_year": "2026",
    "undated": 51,
@@ -3819,7 +3819,7 @@
     "2023": 55,
     "2024": 77,
     "2025": 44,
-    "2026": 20
+    "2026": 21
    },
    "portal_total": null,
    "our_count_at_check": null,
@@ -3829,7 +3829,7 @@
   },
   {
    "court": "untb_ccpr",
-   "total": 2847,
+   "total": 2848,
    "first_year": "1977",
    "last_year": "2026",
    "undated": 68,
@@ -3883,7 +3883,7 @@
     "2023": 133,
     "2024": 101,
     "2025": 64,
-    "2026": 70
+    "2026": 71
    },
    "portal_total": null,
    "our_count_at_check": null,
@@ -4145,7 +4145,7 @@
    "portal_total": null,
    "our_count_at_check": 450,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -4195,7 +4195,7 @@
   },
   {
    "court": "vd_gerichte",
-   "total": 69445,
+   "total": 69474,
    "first_year": "1969",
    "last_year": "2026",
    "undated": 0,
@@ -4224,12 +4224,12 @@
     "2023": 3580,
     "2024": 3780,
     "2025": 3799,
-    "2026": 4516
+    "2026": 4545
    },
    "portal_total": null,
-   "our_count_at_check": 88529,
+   "our_count_at_check": 88558,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -4328,7 +4328,7 @@
    "portal_total": 4656,
    "our_count_at_check": 4659,
    "gap": -3,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": "The portal counts documents: ZWR/RVJ journal reprints and same-day re-uploads share a case number with the decision, which the corpus holds once; since 2026-09-15 the gap metric counts distinct case numbers. About 4-5 second rulings filed under an already-held case number (district court and Kantonsgericht) are not in the corpus yet (identity decision pending)."
   },
   {
@@ -4366,7 +4366,7 @@
    "portal_total": null,
    "our_count_at_check": 326,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -4511,7 +4511,7 @@
    "portal_total": 1393,
    "our_count_at_check": 2225,
    "gap": -832,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -4624,7 +4624,7 @@
    "portal_total": 1489,
    "our_count_at_check": 2767,
    "gap": -1278,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -4716,7 +4716,7 @@
    "portal_total": null,
    "our_count_at_check": 1162,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -5017,7 +5017,7 @@
    "portal_total": null,
    "our_count_at_check": null,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -5213,7 +5213,7 @@
    "portal_total": null,
    "our_count_at_check": 35043,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
@@ -5260,12 +5260,12 @@
    "portal_total": null,
    "our_count_at_check": 887,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   },
   {
    "court": "zh_verwaltungsgericht",
-   "total": 12898,
+   "total": 12515,
    "first_year": "1960",
    "last_year": "2026",
    "undated": 0,
@@ -5289,30 +5289,30 @@
     "1994": 2,
     "1995": 3,
     "1996": 5,
-    "1997": 9,
-    "1998": 25,
-    "1999": 24,
-    "2000": 249,
-    "2001": 265,
-    "2002": 245,
-    "2003": 272,
-    "2004": 298,
-    "2005": 299,
-    "2006": 319,
-    "2007": 345,
-    "2008": 371,
-    "2009": 444,
-    "2010": 364,
-    "2011": 418,
-    "2012": 474,
-    "2013": 466,
-    "2014": 491,
-    "2015": 509,
-    "2016": 549,
-    "2017": 554,
-    "2018": 562,
-    "2019": 595,
-    "2020": 803,
+    "1997": 6,
+    "1998": 23,
+    "1999": 20,
+    "2000": 243,
+    "2001": 254,
+    "2002": 235,
+    "2003": 268,
+    "2004": 292,
+    "2005": 294,
+    "2006": 318,
+    "2007": 337,
+    "2008": 362,
+    "2009": 428,
+    "2010": 352,
+    "2011": 390,
+    "2012": 455,
+    "2013": 439,
+    "2014": 456,
+    "2015": 482,
+    "2016": 505,
+    "2017": 507,
+    "2018": 532,
+    "2019": 578,
+    "2020": 791,
     "2021": 690,
     "2022": 699,
     "2023": 610,
@@ -5323,7 +5323,7 @@
    "portal_total": null,
    "our_count_at_check": 12203,
    "gap": null,
-   "portal_checked_at": "2026-12-29T03:26:51.589104+00:00",
+   "portal_checked_at": "2026-12-30T03:26:52.103364+00:00",
    "note": null
   }
  ]
