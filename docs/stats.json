@@ -1,9 +1,9 @@
 {
-  "total": 1051493,
-  "source_representations": 1051493,
+  "total": 1051550,
+  "source_representations": 1051550,
   "representation_method_version": "2026-07-23.1",
-  "unique_decisions": 921916,
-  "unique_decisions_lower_bound": 921864,
+  "unique_decisions": 921973,
+  "unique_decisions_lower_bound": 921921,
   "duplicate_representations": 129577,
   "unique_decisions_status": "current",
   "duplicates_by_court": {
@@ -19,10 +19,10 @@
     {
       "court": "bger",
       "canton": "CH",
-      "count": 195700,
+      "count": 195757,
       "earliest": "1996-01-19",
       "latest": "2026-12-22",
-      "last_scraped": "2026-12-31T01:16:09.566726+00:00",
+      "last_scraped": "2026-12-31T11:01:30.633715+00:00",
       "languages": [
         "de",
         "fr",
@@ -1798,8 +1798,8 @@
   ],
   "federal_seats": {
     "bger": {
-      "LU": 37099,
-      "VD": 158601
+      "LU": 37103,
+      "VD": 158654
     },
     "bge": {
       "LU": 3306,
@@ -2153,9 +2153,9 @@
     }
   ],
   "by_language": {
-    "fr": 488820,
-    "de": 472564,
-    "it": 83811,
+    "fr": 488847,
+    "de": 472580,
+    "it": 83825,
     "en": 6298
   },
   "by_year": {
@@ -2308,29 +2308,29 @@
     "2021": 50077,
     "2022": 49584,
     "2023": 48857,
-    "2024": 49533,
-    "2025": 49664,
-    "2026": 36783
+    "2024": 49541,
+    "2025": 49690,
+    "2026": 36806
   },
   "recent_daily": {
-    "2026-12-01": 103,
-    "2026-12-02": 76,
+    "2026-12-01": 104,
+    "2026-12-02": 78,
     "2026-12-03": 75,
     "2026-12-04": 49,
     "2026-12-06": 1,
     "2026-12-07": 71,
     "2026-12-08": 44,
-    "2026-12-09": 48,
+    "2026-12-09": 49,
     "2026-12-10": 53,
     "2026-12-11": 30,
     "2026-12-14": 50,
     "2026-12-15": 33,
     "2026-12-16": 9,
-    "2026-12-17": 19,
-    "2026-12-18": 9,
+    "2026-12-17": 20,
+    "2026-12-18": 10,
     "2026-12-19": 1,
     "2026-12-21": 12,
-    "2026-12-22": 2,
+    "2026-12-22": 4,
     "2026-12-23": 1,
     "2026-12-28": 10
   },
@@ -2343,7 +2343,7 @@
     {
       "court": "bger",
       "canton": "CH",
-      "count": 195700
+      "count": 195757
     },
     {
       "court": "ge_gerichte",
@@ -2545,7 +2545,7 @@
     "2026": -25.9
   },
   "federal_vs_cantonal": {
-    "federal": 367584,
+    "federal": 367641,
     "cantonal": 683909
   },
   "language_by_year": {
@@ -2664,22 +2664,22 @@
       "it": 2208
     },
     "2024": {
-      "de": 20860,
+      "de": 20862,
       "en": 367,
-      "fr": 26253,
-      "it": 2053
+      "fr": 26256,
+      "it": 2056
     },
     "2025": {
-      "de": 22132,
+      "de": 22142,
       "en": 379,
-      "fr": 25338,
-      "it": 1815
+      "fr": 25344,
+      "it": 1825
     },
     "2026": {
-      "de": 18349,
+      "de": 18353,
       "en": 326,
-      "fr": 16852,
-      "it": 1256
+      "fr": 16870,
+      "it": 1257
     }
   },
   "by_month": {
@@ -2692,24 +2692,24 @@
     "2024-06": 4539,
     "2024-07": 3813,
     "2024-08": 3743,
-    "2024-09": 3980,
-    "2024-10": 4304,
+    "2024-09": 3981,
+    "2024-10": 4309,
     "2024-11": 4354,
-    "2024-12": 4097,
-    "2025-01": 4029,
+    "2024-12": 4099,
+    "2025-01": 4033,
     "2025-02": 3958,
-    "2025-03": 4450,
-    "2025-04": 3924,
-    "2025-05": 4158,
-    "2025-06": 4603,
+    "2025-03": 4452,
+    "2025-04": 3929,
+    "2025-05": 4161,
+    "2025-06": 4604,
     "2025-07": 3779,
     "2025-08": 3792,
-    "2025-09": 4422,
-    "2025-10": 4446,
-    "2025-11": 4144,
-    "2025-12": 3959,
-    "2026-01": 3260,
-    "2026-02": 3476,
+    "2025-09": 4423,
+    "2025-10": 4449,
+    "2025-11": 4145,
+    "2025-12": 3965,
+    "2026-01": 3267,
+    "2026-02": 3477,
     "2026-03": 4122,
     "2026-04": 3395,
     "2026-05": 3258,
@@ -2718,10 +2718,10 @@
     "2026-08": 3076,
     "2026-09": 3382,
     "2026-10": 2766,
-    "2026-11": 2463,
-    "2026-12": 696
+    "2026-11": 2470,
+    "2026-12": 704
   },
-  "generated_at": "2026-12-31T13:49:20.462807+00:00",
+  "generated_at": "2026-12-31T21:46:20.243749+00:00",
   "scraper_health": {
     "run_at": "2026-12-31T02:21:34.481672+00:00",
     "run_duration_s": 4831.5,
@@ -4070,19 +4070,19 @@
       "chapter": 11,
       "bachelor_thesis": 4
     },
-    "citation_edges": 9929656,
-    "statute_edges": 12571003
+    "citation_edges": 9932106,
+    "statute_edges": 12572934
   },
   "interesting_stats": {
     "most_cited_decision": {
       "docket": "125 V 351",
-      "citation_count": 109344,
+      "citation_count": 109346,
       "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
     },
     "most_cited_statute": {
       "law_code": "LTF",
       "article": "100",
-      "ref_count": 197559
+      "ref_count": 197596
     },
     "oldest_decision": {
       "docket": "1_I_3",
@@ -4094,17 +4094,17 @@
       "de_pct": 45.2,
       "fr_pct": 46.8,
       "it_pct": 8.0,
-      "total": 1045115
+      "total": 1045252
     },
     "regeste_coverage": {
       "pct": 37.4,
-      "with_regeste": 393427,
-      "total": 1051412
+      "with_regeste": 393432,
+      "total": 1051550
     },
     "graph_size": {
-      "decision_edges": 9270929,
-      "statute_edges": 12571003,
-      "total": 21841932
+      "decision_edges": 9304946,
+      "statute_edges": 12572934,
+      "total": 21877880
     },
     "echr_switzerland": {
       "total": 1543,
@@ -4121,19 +4121,19 @@
     "top_5_decisions": [
       {
         "docket": "125 V 351",
-        "citation_count": 109344,
+        "citation_count": 109346,
         "regeste_excerpt": "Regeste\n Art. 4 BV; Art. 108 Abs. 1 lit. b UVG; Art. 40 BZP in Verbindung mit Art. 19 VwVG; Art. 95 Abs. 2 in Verbindung mit Art. 113 und 132 OG: Beweiswürdigun",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
       },
       {
         "docket": "122 V 157",
-        "citation_count": 57156,
+        "citation_count": 57158,
         "regeste_excerpt": "Regeste\n Art. 4 BV, Art. 6 Ziff. 1 EMRK. - Art. 4 BV und Art. 6 Ziff. 1 EMRK umfassen keinen formellen Anspruch auf Beizug versicherungsexterner medizinischer G",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_122 V 157"
       },
       {
         "docket": "134 V 231",
-        "citation_count": 39332,
+        "citation_count": 39333,
         "regeste_excerpt": "Regeste\n Art. 6 Abs. 1 UVG; Beweiswert diagnostischer Methoden; funktionelle Magnetresonanztomographie; Schleudertrauma. Eine medizinisch-diagnostische Methode ",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_134 V 231"
       },
@@ -4145,7 +4145,7 @@
       },
       {
         "docket": "115 V 133",
-        "citation_count": 34308,
+        "citation_count": 34309,
         "regeste_excerpt": "Regeste\n Art. 67 und 76 KUVG, Art. 6 und 18 UVG. Präzisierung der in BGE 113 V 307 veröffentlichten Rechtsprechung zum adäquaten Kausalzusammenhang.\n\n \nRegeste\n",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_115 V 133"
       }
@@ -4154,43 +4154,43 @@
       {
         "law_code": "LTF",
         "article": "100",
-        "ref_count": 197559
+        "ref_count": 197596
       },
       {
         "law_code": "LTF",
         "article": "113",
-        "ref_count": 120683
+        "ref_count": 120698
       },
       {
         "law_code": "LTF",
         "article": "42",
-        "ref_count": 109321
+        "ref_count": 109355
       },
       {
         "law_code": "BGG",
         "article": "42",
-        "ref_count": 98392
+        "ref_count": 98416
       },
       {
         "law_code": "BGG",
         "article": "66",
-        "ref_count": 61747
+        "ref_count": 61772
       }
     ],
     "materialien_coverage": {
-      "total_documents": 43960,
-      "paragraphs": 5548034,
-      "article_links": 33567,
+      "total_documents": 43981,
+      "paragraphs": 5549793,
+      "article_links": 33619,
       "by_language": {
-        "de": 17859,
-        "fr": 17766,
-        "it": 8335
+        "de": 17866,
+        "fr": 17773,
+        "it": 8342
       },
       "by_doc_type": {
         "bericht_bundesrat": 4521,
         "bericht_kommission": 4946,
-        "botschaft": 26274,
-        "erlassentwurf": 2004,
+        "botschaft": 26286,
+        "erlassentwurf": 2013,
         "stellungnahme_bundesrat": 1864,
         "vernehmlassung_eroeffnung": 4351
       },
@@ -5001,9 +5001,9 @@
     }
   ],
   "delta": {
-    "total": 81,
+    "total": 138,
     "by_court": {
-      "bger": 30,
+      "bger": 87,
       "bvger": 11,
       "vd_gerichte": 31,
       "be_zivilstraf": 6,
@@ -5016,7 +5016,10 @@
       "BS": 2,
       "UN": 1
     },
-    "corpus": {},
+    "corpus": {
+      "citation_edges": 2450,
+      "statute_edges": 1931
+    },
     "previous_generated_at": "2026-12-30T22:08:18.579365+00:00"
   }
 }
