@@ -1,9 +1,9 @@
 {
-  "total": 1051550,
-  "source_representations": 1051550,
+  "total": 1051552,
+  "source_representations": 1051552,
   "representation_method_version": "2026-07-23.1",
-  "unique_decisions": 921973,
-  "unique_decisions_lower_bound": 921921,
+  "unique_decisions": 921975,
+  "unique_decisions_lower_bound": 921923,
   "duplicate_representations": 129577,
   "unique_decisions_status": "current",
   "duplicates_by_court": {
@@ -19,7 +19,7 @@
     {
       "court": "bger",
       "canton": "CH",
-      "count": 195757,
+      "count": 195715,
       "earliest": "1996-01-19",
       "latest": "2026-12-22",
       "last_scraped": "2026-12-31T11:01:30.633715+00:00",
@@ -45,10 +45,10 @@
     {
       "court": "bvger",
       "canton": "CH",
-      "count": 95842,
+      "count": 95853,
       "earliest": "1951-07-28",
       "latest": "2026-12-23",
-      "last_scraped": "2026-12-31T01:02:54.774685+00:00",
+      "last_scraped": "2027-01-01T01:02:52.267692+00:00",
       "languages": [
         "de",
         "fr",
@@ -69,10 +69,10 @@
     {
       "court": "vd_gerichte",
       "canton": "VD",
-      "count": 69505,
+      "count": 69527,
       "earliest": "1969-02-16",
-      "latest": "2026-12-15",
-      "last_scraped": "2026-12-31T01:32:48.687282+00:00",
+      "latest": "2026-12-16",
+      "last_scraped": "2027-01-01T01:30:25.829376+00:00",
       "languages": [
         "fr",
         "de",
@@ -192,10 +192,10 @@
     {
       "court": "zh_verwaltungsgericht",
       "canton": "ZH",
-      "count": 12515,
+      "count": 12519,
       "earliest": "1960-06-21",
       "latest": "2026-12-15",
-      "last_scraped": "2026-12-25T01:48:11.752901+00:00",
+      "last_scraped": "2027-01-01T01:47:28.913849+00:00",
       "languages": [
         "de"
       ]
@@ -203,10 +203,10 @@
     {
       "court": "be_verwaltungsgericht",
       "canton": "BE",
-      "count": 12385,
+      "count": 12387,
       "earliest": "1962-01-12",
-      "latest": "2026-12-08",
-      "last_scraped": "2026-12-30T01:13:31.502478+00:00",
+      "latest": "2026-12-09",
+      "last_scraped": "2027-01-01T01:02:39.413437+00:00",
       "languages": [
         "de",
         "fr"
@@ -297,10 +297,10 @@
     {
       "court": "be_zivilstraf",
       "canton": "BE",
-      "count": 6204,
+      "count": 6205,
       "earliest": "1979-07-04",
       "latest": "2026-11-30",
-      "last_scraped": "2026-12-31T01:01:34.750874+00:00",
+      "last_scraped": "2027-01-01T01:01:21.297085+00:00",
       "languages": [
         "de",
         "fr"
@@ -343,10 +343,10 @@
     {
       "court": "sz_gerichte",
       "canton": "SZ",
-      "count": 3549,
+      "count": 3550,
       "earliest": "2008-02-19",
       "latest": "2026-11-16",
-      "last_scraped": "2026-12-29T01:19:43.210733+00:00",
+      "last_scraped": "2027-01-01T01:20:08.266925+00:00",
       "languages": [
         "de"
       ]
@@ -491,10 +491,10 @@
     {
       "court": "ag_zivilgericht",
       "canton": "AG",
-      "count": 2087,
+      "count": 2088,
       "earliest": "1992-11-18",
       "latest": "2026-12-14",
-      "last_scraped": "2026-12-29T01:01:27.896443+00:00",
+      "last_scraped": "2027-01-01T01:01:11.018315+00:00",
       "languages": [
         "de"
       ]
@@ -502,10 +502,10 @@
     {
       "court": "ag_verwaltungsgericht",
       "canton": "AG",
-      "count": 1987,
+      "count": 1989,
       "earliest": "1923-09-07",
       "latest": "2026-12-10",
-      "last_scraped": "2026-12-24T01:01:41.262925+00:00",
+      "last_scraped": "2027-01-01T01:01:17.481277+00:00",
       "languages": [
         "de"
       ]
@@ -1798,8 +1798,8 @@
   ],
   "federal_seats": {
     "bger": {
-      "LU": 37103,
-      "VD": 158654
+      "LU": 37099,
+      "VD": 158616
     },
     "bge": {
       "LU": 3306,
@@ -1810,10 +1810,10 @@
     {
       "canton": "VD",
       "name": "Vaud",
-      "count": 180420,
+      "count": 180442,
       "court_count": 3,
       "earliest": "1969-02-16",
-      "latest": "2026-12-15",
+      "latest": "2026-12-16",
       "languages": [
         "fr",
         "it",
@@ -1836,7 +1836,7 @@
     {
       "canton": "ZH",
       "name": "Zürich",
-      "count": 87016,
+      "count": 87020,
       "court_count": 23,
       "earliest": "1935-09-17",
       "latest": "2026-12-15",
@@ -1862,7 +1862,7 @@
     {
       "canton": "BE",
       "name": "Bern",
-      "count": 22365,
+      "count": 22368,
       "court_count": 8,
       "earliest": "1962-01-12",
       "latest": "2026-12-10",
@@ -1922,7 +1922,7 @@
     {
       "canton": "AG",
       "name": "Aargau",
-      "count": 13732,
+      "count": 13735,
       "court_count": 18,
       "earliest": "1923-09-07",
       "latest": "2026-12-21",
@@ -1992,7 +1992,7 @@
     {
       "canton": "SZ",
       "name": "Schwyz",
-      "count": 5846,
+      "count": 5847,
       "court_count": 2,
       "earliest": "2008-02-19",
       "latest": "2026-12-01",
@@ -2153,9 +2153,9 @@
     }
   ],
   "by_language": {
-    "fr": 488847,
-    "de": 472580,
-    "it": 83825,
+    "fr": 488862,
+    "de": 472581,
+    "it": 83811,
     "en": 6298
   },
   "by_year": {
@@ -2308,25 +2308,24 @@
     "2021": 50077,
     "2022": 49584,
     "2023": 48857,
-    "2024": 49541,
-    "2025": 49690,
-    "2026": 36806
+    "2024": 49533,
+    "2025": 49664,
+    "2026": 36842
   },
   "recent_daily": {
-    "2026-12-01": 104,
     "2026-12-02": 78,
-    "2026-12-03": 75,
+    "2026-12-03": 76,
     "2026-12-04": 49,
     "2026-12-06": 1,
-    "2026-12-07": 71,
-    "2026-12-08": 44,
-    "2026-12-09": 49,
-    "2026-12-10": 53,
-    "2026-12-11": 30,
-    "2026-12-14": 50,
-    "2026-12-15": 33,
-    "2026-12-16": 9,
-    "2026-12-17": 20,
+    "2026-12-07": 74,
+    "2026-12-08": 47,
+    "2026-12-09": 51,
+    "2026-12-10": 56,
+    "2026-12-11": 31,
+    "2026-12-14": 53,
+    "2026-12-15": 43,
+    "2026-12-16": 13,
+    "2026-12-17": 24,
     "2026-12-18": 10,
     "2026-12-19": 1,
     "2026-12-21": 12,
@@ -2343,7 +2342,7 @@
     {
       "court": "bger",
       "canton": "CH",
-      "count": 195757
+      "count": 195715
     },
     {
       "court": "ge_gerichte",
@@ -2353,7 +2352,7 @@
     {
       "court": "bvger",
       "canton": "CH",
-      "count": 95842
+      "count": 95853
     },
     {
       "court": "vd_findinfo",
@@ -2363,7 +2362,7 @@
     {
       "court": "vd_gerichte",
       "canton": "VD",
-      "count": 69505
+      "count": 69527
     },
     {
       "court": "ti_gerichte",
@@ -2542,11 +2541,11 @@
     "2023": -1.5,
     "2024": 1.4,
     "2025": 0.3,
-    "2026": -25.9
+    "2026": -25.8
   },
   "federal_vs_cantonal": {
-    "federal": 367641,
-    "cantonal": 683909
+    "federal": 367610,
+    "cantonal": 683942
   },
   "language_by_year": {
     "2005": {
@@ -2664,26 +2663,25 @@
       "it": 2208
     },
     "2024": {
-      "de": 20862,
+      "de": 20860,
       "en": 367,
-      "fr": 26256,
-      "it": 2056
+      "fr": 26253,
+      "it": 2053
     },
     "2025": {
-      "de": 22142,
+      "de": 22132,
       "en": 379,
-      "fr": 25344,
-      "it": 1825
+      "fr": 25338,
+      "it": 1815
     },
     "2026": {
-      "de": 18353,
+      "de": 18366,
       "en": 326,
-      "fr": 16870,
-      "it": 1257
+      "fr": 16894,
+      "it": 1256
     }
   },
   "by_month": {
-    "2023-12": 5,
     "2024-01": 3755,
     "2024-02": 4140,
     "2024-03": 4498,
@@ -2692,39 +2690,39 @@
     "2024-06": 4539,
     "2024-07": 3813,
     "2024-08": 3743,
-    "2024-09": 3981,
-    "2024-10": 4309,
+    "2024-09": 3980,
+    "2024-10": 4304,
     "2024-11": 4354,
-    "2024-12": 4099,
-    "2025-01": 4033,
+    "2024-12": 4097,
+    "2025-01": 4029,
     "2025-02": 3958,
-    "2025-03": 4452,
-    "2025-04": 3929,
-    "2025-05": 4161,
-    "2025-06": 4604,
+    "2025-03": 4450,
+    "2025-04": 3924,
+    "2025-05": 4158,
+    "2025-06": 4603,
     "2025-07": 3779,
     "2025-08": 3792,
-    "2025-09": 4423,
-    "2025-10": 4449,
-    "2025-11": 4145,
-    "2025-12": 3965,
-    "2026-01": 3267,
-    "2026-02": 3477,
+    "2025-09": 4422,
+    "2025-10": 4446,
+    "2025-11": 4144,
+    "2025-12": 3959,
+    "2026-01": 3260,
+    "2026-02": 3476,
     "2026-03": 4122,
     "2026-04": 3395,
     "2026-05": 3258,
     "2026-06": 3843,
     "2026-07": 3046,
-    "2026-08": 3076,
-    "2026-09": 3382,
-    "2026-10": 2766,
-    "2026-11": 2470,
-    "2026-12": 704
+    "2026-08": 3077,
+    "2026-09": 3383,
+    "2026-10": 2769,
+    "2026-11": 2475,
+    "2026-12": 738
   },
-  "generated_at": "2026-12-31T21:46:20.243749+00:00",
+  "generated_at": "2027-01-01T13:24:32.888985+00:00",
   "scraper_health": {
-    "run_at": "2026-12-31T02:21:34.481672+00:00",
-    "run_duration_s": 4831.5,
+    "run_at": "2027-01-01T02:19:36.914747+00:00",
+    "run_duration_s": 4714.7,
     "scrapers": {
       "ag_weitere": {
         "success": true,
@@ -2736,12 +2734,12 @@
         "our_count": 10,
         "portal_count": 10,
         "gap": 0,
-        "duration_s": 0.7,
+        "duration_s": 0.6,
         "error": null,
         "note": null,
         "state_count": 10,
         "jsonl_size_mb": 0.3,
-        "jsonl_mtime": "2026-12-31T01:01:03.593830+00:00"
+        "jsonl_mtime": "2027-01-01T01:01:02.859135+00:00"
       },
       "ai_gerichte": {
         "success": true,
@@ -2758,7 +2756,7 @@
         "note": null,
         "state_count": 109,
         "jsonl_size_mb": 7.8,
-        "jsonl_mtime": "2026-12-31T01:01:05.547817+00:00"
+        "jsonl_mtime": "2027-01-01T01:01:04.797121+00:00"
       },
       "ag_baugesetzgebung": {
         "success": true,
@@ -2775,24 +2773,24 @@
         "note": null,
         "state_count": 249,
         "jsonl_size_mb": 2.7,
-        "jsonl_mtime": "2026-12-31T01:01:06.367812+00:00"
+        "jsonl_mtime": "2027-01-01T01:01:05.700115+00:00"
       },
       "ag_gerichte": {
         "success": true,
         "timed_out": false,
-        "new_count": 0,
+        "new_count": 3,
         "skip_count": 0,
         "error_count": 0,
         "none_count": 0,
-        "our_count": 11681,
-        "portal_count": 11677,
+        "our_count": 11684,
+        "portal_count": 11680,
         "gap": -4,
-        "duration_s": 8.1,
+        "duration_s": 15.4,
         "error": null,
         "note": null,
-        "state_count": 11681,
-        "jsonl_size_mb": 293.1,
-        "jsonl_mtime": "2026-12-31T01:01:11.029782+00:00"
+        "state_count": 11684,
+        "jsonl_size_mb": 293.2,
+        "jsonl_mtime": "2027-01-01T01:01:17.556032+00:00"
       },
       "be_anwaltsaufsicht": {
         "success": true,
@@ -2809,7 +2807,7 @@
         "note": null,
         "state_count": 73,
         "jsonl_size_mb": 2.1,
-        "jsonl_mtime": "2026-12-31T01:01:20.882719+00:00"
+        "jsonl_mtime": "2027-01-01T01:01:20.230013+00:00"
       },
       "bazg": {
         "success": true,
@@ -2826,24 +2824,7 @@
         "note": null,
         "state_count": 127,
         "jsonl_size_mb": 2.8,
-        "jsonl_mtime": "2026-12-31T09:00:20.845816+00:00"
-      },
-      "bge_historical": {
-        "success": true,
-        "timed_out": false,
-        "new_count": 0,
-        "skip_count": 0,
-        "error_count": 0,
-        "none_count": 0,
-        "our_count": 14966,
-        "portal_count": null,
-        "gap": null,
-        "duration_s": 13.0,
-        "error": null,
-        "note": null,
-        "state_count": 14969,
-        "jsonl_size_mb": 205.8,
-        "jsonl_mtime": "2026-12-31T01:01:33.858636+00:00"
+        "jsonl_mtime": "2027-01-01T09:00:21.033843+00:00"
       },
       "bge_egmr": {
         "success": true,
@@ -2855,29 +2836,29 @@
         "our_count": 495,
         "portal_count": null,
         "gap": null,
-        "duration_s": 23.6,
+        "duration_s": 11.1,
         "error": null,
         "note": null,
         "state_count": 495,
         "jsonl_size_mb": 22.8,
-        "jsonl_mtime": "2026-12-31T01:01:34.522632+00:00"
+        "jsonl_mtime": "2027-01-01T01:01:28.702954+00:00"
       },
-      "bpatger": {
+      "bge_historical": {
         "success": true,
         "timed_out": false,
         "new_count": 0,
         "skip_count": 0,
         "error_count": 0,
         "none_count": 0,
-        "our_count": 215,
+        "our_count": 14966,
         "portal_count": null,
         "gap": null,
-        "duration_s": 12.6,
+        "duration_s": 12.9,
         "error": null,
         "note": null,
-        "state_count": 215,
-        "jsonl_size_mb": 12.8,
-        "jsonl_mtime": "2026-12-31T09:00:13.319866+00:00"
+        "state_count": 14969,
+        "jsonl_size_mb": 205.8,
+        "jsonl_mtime": "2027-01-01T01:01:33.158922+00:00"
       },
       "bl_gerichte": {
         "success": true,
@@ -2889,12 +2870,29 @@
         "our_count": 9551,
         "portal_count": null,
         "gap": null,
-        "duration_s": 6.5,
+        "duration_s": 6.1,
         "error": null,
         "note": null,
         "state_count": 9551,
         "jsonl_size_mb": 303.8,
-        "jsonl_mtime": "2026-12-31T01:01:40.344594+00:00"
+        "jsonl_mtime": "2027-01-01T01:01:34.808911+00:00"
+      },
+      "bpatger": {
+        "success": true,
+        "timed_out": false,
+        "new_count": 0,
+        "skip_count": 0,
+        "error_count": 0,
+        "none_count": 0,
+        "our_count": 215,
+        "portal_count": null,
+        "gap": null,
+        "duration_s": 13.0,
+        "error": null,
+        "note": null,
+        "state_count": 215,
+        "jsonl_size_mb": 12.8,
+        "jsonl_mtime": "2027-01-01T09:00:13.915891+00:00"
       },
       "be_direktionen": {
         "success": true,
@@ -2906,12 +2904,12 @@
         "our_count": 671,
         "portal_count": 679,
         "gap": 8,
-        "duration_s": 40.8,
+        "duration_s": 41.1,
         "error": null,
         "note": null,
         "state_count": 671,
         "jsonl_size_mb": 22.1,
-        "jsonl_mtime": "2026-12-31T01:01:43.696573+00:00"
+        "jsonl_mtime": "2027-01-01T01:01:43.340851+00:00"
       },
       "bs_rekurskommissionen": {
         "success": true,
@@ -2928,7 +2926,41 @@
         "note": null,
         "state_count": 65,
         "jsonl_size_mb": 1.0,
-        "jsonl_mtime": "2026-12-31T01:01:50.747528+00:00"
+        "jsonl_mtime": "2027-01-01T01:01:47.346823+00:00"
+      },
+      "bge": {
+        "success": true,
+        "timed_out": false,
+        "new_count": 0,
+        "skip_count": 0,
+        "error_count": 0,
+        "none_count": 0,
+        "our_count": 21420,
+        "portal_count": null,
+        "gap": null,
+        "duration_s": 53.1,
+        "error": null,
+        "note": null,
+        "state_count": 21420,
+        "jsonl_size_mb": 522.7,
+        "jsonl_mtime": "2027-01-01T09:00:53.986619+00:00"
+      },
+      "ch_bundesrat": {
+        "success": true,
+        "timed_out": false,
+        "new_count": 0,
+        "skip_count": 0,
+        "error_count": 0,
+        "none_count": 0,
+        "our_count": 19,
+        "portal_count": 19,
+        "gap": 0,
+        "duration_s": 0.6,
+        "error": null,
+        "note": null,
+        "state_count": 29,
+        "jsonl_size_mb": 0.4,
+        "jsonl_mtime": "2027-01-01T01:01:54.042776+00:00"
       },
       "be_steuerrekurs": {
         "success": true,
@@ -2945,24 +2977,75 @@
         "note": null,
         "state_count": 373,
         "jsonl_size_mb": 12.2,
-        "jsonl_mtime": "2026-12-31T01:01:58.631477+00:00"
+        "jsonl_mtime": "2027-01-01T01:01:57.920749+00:00"
       },
-      "ch_bundesrat": {
+      "edoeb": {
         "success": true,
         "timed_out": false,
         "new_count": 0,
         "skip_count": 0,
         "error_count": 0,
         "none_count": 0,
-        "our_count": 19,
-        "portal_count": 19,
-        "gap": 0,
-        "duration_s": 1.0,
+        "our_count": 678,
+        "portal_count": null,
+        "gap": null,
+        "duration_s": 4.0,
         "error": null,
         "note": null,
-        "state_count": 29,
-        "jsonl_size_mb": 0.4,
-        "jsonl_mtime": "2026-12-31T01:01:59.665470+00:00"
+        "state_count": 678,
+        "jsonl_size_mb": 21.8,
+        "jsonl_mtime": "2027-01-01T01:02:01.898721+00:00"
+      },
+      "elcom": {
+        "success": true,
+        "timed_out": false,
+        "new_count": 0,
+        "skip_count": 0,
+        "error_count": 0,
+        "none_count": 0,
+        "our_count": 436,
+        "portal_count": null,
+        "gap": null,
+        "duration_s": 1.5,
+        "error": null,
+        "note": null,
+        "state_count": 436,
+        "jsonl_size_mb": 21.1,
+        "jsonl_mtime": "2027-01-01T09:00:02.479969+00:00"
+      },
+      "emark": {
+        "success": true,
+        "timed_out": false,
+        "new_count": 0,
+        "skip_count": 0,
+        "error_count": 0,
+        "none_count": 0,
+        "our_count": 433,
+        "portal_count": null,
+        "gap": null,
+        "duration_s": 1.4,
+        "error": null,
+        "note": null,
+        "state_count": 433,
+        "jsonl_size_mb": 8.8,
+        "jsonl_mtime": "2027-01-01T01:02:04.611702+00:00"
+      },
+      "esbk": {
+        "success": true,
+        "timed_out": false,
+        "new_count": 0,
+        "skip_count": 0,
+        "error_count": 0,
+        "none_count": 0,
+        "our_count": 67,
+        "portal_count": null,
+        "gap": null,
+        "duration_s": 2.4,
+        "error": null,
+        "note": null,
+        "state_count": 67,
+        "jsonl_size_mb": 1.4,
+        "jsonl_mtime": "2027-01-01T01:02:06.967685+00:00"
       },
       "comcom": {
         "success": true,
@@ -2979,92 +3062,7 @@
         "note": null,
         "state_count": 64,
         "jsonl_size_mb": 9.8,
-        "jsonl_mtime": "2026-12-31T01:02:28.105287+00:00"
-      },
-      "edoeb": {
-        "success": true,
-        "timed_out": false,
-        "new_count": 0,
-        "skip_count": 0,
-        "error_count": 0,
-        "none_count": 0,
-        "our_count": 678,
-        "portal_count": null,
-        "gap": null,
-        "duration_s": 3.7,
-        "error": null,
-        "note": null,
-        "state_count": 678,
-        "jsonl_size_mb": 21.8,
-        "jsonl_mtime": "2026-12-31T01:02:31.848263+00:00"
-      },
-      "elcom": {
-        "success": true,
-        "timed_out": false,
-        "new_count": 0,
-        "skip_count": 0,
-        "error_count": 0,
-        "none_count": 0,
-        "our_count": 436,
-        "portal_count": null,
-        "gap": null,
-        "duration_s": 1.1,
-        "error": null,
-        "note": null,
-        "state_count": 436,
-        "jsonl_size_mb": 21.1,
-        "jsonl_mtime": "2026-12-31T09:00:01.877943+00:00"
-      },
-      "emark": {
-        "success": true,
-        "timed_out": false,
-        "new_count": 0,
-        "skip_count": 0,
-        "error_count": 0,
-        "none_count": 0,
-        "our_count": 433,
-        "portal_count": null,
-        "gap": null,
-        "duration_s": 1.5,
-        "error": null,
-        "note": null,
-        "state_count": 433,
-        "jsonl_size_mb": 8.8,
-        "jsonl_mtime": "2026-12-31T01:02:34.261248+00:00"
-      },
-      "esbk": {
-        "success": true,
-        "timed_out": false,
-        "new_count": 0,
-        "skip_count": 0,
-        "error_count": 0,
-        "none_count": 0,
-        "our_count": 67,
-        "portal_count": null,
-        "gap": null,
-        "duration_s": 2.5,
-        "error": null,
-        "note": null,
-        "state_count": 67,
-        "jsonl_size_mb": 1.4,
-        "jsonl_mtime": "2026-12-31T01:02:36.739232+00:00"
-      },
-      "bstger": {
-        "success": true,
-        "timed_out": false,
-        "new_count": 0,
-        "skip_count": 0,
-        "error_count": 0,
-        "none_count": 0,
-        "our_count": 12019,
-        "portal_count": null,
-        "gap": null,
-        "duration_s": 121.7,
-        "error": null,
-        "note": null,
-        "state_count": 12019,
-        "jsonl_size_mb": 329.9,
-        "jsonl_mtime": "2026-12-31T09:02:02.495134+00:00"
+        "jsonl_mtime": "2027-01-01T01:02:22.483577+00:00"
       },
       "finma": {
         "success": true,
@@ -3081,24 +3079,24 @@
         "note": null,
         "state_count": 455,
         "jsonl_size_mb": 1.0,
-        "jsonl_mtime": "2026-12-31T01:03:46.225783+00:00"
+        "jsonl_mtime": "2027-01-01T01:02:24.012566+00:00"
       },
-      "eschk": {
+      "finma_versicherungsrecht": {
         "success": true,
         "timed_out": false,
         "new_count": 0,
         "skip_count": 0,
         "error_count": 0,
         "none_count": 0,
-        "our_count": 420,
+        "our_count": 2585,
         "portal_count": null,
         "gap": null,
-        "duration_s": 70.6,
+        "duration_s": 28.0,
         "error": null,
         "note": null,
-        "state_count": 420,
-        "jsonl_size_mb": 18.9,
-        "jsonl_mtime": "2026-12-31T01:03:47.356776+00:00"
+        "state_count": 2585,
+        "jsonl_size_mb": 76.2,
+        "jsonl_mtime": "2027-01-01T01:02:51.994370+00:00"
       },
       "fr_anwaltsaufsicht": {
         "success": true,
@@ -3115,24 +3113,41 @@
         "note": null,
         "state_count": 3,
         "jsonl_size_mb": 0.0,
-        "jsonl_mtime": "2026-12-31T01:03:47.792773+00:00"
+        "jsonl_mtime": "2027-01-01T01:02:52.395367+00:00"
       },
-      "finma_versicherungsrecht": {
+      "eschk": {
         "success": true,
         "timed_out": false,
         "new_count": 0,
         "skip_count": 0,
         "error_count": 0,
         "none_count": 0,
-        "our_count": 2585,
+        "our_count": 420,
         "portal_count": null,
         "gap": null,
-        "duration_s": 28.2,
+        "duration_s": 72.6,
         "error": null,
         "note": null,
-        "state_count": 2585,
-        "jsonl_size_mb": 76.2,
-        "jsonl_mtime": "2026-12-31T01:04:14.436601+00:00"
+        "state_count": 420,
+        "jsonl_size_mb": 18.9,
+        "jsonl_mtime": "2027-01-01T01:03:19.602177+00:00"
+      },
+      "bstger": {
+        "success": true,
+        "timed_out": false,
+        "new_count": 0,
+        "skip_count": 0,
+        "error_count": 0,
+        "none_count": 0,
+        "our_count": 12019,
+        "portal_count": null,
+        "gap": null,
+        "duration_s": 118.7,
+        "error": null,
+        "note": null,
+        "state_count": 12019,
+        "jsonl_size_mb": 329.9,
+        "jsonl_mtime": "2027-01-01T09:01:59.653172+00:00"
       },
       "ar_gerichte": {
         "success": true,
@@ -3144,29 +3159,46 @@
         "our_count": 1667,
         "portal_count": null,
         "gap": null,
-        "duration_s": 380.9,
+        "duration_s": 380.8,
         "error": null,
         "note": null,
         "state_count": 1667,
         "jsonl_size_mb": 38.5,
-        "jsonl_mtime": "2026-12-31T01:07:23.783370+00:00"
+        "jsonl_mtime": "2027-01-01T01:07:22.990476+00:00"
       },
       "bs_gerichte": {
         "success": true,
         "timed_out": false,
-        "new_count": 2,
+        "new_count": 0,
         "skip_count": 0,
         "error_count": 0,
         "none_count": 0,
         "our_count": 11203,
         "portal_count": 11202,
         "gap": -1,
-        "duration_s": 486.3,
+        "duration_s": 460.8,
         "error": null,
         "note": null,
         "state_count": 21832,
         "jsonl_size_mb": 329.4,
-        "jsonl_mtime": "2026-12-31T01:09:44.764449+00:00"
+        "jsonl_mtime": "2027-01-01T01:09:15.624690+00:00"
+      },
+      "hudoc_ch": {
+        "success": true,
+        "timed_out": false,
+        "new_count": 0,
+        "skip_count": 0,
+        "error_count": 0,
+        "none_count": 0,
+        "our_count": 861,
+        "portal_count": null,
+        "gap": null,
+        "duration_s": 10.1,
+        "error": null,
+        "note": null,
+        "state_count": 861,
+        "jsonl_size_mb": 21.4,
+        "jsonl_mtime": "2027-01-01T01:09:25.769619+00:00"
       },
       "be_bvd": {
         "success": true,
@@ -3178,29 +3210,12 @@
         "our_count": 2275,
         "portal_count": 2291,
         "gap": 16,
-        "duration_s": 525.3,
+        "duration_s": 525.5,
         "error": null,
         "note": "13 listed on portal but content not downloadable (empty page or missing PDF)",
         "state_count": 2275,
         "jsonl_size_mb": 80.7,
-        "jsonl_mtime": "2026-12-31T10:28:46.369330+00:00"
-      },
-      "hudoc_ch": {
-        "success": true,
-        "timed_out": false,
-        "new_count": 0,
-        "skip_count": 0,
-        "error_count": 0,
-        "none_count": 3,
-        "our_count": 861,
-        "portal_count": null,
-        "gap": null,
-        "duration_s": 15.3,
-        "error": null,
-        "note": "3 listed on portal but content not downloadable (empty page or missing PDF)",
-        "state_count": 861,
-        "jsonl_size_mb": 21.4,
-        "jsonl_mtime": "2026-12-31T01:10:03.588326+00:00"
+        "jsonl_mtime": "2027-01-01T10:28:46.841715+00:00"
       },
       "gl_gerichte": {
         "success": true,
@@ -3212,29 +3227,12 @@
         "our_count": 728,
         "portal_count": 728,
         "gap": 0,
-        "duration_s": 365.3,
+        "duration_s": 551.0,
         "error": null,
         "note": null,
         "state_count": 728,
         "jsonl_size_mb": 26.0,
-        "jsonl_mtime": "2026-12-31T01:13:29.112977+00:00"
-      },
-      "be_zivilstraf": {
-        "success": true,
-        "timed_out": false,
-        "new_count": 6,
-        "skip_count": 0,
-        "error_count": 0,
-        "none_count": 0,
-        "our_count": 6160,
-        "portal_count": 6163,
-        "gap": 3,
-        "duration_s": 811.8,
-        "error": null,
-        "note": null,
-        "state_count": 6160,
-        "jsonl_size_mb": 317.2,
-        "jsonl_mtime": "2026-12-31T01:14:37.365527+00:00"
+        "jsonl_mtime": "2027-01-01T01:12:52.896177+00:00"
       },
       "mkg": {
         "success": true,
@@ -3251,7 +3249,24 @@
         "note": null,
         "state_count": 1251,
         "jsonl_size_mb": 16.1,
-        "jsonl_mtime": "2026-12-31T01:14:40.019510+00:00"
+        "jsonl_mtime": "2027-01-01T01:12:55.430163+00:00"
+      },
+      "be_zivilstraf": {
+        "success": true,
+        "timed_out": false,
+        "new_count": 1,
+        "skip_count": 0,
+        "error_count": 0,
+        "none_count": 0,
+        "our_count": 6161,
+        "portal_count": 6165,
+        "gap": 4,
+        "duration_s": 798.4,
+        "error": null,
+        "note": null,
+        "state_count": 6161,
+        "jsonl_size_mb": 317.4,
+        "jsonl_mtime": "2027-01-01T01:14:23.128671+00:00"
       },
       "ju_gerichte": {
         "success": true,
@@ -3268,24 +3283,7 @@
         "note": null,
         "state_count": 1242,
         "jsonl_size_mb": 43.6,
-        "jsonl_mtime": "2026-12-31T10:25:00.394448+00:00"
-      },
-      "bger": {
-        "success": true,
-        "timed_out": false,
-        "new_count": 1,
-        "skip_count": 0,
-        "error_count": 0,
-        "none_count": 0,
-        "our_count": 101542,
-        "portal_count": null,
-        "gap": null,
-        "duration_s": 896.7,
-        "error": null,
-        "note": null,
-        "state_count": 101574,
-        "jsonl_size_mb": 1538.3,
-        "jsonl_mtime": "2026-12-31T13:02:12.959057+00:00"
+        "jsonl_mtime": "2027-01-01T10:25:00.691556+00:00"
       },
       "nw_gerichte": {
         "success": true,
@@ -3297,29 +3295,29 @@
         "our_count": 578,
         "portal_count": null,
         "gap": null,
-        "duration_s": 4.7,
+        "duration_s": 4.3,
         "error": null,
         "note": "1 listed on portal but content not downloadable (empty page or missing PDF)",
         "state_count": 578,
         "jsonl_size_mb": 25.3,
-        "jsonl_mtime": "2026-12-31T01:16:24.444822+00:00"
+        "jsonl_mtime": "2027-01-01T01:14:29.415635+00:00"
       },
-      "bvger": {
+      "bger": {
         "success": true,
         "timed_out": false,
         "new_count": 0,
         "skip_count": 0,
         "error_count": 0,
         "none_count": 0,
-        "our_count": 96136,
+        "our_count": 101557,
         "portal_count": null,
         "gap": null,
-        "duration_s": 1040.2,
+        "duration_s": 894.8,
         "error": null,
         "note": null,
-        "state_count": 96453,
-        "jsonl_size_mb": 2780.6,
-        "jsonl_mtime": "2026-12-31T09:17:20.945018+00:00"
+        "state_count": 101574,
+        "jsonl_size_mb": 1538.3,
+        "jsonl_mtime": "2027-01-01T01:16:17.045007+00:00"
       },
       "postcom": {
         "success": true,
@@ -3336,58 +3334,7 @@
         "note": null,
         "state_count": 339,
         "jsonl_size_mb": 4.9,
-        "jsonl_mtime": "2026-12-31T01:19:45.358440+00:00"
-      },
-      "bge": {
-        "success": true,
-        "timed_out": false,
-        "new_count": 0,
-        "skip_count": 0,
-        "error_count": 0,
-        "none_count": 0,
-        "our_count": 21420,
-        "portal_count": null,
-        "gap": null,
-        "duration_s": 55.7,
-        "error": null,
-        "note": null,
-        "state_count": 21420,
-        "jsonl_size_mb": 522.7,
-        "jsonl_mtime": "2026-12-31T09:00:56.460577+00:00"
-      },
-      "rab": {
-        "success": true,
-        "timed_out": false,
-        "new_count": 0,
-        "skip_count": 0,
-        "error_count": 0,
-        "none_count": 0,
-        "our_count": 5,
-        "portal_count": null,
-        "gap": null,
-        "duration_s": 2.3,
-        "error": null,
-        "note": null,
-        "state_count": 5,
-        "jsonl_size_mb": 0.3,
-        "jsonl_mtime": "2026-12-31T01:19:49.143410+00:00"
-      },
-      "ne_jurisprudence_adm": {
-        "success": true,
-        "timed_out": false,
-        "new_count": 0,
-        "skip_count": 0,
-        "error_count": 0,
-        "none_count": 0,
-        "our_count": 1660,
-        "portal_count": 1660,
-        "gap": 0,
-        "duration_s": 364.9,
-        "error": null,
-        "note": null,
-        "state_count": 1660,
-        "jsonl_size_mb": 33.4,
-        "jsonl_mtime": "2026-12-31T10:26:28.418008+00:00"
+        "jsonl_mtime": "2027-01-01T01:16:19.644992+00:00"
       },
       "preisueberwacher": {
         "success": true,
@@ -3399,12 +3346,63 @@
         "our_count": 209,
         "portal_count": null,
         "gap": null,
-        "duration_s": 101.8,
+        "duration_s": 101.7,
         "error": null,
         "note": "31 listed on portal but content not downloadable (empty page or missing PDF)",
         "state_count": 209,
         "jsonl_size_mb": 2.7,
-        "jsonl_mtime": "2026-12-31T01:21:27.131643+00:00"
+        "jsonl_mtime": "2027-01-01T01:18:01.369380+00:00"
+      },
+      "rab": {
+        "success": true,
+        "timed_out": false,
+        "new_count": 0,
+        "skip_count": 0,
+        "error_count": 0,
+        "none_count": 0,
+        "our_count": 5,
+        "portal_count": null,
+        "gap": null,
+        "duration_s": 2.4,
+        "error": null,
+        "note": null,
+        "state_count": 5,
+        "jsonl_size_mb": 0.3,
+        "jsonl_mtime": "2027-01-01T01:18:03.752366+00:00"
+      },
+      "ne_jurisprudence_adm": {
+        "success": true,
+        "timed_out": false,
+        "new_count": 0,
+        "skip_count": 0,
+        "error_count": 0,
+        "none_count": 0,
+        "our_count": 1660,
+        "portal_count": 1660,
+        "gap": 0,
+        "duration_s": 297.9,
+        "error": null,
+        "note": null,
+        "state_count": 1660,
+        "jsonl_size_mb": 33.4,
+        "jsonl_mtime": "2027-01-01T10:25:46.590172+00:00"
+      },
+      "bvger": {
+        "success": true,
+        "timed_out": false,
+        "new_count": 0,
+        "skip_count": 0,
+        "error_count": 0,
+        "none_count": 0,
+        "our_count": 96147,
+        "portal_count": null,
+        "gap": null,
+        "duration_s": 1046.6,
+        "error": null,
+        "note": null,
+        "state_count": 96464,
+        "jsonl_size_mb": 2781.1,
+        "jsonl_mtime": "2027-01-01T09:17:27.586449+00:00"
       },
       "sh_gerichte": {
         "success": true,
@@ -3416,12 +3414,29 @@
         "our_count": 726,
         "portal_count": null,
         "gap": null,
-        "duration_s": 10.8,
+        "duration_s": 10.9,
         "error": null,
         "note": null,
         "state_count": 726,
         "jsonl_size_mb": 1.0,
-        "jsonl_mtime": "2026-12-31T01:21:37.962559+00:00"
+        "jsonl_mtime": "2027-01-01T01:19:57.289666+00:00"
+      },
+      "six_ser": {
+        "success": true,
+        "timed_out": false,
+        "new_count": 0,
+        "skip_count": 0,
+        "error_count": 0,
+        "none_count": 0,
+        "our_count": 65,
+        "portal_count": null,
+        "gap": null,
+        "duration_s": 4.4,
+        "error": null,
+        "note": null,
+        "state_count": 71,
+        "jsonl_size_mb": 3.3,
+        "jsonl_mtime": "2027-01-01T01:20:01.691639+00:00"
       },
       "sg_departemente": {
         "success": true,
@@ -3433,12 +3448,12 @@
         "our_count": 788,
         "portal_count": 787,
         "gap": -1,
-        "duration_s": 121.0,
+        "duration_s": 121.9,
         "error": null,
         "note": null,
         "state_count": 788,
         "jsonl_size_mb": 30.7,
-        "jsonl_mtime": "2026-12-31T01:21:50.094466+00:00"
+        "jsonl_mtime": "2027-01-01T01:20:05.666614+00:00"
       },
       "ge_gerichte": {
         "success": true,
@@ -3450,46 +3465,29 @@
         "our_count": 96457,
         "portal_count": null,
         "gap": null,
-        "duration_s": 1095.0,
+        "duration_s": 1120.8,
         "error": null,
         "note": null,
         "state_count": 96467,
         "jsonl_size_mb": 2652.3,
-        "jsonl_mtime": "2026-12-31T01:22:29.418164+00:00"
-      },
-      "six_ser": {
-        "success": true,
-        "timed_out": false,
-        "new_count": 0,
-        "skip_count": 0,
-        "error_count": 0,
-        "none_count": 45,
-        "our_count": 65,
-        "portal_count": null,
-        "gap": null,
-        "duration_s": 174.4,
-        "error": null,
-        "note": "45 listed on portal but content not downloadable (empty page or missing PDF)",
-        "state_count": 71,
-        "jsonl_size_mb": 3.3,
-        "jsonl_mtime": "2026-12-31T01:24:32.388236+00:00"
+        "jsonl_mtime": "2027-01-01T01:22:00.358892+00:00"
       },
       "sz_gerichte": {
         "success": true,
         "timed_out": false,
-        "new_count": 0,
+        "new_count": 1,
         "skip_count": 0,
         "error_count": 0,
         "none_count": 0,
-        "our_count": 3552,
-        "portal_count": 3577,
+        "our_count": 3553,
+        "portal_count": 3578,
         "gap": 25,
-        "duration_s": 299.3,
+        "duration_s": 302.6,
         "error": null,
         "note": null,
-        "state_count": 3552,
+        "state_count": 3553,
         "jsonl_size_mb": 34.4,
-        "jsonl_mtime": "2026-12-31T01:27:28.734936+00:00"
+        "jsonl_mtime": "2027-01-01T01:25:08.310684+00:00"
       },
       "ta_sst": {
         "success": true,
@@ -3506,7 +3504,7 @@
         "note": null,
         "state_count": 121,
         "jsonl_size_mb": 7.5,
-        "jsonl_mtime": "2026-12-31T01:27:29.500930+00:00"
+        "jsonl_mtime": "2027-01-01T01:25:09.078679+00:00"
       },
       "tg_anwaltskommission": {
         "success": true,
@@ -3518,12 +3516,12 @@
         "our_count": 5,
         "portal_count": null,
         "gap": null,
-        "duration_s": 2.5,
+        "duration_s": 4.7,
         "error": null,
         "note": "1 listed on portal but content not downloadable (empty page or missing PDF)",
         "state_count": 5,
         "jsonl_size_mb": 0.0,
-        "jsonl_mtime": "2026-12-31T01:27:31.964912+00:00"
+        "jsonl_mtime": "2027-01-01T01:25:13.760649+00:00"
       },
       "sz_verwaltungsgericht": {
         "success": true,
@@ -3535,12 +3533,12 @@
         "our_count": 2290,
         "portal_count": 2291,
         "gap": 1,
-        "duration_s": 299.1,
+        "duration_s": 299.4,
         "error": null,
         "note": null,
         "state_count": 2290,
         "jsonl_size_mb": 16.2,
-        "jsonl_mtime": "2026-12-31T01:29:31.533047+00:00"
+        "jsonl_mtime": "2027-01-01T01:26:59.816957+00:00"
       },
       "tg_gerichte": {
         "success": true,
@@ -3552,12 +3550,12 @@
         "our_count": 2279,
         "portal_count": null,
         "gap": null,
-        "duration_s": 138.7,
+        "duration_s": 142.7,
         "error": null,
         "note": null,
         "state_count": 2304,
         "jsonl_size_mb": 25.6,
-        "jsonl_mtime": "2026-12-31T01:29:50.697909+00:00"
+        "jsonl_mtime": "2027-01-01T01:27:36.444717+00:00"
       },
       "ubi": {
         "success": true,
@@ -3569,12 +3567,12 @@
         "our_count": 686,
         "portal_count": null,
         "gap": null,
-        "duration_s": 15.7,
+        "duration_s": 10.5,
         "error": null,
         "note": null,
         "state_count": 686,
         "jsonl_size_mb": 16.5,
-        "jsonl_mtime": "2026-12-31T01:30:06.426796+00:00"
+        "jsonl_mtime": "2027-01-01T01:27:46.958648+00:00"
       },
       "so_gerichte": {
         "success": true,
@@ -3586,12 +3584,12 @@
         "our_count": 9565,
         "portal_count": null,
         "gap": null,
-        "duration_s": 548.4,
+        "duration_s": 550.6,
         "error": null,
         "note": null,
         "state_count": 9565,
         "jsonl_size_mb": 262.5,
-        "jsonl_mtime": "2026-12-31T01:30:58.468424+00:00"
+        "jsonl_mtime": "2027-01-01T01:29:12.288086+00:00"
       },
       "ur_gerichte": {
         "success": true,
@@ -3603,12 +3601,12 @@
         "our_count": 450,
         "portal_count": null,
         "gap": null,
-        "duration_s": 3.4,
+        "duration_s": 1.4,
         "error": null,
         "note": null,
         "state_count": 450,
         "jsonl_size_mb": 10.4,
-        "jsonl_mtime": "2026-12-31T01:31:01.898399+00:00"
+        "jsonl_mtime": "2027-01-01T01:29:13.710077+00:00"
       },
       "ow_gerichte": {
         "success": true,
@@ -3625,7 +3623,7 @@
         "note": null,
         "state_count": 2205,
         "jsonl_size_mb": 27.6,
-        "jsonl_mtime": "2026-12-31T01:31:57.136006+00:00"
+        "jsonl_mtime": "2027-01-01T01:30:02.066757+00:00"
       },
       "vs_gerichte": {
         "success": true,
@@ -3637,12 +3635,12 @@
         "our_count": 4659,
         "portal_count": 4656,
         "gap": -3,
-        "duration_s": 153.6,
+        "duration_s": 153.3,
         "error": null,
         "note": null,
         "state_count": 4659,
         "jsonl_size_mb": 163.6,
-        "jsonl_mtime": "2026-12-31T01:34:30.706919+00:00"
+        "jsonl_mtime": "2027-01-01T01:32:35.372738+00:00"
       },
       "weko": {
         "success": true,
@@ -3654,12 +3652,12 @@
         "our_count": 326,
         "portal_count": null,
         "gap": null,
-        "duration_s": 11.2,
+        "duration_s": 11.1,
         "error": null,
         "note": "2 listed on portal but content not downloadable (empty page or missing PDF)",
         "state_count": 326,
         "jsonl_size_mb": 82.4,
-        "jsonl_mtime": "2026-12-31T01:34:41.919840+00:00"
+        "jsonl_mtime": "2027-01-01T01:32:46.499664+00:00"
       },
       "zg_gvp": {
         "success": true,
@@ -3671,12 +3669,12 @@
         "our_count": 1365,
         "portal_count": 1365,
         "gap": 0,
-        "duration_s": 1.1,
+        "duration_s": 1.3,
         "error": null,
         "note": null,
         "state_count": 1365,
         "jsonl_size_mb": 23.2,
-        "jsonl_mtime": "2026-12-31T01:34:43.064832+00:00"
+        "jsonl_mtime": "2027-01-01T01:32:47.801656+00:00"
       },
       "fr_gerichte": {
         "success": true,
@@ -3688,12 +3686,12 @@
         "our_count": 14982,
         "portal_count": 14983,
         "gap": 1,
-        "duration_s": 1887.3,
+        "duration_s": 1888.9,
         "error": null,
         "note": null,
         "state_count": 14982,
         "jsonl_size_mb": 429.2,
-        "jsonl_mtime": "2026-12-31T01:35:15.085607+00:00"
+        "jsonl_mtime": "2027-01-01T01:34:21.265031+00:00"
       },
       "zg_obergericht": {
         "success": true,
@@ -3710,7 +3708,7 @@
         "note": null,
         "state_count": 2225,
         "jsonl_size_mb": 68.2,
-        "jsonl_mtime": "2026-12-31T01:37:46.620546+00:00"
+        "jsonl_mtime": "2027-01-01T01:35:51.350428+00:00"
       },
       "zh_arbeitsgericht_sammlung": {
         "success": true,
@@ -3727,7 +3725,7 @@
         "note": null,
         "state_count": 530,
         "jsonl_size_mb": 3.5,
-        "jsonl_mtime": "2026-12-31T01:37:47.263541+00:00"
+        "jsonl_mtime": "2027-01-01T01:35:51.939424+00:00"
       },
       "zg_verwaltungsgericht": {
         "success": true,
@@ -3739,12 +3737,29 @@
         "our_count": 2767,
         "portal_count": 1489,
         "gap": -1278,
-        "duration_s": 196.2,
+        "duration_s": 196.3,
         "error": null,
         "note": null,
         "state_count": 2767,
         "jsonl_size_mb": 92.2,
-        "jsonl_mtime": "2026-12-31T01:38:31.249235+00:00"
+        "jsonl_mtime": "2027-01-01T01:37:37.590714+00:00"
+      },
+      "zh_baurekursgericht": {
+        "success": true,
+        "timed_out": false,
+        "new_count": 0,
+        "skip_count": 0,
+        "error_count": 0,
+        "none_count": 0,
+        "our_count": 1162,
+        "portal_count": null,
+        "gap": null,
+        "duration_s": 246.7,
+        "error": null,
+        "note": null,
+        "state_count": 1182,
+        "jsonl_size_mb": 27.5,
+        "jsonl_mtime": "2027-01-01T01:39:58.580765+00:00"
       },
       "zh_gerichte": {
         "success": false,
@@ -3756,8 +3771,8 @@
         "our_count": null,
         "portal_count": null,
         "gap": null,
-        "duration_s": 149.7,
-        "error": "2026-12-31 01:40:58,993 scrapers.cantonal.zh_gerichte ERROR ZH new site: Neuheiten list failed: 404 Client Error: Not Found for url: https://www.gerichte-zh.ch/entscheidsuche/neuheiten | 2026-12-31 01:41:00,621 run_scraper ERROR [zh_gerichte] Unhandled exception | Traceback (most recent call last): | 2026-12-31 01:40:58,993 scrapers.cantonal.zh_gerichte ERROR ZH new site: Neuheiten list failed: 404 Client Error: Not Found for url: https://www.gerichte-zh.ch/entscheidsuche/neuheiten | 2026-12-31 01:41:00,621 run_scraper ERROR [zh_gerichte] Unhandled exception | Traceback (most recent call last):",
+        "duration_s": 153.9,
+        "error": "2027-01-01 01:40:09,551 scrapers.cantonal.zh_gerichte ERROR ZH new site: Neuheiten list failed: 404 Client Error: Not Found for url: https://www.gerichte-zh.ch/entscheidsuche/neuheiten | 2027-01-01 01:40:11,089 run_scraper ERROR [zh_gerichte] Unhandled exception | Traceback (most recent call last): | 2027-01-01 01:40:09,551 scrapers.cantonal.zh_gerichte ERROR ZH new site: Neuheiten list failed: 404 Client Error: Not Found for url: https://www.gerichte-zh.ch/entscheidsuche/neuheiten | 2027-01-01 01:40:11,089 run_scraper ERROR [zh_gerichte] Unhandled exception | Traceback (most recent call last):",
         "note": null,
         "state_count": 37112,
         "jsonl_size_mb": 1073.3,
@@ -3773,46 +3788,29 @@
         "our_count": 35043,
         "portal_count": null,
         "gap": null,
-        "duration_s": 30.1,
+        "duration_s": 30.2,
         "error": null,
         "note": null,
         "state_count": 35268,
         "jsonl_size_mb": 1085.0,
-        "jsonl_mtime": "2026-12-31T01:41:31.100985+00:00"
-      },
-      "zh_baurekursgericht": {
-        "success": true,
-        "timed_out": false,
-        "new_count": 0,
-        "skip_count": 0,
-        "error_count": 0,
-        "none_count": 0,
-        "our_count": 1162,
-        "portal_count": null,
-        "gap": null,
-        "duration_s": 246.9,
-        "error": null,
-        "note": null,
-        "state_count": 1182,
-        "jsonl_size_mb": 27.5,
-        "jsonl_mtime": "2026-12-31T01:41:54.057825+00:00"
+        "jsonl_mtime": "2027-01-01T01:40:28.841561+00:00"
       },
       "be_verwaltungsgericht": {
         "success": true,
         "timed_out": false,
-        "new_count": 0,
+        "new_count": 2,
         "skip_count": 0,
         "error_count": 0,
         "none_count": 0,
-        "our_count": 11911,
-        "portal_count": 11912,
+        "our_count": 11913,
+        "portal_count": 11914,
         "gap": 1,
-        "duration_s": 2472.8,
+        "duration_s": 2485.0,
         "error": null,
         "note": null,
-        "state_count": 11911,
-        "jsonl_size_mb": 394.1,
-        "jsonl_mtime": "2026-12-31T01:42:16.407670+00:00"
+        "state_count": 11913,
+        "jsonl_size_mb": 394.2,
+        "jsonl_mtime": "2027-01-01T01:42:27.881758+00:00"
       },
       "zh_steuerrekursgericht": {
         "success": true,
@@ -3829,7 +3827,7 @@
         "note": null,
         "state_count": 887,
         "jsonl_size_mb": 24.4,
-        "jsonl_mtime": "2026-12-31T01:44:27.880761+00:00"
+        "jsonl_mtime": "2027-01-01T01:43:08.250485+00:00"
       },
       "gr_gerichte": {
         "success": true,
@@ -3841,29 +3839,29 @@
         "our_count": 15073,
         "portal_count": 15505,
         "gap": 432,
-        "duration_s": 2255.8,
+        "duration_s": 2258.3,
         "error": null,
         "note": null,
         "state_count": 15073,
         "jsonl_size_mb": 467.3,
-        "jsonl_mtime": "2026-12-31T01:47:20.582569+00:00"
+        "jsonl_mtime": "2027-01-01T01:45:01.260721+00:00"
       },
       "zh_verwaltungsgericht": {
         "success": true,
         "timed_out": false,
-        "new_count": 0,
+        "new_count": 4,
         "skip_count": 0,
         "error_count": 0,
         "none_count": 0,
-        "our_count": 12203,
+        "our_count": 12207,
         "portal_count": null,
         "gap": null,
-        "duration_s": 421.0,
+        "duration_s": 424.4,
         "error": null,
         "note": null,
-        "state_count": 12203,
-        "jsonl_size_mb": 320.6,
-        "jsonl_mtime": "2026-12-31T01:48:55.081918+00:00"
+        "state_count": 12207,
+        "jsonl_size_mb": 320.7,
+        "jsonl_mtime": "2027-01-01T01:47:33.269666+00:00"
       },
       "uek": {
         "success": true,
@@ -3880,7 +3878,7 @@
         "note": null,
         "state_count": 788,
         "jsonl_size_mb": 19.3,
-        "jsonl_mtime": "2026-12-31T01:53:28.090045+00:00"
+        "jsonl_mtime": "2027-01-01T01:51:08.616072+00:00"
       },
       "sg_publikationen": {
         "success": true,
@@ -3892,29 +3890,12 @@
         "our_count": 12940,
         "portal_count": null,
         "gap": null,
-        "duration_s": 1978.6,
+        "duration_s": 1978.5,
         "error": null,
         "note": null,
         "state_count": 12940,
         "jsonl_size_mb": 389.4,
-        "jsonl_mtime": "2026-12-31T01:54:06.496793+00:00"
-      },
-      "ti_gerichte": {
-        "success": true,
-        "timed_out": false,
-        "new_count": 0,
-        "skip_count": 0,
-        "error_count": 0,
-        "none_count": 0,
-        "our_count": 58508,
-        "portal_count": null,
-        "gap": null,
-        "duration_s": 1520.6,
-        "error": null,
-        "note": null,
-        "state_count": 58508,
-        "jsonl_size_mb": 489.1,
-        "jsonl_mtime": "2026-12-31T10:48:38.079303+00:00"
+        "jsonl_mtime": "2027-01-01T01:52:19.499556+00:00"
       },
       "lu_gerichte": {
         "success": true,
@@ -3926,12 +3907,12 @@
         "our_count": 4059,
         "portal_count": null,
         "gap": null,
-        "duration_s": 2543.1,
+        "duration_s": 2622.7,
         "error": null,
         "note": null,
         "state_count": 4059,
         "jsonl_size_mb": 55.1,
-        "jsonl_mtime": "2026-12-31T01:55:52.167094+00:00"
+        "jsonl_mtime": "2027-01-01T01:53:30.404044+00:00"
       },
       "ne_gerichte": {
         "success": true,
@@ -3943,33 +3924,50 @@
         "our_count": 7899,
         "portal_count": 7907,
         "gap": 8,
-        "duration_s": 2589.4,
+        "duration_s": 2505.6,
         "error": null,
         "note": null,
         "state_count": 7908,
         "jsonl_size_mb": 198.2,
-        "jsonl_mtime": "2026-12-31T10:56:51.744185+00:00"
+        "jsonl_mtime": "2027-01-01T11:00:43.129045+00:00"
+      },
+      "ti_gerichte": {
+        "success": true,
+        "timed_out": false,
+        "new_count": 0,
+        "skip_count": 0,
+        "error_count": 0,
+        "none_count": 0,
+        "our_count": 58508,
+        "portal_count": null,
+        "gap": null,
+        "duration_s": 2024.0,
+        "error": null,
+        "note": null,
+        "state_count": 58508,
+        "jsonl_size_mb": 489.1,
+        "jsonl_mtime": "2027-01-01T10:42:44.583494+00:00"
       },
       "vd_gerichte": {
         "success": true,
         "timed_out": false,
-        "new_count": 32,
+        "new_count": 23,
         "skip_count": 0,
         "error_count": 0,
         "none_count": 0,
-        "our_count": 88590,
+        "our_count": 88613,
         "portal_count": null,
         "gap": null,
-        "duration_s": 3032.5,
+        "duration_s": 3023.2,
         "error": null,
         "note": null,
-        "state_count": 96505,
-        "jsonl_size_mb": 2341.0,
-        "jsonl_mtime": "2026-12-31T02:21:34.396671+00:00"
+        "state_count": 96528,
+        "jsonl_size_mb": 2341.7,
+        "jsonl_mtime": "2027-01-01T02:19:36.819113+00:00"
       }
     },
-    "run_at_daily": "2026-12-31T02:21:34.481672+00:00",
-    "run_at_federal": "2026-12-31T09:17:21.027377+00:00",
+    "run_at_daily": "2027-01-01T02:19:36.914747+00:00",
+    "run_at_federal": "2027-01-01T09:17:27.654868+00:00",
     "disk": {
       "data_volume": {
         "path": "/mnt/HC_Volume_104655575",
@@ -3981,9 +3979,9 @@
       "repo": {
         "path": "/opt/caselaw/repo",
         "total_gb": 149.9,
-        "used_gb": 137.6,
-        "free_gb": 6.2,
-        "used_percent": 91.8
+        "used_gb": 137.9,
+        "free_gb": 5.9,
+        "used_percent": 92.0
       }
     }
   },
@@ -4102,9 +4100,9 @@
       "total": 1051550
     },
     "graph_size": {
-      "decision_edges": 9304946,
+      "decision_edges": 9273539,
       "statute_edges": 12572934,
-      "total": 21877880
+      "total": 21846473
     },
     "echr_switzerland": {
       "total": 1543,
@@ -4407,60 +4405,60 @@
   },
   "traffic": {
     "window_days": 30,
-    "window_end": "2026-12-30",
-    "total_calls": 25564681,
+    "window_end": "2026-12-31",
+    "total_calls": 25603759,
     "by_client": [
       {
         "class": "browser_chrome",
-        "n": 9182291
+        "n": 9222525
       },
       {
         "class": "other",
-        "n": 4909781
+        "n": 4871143
       },
       {
         "class": "claude_hosted",
-        "n": 4525875
+        "n": 4526542
       },
       {
         "class": "chatgpt",
-        "n": 2662935
+        "n": 2669229
       },
       {
         "class": "python_script",
-        "n": 2073801
+        "n": 2101237
       },
       {
         "class": "claude_desktop",
-        "n": 605198
+        "n": 613632
       },
       {
         "class": "claude_other",
-        "n": 506550
+        "n": 501475
       },
       {
         "class": "browser_safari",
-        "n": 358791
+        "n": 363275
       },
       {
         "class": "curl",
-        "n": 216552
+        "n": 217285
       },
       {
         "class": "browser_firefox",
-        "n": 170453
+        "n": 175246
       },
       {
         "class": "browser_other",
-        "n": 150869
+        "n": 151087
       },
       {
         "class": "go_script",
-        "n": 70052
+        "n": 60193
       },
       {
         "class": "node_script",
-        "n": 50301
+        "n": 50738
       },
       {
         "class": "browser_edge",
@@ -4468,11 +4466,11 @@
       },
       {
         "class": "cursor",
-        "n": 19619
+        "n": 19099
       },
       {
         "class": "copilot_studio",
-        "n": 12370
+        "n": 11810
       },
       {
         "class": "browser_ie",
@@ -4494,63 +4492,63 @@
     "top_endpoints": [
       {
         "class": "mcp_root",
-        "n": 9091340
+        "n": 9077605
       },
       {
         "class": "rest_other",
-        "n": 6805296
+        "n": 6831586
       },
       {
         "class": "seo_decision_page",
-        "n": 3207217
+        "n": 3245556
       },
       {
         "class": "other",
-        "n": 2529803
+        "n": 2488288
       },
       {
         "class": "rest_get_law",
-        "n": 832385
+        "n": 845735
       },
       {
         "class": "rest_get_decision",
-        "n": 617309
+        "n": 623056
       },
       {
         "class": "mcp_messages",
-        "n": 608553
+        "n": 605525
       },
       {
         "class": "rest_leading_cases",
-        "n": 538434
+        "n": 553856
       },
       {
         "class": "mcp_sse",
-        "n": 413106
+        "n": 412292
       },
       {
         "class": "rest_search_decisions",
-        "n": 291777
+        "n": 295059
       },
       {
         "class": "rest_get_commentary",
-        "n": 205542
+        "n": 208917
       },
       {
         "class": "wellknown",
-        "n": 168724
+        "n": 162784
       },
       {
         "class": "health",
-        "n": 152376
+        "n": 151430
       },
       {
         "class": "rest_case_brief",
-        "n": 26241
+        "n": 25256
       },
       {
         "class": "rest_get_legislation",
-        "n": 22195
+        "n": 22467
       }
     ],
     "latency_ms": {
@@ -4563,96 +4561,96 @@
         "p95": 21
       },
       "mcp_root": {
-        "p50": 215,
-        "p95": 15688
+        "p50": 196,
+        "p95": 15364
       },
       "mcp_sse": {
-        "p50": 6481,
-        "p95": 22626
+        "p50": 6560,
+        "p95": 22669
       },
       "other": {
-        "p50": 463,
+        "p50": 462,
         "p95": 13658
       },
       "rest_appeal_chain": {
-        "p50": 310,
-        "p95": 564
+        "p50": 612,
+        "p95": 913
       },
       "rest_billing": {
-        "p50": 35,
-        "p95": 39
+        "p50": 38,
+        "p95": 43
       },
       "rest_case_brief": {
-        "p50": 847,
-        "p95": 1990
+        "p50": 899,
+        "p95": 2080
       },
       "rest_citations": {
         "p50": 170,
-        "p95": 501
+        "p95": 550
       },
       "rest_doctrine": {
-        "p50": 495,
-        "p95": 1470
+        "p50": 488,
+        "p95": 1419
       },
       "rest_get_commentary": {
-        "p50": 49,
-        "p95": 573
+        "p50": 54,
+        "p95": 672
       },
       "rest_get_decision": {
         "p50": 20,
         "p95": 81
       },
       "rest_get_law": {
-        "p50": 32,
-        "p95": 455
+        "p50": 33,
+        "p95": 453
       },
       "rest_get_legislation": {
-        "p50": 170,
-        "p95": 586
+        "p50": 172,
+        "p95": 582
       },
       "rest_leading_cases": {
-        "p50": 1113,
-        "p95": 1887
+        "p50": 1096,
+        "p95": 1877
       },
       "rest_list_courts": {
-        "p50": 502,
-        "p95": 2269
+        "p50": 658,
+        "p95": 2351
       },
       "rest_other": {
         "p50": 37,
         "p95": 333
       },
       "rest_search_commentaries": {
-        "p50": 96,
-        "p95": 150
+        "p50": 100,
+        "p95": 155
       },
       "rest_search_decisions": {
-        "p50": 2273,
-        "p95": 6973
+        "p50": 2232,
+        "p95": 6969
       },
       "rest_search_laws": {
-        "p50": 523,
-        "p95": 3238
+        "p50": 538,
+        "p95": 3279
       },
       "rest_search_legislation": {
-        "p50": 1035,
-        "p95": 3932
+        "p50": 1059,
+        "p95": 3934
       },
       "rest_statistics": {
-        "p50": 826,
-        "p95": 1571
+        "p50": 837,
+        "p95": 1617
       },
       "seo_decision_page": {
         "p50": 54,
-        "p95": 209
+        "p95": 207
       },
       "seo_robots": {
         "p50": 2,
-        "p95": 4
+        "p95": 3
       },
       "seo_sitemap": {
-        "p50": 553,
-        "p95": 3811
+        "p50": 536,
+        "p95": 3821
       },
       "wellknown": {
         "p50": 0,
@@ -4661,40 +4659,40 @@
     },
     "error_rate": {
       "health": 0.0007,
-      "mcp_messages": 0.0346,
-      "mcp_root": 0.0739,
-      "mcp_sse": 0.1453,
-      "other": 0.1659,
-      "rest_appeal_chain": 0.0236,
-      "rest_billing": 0.85,
-      "rest_case_brief": 0.0031,
-      "rest_citations": 0.0009,
-      "rest_doctrine": 0.0411,
+      "mcp_messages": 0.0344,
+      "mcp_root": 0.0742,
+      "mcp_sse": 0.1474,
+      "other": 0.1687,
+      "rest_appeal_chain": 0.022,
+      "rest_billing": 0.8286,
+      "rest_case_brief": 0.0034,
+      "rest_citations": 0.0012,
+      "rest_doctrine": 0.0421,
       "rest_get_commentary": 0.0026,
-      "rest_get_decision": 0.0147,
+      "rest_get_decision": 0.0066,
       "rest_get_law": 0.0055,
-      "rest_get_legislation": 0.0002,
+      "rest_get_legislation": 0.0,
       "rest_leading_cases": 0.0008,
-      "rest_list_courts": 0.0582,
+      "rest_list_courts": 0.056,
       "rest_other": 0.004,
-      "rest_search_commentaries": 0.1716,
+      "rest_search_commentaries": 0.1563,
       "rest_search_decisions": 0.0082,
       "rest_search_laws": 0.0097,
-      "rest_search_legislation": 0.0215,
-      "rest_statistics": 0.1127,
-      "seo_decision_page": 0.0107,
-      "seo_robots": 0.0511,
+      "rest_search_legislation": 0.0217,
+      "rest_statistics": 0.1139,
+      "seo_decision_page": 0.0128,
+      "seo_robots": 0.0495,
       "seo_sitemap": 0.0088,
       "wellknown": 0.9995
     },
     "reach": [],
     "status_hist": {
-      "2xx": 23613650,
-      "3xx": 534849,
-      "404": 287701,
-      "429": 285926,
-      "4xx": 836471,
-      "5xx": 11333
+      "2xx": 23648870,
+      "3xx": 539345,
+      "404": 282923,
+      "429": 287512,
+      "4xx": 838983,
+      "5xx": 11354
     },
     "privacy": {
       "k_anon": 10,
@@ -4841,6 +4839,24 @@
         "canton": "CE"
       },
       {
+        "decision_id": "vd_gerichte_04fcbe25-ae73-4c98-a6dd-860370d0f55e",
+        "docket": "PE26.066381",
+        "date": "2026-12-16",
+        "court": "vd_gerichte",
+        "language": "fr",
+        "summary": "Demande d'autorisation d'entrée et de séjour pour un enfant placé. Il n'est en l'état pas démontré, vu l'existence de la famille de l'enfant, que les conditions strictes de l'art. 30 al. 1 let. c LEI et de la jurisprude…",
+        "canton": "VD"
+      },
+      {
+        "decision_id": "vd_gerichte_03401505-3d80-45f0-94ee-17cdc0351e75",
+        "docket": "FO26.066360",
+        "date": "2026-12-16",
+        "court": "vd_gerichte",
+        "language": "fr",
+        "summary": "Acquisition d'un immeuble par un couple étranger en résidence principale. Décision de non-assujettissement à la LFAIE et recours de l'OFJ. L' art. 2 al. 2 let. b LFAIE permet de prononcer une décision de non-assujettiss…",
+        "canton": "VD"
+      },
+      {
         "decision_id": "zh_verwaltungsgericht_VB.2026.00724",
         "docket": "VB.2026.00724",
         "date": "2026-12-15",
@@ -4857,169 +4873,151 @@
         "language": "fr",
         "summary": "Recours contre l'autorisation de construire un immeuble de logements pour étudiants (internat). A l'aune de la norme VSS régissant le nombre de places de stationnement, le projet n'est pas comparable à un établissement…",
         "canton": "VD"
-      },
-      {
-        "decision_id": "vd_gerichte_83a8dba9-dfd1-49a9-a2ea-4cac7bab9e07",
-        "docket": "AC26.066523",
-        "date": "2026-12-15",
-        "court": "vd_gerichte",
-        "language": "fr",
-        "summary": "Recours déposé par un voisin contre une autorisation de construire complémentaire, dans le cadre d'un projet de construction déjà autorisé en 2024, portant notamment sur la création d'une piscine chauffée et la modifica…",
-        "canton": "VD"
-      },
-      {
-        "decision_id": "vd_gerichte_7a4477bf-48cb-40f3-b0b7-548e065110b3",
-        "docket": "AC26.065413",
-        "date": "2026-12-15",
-        "court": "vd_gerichte",
-        "language": "fr",
-        "summary": "Irrecevabilité du recours pour défaut de paiement de l'avance de frais.",
-        "canton": "VD"
       }
     ]
   },
   "upcoming_amendments": [
     {
-      "sr_number": "741.21",
-      "in_force_date": "2027-01-01",
-      "title_de": "Signalisationsverordnung vom 5. September 1979 (SSV)",
-      "title_fr": "Ordonnance du 5 septembre 1979 sur la signalisation routière (OSR)",
-      "title_it": "Ordinanza del 5 settembre 1979 sulla segnaletica stradale (OSStr)",
-      "url": "https://www.fedlex.admin.ch/eli/cc/1979/1961_1961_1961"
+      "sr_number": "142.201",
+      "in_force_date": "2027-01-15",
+      "title_de": "Verordnung vom 24. Oktober 2007 über Zulassung, Aufenthalt und Erwerbstätigkeit (VZAE)",
+      "title_fr": "Ordonnance du 24 octobre 2007 relative à l'admission, au séjour et à l'exercice d'une activité lucrative (OASA)",
+      "title_it": "Ordinanza del 24 ottobre 2007 sull'ammissione, il soggiorno e l'attività lucrativa (OASA)",
+      "url": "https://www.fedlex.admin.ch/eli/cc/2007/759"
     },
     {
-      "sr_number": "814.011",
-      "in_force_date": "2027-01-01",
-      "title_de": "Verordnung vom 19. Oktober 1988 über die Umweltverträglichkeitsprüfung (UVPV)",
-      "title_fr": "Ordonnance du 19 octobre 1988 relative à l'étude de l'impact sur l'environnement (OEIE)",
-      "title_it": "Ordinanza del 19 ottobre 1988 concernente l'esame dell'impatto sull'ambiente (OEIA)",
-      "url": "https://www.fedlex.admin.ch/eli/cc/1988/1931_1931_1931"
+      "sr_number": "142.314",
+      "in_force_date": "2027-01-15",
+      "title_de": "Asylverordnung 3 vom 11. August 1999 über die Bearbeitung von Personendaten (Asylverordnung 3, AsylV 3)",
+      "title_fr": "Ordonnance 3 du 11 août 1999 sur l'asile relative au traitement de données personnelles (Ordonnance 3 sur l'asile, OA 3)",
+      "title_it": "Ordinanza 3 dell' 11 agosto 1999 sull'asilo relativa al trattamento di dati personali (Ordinanza 3 sull'asilo, OAsi 3)",
+      "url": "https://www.fedlex.admin.ch/eli/cc/1999/361"
     },
     {
-      "sr_number": "822.221",
-      "in_force_date": "2027-01-01",
-      "title_de": "Verordnung vom 19. Juni 1995 über die Arbeits- und Ruhezeit der berufsmässigen Motorfahrzeugführer und -führerinnen (Chauffeurverordnung, ARV 1)",
-      "title_fr": "Ordonnance du 19 juin 1995 sur la durée du travail et du repos des conducteurs professionnels de véhicules automobiles (Ordonnance sur les chauffeurs, OTR 1)",
-      "title_it": "Ordinanza del 19 giugno 1995 sulla durata del lavoro e del riposo dei conducenti professionali di veicoli a motore (Ordinanza per gli autisti, OLR 1)",
-      "url": "https://www.fedlex.admin.ch/eli/cc/1995/4031_4031_4031"
+      "sr_number": "142.204",
+      "in_force_date": "2027-01-15",
+      "title_de": "Verordnung vom 15. August 2018 über die Einreise und die Visumerteilung (VEV)",
+      "title_fr": "Ordonnance du 15 août 2018 sur l'entrée et l'octroi de visas (OEV)",
+      "title_it": "Ordinanza del 15 agosto 2018 concernente l'entrata e il rilascio del visto (OEV)",
+      "url": "https://www.fedlex.admin.ch/eli/cc/2018/493"
     },
     {
-      "sr_number": "172.220.111.9",
-      "in_force_date": "2027-01-01",
-      "title_de": "Verordnung vom 2. Dezember 2005 über das Personal für die Friedensförderung, die Stärkung der Menschenrechte und die humanitäre Hilfe (PVFMH)",
-      "title_fr": "Ordonnance du 2 décembre 2005 sur le personnel affecté à la promotion de la paix, au renforcement des droits de l'homme et à l'aide humanitaire (OPers-PDHH)",
-      "title_it": "Ordinanza del 2 dicembre 2005 sul personale impiegato per la promozione della pace, il rafforzamento dei diritti dell'uomo e l'aiuto umanitario (OPers-PRA)",
-      "url": "https://www.fedlex.admin.ch/eli/cc/2005/764"
+      "sr_number": "930.111",
+      "in_force_date": "2027-01-20",
+      "title_de": "Verordnung vom 19. Mai 2010 über die Produktesicherheit (PrSV)",
+      "title_fr": "Ordonnance du 19 mai 2010 sur la sécurité des produits (OSPro)",
+      "title_it": "Ordinanza del 19 maggio 2010 sulla sicurezza dei prodotti (OSPro)",
+      "url": "https://www.fedlex.admin.ch/eli/cc/2010/348"
     },
     {
-      "sr_number": "741.013",
-      "in_force_date": "2027-01-01",
-      "title_de": "Verordnung vom 28. März 2007 über die Kontrolle des Strassenverkehrs (Strassenverkehrskontrollverordnung, SKV)",
-      "title_fr": "Ordonnance du 28 mars 2007 sur le contrôle de la circulation routière (OCCR)",
-      "title_it": "Ordinanza del 28 marzo 2007 sul controllo della circolazione stradale (OCCS)",
-      "url": "https://www.fedlex.admin.ch/eli/cc/2007/296"
+      "sr_number": "930.111.5",
+      "in_force_date": "2027-01-20",
+      "title_de": "Verordnung des WBF vom 18. Juni 2010 über den Vollzug der Marktüberwachung nach dem 5. Abschnitt der Verordnung über die Produktesicherheit (ZustV-PrSV)",
+      "title_fr": "Ordonnance du DEFR du 18 juin 2010 sur l'exécution de la surveillance du marché conformément à la section 5 de l'ordonnance sur la sécurité des produits (OComp-OSPro)",
+      "title_it": "Ordinanza del DEFR del 18 giugno 2010 concernente l'esecuzione della sorveglianza del mercato secondo la sezione 5 dell'ordinanza sulla sicurezza dei prodotti (OComp-OSPro)",
+      "url": "https://www.fedlex.admin.ch/eli/cc/2010/378"
     },
     {
-      "sr_number": "744.103",
-      "in_force_date": "2027-01-01",
-      "title_de": "Verordnung vom 2. September 2015 über die Strassentransportunternehmen (STUV)",
-      "title_fr": "Ordonnance du 2 septembre 2015 sur les entreprises de transport par route (OEnTR)",
-      "title_it": "Ordinanza del 2 settembre 2015 concernente i trasportatori su strada (OTStr)",
-      "url": "https://www.fedlex.admin.ch/eli/cc/2015/597"
+      "sr_number": "930.112",
+      "in_force_date": "2027-01-20",
+      "title_de": "Verordnung vom 25. November 2015 über die Sicherheit von Aufzügen (Aufzugsverordnung, AufzV)",
+      "title_fr": "Ordonnance du 25 novembre 2015 sur la sécurité des ascenseurs (Ordonnance sur les ascenseurs, OAsc)",
+      "title_it": "Ordinanza del 25 novembre 2015 sulla sicurezza degli ascensori (Ordinanza sugli ascensori, OAsc)",
+      "url": "https://www.fedlex.admin.ch/eli/cc/2016/26"
     },
     {
-      "sr_number": "420.232",
-      "in_force_date": "2027-01-01",
-      "title_de": "Verordnung vom 20. September 2017 der Schweizerischen Agentur für Innovationsförderung über ihr Personal (Personalverordnung Innosuisse)",
-      "title_fr": "Ordonnance du 20 septembre 2017 sur le personnel de l'Agence suisse pour l'encouragement de l'innovation (Ordonnance sur le personnel d'Innosuisse)",
-      "title_it": "Ordinanza del 20 settembre 2017 dell'Agenzia svizzera per la promozione dell'innovazione sul suo personale (Ordinanza sul personale di Innosuisse)",
-      "url": "https://www.fedlex.admin.ch/eli/cc/2017/735"
+      "sr_number": "930.114",
+      "in_force_date": "2027-01-20",
+      "title_de": "Verordnung vom 25. November 2015 über die Sicherheit von Druckgeräten (Druckgeräteverordnung, DGV)",
+      "title_fr": "Ordonnance du 25 novembre 2015 sur la sécurité des équipements sous pression (Ordonnance sur les équipements sous pression, OSEP)",
+      "title_it": "Ordinanza del 25 novembre 2015 sulla sicurezza delle attrezzature a pressione (Ordinanza sulle attrezzature a pressione, OSAP)",
+      "url": "https://www.fedlex.admin.ch/eli/cc/2016/28"
     },
     {
-      "sr_number": "741.57",
-      "in_force_date": "2027-01-01",
-      "title_de": "Verordnung vom 30. November 2018 über das Informationssystem Strassenverkehrsunfälle (ISUV)",
-      "title_fr": "Ordonnance du 30 novembre 2018 sur le système d'information relatif aux accidents de la route (OSAR)",
-      "title_it": "Ordinanza del 30 novembre 2018 concernente il sistema d'informazione sugli incidenti stradali (OSIStr)",
-      "url": "https://www.fedlex.admin.ch/eli/cc/2018/782"
+      "sr_number": "812.213",
+      "in_force_date": "2027-01-20",
+      "title_de": "Medizinprodukteverordnung vom 1. Juli 2020 (MepV)",
+      "title_fr": "Ordonnance du 1<sup>er</sup> juillet 2020 sur les dispositifs médicaux (ODim)",
+      "title_it": "Ordinanza del 1° luglio 2020 relativa ai dispositivi medici (ODmed)",
+      "url": "https://www.fedlex.admin.ch/eli/cc/2020/552"
     },
     {
-      "sr_number": "510.620",
-      "in_force_date": "2027-01-01",
-      "title_de": "Verordnung vom 21. Mai 2008 über Geoinformation (Geoinformationsverordnung, GeoIV)",
-      "title_fr": "Ordonnance du 21 mai 2008 sur la géoinformation (OGéo)",
-      "title_it": "Ordinanza del 21 maggio 2008 sulla geoinformazione (OGI)",
-      "url": "https://www.fedlex.admin.ch/eli/cc/2008/389"
+      "sr_number": "173.320.4",
+      "in_force_date": "2027-02-01",
+      "title_de": "Informationsreglement vom 21. Februar 2008 für das Bundesverwaltungsgericht",
+      "title_fr": "Règlement du 21 février 2008 du Tribunal administratif fédéral relatif à l'information",
+      "title_it": "Regolamento del 21 febbraio 2008 del Tribunale amministrativo federale concernente l'informazione",
+      "url": "https://www.fedlex.admin.ch/eli/cc/2008/323"
     },
     {
-      "sr_number": "831.40",
-      "in_force_date": "2027-01-01",
-      "title_de": "Bundesgesetz vom 25. Juni 1982 über die berufliche Alters-, Hinterlassenen- und Invalidenvorsorge (BVG)",
-      "title_fr": "Loi fédérale du 25 juin 1982 sur la prévoyance professionnelle vieillesse, survivants et invalidité (LPP)",
-      "title_it": "Legge federale del 25 giugno 1982 sulla previdenza professionale per la vecchiaia, i superstiti e l'invalidità (LPP)",
-      "url": "https://www.fedlex.admin.ch/eli/cc/1983/797_797_797"
+      "sr_number": "311.039.7",
+      "in_force_date": "2027-02-01",
+      "title_de": "Verordnung vom 13. November 2019 über Massnahmen zur Verhütung und Bekämpfung von Gewalt gegen Frauen und häuslicher Gewalt (Verordnung gegen Gewalt gegen Frauen und häusliche Gewalt)",
+      "title_fr": "Ordonnance du 13 novembre 2019 sur les mesures visant à prévenir et à combattre la violence à l'égard des femmes et la violence domestique (Ordonnance contre la violence à l'égard des femmes et la violence domestique)",
+      "title_it": "Ordinanza del 13 novembre 2019 sulle misure di prevenzione e di lotta alla violenza nei confronti delle donne e alla violenza domestica (Ordinanza contro la violenza nei confronti delle donne e la violenza domestica)",
+      "url": "https://www.fedlex.admin.ch/eli/cc/2019/672"
     },
     {
-      "sr_number": "946.201",
-      "in_force_date": "2027-01-01",
-      "title_de": "Bundesgesetz vom 25. Juni 1982 über aussenwirtschaftliche Massnahmen",
-      "title_fr": "Loi fédérale du 25 juin 1982 sur les mesures économiques extérieures",
-      "title_it": "Legge federale del 25 giugno 1982 sulle misure economiche esterne",
-      "url": "https://www.fedlex.admin.ch/eli/cc/1982/1923_1923_1923"
+      "sr_number": "151.21",
+      "in_force_date": "2027-02-01",
+      "title_de": "Verordnung vom 14. Oktober 2009 über Menschenrechts- und Antirassismusprojekte",
+      "title_fr": "Ordonnance du 14 octobre 2009 sur les projets en faveur des droits de l'homme et de la lutte contre le racisme",
+      "title_it": "Ordinanza del 14 ottobre 2009 sui progetti in favore dei diritti umani e contro il razzismo",
+      "url": "https://www.fedlex.admin.ch/eli/cc/2009/634"
     },
     {
-      "sr_number": "832.10",
-      "in_force_date": "2027-01-01",
-      "title_de": "Bundesgesetz vom 18. März 1994 über die Krankenversicherung (KVG)",
-      "title_fr": "Loi fédérale du 18 mars 1994 sur l'assurance-maladie (LAMal)",
-      "title_it": "Legge federale del 18 marzo 1994 sull'assicurazione malattie (LAMal)",
-      "url": "https://www.fedlex.admin.ch/eli/cc/1995/1328_1328_1328"
+      "sr_number": "510.620.1",
+      "in_force_date": "2027-02-01",
+      "title_de": "Verordnung des Bundesamtes für Landestopografie vom 26. Mai 2008 über Geoinformation (GeoIV-swisstopo)",
+      "title_fr": "Ordonnance de l'Office fédéral de topographie du 26 mai 2008 sur la géoinformation (OGéo-swisstopo)",
+      "title_it": "Ordinanza dell'Ufficio federale di topografia del 26 maggio 2008 sulla geoinformazione (OGI-swisstopo)",
+      "url": "https://www.fedlex.admin.ch/eli/cc/2008/390"
     },
     {
-      "sr_number": "946.202",
-      "in_force_date": "2027-01-01",
-      "title_de": "Bundesgesetz vom 13. Dezember 1996 über die Kontrolle zivil und militärisch verwendbarer Güter, besonderer militärischer Güter sowie strategischer Güter (Güterkontrollgesetz, GKG)",
-      "title_fr": "Loi fédérale du 13 décembre 1996 sur le contrôle des biens utilisables à des fins civiles et militaires, des biens militaires spécifiques et des biens stratégiques (Loi sur le contrôle des biens, LCB)",
-      "title_it": "Legge federale del 13 dicembre 1996 sul controllo dei beni utilizzabili a fini civili e militari, dei beni militari speciali e dei beni strategici (Legge sul controllo dei beni a duplice impiego, LBDI)",
-      "url": "https://www.fedlex.admin.ch/eli/cc/1997/1697_1697_1697"
+      "sr_number": "455.1",
+      "in_force_date": "2027-02-01",
+      "title_de": "Tierschutzverordnung vom 23. April 2008 (TSchV)",
+      "title_fr": "Ordonnance du 23 avril 2008 sur la protection des animaux (OPAn)",
+      "title_it": "Ordinanza del 23 aprile 2008 sulla protezione degli animali (OPAn)",
+      "url": "https://www.fedlex.admin.ch/eli/cc/2008/416"
     },
     {
-      "sr_number": "514.51",
-      "in_force_date": "2027-01-01",
-      "title_de": "Bundesgesetz vom 13. Dezember 1996 über das Kriegsmaterial (Kriegsmaterialgesetz, KMG)",
-      "title_fr": "Loi fédérale du 13 décembre 1996 sur le matériel de guerre (LFMG)",
-      "title_it": "Legge federale del 13 dicembre 1996 sul materiale bellico (LMB)",
-      "url": "https://www.fedlex.admin.ch/eli/cc/1998/794_794_794"
+      "sr_number": "455.163",
+      "in_force_date": "2027-02-01",
+      "title_de": "Verordnung des BLV vom 12. April 2010 über die Haltung von Versuchstieren und die Erzeugung gentechnisch veränderter Tiere sowie über die Verfahren bei Tierversuchen (Tierversuchsverordnung)",
+      "title_fr": "Ordonnance de l'OSAV du 12 avril 2010 concernant la détention des animaux d'expérience, la production d'animaux génétiquement modifiés et les méthodes utilisées dans l'expérimentation animale (Ordonnance sur l'expérimentation animale)",
+      "title_it": "Ordinanza dell'USAV del 12 aprile 2010 concernente la detenzione di animali da laboratorio, la produzione di animali geneticamente modificati e i metodi utilizzati nella sperimentazione animale (Ordinanza sulla sperimentazione animale)",
+      "url": "https://www.fedlex.admin.ch/eli/cc/2010/207"
     },
     {
-      "sr_number": "142.311",
-      "in_force_date": "2027-01-01",
-      "title_de": "Asylverordnung 1 vom 11. August 1999 über Verfahrensfragen (Asylverordnung 1, AsylV 1)",
-      "title_fr": "Ordonnance 1 du 11 août 1999 sur l'asile relative à la procédure (Ordonnance 1 sur l'asile, OA 1)",
-      "title_it": "Ordinanza 1 dell' 11 agosto 1999 sull'asilo relativa a questioni procedurali (Ordinanza 1 sull'asilo, OAsi 1)",
-      "url": "https://www.fedlex.admin.ch/eli/cc/1999/359"
+      "sr_number": "837.02",
+      "in_force_date": "2027-02-01",
+      "title_de": "Verordnung vom 31. August 1983 über die obligatorische Arbeitslosenversicherung und die Insolvenzentschädigung (Arbeitslosenversicherungsverordnung, AVIV)",
+      "title_fr": "Ordonnance du 31 août 1983 sur l'assurance-chômage obligatoire et l'indemnité en cas d'insolvabilité (Ordonnance sur l'assurance-chômage, OACI)",
+      "title_it": "Ordinanza del 31 agosto 1983 sull'assicurazione obbligatoria contro la disoccupazione e l'indennità per insolvenza (Ordinanza sull'assicurazione contro la disoccupazione, OADI)",
+      "url": "https://www.fedlex.admin.ch/eli/cc/1983/1205_1205_1205"
     }
   ],
   "delta": {
-    "total": 138,
+    "total": 2,
     "by_court": {
-      "bger": 87,
       "bvger": 11,
-      "vd_gerichte": 31,
-      "be_zivilstraf": 6,
-      "bs_sozialversicherungsgericht": 2,
-      "unwgad": 1
+      "vd_gerichte": 22,
+      "zh_verwaltungsgericht": 4,
+      "be_verwaltungsgericht": 2,
+      "be_zivilstraf": 1,
+      "sz_gerichte": 1,
+      "ag_zivilgericht": 1,
+      "ag_verwaltungsgericht": 2
     },
     "by_canton": {
-      "VD": 31,
-      "BE": 6,
-      "BS": 2,
-      "UN": 1
+      "VD": 22,
+      "ZH": 4,
+      "BE": 3,
+      "AG": 3,
+      "SZ": 1
     },
-    "corpus": {
-      "citation_edges": 2450,
-      "statute_edges": 1931
-    },
-    "previous_generated_at": "2026-12-30T22:08:18.579365+00:00"
+    "corpus": {},
+    "previous_generated_at": "2026-12-31T21:46:20.243749+00:00"
   }
 }
