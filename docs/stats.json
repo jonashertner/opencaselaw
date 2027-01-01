@@ -2719,7 +2719,7 @@
     "2026-11": 2475,
     "2026-12": 738
   },
-  "generated_at": "2027-01-01T13:24:32.888985+00:00",
+  "generated_at": "2027-01-01T20:31:26.674095+00:00",
   "scraper_health": {
     "run_at": "2027-01-01T02:19:36.914747+00:00",
     "run_duration_s": 4714.7,
@@ -4068,19 +4068,19 @@
       "chapter": 11,
       "bachelor_thesis": 4
     },
-    "citation_edges": 9932106,
-    "statute_edges": 12572934
+    "citation_edges": 9932120,
+    "statute_edges": 12573356
   },
   "interesting_stats": {
     "most_cited_decision": {
       "docket": "125 V 351",
-      "citation_count": 109346,
+      "citation_count": 109349,
       "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
     },
     "most_cited_statute": {
       "law_code": "LTF",
       "article": "100",
-      "ref_count": 197596
+      "ref_count": 197612
     },
     "oldest_decision": {
       "docket": "1_I_3",
@@ -4092,22 +4092,22 @@
       "de_pct": 45.2,
       "fr_pct": 46.8,
       "it_pct": 8.0,
-      "total": 1045252
+      "total": 1045254
     },
     "regeste_coverage": {
       "pct": 37.4,
-      "with_regeste": 393432,
-      "total": 1051550
+      "with_regeste": 393440,
+      "total": 1051552
     },
     "graph_size": {
-      "decision_edges": 9273539,
-      "statute_edges": 12572934,
-      "total": 21846473
+      "decision_edges": 9304714,
+      "statute_edges": 12573356,
+      "total": 21878070
     },
     "echr_switzerland": {
       "total": 1543,
       "grand_chamber": 19,
-      "in_2026": 45,
+      "in_2027": 0,
       "ecthr_corpus_total": 9717,
       "most_recent": {
         "decision_date": "2026-12-15",
@@ -4119,19 +4119,19 @@
     "top_5_decisions": [
       {
         "docket": "125 V 351",
-        "citation_count": 109346,
+        "citation_count": 109349,
         "regeste_excerpt": "Regeste\n Art. 4 BV; Art. 108 Abs. 1 lit. b UVG; Art. 40 BZP in Verbindung mit Art. 19 VwVG; Art. 95 Abs. 2 in Verbindung mit Art. 113 und 132 OG: Beweiswürdigun",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
       },
       {
         "docket": "122 V 157",
-        "citation_count": 57158,
+        "citation_count": 57160,
         "regeste_excerpt": "Regeste\n Art. 4 BV, Art. 6 Ziff. 1 EMRK. - Art. 4 BV und Art. 6 Ziff. 1 EMRK umfassen keinen formellen Anspruch auf Beizug versicherungsexterner medizinischer G",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_122 V 157"
       },
       {
         "docket": "134 V 231",
-        "citation_count": 39333,
+        "citation_count": 39336,
         "regeste_excerpt": "Regeste\n Art. 6 Abs. 1 UVG; Beweiswert diagnostischer Methoden; funktionelle Magnetresonanztomographie; Schleudertrauma. Eine medizinisch-diagnostische Methode ",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_134 V 231"
       },
@@ -4152,43 +4152,43 @@
       {
         "law_code": "LTF",
         "article": "100",
-        "ref_count": 197596
+        "ref_count": 197612
       },
       {
         "law_code": "LTF",
         "article": "113",
-        "ref_count": 120698
+        "ref_count": 120712
       },
       {
         "law_code": "LTF",
         "article": "42",
-        "ref_count": 109355
+        "ref_count": 109347
       },
       {
         "law_code": "BGG",
         "article": "42",
-        "ref_count": 98416
+        "ref_count": 98408
       },
       {
         "law_code": "BGG",
         "article": "66",
-        "ref_count": 61772
+        "ref_count": 61760
       }
     ],
     "materialien_coverage": {
-      "total_documents": 43981,
-      "paragraphs": 5549793,
+      "total_documents": 43984,
+      "paragraphs": 5549820,
       "article_links": 33619,
       "by_language": {
-        "de": 17866,
-        "fr": 17773,
-        "it": 8342
+        "de": 17867,
+        "fr": 17774,
+        "it": 8343
       },
       "by_doc_type": {
         "bericht_bundesrat": 4521,
         "bericht_kommission": 4946,
         "botschaft": 26286,
-        "erlassentwurf": 2013,
+        "erlassentwurf": 2016,
         "stellungnahme_bundesrat": 1864,
         "vernehmlassung_eroeffnung": 4351
       },
@@ -5017,7 +5017,10 @@
       "AG": 3,
       "SZ": 1
     },
-    "corpus": {},
+    "corpus": {
+      "citation_edges": 14,
+      "statute_edges": 422
+    },
     "previous_generated_at": "2026-12-31T21:46:20.243749+00:00"
   }
 }
