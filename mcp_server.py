@@ -1100,8 +1100,10 @@ _SEARCH_INTERRUPT_RETRY_S = 0.01
 def _sqlite_interrupt(conn) -> None:
     """Abort the statement currently running on `conn`, from any thread.
 
-    Connection.interrupt() is the thread-safe SQLite interrupt API (Python
-    3.11+). Interpreters without it keep the progress-handler abort only.
+    Connection.interrupt() wraps sqlite3_interrupt(), the one SQLite call
+    that is safe from another thread; every sqlite3.Connection has it. An
+    object without it (a connection wrapper) keeps the progress-handler
+    abort only.
     """
     interrupt = getattr(conn, "interrupt", None)
     if callable(interrupt):
