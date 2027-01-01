@@ -1091,6 +1091,21 @@ def _past_deadline(deadline: float | None) -> bool:
 
 
 SEARCH_PROGRESS_OPCODES = 100_000
+# sqlite3_interrupt is a no-op if the statement has not started yet, and a
+# storage read only notices the interrupt when that read returns. Retry
+# until the guarded statement actually ends.
+_SEARCH_INTERRUPT_RETRY_S = 0.01
+
+
+def _sqlite_interrupt(conn) -> None:
+    """Abort the statement currently running on `conn`, from any thread.
+
+    Connection.interrupt() is the thread-safe SQLite interrupt API (Python
+    3.11+). Interpreters without it keep the progress-handler abort only.
+    """
+    interrupt = getattr(conn, "interrupt", None)
+    if callable(interrupt):
+        interrupt()
 
 
 class _deadline_abort:
@@ -1104,8 +1119,17 @@ class _deadline_abort:
     strategy loop already treats as strategy-failed → the cooperative check
     breaks on the next iteration. Partial results + a note, never an error.
 
+    The progress handler is invoked every N VM opcodes, so it only notices
+    the deadline while SQLite is executing instructions. A MATCH that is
+    blocked reading decision texts from slow storage can go many seconds
+    without a callback (issue #176): the opcode count does not bound that
+    wait. A watchdog thread therefore calls Connection.interrupt() at the
+    deadline; SQLite honours that at the next check point even when few
+    opcodes are running.
+
     N=100_000 opcodes: coarse enough not to tax multi-second scans (~µs per
-    callback), fine enough to land within ~tens of ms of the deadline.
+    callback), fine enough to land within ~tens of ms of the deadline when
+    the scan is CPU-bound. The watchdog is the wall-clock backstop.
     Precedent for set_progress_handler in this repo: health_metrics.py,
     quality_report.py. Always cleared on exit — the connection outlives the
     search call. No-op when deadline is None (OCL_SEARCH_DEADLINE_MS=0).
@@ -1117,6 +1141,8 @@ class _deadline_abort:
         self._deadline = deadline
         self._n = n_opcodes
         self._installed = False
+        self._stop = None
+        self._watchdog = None
 
     def __enter__(self):
         if self._deadline is not None:
@@ -1127,9 +1153,39 @@ class _deadline_abort:
                 self._installed = True
             except Exception:
                 pass  # older sqlite3 builds — degrade to the soft deadline
+            if callable(getattr(self._conn, "interrupt", None)):
+                self._stop = threading.Event()
+                self._watchdog = threading.Thread(
+                    target=self._interrupt_at_deadline,
+                    name="ocl-search-deadline",
+                    daemon=True,
+                )
+                self._watchdog.start()
         return self
 
+    def _interrupt_at_deadline(self):
+        deadline = self._deadline
+        stop = self._stop
+        remaining = deadline - time.monotonic()
+        if remaining > 0 and stop.wait(remaining):
+            return
+        while not stop.is_set():
+            try:
+                _sqlite_interrupt(self._conn)
+            except Exception:
+                return
+            if stop.wait(_SEARCH_INTERRUPT_RETRY_S):
+                return
+
     def __exit__(self, *exc):
+        stop = self._stop
+        watchdog = self._watchdog
+        if stop is not None:
+            stop.set()
+        if watchdog is not None:
+            watchdog.join(timeout=1.0)
+        self._stop = None
+        self._watchdog = None
         if self._installed:
             try:
                 self._conn.set_progress_handler(None, 0)
@@ -3864,13 +3920,17 @@ _FTS_TOTAL_CACHE_MAX = 2048
 _FTS_TOTAL_CAP = MAX_LIMIT
 
 
-def _exact_fts_total(conn, fts_query: str, where: str, params: list):
+def _exact_fts_total(conn, fts_query: str, where: str, params: list,
+                     deadline: float | None = None):
     """Return `(total, is_capped)` for decisions matching `fts_query` + filters,
     or None on any error (caller then falls back to the candidate-pool size).
     Bounded by _FTS_TOTAL_CAP — exact up to the cap, the cap as a floor beyond it
     — so a broad term cannot make COUNT walk the whole doclist. `is_capped` is
     True when the true count exceeds the cap, i.e. `total` is a lower bound (#53).
-    Unfiltered queries count the FTS index directly (no table join) for speed."""
+    Unfiltered queries count the FTS index directly (no table join) for speed.
+    When `deadline` is set, the count statement is aborted with the same
+    wall-clock guard as the ranking MATCH, so a slow doclist walk cannot
+    outlive the search budget."""
     if not fts_query or not fts_query.strip():
         return None
     try:
@@ -3892,18 +3952,20 @@ def _exact_fts_total(conn, fts_query: str, where: str, params: list):
             # at 98% of worker CPU, 2026-07-09). CROSS JOIN keeps the count EXACT
             # (same semantics as before) but makes the common case ~5s -> ~0s; the
             # only cost is a selective filter + very broad term (rare) at ~1s.
-            row = conn.execute(
-                "SELECT count(*) FROM (SELECT 1 FROM decisions_fts "
-                "CROSS JOIN decisions d ON d.rowid = decisions_fts.rowid "
-                f"WHERE decisions_fts MATCH ?{where} LIMIT ?)",
-                [fts_query] + list(params) + [cap1],
-            ).fetchone()
+            with _deadline_abort(conn, deadline):
+                row = conn.execute(
+                    "SELECT count(*) FROM (SELECT 1 FROM decisions_fts "
+                    "CROSS JOIN decisions d ON d.rowid = decisions_fts.rowid "
+                    f"WHERE decisions_fts MATCH ?{where} LIMIT ?)",
+                    [fts_query] + list(params) + [cap1],
+                ).fetchone()
         else:
-            row = conn.execute(
-                "SELECT count(*) FROM (SELECT 1 FROM decisions_fts "
-                "WHERE decisions_fts MATCH ? LIMIT ?)",
-                [fts_query, cap1],
-            ).fetchone()
+            with _deadline_abort(conn, deadline):
+                row = conn.execute(
+                    "SELECT count(*) FROM (SELECT 1 FROM decisions_fts "
+                    "WHERE decisions_fts MATCH ? LIMIT ?)",
+                    [fts_query, cap1],
+                ).fetchone()
         raw = int(row[0]) if row and row[0] is not None else 0
         # raw is at most cap+1 (the subquery LIMIT); raw > cap means the count
         # was clipped -> the reported total is a lower bound, not exact (#53).
@@ -4760,9 +4822,10 @@ def _search_fts5_inner(
                 _pool_capped = True
         except sqlite3.OperationalError as e:
             if _past_deadline(_deadline) and "interrupt" in str(e).lower():
-                # The progress handler aborted an in-flight MATCH — record it;
-                # the cooperative check above ends the loop next iteration and
-                # whatever candidates exist are returned with a partial note.
+                # The deadline abort (progress handler or interrupt watchdog)
+                # stopped an in-flight MATCH — record it; the cooperative
+                # check above ends the loop next iteration and whatever
+                # candidates exist are returned with a partial note.
                 _hard_interrupted = True
                 _trace["deadline_interrupted"] = True
                 if meta is not None:
@@ -5233,7 +5296,8 @@ def _search_fts5_inner(
         # Honest `total`: exact count of decisions matching the query + filters,
         # not the reranked candidate-pool size. max() keeps total >= what is
         # returned when query-expansion surfaces candidates beyond the base match.
-        _exact_info = _exact_fts_total(conn, fts_query, where, params)
+        _exact_info = _exact_fts_total(
+            conn, fts_query, where, params, deadline=_deadline)
         if _exact_info is None:
             # Count failed → we report the candidate-pool size, which is not an
             # exact match count; flag it as a lower bound (#53).
