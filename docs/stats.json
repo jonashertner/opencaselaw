@@ -2718,7 +2718,7 @@
     "2026-11": 2475,
     "2026-12": 738
   },
-  "generated_at": "2027-01-02T13:05:57.755826+00:00",
+  "generated_at": "2027-01-02T20:44:39.024251+00:00",
   "scraper_health": {
     "run_at": "2027-01-02T03:18:11.579134+00:00",
     "run_duration_s": 8224.6,
@@ -4067,13 +4067,13 @@
       "chapter": 11,
       "bachelor_thesis": 4
     },
-    "citation_edges": 9932120,
-    "statute_edges": 12573356
+    "citation_edges": 9932253,
+    "statute_edges": 12573437
   },
   "interesting_stats": {
     "most_cited_decision": {
       "docket": "125 V 351",
-      "citation_count": 109349,
+      "citation_count": 109352,
       "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
     },
     "most_cited_statute": {
@@ -4091,17 +4091,17 @@
       "de_pct": 45.2,
       "fr_pct": 46.8,
       "it_pct": 8.0,
-      "total": 1045254
+      "total": 1045260
     },
     "regeste_coverage": {
       "pct": 37.4,
       "with_regeste": 393440,
-      "total": 1051552
+      "total": 1051558
     },
     "graph_size": {
-      "decision_edges": 9273308,
-      "statute_edges": 12573356,
-      "total": 21846664
+      "decision_edges": 9304841,
+      "statute_edges": 12573437,
+      "total": 21878278
     },
     "echr_switzerland": {
       "total": 1543,
@@ -4118,7 +4118,7 @@
     "top_5_decisions": [
       {
         "docket": "125 V 351",
-        "citation_count": 109349,
+        "citation_count": 109352,
         "regeste_excerpt": "Regeste\n Art. 4 BV; Art. 108 Abs. 1 lit. b UVG; Art. 40 BZP in Verbindung mit Art. 19 VwVG; Art. 95 Abs. 2 in Verbindung mit Art. 113 und 132 OG: Beweiswürdigun",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_125 V 351"
       },
@@ -4130,7 +4130,7 @@
       },
       {
         "docket": "134 V 231",
-        "citation_count": 39336,
+        "citation_count": 39338,
         "regeste_excerpt": "Regeste\n Art. 6 Abs. 1 UVG; Beweiswert diagnostischer Methoden; funktionelle Magnetresonanztomographie; Schleudertrauma. Eine medizinisch-diagnostische Methode ",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_134 V 231"
       },
@@ -4142,7 +4142,7 @@
       },
       {
         "docket": "115 V 133",
-        "citation_count": 34309,
+        "citation_count": 34310,
         "regeste_excerpt": "Regeste\n Art. 67 und 76 KUVG, Art. 6 und 18 UVG. Präzisierung der in BGE 113 V 307 veröffentlichten Rechtsprechung zum adäquaten Kausalzusammenhang.\n\n \nRegeste\n",
         "url": "https://mcp.opencaselaw.ch/entscheid/bge_115 V 133"
       }
@@ -4166,7 +4166,7 @@
       {
         "law_code": "BGG",
         "article": "42",
-        "ref_count": 98408
+        "ref_count": 98414
       },
       {
         "law_code": "BGG",
@@ -4205,7 +4205,7 @@
         "vernehmlassung_diverses": 939,
         "vernehmlassungsvorlage": 3387
       },
-      "counted_at": "2026-12-25T22:48:27+00:00",
+      "counted_at": "2027-01-01T22:48:41+00:00",
       "documents": 10670,
       "paragraphs": 12096743,
       "procedures": 2706,
@@ -5009,7 +5009,9 @@
       "federal_laws": 28,
       "federal_law_articles": 1012,
       "cantonal_laws": 41,
-      "cantonal_law_articles": 1344
+      "cantonal_law_articles": 1344,
+      "citation_edges": 133,
+      "statute_edges": 81
     },
     "previous_generated_at": "2027-01-01T22:52:42.756299+00:00"
   }
