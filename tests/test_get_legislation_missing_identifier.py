@@ -93,10 +93,13 @@ def test_dispatch_returns_the_validation_text_without_a_network_call(monkeypatch
     _arm_tripwires(monkeypatch)
     out = asyncio.run(mcp_server._handle_call_tool_inner(
         "get_legislation", {"canton": "FR", "language": "fr"}))
-    assert isinstance(out, list) and len(out) == 1
-    text = out[0].text
+    assert isinstance(out, tuple) and len(out) == 2
+    content, structured = out
+    assert isinstance(content, list) and len(content) == 1
+    text = content[0].text
     assert "lexfind_id" in text and "systematic_number" in text
     assert "Failed to fetch legislation" not in text
+    assert "error" in structured and "lexfind_id" in structured["error"]
 
 
 # ── a usable identifier still goes through ────────────────────────────────────

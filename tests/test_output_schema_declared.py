@@ -1,6 +1,6 @@
 """Declare outputSchema only for tools with structured response contracts.
 
-The four legacy tools keep permissive object schemas. Six core research
+The five legacy tools keep permissive object schemas. Six core research
 tools now declare shared success/error contracts and return structuredContent
 through the research wrapper. Other tools still have text-only paths; this
 test guards against both accidental schema spread and contract loss.
@@ -20,7 +20,7 @@ if str(REPO) not in sys.path:
 import mcp_server as m
 from research_contracts import RESEARCH_MODELS, output_schema
 
-LEGACY_STRUCTURED = {"search", "fetch", "search_laws", "search_legislation"}
+LEGACY_STRUCTURED = {"search", "fetch", "search_laws", "search_legislation", "get_legislation"}
 RESEARCH_STRUCTURED = {
     "search_decisions", "get_decision", "get_erwaegung", "get_law", "find_citations", "cite",
 }
@@ -60,6 +60,22 @@ _SUCCESS_PAYLOADS = {
               "url": "https://example.invalid/fixture", "metadata": {}},
     "search_laws": {"query": "fixture", "total": 0, "hits": []},
     "search_legislation": {"query": "fixture", "total": 0, "hits": []},
+    "get_legislation": {
+        "level": "cantonal",
+        "canton": "BS",
+        "entity": "BS",
+        "entity_name": "Basel-Stadt",
+        "title": "Verfassung des Kantons Basel-Stadt",
+        "systematic_number": "111.100",
+        "language": "de",
+        "is_active": True,
+        "reference": "BS 111.100",
+        "url": "https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/111.100",
+        "lexfind_id": 12345,
+        "source_url": "https://www.lexfind.ch/fe/de/tol/12345/de",
+        "source_label": "LexFind",
+        "article_count": 10,
+    },
     "search_decisions": {"total": 0, "total_is_lower_bound": False, "results": [],
                          "returned": 0, "limit": 10, "offset": 0, "has_more": False,
                          "next_offset": None},
@@ -102,3 +118,86 @@ def test_legislation_payload_core_keys_declared():
     for core in ("query", "hits"):
         assert core in declared, declared
     assert "hits" in payload or "results" in payload or isinstance(payload, dict)
+
+
+def test_get_legislation_structured_payload_matches_schema(monkeypatch):
+    [t] = [t for t in m._list_tools() if t.name == "get_legislation"]
+    cantonal = m._legislation_detail_structured(
+        {
+            "lexfind_id": 22871,
+            "systematic_number": "111.100",
+            "is_active": True,
+            "entity": "BS",
+            "entity_name": "Basel-Stadt",
+            "title": "Verfassung des Kantons Basel-Stadt",
+            "current_version": {"title": "Verfassung des Kantons Basel-Stadt", "active_since": "2006-07-13"},
+            "urls": {"de": {"original_url": "https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/111.100"}},
+            "language": "de",
+            "source": "lexfind",
+            "articles": [{"article_num": "1", "heading": "Zweck", "text": "Text"}],
+            "article_count": 1,
+            "full_text": "Long full text omitted from structuredContent",
+        },
+        "de",
+    )
+    jsonschema.validate(cantonal, t.outputSchema)
+    assert cantonal["canton"] == "BS"
+    assert cantonal["level"] == "cantonal"
+    assert cantonal["systematic_number"] == "111.100"
+    assert cantonal["url"] == "https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/111.100"
+    assert "full_text" not in cantonal and "articles" not in cantonal
+
+    monkeypatch.setattr(
+        m,
+        "_fedlex_url",
+        lambda sr, art=None, lang="de": f"https://www.fedlex.admin.ch/eli/cc/27/317_321_377/{lang}",
+    )
+    federal = m._legislation_detail_structured(
+        {
+            "systematic_number": "220",
+            "entity": "CH",
+            "entity_name": "Bund",
+            "source": "local",
+            "title": "Obligationenrecht",
+            "abbreviation": "OR",
+            "consolidation_date": "2026-01-01",
+            "articles": [],
+            "article_count": 0,
+            "language": "de",
+        },
+        "de",
+    )
+    jsonschema.validate(federal, t.outputSchema)
+    assert federal["level"] == "federal"
+    assert federal["canton"] is None
+    assert federal["source_label"] == "Fedlex"
+    assert federal["url"] == "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/de"
+
+    err = m._legislation_detail_structured({"error": "No legislation found"}, "de")
+    jsonschema.validate(err, t.outputSchema)
+    assert err == {"error": "No legislation found"}
+
+
+def test_get_legislation_rest_endpoint_keeps_full_payload(monkeypatch):
+    import asyncio
+
+    full = {
+        "lexfind_id": 22871,
+        "systematic_number": "111.100",
+        "is_active": True,
+        "entity": "BS",
+        "entity_name": "Basel-Stadt",
+        "title": "Verfassung des Kantons Basel-Stadt",
+        "current_version": {"title": "Verfassung des Kantons Basel-Stadt"},
+        "urls": {"de": {"original_url": "https://www.gesetzessammlung.bs.ch/app/de/texts_of_law/111.100"}},
+        "language": "de",
+        "source": "lexfind",
+        "articles": [{"article_num": "1", "heading": "Zweck", "text": "Text"}],
+        "article_count": 1,
+        "full_text": "Full text",
+    }
+    monkeypatch.setattr(m, "_get_legislation", lambda **_kw: full)
+
+    rest = asyncio.run(m._call_tool_json("get_legislation", {"systematic_number": "111.100", "canton": "BS"}))
+    assert rest["articles"] == full["articles"]
+    assert rest["full_text"] == "Full text"
